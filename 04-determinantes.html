@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Determinantes · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="determinantes">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>Determinantes</h1><p class="lede">Una matriz cuadrada mueve el espacio entero: estira, gira, voltea, a veces lo aplasta. El determinante es el número que resume el efecto sobre el tamaño: cuánto se multiplican las áreas y los volúmenes, y con qué signo. Si es cero, la matriz aplana el espacio y no se puede deshacer. Con ese número se calcula la inversa, se resuelven sistemas pequeños y se parten matrices por bloques.</p><p class="descargas"><a href="04-determinantes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El determinante como área y volumen con signo</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-geometria/08-transformaciones-del-plano.html" target="_blank" rel="noopener">Geometría</a> se vio que una matriz de <span class="math">2\times2</span> lleva el cuadrado unitario a un paralelogramo cuyos lados son sus columnas, y que el área de ese paralelogramo es <span class="math">\lvert ad-bc\rvert</span>; el signo de <span class="math">ad-bc</span> dice si la imagen salió reflejada. Con la matriz simétrica <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>, el paralelogramo de lados <span class="math">(2,1)</span> y <span class="math">(1,2)</span> tiene área <span class="math">2\cdot2-1\cdot1=3</span>. Si se intercambian las columnas, el área sigue siendo <span class="math">3</span> pero el determinante pasa a <span class="math">-3</span>: el orden de los lados cambió el sentido de giro.</p></div><figure class="fig fig-comparacion" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="El área con signo del determinante. A la izquierda, el paralelogramo de lados las columnas dos uno y uno dos: de la primera a la segunda columna se gira en sentido antihorario y el determinante es más tres. A la derecha, las mismas columnas en el otro orden, uno dos y dos uno: se gira en sentido horario y el determinante es menos tres. El área es tres en los dos casos.">
+<defs><marker id="m04-d1-ac-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d1-agood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d1-g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d1-g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ÁREA CON SIGNO: EL ORDEN DE LAS COLUMNAS IMPORTA</text>
+<rect x="20" y="40" width="350" height="310" rx="10" class="caja"/>
+<path d="M48.4 290 L308.4 290" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M90 310.8 L90 102.8" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M90 290 L194 238 L246 134 L142 186z" style="stroke:var(--accent);stroke-width:2;fill:var(--accent);fill-opacity:.15;stroke-linejoin:round"/>
+<path d="M90 290 L194 238" style="fill:none;stroke:var(--c-apl);stroke-width:3" marker-end="url(#m04-d1-ac-apl)"/>
+<path d="M90 290 L142 186" style="fill:none;stroke:var(--good);stroke-width:3" marker-end="url(#m04-d1-agood)"/>
+<text x="202" y="252" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">a₁ = (2, 1)</text>
+<text x="134" y="180" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">a₂ = (1, 2)</text>
+<path d="M129.4 270.3 A44 44 0 0 0 109.7 250.6" style="fill:none;stroke:var(--good);stroke-width:2.2" marker-end="url(#m04-d1-g0)"/>
+<text x="38" y="66" class="t t-b" text-anchor="start" style="fill:var(--good)">det = +3, área 3</text>
+<text x="38" y="84" class="t t-s" text-anchor="start">giro de a₁ a a₂: antihorario (+)</text>
+<text x="298" y="93.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="330" y="93.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="298" y="115.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="330" y="115.5" class="t t-mono" text-anchor="middle">2</text>
+<path d="M291 76 L278 76 L278 124 L291 124" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M337 76 L350 76 L350 124 L337 124" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="390" y="40" width="350" height="310" rx="10" class="caja"/>
+<path d="M418.4 290 L678.4 290" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M460 310.8 L460 102.8" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M460 290 L512 186 L616 134 L564 238z" style="stroke:var(--accent);stroke-width:2;fill:var(--accent);fill-opacity:.15;stroke-linejoin:round"/>
+<path d="M460 290 L512 186" style="fill:none;stroke:var(--c-apl);stroke-width:3" marker-end="url(#m04-d1-ac-apl)"/>
+<path d="M460 290 L564 238" style="fill:none;stroke:var(--good);stroke-width:3" marker-end="url(#m04-d1-agood)"/>
+<text x="504" y="180" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl)">a₁ = (1, 2)</text>
+<text x="572" y="252" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">a₂ = (2, 1)</text>
+<path d="M479.7 250.6 A44 44 0 0 1 499.4 270.3" style="fill:none;stroke:var(--warm);stroke-width:2.2" marker-end="url(#m04-d1-g1)"/>
+<text x="408" y="66" class="t t-b" text-anchor="start" style="fill:var(--warm)">det = −3, área 3</text>
+<text x="408" y="84" class="t t-s" text-anchor="start">giro de a₁ a a₂: horario (−)</text>
+<text x="668" y="93.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="700" y="93.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="668" y="115.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="700" y="115.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M661 76 L648 76 L648 124 L661 124" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M707 76 L720 76 L720 124 L707 124" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+</svg></div><figcaption><b>El área con signo.</b> Con las columnas <span class="math">(2,1)</span> y <span class="math">(1,2)</span> (izquierda), de la primera a la segunda se gira en sentido antihorario y <span class="math">\det=+3</span>. Con las mismas columnas en el otro orden (derecha), se gira en sentido horario y <span class="math">\det=-3</span>. El área es la misma: <span class="math">3</span>.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El área que mide el determinante: arrastra las columnas de una matriz 2×2 y mira el paralelogramo y su signo</h3></div><p class="hint">Arrastra los dos puntos naranjas, que son las columnas de la matriz, o escribe sus números. El paralelogramo y la casita transformada se mueven con ellos; la lectura da <span class="math">\det A</span>, el área y su signo. Lleva las columnas hasta que queden alineadas y mira el área desaparecer.</p><style>
+[id="04-lab-1"] .al4a-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="04-lab-1"] .al4a-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-1"] .al4a-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="04-lab-1"] .al4a-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="04-lab-1"] .al4a-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="04-lab-1"] .al4a-tabla td,[id="04-lab-1"] .al4a-tabla tr{border:0;background:transparent}
+[id="04-lab-1"] .al4a-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="04-lab-1"] .al4a-caja{overflow-x:auto;max-width:100%}
+[id="04-lab-1"] .al4a-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="04-lab-1"] #al4a-pre{width:45ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al4a-pre">
+      <option value="2,1,1,2" selected>La simétrica A₁ = (2 1 ; 1 2), det 3</option>
+      <option value="1,2,2,1">Las mismas columnas en otro orden, det −3</option>
+      <option value="1,0,0,1">La identidad, det 1</option>
+      <option value="2,0,0,0.5">Estirar en x y achatar en y, det 1</option>
+      <option value="1,1,0,1">La cizalla, det 1</option>
+      <option value="1,0,0,-1">Reflexión en el eje x, det −1</option>
+      <option value="1,2,0.5,1">Columnas alineadas, det 0</option>
+    </select></label>
+</div>
+<div class="al4a-fila">
+  <div class="al4a-mat" style="grid-template-columns:auto auto" role="group" aria-label="Entradas de la matriz A: la primera columna es (a, c) y la segunda es (b, d)">
+    <label>a <input id="al4a-a" type="number" step="0.5" min="-5" max="5" value="2" style="width:4.2em"></label>
+    <label>b <input id="al4a-b" type="number" step="0.5" min="-5" max="5" value="1" style="width:4.2em"></label>
+    <label>c <input id="al4a-c" type="number" step="0.5" min="-5" max="5" value="1" style="width:4.2em"></label>
+    <label>d <input id="al4a-d" type="number" step="0.5" min="-5" max="5" value="2" style="width:4.2em"></label>
+  </div>
+</div>
+<canvas id="al4a-cv" role="img" aria-label="Plano con el cuadrado unitario en guiones, el paralelogramo de lados las dos columnas de la matriz sombreado, la casita transformada por la matriz y dos flechas, las columnas, con un punto naranja en cada extremo. El paralelogramo se pinta de naranja cuando el determinante es negativo."></canvas>
+<p class="hint">Arrastra los dos puntos naranjas, que son las columnas de la matriz (a dónde van e₁ y e₂), o escribe los números. El paralelogramo, la casita y la lectura se mueven con ellos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>paralelogramo y casita transformados</span><span><i style="background:var(--muted)"></i>cuadrado y casita originales</span><span><i style="background:var(--c-apl)"></i>primera columna</span><span><i style="background:var(--ink)"></i>segunda columna</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="al4a-out" aria-live="polite"></div></div><div class="prose"><p>En el espacio pasa lo mismo con un nivel más. Una matriz de <span class="math">3\times3</span> lleva el cubo unitario a un <b>paralelepípedo</b> (<i>parallelepiped</i>, el «cubo inclinado» de seis caras que son paralelogramos) cuyas aristas son las tres columnas, y su volumen es el valor absoluto del producto mixto de las columnas, <span class="math">\mathbf a_1\cdot(\mathbf a_2\times\mathbf a_3)</span>, de <a href="https://aaramirez.github.io/mate-geometria/06-vectores-en-el-espacio.html" target="_blank" rel="noopener">Geometría</a>. Es el determinante.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-volumen"><p class="enunciado-t"><b>Ejemplo 4.1</b> <span class="nombre">(el volumen del sistema de referencia)</span></p><p>Las columnas de <span class="math">A_0</span> son <span class="math">\mathbf a_1=(1,2,1)</span>, <span class="math">\mathbf a_2=(1,-1,2)</span> y <span class="math">\mathbf a_3=(1,1,-1)</span>. Entonces <span class="math">\mathbf a_2\times\mathbf a_3=(-1,3,2)</span> y <span class="math">\mathbf a_1\cdot(\mathbf a_2\times\mathbf a_3)=-1+6+2=7</span>. El cubo unitario, de volumen <span class="math">1</span>, pasa a un paralelepípedo de volumen <span class="math">7</span>, y la orientación se conserva (el signo es <span class="math">+</span>).</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Un cubo que se convierte en un paralelepípedo. El cubo unitario, dibujado en guiones, y su imagen por la matriz A cero, un paralelepípedo azul cuyas aristas son las tres columnas de A cero: a uno igual a uno dos uno, a dos igual a uno menos uno dos, a tres igual a uno uno menos uno. El volumen del paralelepípedo es el determinante, siete.">
+<defs><marker id="m04-d2-ac-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d2-agood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d2-awarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE UN CUBO A UN PARALELEPÍPEDO: EL VOLUMEN ES det A₀ = 7</text>
+<path d="M270 285 L197.5 192.9 L209.6 268.1 L282.1 360.2z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M270 285 L324.4 274.8 L336.5 350 L282.1 360.2z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M270 285 L324.4 274.8 L251.9 182.7 L197.5 192.9z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M282.1 360.2 L336.5 350 L264 257.9 L209.6 268.1z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M197.5 192.9 L251.9 182.7 L264 257.9 L209.6 268.1z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M324.4 274.8 L251.9 182.7 L264 257.9 L336.5 350z" style="fill:var(--accent);fill-opacity:.13;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M270 285 L270 236.7" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M270 285 L312.3 296.2" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M270 285 L239.8 300.7" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M270 236.7 L312.3 247.9" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M270 236.7 L239.8 252.4" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M312.3 296.2 L312.3 247.9" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M312.3 296.2 L282.1 311.9" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M312.3 247.9 L282.1 263.6" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M239.8 300.7 L239.8 252.4" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M239.8 300.7 L282.1 311.9" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M239.8 252.4 L282.1 263.6" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M282.1 311.9 L282.1 263.6" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M270 285 L324.4 274.8" style="fill:none;stroke:var(--c-apl);stroke-width:3" marker-end="url(#m04-d2-ac-apl)"/>
+<text x="334.4" y="288.8" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">a₁ = (1, 2, 1)</text>
+<path d="M270 285 L197.5 192.9" style="fill:none;stroke:var(--good);stroke-width:3" marker-end="url(#m04-d2-agood)"/>
+<text x="187.5" y="184.9" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">a₂ = (1, −1, 2)</text>
+<path d="M270 285 L282.1 360.2" style="fill:none;stroke:var(--warm);stroke-width:3" marker-end="url(#m04-d2-awarm)"/>
+<text x="292.1" y="374.2" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">a₃ = (1, 1, −1)</text>
+<circle cx="270" cy="285" r="3.5" style="fill:var(--ink)"/>
+<rect x="500" y="56" width="240" height="150" rx="10" class="caja"/>
+<text x="514" y="80" class="t t-s t-b" text-anchor="start">Volumen = |a₁ · (a₂ × a₃)|</text>
+<text x="514" y="104" class="t t-s t-mono" text-anchor="start">a₂ × a₃ = (−1, 3, 2)</text>
+<text x="514" y="126" class="t t-s t-mono" text-anchor="start">a₁ · (−1, 3, 2) = −1 + 6 + 2</text>
+<text x="514" y="148" class="t t-s t-mono t-b" text-anchor="start">            = 7</text>
+<text x="514" y="176" class="t t-s" text-anchor="start">El cubo (volumen 1) se vuelve</text>
+<text x="514" y="194" class="t t-s" text-anchor="start">siete veces más grande.</text>
+<rect x="500" y="222" width="240" height="110" rx="10" class="caja"/>
+<text x="514" y="246" class="t t-s" text-anchor="start">Signo +: la orientación se</text>
+<text x="514" y="264" class="t t-s" text-anchor="start">conserva (a₁, a₂, a₃ siguen</text>
+<text x="514" y="282" class="t t-s" text-anchor="start">la regla de la mano derecha).</text>
+<text x="514" y="310" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Si det = 0, el cubo se aplasta.</text>
+</svg></div><figcaption><b>De un cubo a un paralelepípedo.</b> El cubo unitario (en guiones) y su imagen por <span class="math">A_0</span>: las aristas son <span class="math">\mathbf a_1</span>, <span class="math">\mathbf a_2</span> y <span class="math">\mathbf a_3</span>, las columnas de la matriz. Su volumen es <span class="math">\det A_0=7</span>.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cubo deformado: una matriz 3×3 transforma el cubo unidad y el volumen se compara con el determinante</h3></div><p class="hint">Escribe una matriz de <span class="math">3\times3</span> y mira el cubo unitario convertirse en un paralelepípedo, en el espacio, con la vista que giras arrastrando. La lectura da <span class="math">\det A</span> y compara <span class="math">\lvert\det A\rvert</span> con el volumen medido por el producto mixto. Prueba una matriz singular: el cubo se aplasta y el volumen es cero.</p><style>
+[id="04-lab-2"] .al4b-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="04-lab-2"] .al4b-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-2"] .al4b-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="04-lab-2"] .al4b-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="04-lab-2"] .al4b-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="04-lab-2"] .al4b-tabla td,[id="04-lab-2"] .al4b-tabla tr{border:0;background:transparent}
+[id="04-lab-2"] .al4b-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="04-lab-2"] .al4b-caja{overflow-x:auto;max-width:100%}
+[id="04-lab-2"] select{max-width:100%}
+[id="04-lab-2"] .al4b-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="04-lab-2"] #al4b-pre{width:36ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al4b-pre">
+      <option value="0" selected>Referencia A₀, det 7</option>
+      <option value="1">La singular de 3×3, det 0</option>
+      <option value="2">Estirar x por 2 y z por ½, det 1</option>
+      <option value="3">Reflexión en el plano xy, det −1</option>
+      <option value="4">Giro de 90° en torno a z, det 1</option>
+      <option value="5">Una cizalla, det 1</option>
+    </select></label>
+</div>
+<div class="al4b-fila">
+  <div class="al4b-mat" id="al4b-A" role="group" aria-label="Entradas de la matriz A de 3 por 3"></div>
+</div>
+<div class="ctls"><label class="ctl">Girar la vista <output id="al4b-az-o"></output><input id="al4b-az" type="range" min="0" max="6.28" step="0.02" value="0.6"></label></div>
+<canvas id="al4b-cv" role="img" aria-label="El cubo unitario en guiones y su imagen por la matriz, un paralelepípedo sombreado en azul cuyas aristas son las tres columnas de la matriz. Los ejes x, y y z se dibujan en gris. Si el determinante es negativo el paralelepípedo se pinta de naranja; si es cero, el cuerpo queda plano."></canvas>
+<p class="hint">Escribe la matriz (las columnas son a dónde van e₁, e₂ y e₃). Arrastra en un lugar vacío del dibujo, o usa el deslizador, para girar la vista. Con determinante 0 el paralelepípedo se aplasta en un plano.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>el cubo unitario</span><span><i style="background:var(--accent)"></i>su imagen, un paralelepípedo</span><span><i style="background:var(--warm)"></i>imagen con orientación invertida (det &lt; 0)</span></div>
+<div class="readout texto" id="al4b-out" aria-live="polite"></div></div><div class="prose"><p>Tres rasgos del volumen se repiten en cualquier dimensión y van a ser teoremas más adelante. Si se estira una arista al doble, el volumen se duplica. Si dos aristas coinciden, el cuerpo es plano y el volumen es <span class="math">0</span>. Y si a una arista se le suma un múltiplo de otra, el cuerpo se inclina (como una cizalla) pero el volumen no cambia. Ya se ve de dónde saldrán las reglas de las operaciones de fila.</p><p>Para <span class="math">n\ge4</span> no hay dibujo, pero sí hay número. Lo que sigue lo define con cuentas y demuestra que hace todo lo anterior.</p></div></section>
+<section><h2>Desarrollo por cofactores de una fila o una columna</h2><div class="prose"><p>La definición es una recurrencia: el determinante de una matriz de <span class="math">n\times n</span> se calcula con determinantes de matrices más pequeñas.</p></div><div class="enunciado enunciado-definicion" id="c04-det"><p class="enunciado-t"><b>Definición 4.2</b> <span class="nombre">(determinante por cofactores)</span></p><p>Para <span class="math">A=(a_{ij})\in M_n(\mathbb K)</span>, el <b>menor</b> (<i>minor</i>) <span class="math">M_{ij}</span> es el determinante de la matriz de <span class="math">(n-1)\times(n-1)</span> que queda al quitar la fila <span class="math">i</span> y la columna <span class="math">j</span>, y el <b>cofactor</b> (<i>cofactor</i>) es <span class="math">C_{ij}=(-1)^{i+j}M_{ij}</span>. El <b>determinante</b> (<i>determinant</i>) <span class="math">\det A</span> se define así: para <span class="math">n=1</span>, <span class="math">\det(a)=a</span>; para <span class="math">n\ge2</span>, se desarrolla por la primera fila:</p><div class="math-display">\det A=a_{11}C_{11}+a_{12}C_{12}+\cdots+a_{1n}C_{1n}.</div></div><div class="prose"><p>Para <span class="math">2\times2</span> da <span class="math">a\cdot d+b\cdot(-c)=ad-bc</span>, el de Geometría. El signo <span class="math">(-1)^{i+j}</span> sigue un tablero de ajedrez que empieza con <span class="math">+</span> en la esquina. Para <span class="math">A_0</span>:</p><div class="math-display">\det A_0=+1\cdot\underbrace{\begin{vmatrix}-1&amp;1\\2&amp;-1\end{vmatrix}}_{M_{11}=-1}-1\cdot\underbrace{\begin{vmatrix}2&amp;1\\1&amp;-1\end{vmatrix}}_{M_{12}=-3}+1\cdot\underbrace{\begin{vmatrix}2&amp;-1\\1&amp;2\end{vmatrix}}_{M_{13}=5}=-1+3+5=7.</div><p>(Cada menor <span class="math">M_{1j}</span> lleva delante el signo <span class="math">(-1)^{1+j}</span> del tablero, y por eso hay un <span class="math">-</span> antes del segundo. Las barras verticales son la notación de determinante: <span class="math">\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span>.)</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Desarrollo del determinante de A cero por la primera fila. Para cada elemento de la fila uno se tacha su fila y su columna y queda un menor de dos por dos. El elemento uno de la columna uno, con signo más, tiene menor con determinante menos uno. El elemento uno de la columna dos, con signo menos, tiene menor con determinante menos tres. El elemento uno de la columna tres, con signo más, tiene menor con determinante cinco. La suma es menos uno más tres más cinco, igual a siete. A la derecha, el tablero de signos de tres por tres: más menos más, menos más menos, más menos más.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DESARROLLO POR LA PRIMERA FILA: MENORES TACHADOS Y SIGNOS</text>
+<rect x="14" y="44" width="192" height="246" rx="10" class="caja"/>
+<rect x="48" y="82" width="102" height="28" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<rect x="48" y="82" width="34" height="84" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<text x="65" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="99" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="133" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="65" y="128.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="99" y="128.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="133" y="128.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="65" y="156.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="99" y="156.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="133" y="156.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M57 80 L44 80 L44 168 L57 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M141 80 L154 80 L154 168 L141 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<circle cx="65" cy="96" r="15" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<text x="110" y="66" class="t t-s t-b" text-anchor="middle">a₁₁ = 1, signo +</text>
+<text x="110" y="192" class="t t-s" text-anchor="middle">menor M₁₁ =</text>
+<text x="92" y="220.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="126" y="220.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="92" y="244.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="126" y="244.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M84 202 L71 202 L71 254 L84 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M134 202 L147 202 L147 254 L134 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="110" y="272" class="t t-b" text-anchor="middle">= −1</text>
+<rect x="212" y="44" width="192" height="246" rx="10" class="caja"/>
+<rect x="246" y="82" width="102" height="28" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<rect x="280" y="82" width="34" height="84" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<text x="263" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="297" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="331" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="263" y="128.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="297" y="128.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="331" y="128.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="263" y="156.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="297" y="156.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="331" y="156.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M255 80 L242 80 L242 168 L255 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M339 80 L352 80 L352 168 L339 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<circle cx="297" cy="96" r="15" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<text x="308" y="66" class="t t-s t-b" text-anchor="middle">a₁₂ = 1, signo −</text>
+<text x="308" y="192" class="t t-s" text-anchor="middle">menor M₁₂ =</text>
+<text x="290" y="220.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="324" y="220.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="290" y="244.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="324" y="244.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M282 202 L269 202 L269 254 L282 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M332 202 L345 202 L345 254 L332 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="308" y="272" class="t t-b" text-anchor="middle">= −3</text>
+<rect x="410" y="44" width="192" height="246" rx="10" class="caja"/>
+<rect x="444" y="82" width="102" height="28" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<rect x="512" y="82" width="34" height="84" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<text x="461" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="495" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="529" y="100.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="461" y="128.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="495" y="128.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="529" y="128.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="461" y="156.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="495" y="156.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="529" y="156.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M453 80 L440 80 L440 168 L453 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M537 80 L550 80 L550 168 L537 168" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<circle cx="529" cy="96" r="15" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<text x="506" y="66" class="t t-s t-b" text-anchor="middle">a₁₃ = 1, signo +</text>
+<text x="506" y="192" class="t t-s" text-anchor="middle">menor M₁₃ =</text>
+<text x="488" y="220.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="522" y="220.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="488" y="244.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="522" y="244.5" class="t t-mono" text-anchor="middle">2</text>
+<path d="M480 202 L467 202 L467 254 L480 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M530 202 L543 202 L543 254 L530 254" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="506" y="272" class="t t-b" text-anchor="middle">= 5</text>
+<rect x="612" y="44" width="128" height="246" rx="10" class="caja"/>
+<text x="676" y="66" class="t t-s t-b" text-anchor="middle">Tablero de signos</text>
+<rect x="634" y="82" width="84" height="26" rx="4" style="fill:var(--warm);fill-opacity:.22"/>
+<text x="648" y="99.5" class="t t-mono t-b" text-anchor="middle">+</text>
+<text x="676" y="99.5" class="t t-mono t-b" text-anchor="middle">−</text>
+<text x="704" y="99.5" class="t t-mono t-b" text-anchor="middle">+</text>
+<text x="648" y="125.5" class="t t-mono t-b" text-anchor="middle">−</text>
+<text x="676" y="125.5" class="t t-mono t-b" text-anchor="middle">+</text>
+<text x="704" y="125.5" class="t t-mono t-b" text-anchor="middle">−</text>
+<text x="648" y="151.5" class="t t-mono t-b" text-anchor="middle">+</text>
+<text x="676" y="151.5" class="t t-mono t-b" text-anchor="middle">−</text>
+<text x="704" y="151.5" class="t t-mono t-b" text-anchor="middle">+</text>
+<path d="M643 80 L630 80 L630 162 L643 162" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M709 80 L722 80 L722 162 L709 162" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="676" y="190" class="t t-s" text-anchor="middle">(−1)^(i+j):</text>
+<text x="676" y="208" class="t t-s" text-anchor="middle">+ cuando i + j</text>
+<text x="676" y="224" class="t t-s" text-anchor="middle">es par.</text>
+<rect x="20" y="310" width="720" height="70" rx="10" class="caja" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="380" y="338" class="t t-mono" text-anchor="middle">det A₀ = (+1)·1·(−1) + (−1)·1·(−3) + (+1)·1·5</text>
+<text x="380" y="364" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">= −1 + 3 + 5 = 7</text>
+</svg></div><figcaption><b>Los menores tachados y el tablero de signos.</b> Desarrollo de <span class="math">A_0</span> por la primera fila: en cada término se tacha la fila y la columna del elemento, lo que queda es el menor, y el signo sale del tablero. Suma: <span class="math">1\cdot(-1)+1\cdot3+1\cdot5=7</span>.</figcaption></figure><div class="prose"><p>El desarrollo por la primera fila no tiene nada de especial, y eso se aprovecha:</p></div><div class="enunciado enunciado-teorema" id="c04-desarrollo"><p class="enunciado-t"><b>Teorema 4.3</b> <span class="nombre">(desarrollo por cualquier fila o columna)</span></p><p>Para toda <span class="math">A\in M_n(\mathbb K)</span>, el determinante se puede desarrollar por cualquier fila <span class="math">i</span> o cualquier columna <span class="math">j</span> con el mismo resultado:</p><div class="math-display">\det A=\sum_{j=1}^n a_{ij}C_{ij}=\sum_{i=1}^n a_{ij}C_{ij},\qquad\text{y además}\qquad\det A^{\mathsf T}=\det A.</div></div><div class="prose"><p>La demostración necesita las propiedades de las secciones siguientes y se da al final de la sección 4 (se usa en las secciones 5 a 7, pero nunca para demostrar lo que se necesita para probarla: no hay círculo). Por ahora, su uso: se elige la fila o columna con más ceros. Para <span class="math">A_0</span>, la columna 1 da <span class="math">1\cdot(-1)+2\cdot3+1\cdot2=7</span> otra vez. Y con un cero se ahorra un menor:</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-ceros"><p class="enunciado-t"><b>Ejemplo 4.4</b> <span class="nombre">(elegir la columna con ceros)</span></p><p>Sea <span class="math">M=\begin{pmatrix}2&amp;0&amp;1&amp;3\\1&amp;3&amp;0&amp;2\\0&amp;1&amp;0&amp;4\\4&amp;2&amp;5&amp;1\end{pmatrix}</span>. La columna 3 es <span class="math">(1,0,0,5)</span>, con dos ceros: <span class="math">\det M=1\cdot C_{13}+5\cdot C_{43}</span>, con <span class="math">C_{13}=+\begin{vmatrix}1&amp;3&amp;2\\0&amp;1&amp;4\\4&amp;2&amp;1\end{vmatrix}=33</span> y <span class="math">C_{43}=-\begin{vmatrix}2&amp;0&amp;3\\1&amp;3&amp;2\\0&amp;1&amp;4\end{vmatrix}=-23</span>. Entonces <span class="math">\det M=33-115=-82</span>: dos menores de <span class="math">3\times3</span> en vez de cuatro.</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cofactores animados: elige la fila o la columna para desarrollar y mira los menores tachados y el signo de cada término</h3></div><p class="hint">Escribe una matriz de <span class="math">3\times3</span> o <span class="math">4\times4</span>, elige la fila o la columna por la que desarrollar y avanza término a término: se resalta la entrada, se tachan su fila y su columna, se muestra el menor con su signo y se acumula la suma. Comprueba que cualquier elección da el mismo número, y que los ceros ahorran trabajo.</p><style>
+[id="04-lab-3"] .al4c-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="04-lab-3"] .al4c-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-3"] .al4c-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="04-lab-3"] .al4c-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="04-lab-3"] .al4c-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="04-lab-3"] .al4c-tabla td,[id="04-lab-3"] .al4c-tabla tr{border:0;background:transparent}
+[id="04-lab-3"] .al4c-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="04-lab-3"] .al4c-caja{overflow-x:auto;max-width:100%}
+[id="04-lab-3"] .al4c-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="04-lab-3"] #al4c-pre{width:37ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Tamaño <select id="al4c-n"><option value="3" selected>3×3</option><option value="4">4×4</option></select></label>
+  <label>Matriz de partida
+    <select id="al4c-pre"><option value="0" selected>El sistema de referencia A₀ (3×3)</option><option value="1">Una de 4×4 con ceros</option><option value="2">Una de 3×3 con una fila de ceros</option><option value="3">Una de 4×4 sin ceros</option></select></label>
+  <label>Desarrollar por <select id="al4c-lin"></select></label>
+</div>
+<div class="al4c-fila">
+  <div class="al4c-mat" id="al4c-A" role="group" aria-label="Entradas de la matriz A"></div>
+  <div class="btns"><button type="button" class="primary" id="al4c-sig">Siguiente término</button><button type="button" id="al4c-todo">Todos los términos</button><button type="button" id="al4c-reset">Reiniciar</button></div>
+</div>
+<div class="al4c-fila" id="al4c-fig" role="img" aria-label="La matriz con la fila o columna elegida resaltada, la entrada actual con un círculo naranja y su fila y su columna atenuadas; al lado, el menor que queda."></div>
+<p class="hint">La banda azul es la fila o columna por la que desarrollas. En cada término, la entrada en naranja pierde su fila y su columna (atenuadas) y lo que queda es el menor. El signo viene del tablero (−1)^(i+j). Cambia la línea y mira que el total no cambia.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la fila o columna elegida</span><span><i style="background:var(--warm)"></i>la entrada del término actual</span></div>
+<div class="readout texto" id="al4c-out" aria-live="polite"></div></div><div class="prose"><p>El método es exacto, pero tiene un costo escondido: un determinante de <span class="math">n\times n</span> llama a <span class="math">n</span> de <span class="math">(n-1)\times(n-1)</span>, y así hacia abajo, hasta <span class="math">n!</span> términos. Para <span class="math">n=20</span> son más de <span class="math">2\cdot10^{18}</span>. Para cuentas con números hay un camino mejor, que sale de mirar qué le hacen a <span class="math">\det A</span> las operaciones de fila.</p></div></section>
+<section><h2>Propiedades frente a las operaciones de fila</h2><div class="enunciado enunciado-teorema" id="c04-filas"><p class="enunciado-t"><b>Teorema 4.5</b> <span class="nombre">(el determinante y las operaciones de fila)</span></p><p>Sea <span class="math">A\in M_n(\mathbb K)</span>.</p><ol class="steps"><li><span><span class="math">\det</span> es <b>lineal en cada fila</b>: si la fila <span class="math">i</span> es <span class="math">\mathbf r+c\,\mathbf s</span>, el determinante es el de la matriz con <span class="math">\mathbf r</span> en esa fila más <span class="math">c</span> veces el de la que tiene <span class="math">\mathbf s</span>, con las demás filas iguales.</span></li><li><span>Si se <b>intercambian</b> dos filas, <span class="math">\det</span> <b>cambia de signo</b>.</span></li><li><span>Si se <b>multiplica</b> una fila por <span class="math">c</span>, <span class="math">\det</span> queda multiplicado por <span class="math">c</span>.</span></li><li><span>Si a una fila se le <b>suma un múltiplo</b> de otra, <span class="math">\det</span> <b>no cambia</b>.</span></li><li><span>Si dos filas son iguales o una fila es cero, <span class="math">\det A=0</span>. Además, <span class="math">\det I=1</span>.</span></li></ol></div><div class="prose"><p>En el plano, las propiedades son las del área: duplicar un lado duplica el área, dos lados iguales dan un paralelogramo aplastado, y empujar un lado en la dirección del otro (la cizalla) no cambia el área. La demostración general sigue la definición, en tres pasos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-filas">Teorema 4.5</a></summary><p><i>(1) Linealidad.</i> Por inducción en <span class="math">n</span> (<span class="math">n=1</span> es obvio). Si la fila es la primera, <span class="math">\det A=\sum_ja_{1j}C_{1j}</span> es lineal en los <span class="math">a_{1j}</span> y los <span class="math">C_{1j}</span> no dependen de la fila 1. Si es la fila <span class="math">i&gt;1</span>, cada menor <span class="math">M_{1j}</span> contiene esa fila (en la posición <span class="math">i-1</span>) y es lineal en ella por hipótesis de inducción; la suma de términos lineales es lineal.</p><p><i>(5) Dos filas adyacentes iguales dan <span class="math">0</span>.</i> Por inducción: para <span class="math">n=2</span>, <span class="math">ab-ba=0</span>. Si las filas iguales son <span class="math">i,i+1</span> con <span class="math">i\ge2</span>, cada <span class="math">M_{1j}</span> conserva dos filas adyacentes iguales y vale <span class="math">0</span>. Si son las filas 1 y 2, se desarrolla cada <span class="math">M_{1j}</span> por su primera fila (que es la fila 2 de <span class="math">A</span> sin la columna <span class="math">j</span>, igual a la fila 1): queda <span class="math">\det A=\sum_{j\ne k}\pm\,a_{1j}a_{1k}M_{12,jk}</span>, con <span class="math">M_{12,jk}</span> el determinante sin las filas <span class="math">1,2</span> y sin las columnas <span class="math">j,k</span>. El término <span class="math">(j,k)</span> y el <span class="math">(k,j)</span> tienen el mismo producto <span class="math">a_{1j}a_{1k}M_{12,jk}</span> y signos contrarios (es una cuenta con <span class="math">(-1)^{1+j}</span> y la posición de la columna <span class="math">k</span> tras quitar la <span class="math">j</span>), y se cancelan.</p><p><i>(2) Intercambio.</i> Con las filas adyacentes <span class="math">i,i+1</span> de valores <span class="math">\mathbf u,\mathbf v</span>, por (1) y por (5): <span class="math">0=\det(\dots,\mathbf u+\mathbf v,\mathbf u+\mathbf v,\dots)=\det(\mathbf u,\mathbf u)+\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)+\det(\mathbf v,\mathbf v)=\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)</span>, con las demás filas sin cambio. Así, intercambiar filas adyacentes cambia el signo. Intercambiar las filas <span class="math">i&lt;j</span> es hacer <span class="math">2(j-i)-1</span> intercambios adyacentes, un número impar: el signo cambia.</p><p><i>Resto.</i> (5) para filas iguales cualesquiera: al intercambiarlas, <span class="math">D=-D</span>, así que <span class="math">D=0</span>. (3) es la linealidad. (4): por (1), <span class="math">\det(\dots,\mathbf r_i+c\,\mathbf r_j,\dots)=\det A+c\cdot\det(\dots,\mathbf r_j,\dots)</span>, y el segundo determinante tiene dos filas iguales, es <span class="math">0</span>. Una fila cero es <span class="math">0\cdot\mathbf r</span>: sale <span class="math">0</span> por (3). <span class="math">\det I=1</span> se prueba por inducción con la definición. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con eso se calculan determinantes sin desarrollar: se reduce por filas, y se anota qué le pasó al determinante en cada paso.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Qué le hace cada operación de fila al determinante, con la matriz elemental y la imagen del cuadrado unitario. Intercambio de filas: la matriz cero uno uno cero refleja el cuadrado, con determinante menos uno; el determinante de A cambia de signo. Escalamiento de una fila por c: la matriz dos cero cero uno estira el cuadrado al doble, con determinante dos; el determinante de A se multiplica por c. Suma de un múltiplo de otra fila: la matriz uno uno cero uno es la cizalla, con determinante uno; el determinante de A no cambia.">
+<defs><marker id="m04-d4-p0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d4-q0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d4-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d4-q1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d4-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d4-q2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA OPERACIÓN DE FILA SABE QUÉ LE HACE AL DETERMINANTE</text>
+<rect x="15" y="40" width="236" height="346" rx="10" class="caja"/>
+<text x="133" y="64" class="t t-b" text-anchor="middle">Intercambio</text>
+<text x="133" y="84" class="t t-s" text-anchor="middle">F₁ ↔ F₂</text>
+<text x="115" y="116.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="151" y="116.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="115" y="140.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="151" y="140.5" class="t t-mono" text-anchor="middle">0</text>
+<path d="M106 98 L93 98 L93 150 L106 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M160 98 L173 98 L173 150 L160 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="133" y="168" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">matriz elemental</text>
+<path d="M29 300 L221.4 300" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M55 320.8 L55 175.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M55 300 L107 300 L107 248 L55 248z" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none"/>
+<path d="M55 300 L55 248 L107 248 L107 300z" style="stroke:var(--warm);stroke-width:2.2;fill:var(--warm);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M55 300 L55 248" style="fill:none;stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m04-d4-p0)"/>
+<path d="M55 300 L107 300" style="fill:none;stroke:var(--good);stroke-width:2.4" marker-end="url(#m04-d4-q0)"/>
+<text x="133" y="346" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">det E = −1</text>
+<text x="133" y="368" class="t t-s" text-anchor="middle">det A cambia de signo</text>
+<rect x="263" y="40" width="236" height="346" rx="10" class="caja"/>
+<text x="381" y="64" class="t t-b" text-anchor="middle">Escalamiento</text>
+<text x="381" y="84" class="t t-s" text-anchor="middle">F₁ → 2F₁  (en general cF₁)</text>
+<text x="363" y="116.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="399" y="116.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="363" y="140.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="399" y="140.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M354 98 L341 98 L341 150 L354 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M408 98 L421 98 L421 150 L408 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="381" y="168" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">matriz elemental</text>
+<path d="M277 300 L469.4 300" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M303 320.8 L303 175.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M303 300 L355 300 L355 248 L303 248z" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none"/>
+<path d="M303 300 L407 300 L407 248 L303 248z" style="stroke:var(--accent);stroke-width:2.2;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M303 300 L407 300" style="fill:none;stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m04-d4-p1)"/>
+<path d="M303 300 L303 248" style="fill:none;stroke:var(--good);stroke-width:2.4" marker-end="url(#m04-d4-q1)"/>
+<text x="381" y="346" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">det E = 2  (c)</text>
+<text x="381" y="368" class="t t-s" text-anchor="middle">det A se multiplica por c</text>
+<rect x="511" y="40" width="236" height="346" rx="10" class="caja"/>
+<text x="629" y="64" class="t t-b" text-anchor="middle">Suma de un múltiplo</text>
+<text x="629" y="84" class="t t-s" text-anchor="middle">F₁ → F₁ + F₂</text>
+<text x="611" y="116.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="647" y="116.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="611" y="140.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="647" y="140.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M602 98 L589 98 L589 150 L602 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M656 98 L669 98 L669 150 L656 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="629" y="168" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">matriz elemental</text>
+<path d="M525 300 L717.4 300" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M551 320.8 L551 175.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M551 300 L603 300 L603 248 L551 248z" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none"/>
+<path d="M551 300 L603 300 L655 248 L603 248z" style="stroke:var(--good);stroke-width:2.2;fill:var(--good);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M551 300 L603 300" style="fill:none;stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m04-d4-p2)"/>
+<path d="M551 300 L603 248" style="fill:none;stroke:var(--good);stroke-width:2.4" marker-end="url(#m04-d4-q2)"/>
+<text x="629" y="346" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">det E = 1</text>
+<text x="629" y="368" class="t t-s" text-anchor="middle">det A no cambia</text>
+</svg></div><figcaption><b>Qué le hace cada operación de fila al determinante.</b> La operación, su matriz elemental del capítulo 3, la imagen en el plano (un cuadrado unitario deformado) y el factor por el que se multiplica <span class="math">\det</span>.</figcaption></figure><div class="enunciado enunciado-corolario" id="c04-triangular"><p class="enunciado-t"><b>Corolario 4.6</b> <span class="nombre">(el determinante de una escalonada)</span></p><p>Si <span class="math">U</span> es cuadrada y escalonada (por ejemplo, el resultado de la eliminación), <span class="math">\det U</span> es el producto de los elementos de su diagonal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-triangular">Corolario 4.6</a></summary><p>Si <span class="math">U</span> tiene <span class="math">n</span> pivotes, es triangular superior con diagonal sin ceros. Sumando a cada fila múltiplos de las inferiores se anulan los elementos sobre la diagonal sin cambiar <span class="math">\det</span> (propiedad 4), y queda la matriz diagonal <span class="math">\operatorname{diag}(d_1,\dots,d_n)</span>; sacando cada <span class="math">d_i</span> de su fila (propiedad 3), <span class="math">\det=d_1\cdots d_n\det I=d_1\cdots d_n</span>. Si faltan pivotes, la última fila es cero y también lo es <span class="math">u_{nn}</span>: el determinante es <span class="math">0</span> por la propiedad 5 y el producto también. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Se comprueba con la factorización <span class="math">LU</span> de <span class="math">A_0</span> del capítulo 3: sin intercambios, <span class="math">\det A_0=1\cdot(-3)\cdot(-\tfrac73)=7</span>. Si hay intercambios, cada uno cambia el signo: con <span class="math">N=\begin{pmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;3\\1&amp;3&amp;2&amp;4\\3&amp;7&amp;3&amp;9\end{pmatrix}</span>, tras anular la primera columna sale un cero en la posición <span class="math">(2,2)</span>, se intercambian las filas 2 y 3 (un cambio de signo), y la eliminación termina con diagonal <span class="math">(1,1,1,2)</span>: <span class="math">\det N=-1\cdot2=-2</span>.</p></div><figure class="fig fig-flujo" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de flujo para calcular un determinante por eliminación. Se empieza con el signo s igual a uno. Para cada columna se busca un pivote; si no hay ninguno, el determinante es cero. Si el pivote no está en su lugar, se intercambian filas y se cambia el signo s. Se anula lo que hay debajo del pivote con sumas de filas, que no cambian el determinante. Al terminar, el determinante es s por el producto de la diagonal. Ejemplo: A cero termina con diagonal uno, menos tres, menos siete tercios, sin intercambios, y el determinante es siete.">
+<defs><marker id="m04-d5-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker><marker id="m04-d5-awarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker><marker id="m04-d5-agood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d5-aaccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CALCULAR UN DETERMINANTE POR ELIMINACIÓN</text>
+<rect x="102" y="44" width="320" height="44" rx="8" class="c-red"/>
+<text x="262" y="70" class="t t-s" text-anchor="middle">Empezar: s = 1, columna j = 1</text>
+<path d="M262 88 L262 112" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d5-aink)"/>
+<path d="M262 112 L422 154 L262 196 L102 154z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="262" y="150" class="t t-s" text-anchor="middle">¿Hay un pivote ≠ 0 en la</text>
+<text x="262" y="166" class="t t-s" text-anchor="middle">columna j, de la fila j abajo?</text>
+<path d="M422 154 L480 154" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#m04-d5-awarm)"/>
+<text x="428" y="146" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="482" y="126" width="258" height="56" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="611" y="150.5" class="t t-s t-b" text-anchor="middle">det A = 0</text>
+<text x="611" y="165.5" class="t t-s" text-anchor="middle">(la matriz es singular)</text>
+<path d="M262 196 L262 232" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#m04-d5-agood)"/>
+<text x="270" y="218" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="102" y="232" width="320" height="48" rx="8" class="caja"/>
+<text x="262" y="252.5" class="t t-s" text-anchor="middle">Si el pivote no está en la fila j,</text>
+<text x="262" y="267.5" class="t t-s" text-anchor="middle">intercambiar filas y hacer s = −s</text>
+<path d="M262 280 L262 304" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d5-aink)"/>
+<rect x="102" y="304" width="320" height="48" rx="8" class="caja"/>
+<text x="262" y="324.5" class="t t-s" text-anchor="middle">Anular debajo del pivote con F_i → F_i + c·F_j</text>
+<text x="262" y="339.5" class="t t-s" text-anchor="middle">(el determinante no cambia)</text>
+<path d="M262 352 L262 380" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d5-aink)"/>
+<path d="M262 380 L392 408 L262 436 L132 408z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="262" y="412" class="t t-s" text-anchor="middle">¿Quedan columnas?</text>
+<path d="M392 408 L480 408" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#m04-d5-agood)"/>
+<text x="400" y="400" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">no</text>
+<rect x="482" y="380" width="258" height="56" rx="8" class="c-enl"/>
+<text x="611" y="404.5" class="t t-s t-b" text-anchor="middle">det A = s · (producto de la</text>
+<text x="611" y="419.5" class="t t-s" text-anchor="middle">diagonal de la escalonada)</text>
+<path d="M132 408 L40 408 L40 154 L102 154" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>
+<path d="M40 154 L102 154" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#m04-d5-aaccent)"/>
+<text x="46" y="300" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">sí:</text>
+<text x="46" y="316" class="t t-s" text-anchor="start" style="fill:var(--accent)">j = j + 1</text>
+<rect x="482" y="262" width="258" height="92" rx="10" class="caja"/>
+<text x="494" y="284" class="t t-s t-b" text-anchor="start">Ejemplo: A₀</text>
+<text x="494" y="304" class="t t-s t-mono" text-anchor="start">diagonal 1, −3, −7/3</text>
+<text x="494" y="322" class="t t-s t-mono" text-anchor="start">sin intercambios: s = 1</text>
+<text x="494" y="342" class="t t-s t-mono t-b" text-anchor="start">det = 1·(−3)·(−7/3) = 7</text>
+</svg></div><figcaption><b>Calcular un determinante por eliminación.</b> Se reduce <span class="math">A</span> a escalonada contando los intercambios y los escalamientos; el determinante es el producto de la diagonal con el signo <span class="math">(-1)^{\text{intercambios}}</span> y dividido entre los factores de escalamiento (con solo sumas de filas, no hay nada que corregir). Ejemplo: <span class="math">A_0</span> da <span class="math">7</span> sin intercambios.</figcaption></figure><div class="prose"><p>El resultado más importante de la sección es que el determinante detecta la invertibilidad, y completa el teorema de la matriz invertible del capítulo 3:</p></div><div class="enunciado enunciado-teorema" id="c04-invertible"><p class="enunciado-t"><b>Teorema 4.7</b> <span class="nombre">(invertible equivale a determinante no nulo)</span></p><p>Una matriz cuadrada <span class="math">A</span> es invertible si y solo si <span class="math">\det A\neq0</span>. Por tanto, al teorema de la matriz invertible del <a href="03-inversa-y-matrices-elementales.html">capítulo 3</a> se le agrega la condición (g): <span class="math">\det A\neq0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-invertible">Teorema 4.7</a></summary><p>Se lleva <span class="math">A</span> a su forma reducida <span class="math">R</span> con operaciones de fila. Cada una multiplica el determinante por un número distinto de cero (<span class="math">-1</span>, <span class="math">c\neq0</span> o <span class="math">1</span>), así que <span class="math">\det A\neq0</span> si y solo si <span class="math">\det R\neq0</span>. Si <span class="math">A</span> es invertible, <span class="math">R=I</span> (condición (b) del <a href="03-inversa-y-matrices-elementales.html">teorema de la matriz invertible</a>) y <span class="math">\det I=1\neq0</span>. Si no lo es, <span class="math">R</span> tiene una fila de ceros y <span class="math">\det R=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predice el determinante: aplica un intercambio, un escalamiento o una suma de filas y predice qué le pasa al determinante antes de verlo</h3></div><p class="hint">La página genera una matriz de <span class="math">3\times3</span> con entradas enteras (la semilla visible permite repetir el reto) y te propone una operación de fila. Elige por qué número queda multiplicado el determinante y luego míralo. Lleva la cuenta de tus aciertos.</p><style>
+[id="04-lab-4"] .al4d-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="04-lab-4"] .al4d-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-4"] .al4d-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="04-lab-4"] .al4d-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="04-lab-4"] .al4d-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="04-lab-4"] .al4d-tabla td,[id="04-lab-4"] .al4d-tabla tr{border:0;background:transparent}
+[id="04-lab-4"] .al4d-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="04-lab-4"] .al4d-caja{overflow-x:auto;max-width:100%}
+[id="04-lab-4"] .al4d-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+</style>
+
+<div class="al4d-fila"><span class="hint">Semilla: <b id="al4d-sem">1</b></span><div class="btns"><button type="button" id="al4d-otra" class="primary">Otra</button></div><span class="hint" id="al4d-marc" aria-live="polite"></span></div>
+<div class="al4d-fila" id="al4d-fig" role="img" aria-label="La matriz de 3 por 3 antes de la operación y, tras contestar, la matriz después de la operación."></div>
+<p class="hint" id="al4d-enun" style="color:var(--ink);font-weight:600"></p>
+<div class="btns" id="al4d-ops" role="group" aria-label="Elige por qué número queda multiplicado el determinante"></div>
+<canvas id="al4d-cv" role="img" aria-label="Dos barras con el determinante antes y después de la operación: la barra de después aparece cuando respondes. Si el determinante es negativo, la barra va hacia abajo y es naranja."></canvas>
+<p class="hint">Mira la matriz y la operación y elige por qué factor queda multiplicado el determinante (el determinante de la matriz de partida se muestra para que hagas la cuenta). Pensar en el volumen del cubo ayuda: intercambiar dos aristas lo voltea, escalar una arista lo escala, sumar a una arista un múltiplo de otra solo lo inclina.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>determinante positivo</span><span><i style="background:var(--warm)"></i>determinante negativo</span></div>
+<div class="readout texto" id="al4d-out" aria-live="polite"></div></div></section>
+<section><h2>det(AB) = det(A)·det(B)</h2><div class="prose"><p>El determinante de un producto es el producto de los determinantes. Geométricamente es natural: <span class="math">B</span> multiplica los volúmenes por <span class="math">\lvert\det B\rvert</span> y luego <span class="math">A</span> por <span class="math">\lvert\det A\rvert</span>, así que juntas los multiplican por el producto. Lo que hay que mostrar es que vale con cualquier dimensión y con el signo. La clave es que el teorema anterior dice lo mismo para las elementales.</p></div><div class="enunciado enunciado-proposicion" id="c04-elementales"><p class="enunciado-t"><b>Proposición 4.8</b> <span class="nombre">(el determinante de una matriz elemental)</span></p><p><span class="math">\det P_{ij}=-1</span>, <span class="math">\det D_i(c)=c</span> y <span class="math">\det T_{ij}(c)=1</span>. Para toda elemental <span class="math">E</span> y toda <span class="math">A</span>, <span class="math">\det(EA)=\det E\cdot\det A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-elementales">Proposición 4.8</a></summary><p>Cada elemental es <span class="math">I</span> con una operación de fila, y <span class="math">\det I=1</span>: por el <a class="ref" href="#c04-filas">Teorema 4.5</a>, <span class="math">\det P_{ij}=-1</span>, <span class="math">\det D_i(c)=c</span> y <span class="math">\det T_{ij}(c)=1</span>. Y <span class="math">EA</span> es <span class="math">A</span> con esa operación (capítulo 3), así que su determinante es el de <span class="math">A</span> multiplicado por el mismo factor, que es <span class="math">\det E</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c04-producto"><p class="enunciado-t"><b>Teorema 4.9</b> <span class="nombre">(el determinante del producto)</span></p><p>Para <span class="math">A,B\in M_n(\mathbb K)</span>, <span class="math">\det(AB)=\det A\cdot\det B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-producto">Teorema 4.9</a></summary><p>Si <span class="math">A</span> no es invertible, <span class="math">AB</span> tampoco (si <span class="math">AB</span> tuviera inversa <span class="math">C</span>, de <span class="math">A(BC)=I</span> saldría que <span class="math">A</span> es invertible por el <a href="03-inversa-y-matrices-elementales.html">corolario del capítulo 3</a>), y las dos partes son <span class="math">0</span> por el <a class="ref" href="#c04-invertible">Teorema 4.7</a>. Si <span class="math">A</span> es invertible, es un producto de elementales, <span class="math">A=E_1\cdots E_k</span> (capítulo 3), y aplicando la <a class="ref" href="#c04-elementales">Proposición 4.8</a> <span class="math">k</span> veces, <span class="math">\det(AB)=\det E_1\cdots\det E_k\cdot\det B=\det A\cdot\det B</span>, donde la última igualdad es la misma cuenta con <span class="math">B=I</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Los factores de área se multiplican. El cuadrado unitario tiene área uno. Al aplicarle B, la matriz dos cero cero uno, pasa a un rectángulo de área dos. Al aplicarle después A uno, la matriz dos uno uno dos, de determinante tres, pasa a un paralelogramo de vértices cero cero, cuatro dos, cinco cuatro y uno dos, de área seis. La matriz del producto A uno por B es cuatro uno dos dos y su determinante es seis, igual a tres por dos.">
+<defs><marker id="m04-d6-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS FACTORES DE ÁREA SE MULTIPLICAN: det(A₁B) = det A₁ · det B</text>
+<rect x="15" y="40" width="218" height="230" rx="10" class="caja"/>
+<text x="124" y="64" class="t t-s t-b" text-anchor="middle">Cuadrado unitario</text>
+<path d="M23.6 240 L228.8 240" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M38 250.8 L38 74.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M38 240 L74 240 L74 204 L38 204z" style="stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;fill:var(--muted);fill-opacity:.1;stroke-linejoin:round"/>
+<text x="124" y="262" class="t t-s t-b" text-anchor="middle">área 1</text>
+<rect x="265" y="40" width="218" height="230" rx="10" class="caja"/>
+<text x="374" y="64" class="t t-s t-b" text-anchor="middle">Después de B  (det 2)</text>
+<path d="M273.6 240 L478.8 240" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M288 250.8 L288 74.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M288 240 L360 240 L360 204 L288 204z" style="stroke:var(--c-apl);stroke-width:2.2;fill:var(--c-apl);fill-opacity:.16;stroke-linejoin:round"/>
+<text x="374" y="262" class="t t-s t-b" text-anchor="middle">área 1·2 = 2</text>
+<rect x="515" y="40" width="218" height="230" rx="10" class="caja"/>
+<text x="624" y="64" class="t t-s t-b" text-anchor="middle">Después de A₁  (det 3)</text>
+<path d="M523.6 240 L728.8 240" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M538 250.8 L538 74.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M538 240 L682 168 L718 96 L574 168z" style="stroke:var(--accent);stroke-width:2.4;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<text x="624" y="262" class="t t-s t-b" text-anchor="middle">área 2·3 = 6</text>
+<path d="M237 150 L262 150" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d6-aink)"/>
+<path d="M487 150 L512 150" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d6-aink)"/>
+<text x="250" y="140" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="500" y="140" class="t t-s t-b" text-anchor="middle">A₁</text>
+<rect x="20" y="285" width="720" height="42" rx="8" class="caja" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="380" y="310" class="t t-s t-mono t-b" text-anchor="middle">A₁B = (4 1 ; 2 2),   det(A₁B) = 4·2 − 1·2 = 6 = 3 · 2</text>
+</svg></div><figcaption><b>Los factores de área se multiplican.</b> El cuadrado unitario (área 1) pasa por <span class="math">B=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}</span> (área 2) y luego por <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span> (área <span class="math">2\cdot3=6</span>). La matriz del producto, <span class="math">A_1B=\begin{pmatrix}4&amp;1\\2&amp;2\end{pmatrix}</span>, tiene determinante <span class="math">6</span>.</figcaption></figure><div class="prose"><p>Consecuencias inmediatas: <span class="math">\det(A^{-1})=1/\det A</span> (porque <span class="math">\det A\cdot\det A^{-1}=\det I=1</span>); <span class="math">\det(A^k)=(\det A)^k</span>; <span class="math">\det(cA)=c^n\det A</span> (se saca <span class="math">c</span> de cada una de las <span class="math">n</span> filas); y dos matrices <b>semejantes</b> (<i>similar</i>), <span class="math">B=P^{-1}AP</span>, tienen el mismo determinante, <span class="math">\det P^{-1}\det A\det P=\det A</span>, un hecho que el <a href="11-matriz-de-una-transformacion.html">capítulo 11</a> usará: el determinante de una transformación no depende de la base. En cambio, <span class="math">\det(A+B)</span> no es <span class="math">\det A+\det B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-desarrollo">Teorema 4.3</a></summary><p>Falta la prueba del <a class="ref" href="#c04-desarrollo">Teorema 4.3</a>, y ahora hay con qué. <i>La transpuesta.</i> Las elementales cumplen <span class="math">\det E^{\mathsf T}=\det E</span> (<span class="math">P_{ij}</span> y <span class="math">D_i(c)</span> son simétricas, y <span class="math">T_{ij}(c)^{\mathsf T}=T_{ji}(c)</span> tiene determinante <span class="math">1</span>). Si <span class="math">A</span> no es invertible, <span class="math">A^{\mathsf T}</span> tampoco (si <span class="math">A^{\mathsf T}</span> tuviera inversa, transponiendo <span class="math">A</span> la tendría) y las dos partes valen <span class="math">0</span>. Si es invertible, <span class="math">A=E_1\cdots E_k</span> y <span class="math">A^{\mathsf T}=E_k^{\mathsf T}\cdots E_1^{\mathsf T}</span>, así que <span class="math">\det A^{\mathsf T}=\prod\det E_i^{\mathsf T}=\prod\det E_i=\det A</span>. <i>Cualquier fila.</i> Se lleva la fila <span class="math">i</span> a la primera posición con <span class="math">i-1</span> intercambios adyacentes: la matriz <span class="math">B</span> que resulta cumple <span class="math">\det A=(-1)^{i-1}\det B</span> y sus menores <span class="math">M^B_{1j}</span> son los <span class="math">M^A_{ij}</span>, pues las demás filas conservan su orden. Desarrollando <span class="math">B</span> por la primera fila: <span class="math">\det A=(-1)^{i-1}\sum_j(-1)^{1+j}a_{ij}M_{ij}=\sum_j(-1)^{i+j}a_{ij}M_{ij}</span>. <i>Cualquier columna.</i> Se aplica lo anterior a <span class="math">A^{\mathsf T}</span>, cuyas filas son las columnas de <span class="math">A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la transpuesta, el <a class="ref" href="#c04-triangular">Corolario 4.6</a> vale también para toda matriz triangular inferior o superior: el determinante es el producto de la diagonal. La sección 7 usa todo esto para determinantes de matrices por bloques.</p></div></section>
+<section><h2>La matriz adjunta y la fórmula de la inversa</h2><div class="prose"><p>Los cofactores, ordenados bien, dan la inversa.</p></div><div class="enunciado enunciado-definicion" id="c04-adjunta"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(matriz adjunta)</span></p><p>La <b>matriz adjunta</b> (<i>adjugate</i>, a veces <i>classical adjoint</i>) de <span class="math">A\in M_n(\mathbb K)</span> es la transpuesta de la matriz de cofactores: <span class="math">(\operatorname{adj}A)_{ij}=C_{ji}</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-inversa"><p class="enunciado-t"><b>Teorema 4.11</b> <span class="nombre">(la fórmula de la inversa)</span></p><p>Para toda <span class="math">A\in M_n(\mathbb K)</span>, <span class="math">A\,\operatorname{adj}A=\operatorname{adj}A\;A=(\det A)\,I</span>. En consecuencia, si <span class="math">\det A\neq0</span>, <span class="math">A^{-1}=\dfrac1{\det A}\operatorname{adj}A</span>.</p></div><div class="prose"><p>La idea: la entrada <span class="math">(i,k)</span> de <span class="math">A\operatorname{adj}A</span> es la fila <span class="math">i</span> de <span class="math">A</span> por los cofactores de la fila <span class="math">k</span>. Si <span class="math">k=i</span> es el desarrollo del determinante; si <span class="math">k\ne i</span> es el desarrollo de una matriz con dos filas iguales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-inversa">Teorema 4.11</a></summary><p><span class="math">(A\operatorname{adj}A)_{ik}=\sum_ja_{ij}C_{kj}</span>. Si <span class="math">k=i</span>, es el desarrollo de <span class="math">\det A</span> por la fila <span class="math">i</span>, y vale <span class="math">\det A</span>. Si <span class="math">k\neq i</span>, es el desarrollo por la fila <span class="math">k</span> de la matriz <span class="math">A'</span> que resulta de reemplazar en <span class="math">A</span> la fila <span class="math">k</span> por la fila <span class="math">i</span> (los cofactores <span class="math">C_{kj}</span> de <span class="math">A</span> y de <span class="math">A'</span> coinciden, porque no usan la fila <span class="math">k</span>): <span class="math">A'</span> tiene dos filas iguales y su determinante es <span class="math">0</span>. Luego <span class="math">A\operatorname{adj}A=(\det A)I</span>. Con columnas, igual, desarrollando por columnas. La fórmula de <span class="math">A^{-1}</span> es dividir entre <span class="math">\det A\neq0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="De los cofactores a la inversa, con A cero. La matriz de cofactores C tiene filas menos uno, tres, cinco; tres, menos dos, menos uno; dos, uno, menos tres. Su transpuesta es la adjunta, con filas menos uno, tres, dos; tres, menos dos, uno; cinco, menos uno, menos tres. El producto de A cero por su adjunta es siete por la identidad, y por eso la inversa de A cero es un séptimo de la adjunta.">
+<defs><marker id="m04-d7-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LOS COFACTORES A LA INVERSA</text>
+<text x="78" y="70" class="t t-s t-b" text-anchor="middle">A₀</text>
+<text x="42" y="104.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="78" y="104.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="114" y="104.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="42" y="132.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="78" y="132.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="114" y="132.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="42" y="160.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="78" y="160.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="114" y="160.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M33 84 L20 84 L20 172 L33 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M123 84 L136 84 L136 172 L123 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="259" y="70" class="t t-s t-b" text-anchor="middle">C = cofactores</text>
+<text x="223" y="104.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="259" y="104.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="295" y="104.5" class="t t-mono" text-anchor="middle">5</text>
+<text x="223" y="132.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="259" y="132.5" class="t t-mono" text-anchor="middle">−2</text>
+<text x="295" y="132.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="223" y="160.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="259" y="160.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="295" y="160.5" class="t t-mono" text-anchor="middle">−3</text>
+<path d="M214 84 L201 84 L201 172 L214 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M304 84 L317 84 L317 172 L304 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="444" y="70" class="t t-s t-b" text-anchor="middle">adj A₀ = Cᵀ</text>
+<text x="408" y="104.5" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="444" y="104.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="480" y="104.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="408" y="132.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="444" y="132.5" class="t t-mono t-b" text-anchor="middle">−2</text>
+<text x="480" y="132.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="408" y="160.5" class="t t-mono t-b" text-anchor="middle">5</text>
+<text x="444" y="160.5" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="480" y="160.5" class="t t-mono t-b" text-anchor="middle">−3</text>
+<path d="M399 84 L386 84 L386 172 L399 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M489 84 L502 84 L502 172 L489 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="644" y="70" class="t t-s t-b" text-anchor="middle">A₀ · adj A₀</text>
+<text x="608" y="104.5" class="t t-mono" text-anchor="middle">7</text>
+<text x="644" y="104.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="680" y="104.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="608" y="132.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="644" y="132.5" class="t t-mono" text-anchor="middle">7</text>
+<text x="680" y="132.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="608" y="160.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="644" y="160.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="680" y="160.5" class="t t-mono" text-anchor="middle">7</text>
+<path d="M599 84 L586 84 L586 172 L599 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M689 84 L702 84 L702 172 L689 172" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M140 128 L196 128" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d7-aink)"/>
+<text x="168" y="118" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">cofactores</text>
+<path d="M325 128 L381 128" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d7-aink)"/>
+<text x="353" y="118" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">transponer</text>
+<path d="M510 128 L578 128" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m04-d7-aink)"/>
+<text x="544" y="118" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">× A₀</text>
+<text x="24" y="200" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">C₁₁ = +|−1 1; 2 −1| = −1     C₁₂ = −|2 1; 1 −1| = 3     C₁₃ = +|2 −1; 1 2| = 5</text>
+<text x="24" y="222" class="t t-s" text-anchor="start">La fila i de A por los cofactores de la fila k:</text>
+<text x="24" y="242" class="t t-s" text-anchor="start">   k = i: es el desarrollo de det A (7);   k ≠ i: es un determinante con dos filas iguales (0).</text>
+<rect x="20" y="268" width="720" height="70" rx="10" class="caja" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="380" y="296" class="t t-mono" text-anchor="middle">A₀⁻¹ = (1/det A₀) · adj A₀ = ⅐ · (−1 3 2 ; 3 −2 1 ; 5 −1 −3)</text>
+<text x="380" y="322" class="t t-s" text-anchor="middle" style="fill:var(--muted)">la misma inversa que dio Gauss-Jordan en el capítulo 3</text>
+</svg></div><figcaption><b>De los cofactores a la inversa.</b> Para <span class="math">A_0</span>: la matriz de los nueve cofactores, su transpuesta (la adjunta) y el producto <span class="math">A_0\operatorname{adj}A_0=7I</span>, que da <span class="math">A_0^{-1}=\tfrac17\operatorname{adj}A_0</span>.</figcaption></figure><div class="prose"><p>Con <span class="math">A_0</span>, los cofactores son <span class="math">C_{11}=-1</span>, <span class="math">C_{12}=3</span>, <span class="math">C_{13}=5</span>, <span class="math">C_{21}=3</span>, <span class="math">C_{22}=-2</span>, <span class="math">C_{23}=-1</span>, <span class="math">C_{31}=2</span>, <span class="math">C_{32}=1</span> y <span class="math">C_{33}=-3</span>. La adjunta es la transpuesta de esa tabla y <span class="math">\operatorname{adj}A_0=7A_0^{-1}=\begin{pmatrix}-1&amp;3&amp;2\\3&amp;-2&amp;1\\5&amp;-1&amp;-3\end{pmatrix}</span>, la misma inversa que dio Gauss-Jordan en el capítulo 3. Para <span class="math">2\times2</span>, los cofactores de <span class="math">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> son <span class="math">d,-c,-b,a</span> y la fórmula da la conocida <span class="math">\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}</span>. La fórmula es excelente para hablar de la inversa (por ejemplo, para ver que las entradas de <span class="math">A^{-1}</span> son cocientes de polinomios en las de <span class="math">A</span>), pero para calcular con números es peor que Gauss-Jordan.</p></div></section>
+<section><h2>La regla de Cramer</h2><div class="prose"><p>La fórmula de la inversa resuelve <span class="math">A\mathbf x=\mathbf b</span> de una vez, y de ahí sale la <b>regla de Cramer</b> (<i>Cramer's rule</i>).</p></div><div class="enunciado enunciado-teorema" id="c04-cramer"><p class="enunciado-t"><b>Teorema 4.12</b> <span class="nombre">(regla de Cramer)</span></p><p>Sea <span class="math">A\in M_n(\mathbb K)</span> con <span class="math">\det A\neq0</span> y <span class="math">\mathbf b\in\mathbb K^n</span>. La única solución de <span class="math">A\mathbf x=\mathbf b</span> es</p><div class="math-display">x_i=\frac{\det A_i(\mathbf b)}{\det A},\qquad i=1,\dots,n,</div><p>donde <span class="math">A_i(\mathbf b)</span> es la matriz que resulta de reemplazar en <span class="math">A</span> la columna <span class="math">i</span> por <span class="math">\mathbf b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cramer">Teorema 4.12</a></summary><p>Por el <a class="ref" href="#c04-inversa">Teorema 4.11</a>, <span class="math">\mathbf x=A^{-1}\mathbf b=\frac1{\det A}\operatorname{adj}A\,\mathbf b</span>, así que <span class="math">x_i=\frac1{\det A}\sum_jC_{ji}b_j</span>. La suma <span class="math">\sum_jb_jC_{ji}</span> es el desarrollo por la columna <span class="math">i</span> de <span class="math">A_i(\mathbf b)</span> (los cofactores de la columna <span class="math">i</span> no dependen de esa columna, y en <span class="math">A_i(\mathbf b)</span> esa columna es <span class="math">\mathbf b</span>): es <span class="math">\det A_i(\mathbf b)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el sistema de referencia, reemplazar la columna 1 por <span class="math">\mathbf b_0=(6,3,2)</span> da <span class="math">\det A_1(\mathbf b_0)=7</span>, y las columnas 2 y 3 dan <span class="math">14</span> y <span class="math">21</span>. (Esta <span class="math">A_1(\mathbf b_0)</span> no es la matriz simétrica <span class="math">A_1</span> de la sección 1: lleva entre paréntesis el vector que se pone en la columna.) Con <span class="math">\det A_0=7</span>, <span class="math">\mathbf x=(7,14,21)/7=(1,2,3)</span>.</p><p>Hay una demostración que se ve. Si <span class="math">A\mathbf x=\mathbf b</span>, es <span class="math">\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2</span> en el plano. El paralelogramo de lados <span class="math">\mathbf b</span> y <span class="math">\mathbf a_2</span> tiene área <span class="math">\lvert\det[\mathbf b\ \mathbf a_2]\rvert</span>, y por la linealidad en la primera columna y las columnas repetidas, <span class="math">\det[\mathbf b\ \mathbf a_2]=x_1\det[\mathbf a_1\ \mathbf a_2]+x_2\det[\mathbf a_2\ \mathbf a_2]=x_1\det A</span>: la solución <span class="math">x_1</span> es un cociente de áreas.</p></div><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Cramer como cociente de áreas, con el sistema dos x más y igual a cinco, x más dos y igual a cuatro. Las columnas son a uno igual a dos uno y a dos igual a uno dos, y b es cinco cuatro. El paralelogramo de a uno y a dos tiene área tres. A la izquierda, el paralelogramo de b y a dos tiene área seis, y x uno es seis entre tres, igual a dos. A la derecha, el paralelogramo de a uno y b tiene área tres, y x dos es tres entre tres, igual a uno.">
+<defs><marker id="m04-d8-a1_0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d8-a2_0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d8-b_0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker><marker id="m04-d8-a1_1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d8-a2_1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m04-d8-b_1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CRAMER COMO COCIENTE DE ÁREAS:  2x + y = 5,  x + 2y = 4</text>
+<rect x="20" y="40" width="350" height="350" rx="10" class="caja"/>
+<text x="195" y="64" class="t t-s t-b" text-anchor="middle">x₁ = área(b, a₂) / área(a₁, a₂) = 6 / 3 = 2</text>
+<path d="M27.6 350 L367.6 350" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M48 363.6 L48 78" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M48 350 L116 316 L150 248 L82 282z" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;fill:var(--muted);fill-opacity:.12"/>
+<path d="M48 350 L218 214 L252 146 L82 282z" style="stroke:var(--accent);stroke-width:2.2;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M48 350 L116 316" style="fill:none;stroke:var(--c-apl);stroke-width:2.6" marker-end="url(#m04-d8-a1_0)"/>
+<path d="M48 350 L82 282" style="fill:none;stroke:var(--good);stroke-width:2.6" marker-end="url(#m04-d8-a2_0)"/>
+<path d="M48 350 L218 214" style="fill:none;stroke:var(--warm);stroke-width:2.6" marker-end="url(#m04-d8-b_0)"/>
+<text x="122" y="330" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">a₁</text>
+<text x="74" y="276" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">a₂</text>
+<text x="226" y="228" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">b</text>
+<text x="195" y="378" class="t t-s" text-anchor="middle" style="font-size:10.5px">en guiones: el de la matriz (área 3). En azul: área 6</text>
+<rect x="390" y="40" width="350" height="350" rx="10" class="caja"/>
+<text x="565" y="64" class="t t-s t-b" text-anchor="middle">x₂ = área(a₁, b) / área(a₁, a₂) = 3 / 3 = 1</text>
+<path d="M397.6 350 L737.6 350" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M418 363.6 L418 78" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M418 350 L486 316 L520 248 L452 282z" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;fill:var(--muted);fill-opacity:.12"/>
+<path d="M418 350 L486 316 L656 180 L588 214z" style="stroke:var(--accent);stroke-width:2.2;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M418 350 L486 316" style="fill:none;stroke:var(--c-apl);stroke-width:2.6" marker-end="url(#m04-d8-a1_1)"/>
+<path d="M418 350 L452 282" style="fill:none;stroke:var(--good);stroke-width:2.6" marker-end="url(#m04-d8-a2_1)"/>
+<path d="M418 350 L588 214" style="fill:none;stroke:var(--warm);stroke-width:2.6" marker-end="url(#m04-d8-b_1)"/>
+<text x="492" y="330" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">a₁</text>
+<text x="444" y="276" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">a₂</text>
+<text x="596" y="228" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">b</text>
+<text x="565" y="378" class="t t-s" text-anchor="middle" style="font-size:10.5px">en guiones: el de la matriz (área 3). En azul: área 3</text>
+</svg></div><figcaption><b>Cramer como cociente de áreas.</b> El sistema <span class="math">2x+y=5</span>, <span class="math">x+2y=4</span> con <span class="math">\mathbf b=(5,4)</span>. Área del paralelogramo de <span class="math">\mathbf a_1,\mathbf a_2</span>: <span class="math">3</span>. Al reemplazar <span class="math">\mathbf a_1</span> por <span class="math">\mathbf b</span>: <span class="math">6</span>, y <span class="math">x_1=6/3=2</span>. Al reemplazar <span class="math">\mathbf a_2</span>: <span class="math">3</span>, y <span class="math">x_2=3/3=1</span>.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cramer como cociente de áreas: en un sistema 2×2, reemplaza una columna por b y mira x₁ como el cociente de dos paralelogramos</h3></div><p class="hint">Arrastra el punto <span class="math">\mathbf b</span> (o escribe sus coordenadas) y las columnas <span class="math">\mathbf a_1</span> y <span class="math">\mathbf a_2</span> de la matriz. La página dibuja el paralelogramo de la matriz y el que resulta de reemplazar una columna por <span class="math">\mathbf b</span>, y lee <span class="math">x_1</span> y <span class="math">x_2</span> como cocientes con su signo. Lleva <span class="math">\mathbf a_1</span> sobre <span class="math">\mathbf a_2</span> y mira el denominador hacerse <span class="math">0</span>.</p><style>
+[id="04-lab-5"] .al4e-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="04-lab-5"] .al4e-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-5"] .al4e-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="04-lab-5"] .al4e-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="04-lab-5"] .al4e-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="04-lab-5"] .al4e-tabla td,[id="04-lab-5"] .al4e-tabla tr{border:0;background:transparent}
+[id="04-lab-5"] .al4e-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="04-lab-5"] .al4e-caja{overflow-x:auto;max-width:100%}
+[id="04-lab-5"] .al4e-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="04-lab-5"] #al4e-col{width:26ch;max-width:calc(100vw - 5rem)}
+[id="04-lab-5"] #al4e-pre{width:43ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Qué columna reemplazar por b
+    <select id="al4e-col"><option value="1" selected>La columna 1 (para x₁)</option><option value="2">La columna 2 (para x₂)</option></select></label>
+  <label>Ejemplo
+    <select id="al4e-pre"><option value="2,1,1,2,5,4" selected>2x + y = 5, x + 2y = 4</option><option value="1,0,0,1,3,2">La identidad</option><option value="1,2,2,4,3,2">Columnas paralelas (sin solución única)</option><option value="1,2,1,-1,2,1">x + y = 2, 2x − y = 1</option></select></label>
+</div>
+<canvas id="al4e-cv" role="img" aria-label="Plano con las columnas a uno y a dos de la matriz, el vector b y dos paralelogramos: el de las columnas a uno y a dos, en guiones, y el que resulta de reemplazar la columna elegida por b, sombreado. Cada vector tiene un punto naranja en el extremo."></canvas>
+<p class="hint">Arrastra los puntos naranjas: a₁, a₂ y b. El paralelogramo en guiones es el de la matriz; el sombreado es el que se obtiene al cambiar la columna elegida por b. El cociente de sus áreas con signo es la incógnita.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>a₁</span><span><i style="background:var(--ink)"></i>a₂</span><span><i style="background:var(--muted)"></i>paralelogramo de la matriz</span><span><i style="background:var(--accent)"></i>paralelogramo con b</span><span><i style="background:var(--warm)"></i>lo que arrastras (también b)</span></div>
+<div class="readout texto" id="al4e-out" aria-live="polite"></div></div><div class="prose"><p>La regla es elegante, pero no es un método de cálculo: pide <span class="math">n+1</span> determinantes. Calculados por cofactores serían del orden de <span class="math">(n+1)\,n!</span> términos, y aun por eliminación, <span class="math">(n+1)</span> veces el trabajo de una sola eliminación que resuelve todo. Se usa para sistemas de <span class="math">2\times2</span> y <span class="math">3\times3</span> a mano y para ver cómo la solución depende de un parámetro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Determinantes con NumPy y SymPy: el producto, la adjunta y el cubo aplastado</h3></div><p>Vas a comprobar <span class="math">\det(AB)=\det A\det B</span> con NumPy, a calcular la adjunta y la inversa con SymPy, a resolver el sistema de referencia con la regla de Cramer y a ver cómo una matriz singular aplasta el cubo unitario. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan la carpeta <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a ella y activa el entorno; si no, créala con los comandos del capítulo 1.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>determinantes.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Determinantes: producto, adjunta, Cramer y el cubo aplastado.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python determinantes.py</span>
+<span class="ln">"""</span>
+<span class="ln">import itertools</span>
+<span class="ln"></span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">A = np.array([[1, 1, 1], [2, -1, 1], [1, 2, -1]], dtype=float)</span>
+<span class="ln">B = np.array([[2, 1, 0], [0, 1, 1], [1, 0, 1]], dtype=float)</span>
+<span class="ln"></span>
+<span class="ln">print("det A =", round(np.linalg.det(A), 6))</span>
+<span class="ln">print("det B =", round(np.linalg.det(B), 6))</span>
+<span class="ln">print("det AB =", round(np.linalg.det(A @ B), 6),</span>
+<span class="ln">      "| producto:", round(np.linalg.det(A) * np.linalg.det(B), 6))</span>
+<span class="ln"></span>
+<span class="ln"># SymPy: exacto. La adjunta y la inversa</span>
+<span class="ln">As = sp.Matrix([[1, 1, 1], [2, -1, 1], [1, 2, -1]])</span>
+<span class="ln">adj = As.adjugate()</span>
+<span class="ln">print("\nadj A =", adj.tolist())</span>
+<span class="ln">print("adj A / det A == A^-1 :", adj / As.det() == As.inv())</span>
+<span class="ln">print("A * adj A =", (As * adj).tolist())</span>
+<span class="ln"></span>
+<span class="ln"># La regla de Cramer para A x = b</span>
+<span class="ln">b = sp.Matrix([6, 3, 2])</span>
+<span class="ln">x = []</span>
+<span class="ln">for i in range(3):</span>
+<span class="ln">    Ai = As.copy()</span>
+<span class="ln">    Ai[:, i] = b</span>
+<span class="ln">    x.append(Ai.det() / As.det())</span>
+<span class="ln">print("\nCramer: x =", x)</span>
+<span class="ln"></span>
+<span class="ln"># El cubo unitario y su imagen: ocho vértices</span>
+<span class="ln">cubo = np.array(list(itertools.product([0, 1], repeat=3)), dtype=float).T</span>
+<span class="ln">S = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]], dtype=float)</span>
+<span class="ln">for nombre, M in [("A", A), ("la singular", S)]:</span>
+<span class="ln">    imagen = M @ cubo</span>
+<span class="ln">    # volumen del paralelepípedo = |producto mixto de las columnas|</span>
+<span class="ln">    vol = abs(np.dot(M[:, 0], np.cross(M[:, 1], M[:, 2])))</span>
+<span class="ln">    rango = np.linalg.matrix_rank(imagen - imagen[:, [0]])</span>
+<span class="ln">    print(f"\n{nombre}: volumen = {vol:.6f}, det = {np.linalg.det(M):.3e}, "</span>
+<span class="ln">          f"dimensión de lo que ocupa la imagen = {rango}")</span>
+<span class="ln">print("\nSymPy (exacto), det de la singular =", sp.Matrix(S.astype(int).tolist()).det())</span>
+<span class="ln"># La misma matriz dividida entre 10: los decimales no son exactos en binario</span>
+<span class="ln">print("NumPy, det de la singular / 10 =", np.linalg.det(S / 10))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python determinantes.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 determinantes.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">det A = 7.0</span>
+<span class="ln">det B = 3.0</span>
+<span class="ln">det AB = 21.0 | producto: 21.0</span>
+<span class="ln"></span>
+<span class="ln">adj A = [[-1, 3, 2], [3, -2, 1], [5, -1, -3]]</span>
+<span class="ln">adj A / det A == A^-1 : True</span>
+<span class="ln">A * adj A = [[7, 0, 0], [0, 7, 0], [0, 0, 7]]</span>
+<span class="ln"></span>
+<span class="ln">Cramer: x = [1, 2, 3]</span>
+<span class="ln"></span>
+<span class="ln">A: volumen = 7.000000, det = 7.000e+00, dimensión de lo que ocupa la imagen = 3</span>
+<span class="ln"></span>
+<span class="ln">la singular: volumen = 0.000000, det = 0.000e+00, dimensión de lo que ocupa la imagen = 2</span>
+<span class="ln"></span>
+<span class="ln">SymPy (exacto), det de la singular = 0</span>
+<span class="ln">NumPy, det de la singular / 10 = 6.661338147750926e-18</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el determinante del producto es el producto de los determinantes (<span class="math">7\cdot3=21</span>), la adjunta dividida entre <span class="math">\det A_0</span> es la inversa y <span class="math">A\operatorname{adj}A=7I</span>, y Cramer devuelve <span class="math">(1,2,3)</span>. El cubo imagen de <span class="math">A_0</span> tiene volumen <span class="math">7</span> y ocupa las tres dimensiones; el de la singular tiene volumen <span class="math">0</span> y su imagen ocupa solo un plano (dimensión <span class="math">2</span>): el determinante cero aplana el cubo. Observa además que SymPy, con aritmética exacta, da <span class="math">0</span> para la singular, mientras que NumPy, con decimales, da para la misma matriz dividida entre <span class="math">10</span> un número minúsculo pero no cero, del orden de <span class="math">10^{-16}</span> a <span class="math">10^{-18}</span> (aquí <span class="math">\approx7\cdot10^{-18}</span>; el valor exacto y hasta el <span class="math">0</span> de la singular sin dividir dependen de la instalación): es el redondeo del punto flotante, y por eso en la práctica «determinante cero» se decide con tolerancias o con el rango, no con una igualdad.</p></div></section>
+<section><h2>Determinantes de matrices particionadas y el complemento de Schur</h2><div class="prose"><p>Una matriz grande se puede cortar en bloques (capítulo 2). Cuando algunos bloques son cero, el determinante se parte. Una matriz con el bloque de abajo a la izquierda nulo es <b>triangular por bloques</b> (<i>block triangular</i>).</p></div><div class="enunciado enunciado-teorema" id="c04-bloques"><p class="enunciado-t"><b>Teorema 4.13</b> <span class="nombre">(determinante de una triangular por bloques)</span></p><p>Si <span class="math">A\in M_k(\mathbb K)</span> y <span class="math">D\in M_m(\mathbb K)</span>, entonces <span class="math">\det\begin{pmatrix}A&amp;B\\O&amp;D\end{pmatrix}=\det A\cdot\det D</span>, para cualquier <span class="math">B</span> de <span class="math">k\times m</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-bloques">Teorema 4.13</a></summary><p>Se factoriza por bloques: <span class="math">\begin{pmatrix}A&amp;B\\O&amp;D\end{pmatrix}=\begin{pmatrix}I_k&amp;B\\O&amp;D\end{pmatrix}\begin{pmatrix}A&amp;O\\O&amp;I_m\end{pmatrix}</span>. El determinante de la segunda es <span class="math">\det A</span>: se desarrolla por la última fila <span class="math">(0,\dots,0,1)</span>, que da el mismo tipo de matriz con <span class="math">I_{m-1}</span>, y así <span class="math">m</span> veces. El de la primera es <span class="math">\det D</span>: se desarrolla por la primera columna <span class="math">(1,0,\dots,0)</span>, <span class="math">k</span> veces. El resultado es el del <a class="ref" href="#c04-producto">Teorema 4.9</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para una matriz con los cuatro bloques llenos, <span class="math">M=\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}</span>, se usa la eliminación por bloques: con <span class="math">A</span> invertible, se anula <span class="math">C</span> restando a la segunda fila de bloques <span class="math">CA^{-1}</span> veces la primera, y el bloque <span class="math">D</span> se convierte en <span class="math">S=D-CA^{-1}B</span>.</p></div><div class="enunciado enunciado-definicion" id="c04-schur"><p class="enunciado-t"><b>Definición 4.14</b> <span class="nombre">(complemento de Schur)</span></p><p>Si <span class="math">A</span> es invertible, el <b>complemento de Schur</b> (<i>Schur complement</i>) de <span class="math">A</span> en <span class="math">M=\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}</span> es <span class="math">S=D-CA^{-1}B</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-schur-det"><p class="enunciado-t"><b>Teorema 4.15</b> <span class="nombre">(el determinante con el complemento de Schur)</span></p><p>Con <span class="math">A</span> invertible, <span class="math">\det M=\det A\cdot\det(D-CA^{-1}B)</span>. En particular, <span class="math">M</span> es invertible si y solo si el complemento de Schur lo es.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-schur-det">Teorema 4.15</a></summary><p>Se comprueba multiplicando que <span class="math">M=\begin{pmatrix}I&amp;O\\CA^{-1}&amp;I\end{pmatrix}\begin{pmatrix}A&amp;B\\O&amp;S\end{pmatrix}</span>: la primera columna de bloques es <span class="math">A</span> y <span class="math">CA^{-1}A=C</span>, y la segunda es <span class="math">B</span> y <span class="math">CA^{-1}B+S=D</span>. La primera matriz es triangular inferior con unos en la diagonal, de determinante <span class="math">1</span>; la segunda tiene el determinante del <a class="ref" href="#c04-bloques">Teorema 4.13</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="La eliminación por bloques. La matriz M con bloques A, B, C y D se factoriza como una matriz triangular inferior de bloques, con identidades en la diagonal y C por A inversa debajo, por una triangular superior de bloques con A, B en la fila de arriba, cero y el complemento de Schur S igual a D menos C A inversa B abajo. El determinante de M es el determinante de A por el de S. Ejemplo numérico: A tiene determinante uno, S es la matriz tres cero cero uno con determinante tres, y det M vale tres.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ELIMINACIÓN POR BLOQUES: M = (triangular inferior)·(triangular superior)</text>
+<rect x="24" y="62" width="70" height="70" rx="0" class="c-red"/>
+<text x="59" y="101" class="t t-b" text-anchor="middle">A</text>
+<rect x="94" y="62" width="70" height="70" rx="0" class="caja"/>
+<text x="129" y="101" class="t t-b" text-anchor="middle">B</text>
+<rect x="24" y="132" width="70" height="70" rx="0" class="caja"/>
+<text x="59" y="171" class="t t-b" text-anchor="middle">C</text>
+<rect x="94" y="132" width="70" height="70" rx="0" class="c-tra"/>
+<text x="129" y="171" class="t t-b" text-anchor="middle">D</text>
+<text x="94" y="52" class="t t-b" text-anchor="middle">M</text>
+<text x="192" y="140" class="t" text-anchor="middle" style="font-size:22px">=</text>
+<rect x="222" y="62" width="70" height="70" rx="0" class="caja"/>
+<text x="257" y="101" class="t t-b" text-anchor="middle">I</text>
+<rect x="292" y="62" width="70" height="70" rx="0" class="caja"/>
+<text x="327" y="101" class="t t-b" text-anchor="middle">O</text>
+<rect x="222" y="132" width="70" height="70" rx="0" class="c-apl"/>
+<text x="257" y="171" class="t t-b" text-anchor="middle">C A⁻¹</text>
+<rect x="292" y="132" width="70" height="70" rx="0" class="caja"/>
+<text x="327" y="171" class="t t-b" text-anchor="middle">I</text>
+<text x="292" y="52" class="t t-s t-b" text-anchor="middle">triangular inferior</text>
+<text x="392" y="140" class="t" text-anchor="middle" style="font-size:22px">×</text>
+<rect x="422" y="62" width="70" height="70" rx="0" class="c-red"/>
+<text x="457" y="101" class="t t-b" text-anchor="middle">A</text>
+<rect x="492" y="62" width="70" height="70" rx="0" class="caja"/>
+<text x="527" y="101" class="t t-b" text-anchor="middle">B</text>
+<rect x="422" y="132" width="70" height="70" rx="0" class="caja"/>
+<text x="457" y="171" class="t t-b" text-anchor="middle">O</text>
+<rect x="492" y="132" width="70" height="70" rx="0" class="c-enl"/>
+<text x="527" y="171" class="t t-b" text-anchor="middle">S</text>
+<text x="492" y="52" class="t t-s t-b" text-anchor="middle">triangular superior</text>
+<text x="650" y="96" class="t t-b" text-anchor="middle" style="fill:var(--c-enl)">S = D − C A⁻¹ B</text>
+<text x="650" y="118" class="t t-s" text-anchor="middle">el complemento de Schur</text>
+<text x="650" y="150" class="t t-s t-mono t-b" text-anchor="middle">det M = 1 · det A · det S</text>
+<text x="650" y="172" class="t t-s" text-anchor="middle" style="fill:var(--muted)">(requiere A invertible)</text>
+<rect x="20" y="226" width="720" height="176" rx="10" class="caja"/>
+<text x="34" y="250" class="t t-s t-b" text-anchor="start">Ejemplo de 4×4</text>
+<text x="34" y="276" class="t t-s t-mono" text-anchor="start">A = (2 1 ; 1 1),  det A = 1,  A⁻¹ = (1 −1 ; −1 2)</text>
+<text x="34" y="298" class="t t-s t-mono" text-anchor="start">B = (1 2 ; 0 1),  C = (1 0 ; 2 1),  D = (4 1 ; 1 3)</text>
+<text x="34" y="320" class="t t-s t-mono" text-anchor="start">C A⁻¹ B = (1 1 ; 1 2)</text>
+<text x="34" y="342" class="t t-s t-mono" text-anchor="start">S = D − C A⁻¹ B = (3 0 ; 0 1),  det S = 3</text>
+<text x="34" y="372" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--good)">det M = det A · det S = 1 · 3 = 3</text>
+</svg></div><figcaption><b>La eliminación por bloques.</b> <span class="math">M</span> se factoriza en una triangular inferior de bloques (que guarda <span class="math">CA^{-1}</span>, como <span class="math">L</span> guarda los multiplicadores) y una triangular superior de bloques con el complemento de Schur <span class="math">S</span> en la esquina. Los determinantes se multiplican.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c04-ej-schur"><p class="enunciado-t"><b>Ejemplo 4.16</b> <span class="nombre">(una matriz de 4×4 en dos de 2×2)</span></p><p>Con <span class="math">A=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>, <span class="math">B=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix}</span>, <span class="math">C=\begin{pmatrix}1&amp;0\\2&amp;1\end{pmatrix}</span> y <span class="math">D=\begin{pmatrix}4&amp;1\\1&amp;3\end{pmatrix}</span>: <span class="math">\det A=1</span>, <span class="math">A^{-1}=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}</span> y <span class="math">CA^{-1}B=\begin{pmatrix}1&amp;1\\1&amp;2\end{pmatrix}</span>, así que <span class="math">S=\begin{pmatrix}3&amp;0\\0&amp;1\end{pmatrix}</span>, de determinante <span class="math">3</span>. Por tanto <span class="math">\det M=1\cdot3=3</span>, el determinante de la matriz de <span class="math">4\times4</span> de entradas <span class="math">\begin{pmatrix}2&amp;1&amp;1&amp;2\\1&amp;1&amp;0&amp;1\\1&amp;0&amp;4&amp;1\\2&amp;1&amp;1&amp;3\end{pmatrix}</span> sin desarrollar ningún menor de <span class="math">4\times4</span>.</p></div><div class="prose"><p>El complemento de Schur aparece en la estadística, donde el de una matriz de covarianza de variables conjuntas con distribución normal es la covarianza de unas variables dado el valor de las otras (<a href="https://aaramirez.github.io/mate-multivariante/temario.html" target="_blank" rel="noopener">Análisis multivariante</a>), y en el cálculo numérico, donde se usa para resolver sistemas enormes por bloques.</p></div></section>
+<section><h2>La definición por permutaciones y la unicidad están en Álgebra lineal avanzada</h2><div class="prose"><p>El determinante de este capítulo se definió por recurrencia, y todo lo que se necesitó (la linealidad en cada fila, el signo al intercambiar, <span class="math">\det I=1</span>) se demostró desde ahí. Queda una pregunta natural: ¿es esa la única función con esas propiedades, y existe una fórmula cerrada? La respuesta, que se enuncia sin demostrar, es que sí a las dos. Hay <b>una sola</b> función <span class="math">\det\colon M_n(\mathbb K)\to\mathbb K</span> lineal en cada fila, que cambia de signo al intercambiar dos filas y vale <span class="math">1</span> en <span class="math">I</span>, y tiene la fórmula de Leibniz</p><div class="math-display">\det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)},</div><p>una suma de <span class="math">n!</span> términos, uno por cada <b>permutación</b> <span class="math">\sigma</span> (<i>permutation</i>) de las columnas, con signo <span class="math">\pm1</span> (el <b>signo</b>, <i>sign</i>, de <span class="math">\sigma</span>) según <span class="math">\sigma</span> sea par o impar. Para <span class="math">n=3</span> son los seis términos de la regla de Sarrus que se enseña en el colegio, y por eso la regla no se extiende a <span class="math">n\ge4</span>. La definición, la unicidad y las permutaciones están en <a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/temario.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a> y en <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra abstracta</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Gráficos por computador y el jacobiano.</b> En un videojuego o un programa de modelado 3D, cada objeto se transforma con matrices. Si el determinante de la matriz es negativo, la transformación voltea el objeto como un espejo y el orden en que se ven los vértices de cada triángulo se invierte: por eso los motores gráficos revisan el signo para no «voltear» las caras. En cálculo, la misma idea es el <b>jacobiano</b> (<i>Jacobian</i>): el determinante de la matriz de derivadas de un cambio de variables es el factor local de área o de volumen. En coordenadas polares vale <span class="math">r</span>, y por eso <span class="math">dA=r\,dr\,d\theta</span>. Esto se desarrolla en <a href="https://aaramirez.github.io/mate-calculo-varias-variables/temario.html" target="_blank" rel="noopener">Cálculo en varias variables</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el área del paralelogramo de lados <span class="math">(3,2)</span> y <span class="math">(-1,4)</span> y di si el giro del primer lado al segundo es antihorario.</p></div><details class="pista"><summary>Pista</summary><p>El área con signo es el determinante de la matriz con esas columnas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\det\begin{pmatrix}3&amp;-1\\2&amp;4\end{pmatrix}=12+2=14</span>. El área es <span class="math">14</span> y, como es positivo, el giro del primer lado al segundo es antihorario.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\det\begin{pmatrix}2&amp;0&amp;1\\3&amp;1&amp;4\\0&amp;0&amp;5\end{pmatrix}</span> desarrollando por la fila o la columna más conveniente.</p></div><details class="pista"><summary>Pista</summary><p>Mira la fila 3.</p></details><details class="solucion"><summary>Solución</summary><p>Por la fila 3: <span class="math">0\cdot C_{31}+0\cdot C_{32}+5\cdot C_{33}=5\cdot\begin{vmatrix}2&amp;0\\3&amp;1\end{vmatrix}=5\cdot2=10</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\det N</span> para <span class="math">N=\begin{pmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;3\\1&amp;3&amp;2&amp;4\\3&amp;7&amp;3&amp;9\end{pmatrix}</span> por eliminación, llevando la cuenta de los intercambios.</p></div><details class="pista"><summary>Pista</summary><p>Después de anular la primera columna, la entrada <span class="math">(2,2)</span> es <span class="math">0</span>. Intercambia las filas 2 y 3.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">F_2\to F_2-2F_1</span>, <span class="math">F_3\to F_3-F_1</span> y <span class="math">F_4\to F_4-3F_1</span> dan filas <span class="math">(0,0,1,1)</span>, <span class="math">(0,1,2,3)</span> y <span class="math">(0,1,3,6)</span>. Se intercambian las filas 2 y 3 (factor <span class="math">-1</span>); luego <span class="math">F_4\to F_4-F_2</span> y <span class="math">F_4\to F_4-F_3</span> dejan la diagonal <span class="math">(1,1,1,2)</span>. <span class="math">\det N=(-1)\cdot1\cdot1\cdot1\cdot2=-2</span>.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Si <span class="math">A</span> es de <span class="math">3\times3</span> con <span class="math">\det A=5</span>, calcula <span class="math">\det(2A)</span>, <span class="math">\det(-A)</span>, <span class="math">\det(A^{-1})</span>, <span class="math">\det(A^{\mathsf T}A)</span> y <span class="math">\det(A^3)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\det(cA)=c^n\det A</span>, el <a class="ref" href="#c04-producto">Teorema 4.9</a> y <span class="math">\det A^{\mathsf T}=\det A</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\det(2A)=2^3\cdot5=40</span>; <span class="math">\det(-A)=(-1)^3\cdot5=-5</span>; <span class="math">\det(A^{-1})=\tfrac15</span>; <span class="math">\det(A^{\mathsf T}A)=5\cdot5=25</span>; <span class="math">\det(A^3)=5^3=125</span>.</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula con cofactores la entrada <span class="math">(3,1)</span> de <span class="math">A_0^{-1}</span> y compárala con la inversa del capítulo 3.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(A^{-1})_{31}=C_{13}/\det A</span>: la adjunta está transpuesta.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C_{13}=\begin{vmatrix}2&amp;-1\\1&amp;2\end{vmatrix}=5</span> y <span class="math">\det A_0=7</span>, así que <span class="math">(A_0^{-1})_{31}=\tfrac57</span>, como en la tercera fila, primera columna de <span class="math">\tfrac17\begin{pmatrix}-1&amp;3&amp;2\\3&amp;-2&amp;1\\5&amp;-1&amp;-3\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">x+2y=5</span>, <span class="math">3x+4y=6</span> con la regla de Cramer y comprueba con la inversa de <span class="math">2\times2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\det A=4-6=-2</span>. Reemplaza cada columna por <span class="math">(5,6)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x=\dfrac{\begin{vmatrix}5&amp;2\\6&amp;4\end{vmatrix}}{-2}=\dfrac{8}{-2}=-4</span> y <span class="math">y=\dfrac{\begin{vmatrix}1&amp;5\\3&amp;6\end{vmatrix}}{-2}=\dfrac{-9}{-2}=\tfrac92</span>. Con la inversa, <span class="math">A^{-1}=-\tfrac12\begin{pmatrix}4&amp;-2\\-3&amp;1\end{pmatrix}</span> y <span class="math">A^{-1}(5,6)=-\tfrac12(8,-9)=(-4,\tfrac92)</span>.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">A\in M_n(\mathbb R)</span> cumple <span class="math">A^{\mathsf T}=-A</span> y <span class="math">n</span> es impar, entonces <span class="math">\det A=0</span>. Da un ejemplo de <span class="math">2\times2</span> para el que no pase.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\det A^{\mathsf T}=\det A</span> y <span class="math">\det(-A)=(-1)^n\det A</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\det A=\det A^{\mathsf T}=\det(-A)=(-1)^n\det A=-\det A</span>, luego <span class="math">2\det A=0</span> y <span class="math">\det A=0</span>. Con <span class="math">n=2</span>: <span class="math">A=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</span> es antisimétrica (<i>skew-symmetric</i>) y <span class="math">\det A=1\neq0</span> (es la rotación de un cuarto de vuelta).</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">Q</span> es ortogonal (<span class="math">Q^{\mathsf T}Q=I</span>), entonces <span class="math">\det Q=\pm1</span>. ¿Qué dice el signo de la transformación?</p></div><details class="pista"><summary>Pista</summary><p>Toma determinantes en <span class="math">Q^{\mathsf T}Q=I</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1=\det I=\det(Q^{\mathsf T}Q)=\det Q^{\mathsf T}\det Q=(\det Q)^2</span>, así que <span class="math">\det Q=\pm1</span>. Con <span class="math">+1</span> se conserva la orientación (como las rotaciones); con <span class="math">-1</span> se invierte (como las reflexiones). Las ortogonales conservan los volúmenes: <span class="math">\lvert\det Q\rvert=1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi determinante</h3></div><div class="code-copia"><pre><code>Te paso una matriz de $4\times4$ con algunos ceros y mi cálculo del determinante por cofactores. No me des el resultado: dime si elegí la mejor fila o columna, si algún signo del tablero está mal y qué otro camino por eliminación habría dado el mismo número.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Predice y verifica</h3></div><div class="code-copia"><pre><code>Dame cinco matrices de $3\times3$ con una operación de fila cada una, para que yo prediga por qué número queda multiplicado el determinante. Corrige mis respuestas con el cálculo y explícame con el volumen del cubo por qué un intercambio de filas cambia el signo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El determinante es el factor por el que una matriz multiplica los volúmenes, con signo según conserve o invierta la orientación; si es cero, aplana el espacio y la matriz no es invertible. Se calcula con cofactores (teoría y matrices con ceros) o con eliminación (números), cada operación de fila sabe qué le hace, <span class="math">\det(AB)=\det A\det B</span>, y de los cofactores salen la adjunta, la fórmula de la inversa y la regla de Cramer.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Si <span class="math">\det A=-3</span> para una matriz de <span class="math">2\times2</span>, ¿qué le pasa al área de una figura y a su orientación?</summary><p>El área se multiplica por <span class="math">3</span> y la orientación se invierte.</p></details><details><summary>¿Qué le pasa a <span class="math">\det A</span> si se intercambian dos filas? ¿Y si a una se le suma el doble de otra?</summary><p>Cambia de signo; no cambia.</p></details><details><summary>¿Por qué una matriz con dos filas iguales tiene determinante <span class="math">0</span>?</summary><p>Al intercambiarlas, la matriz no cambia pero el determinante cambia de signo: <span class="math">D=-D</span>, así que <span class="math">D=0</span>.</p></details><details><summary>¿Cuál es el determinante de una triangular?</summary><p>El producto de los elementos de su diagonal.</p></details><details><summary>¿Para qué sirve <span class="math">\operatorname{adj}A</span> y cuándo no conviene usarla?</summary><p>Para escribir <span class="math">A^{-1}=\frac1{\det A}\operatorname{adj}A</span>; para calcular con números es más lenta que Gauss-Jordan.</p></details><details><summary>¿Cuántas operaciones tiene el desarrollo por cofactores de una matriz de <span class="math">n\times n</span> sin ceros?</summary><p>Del orden de <span class="math">n!</span> términos, y por eso no se usa para <span class="math">n</span> grande.</p></details><details><summary>¿Qué es el jacobiano de un cambio de variables y qué factor da en coordenadas polares?</summary><p>El determinante de la matriz de derivadas del cambio: es el factor local de área o de volumen, y en polares vale <span class="math">r</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una permutación par o impar y cómo se calcula su signo?<small>Pista: busca «parity of a permutation sign».</small></li><li>¿Por qué el determinante de una matriz de Gram es el cuadrado del volumen del paralelepípedo que forman sus vectores?<small>Pista: busca «Gram determinant volume».</small></li><li>¿Quién fue Gabriel Cramer y por qué la regla lleva su nombre, si Maclaurin la había publicado antes?<small>Pista: busca «Cramer's rule history Maclaurin».</small></li><li>¿Qué es el determinante de Vandermonde y por qué decide si un polinomio queda determinado por sus valores en <span class="math">n</span> puntos?<small>Pista: busca «Vandermonde determinant».</small></li><li>¿Cómo se calcula un determinante de una matriz muy grande sin desbordar la memoria (por ejemplo con el logaritmo del valor absoluto)?<small>Pista: busca «numpy slogdet».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Determinant" target="_blank" rel="noopener">Determinant <small>definiciones, propiedades y fórmulas del determinante, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cramer%27s_rule" target="_blank" rel="noopener">Cramer's rule <small>la regla, su historia y su costo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Schur_complement" target="_blank" rel="noopener">Schur complement <small>la fórmula del determinante por bloques y sus usos, en inglés</small></a><a class="vid" href="https://www.3blue1brown.com/lessons/determinant" target="_blank" rel="noopener">The determinant, de 3Blue1Brown <small>el determinante como factor de volumen, con animaciones, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html" target="_blank" rel="noopener"><code>numpy.linalg.det</code> <small>el determinante en NumPy, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/matrices/matrices.html" target="_blank" rel="noopener"><code>Matrix.adjugate</code> en SymPy <small>la adjunta y el determinante exactos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al4a-br"><table class="al4a-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const A={a:2,b:1,c:1,d:2};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]],VEN=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const area=P=>{let s=0;for(let i=0;i<P.length;i++){const [x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length];s+=x1*y2-x2*y1;}return s/2;};
+  const T=(x,y)=>[A.a*x+A.b*y,A.c*x+A.d*y];
+  const det=()=>A.a*A.d-A.b*A.c;
+  let F=null,quien=null;
+  const trazo=(ctx,pts)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));ctx.closePath();};
+  const dibujar=canvasWidget($('#al4a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-5,x1:9,equal:true,cy:1.5,sx:1,etiqueta:coma});
+    const D=det(),col=D<0?'--warm':'--accent';
+    ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');ctx.setLineDash([6,5]);
+    trazo(ctx,[[0,0],[1,0],[1,1],[0,1]]);ctx.stroke();trazo(ctx,CASA);ctx.stroke();trazo(ctx,VEN);ctx.stroke();ctx.setLineDash([]);
+    const par=[T(0,0),T(1,0),T(1,1),T(0,1)];
+    ctx.fillStyle=rgba(col,.2);trazo(ctx,par);ctx.fill();ctx.strokeStyle=tok(col);ctx.lineWidth=2;trazo(ctx,par);ctx.stroke();
+    const ci=CASA.map(p=>T(p[0],p[1])),vi=VEN.map(p=>T(p[0],p[1]));
+    ctx.fillStyle=rgba(col,.12);trazo(ctx,ci);ctx.fill();ctx.strokeStyle=tok(col);ctx.lineWidth=2.5;ctx.lineJoin='round';trazo(ctx,ci);ctx.stroke();
+    ctx.lineWidth=1.6;trazo(ctx,vi);ctx.stroke();
+    const o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(A.a),F.Y(A.c),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(A.b),F.Y(A.d),tok('--ink'),3);
+    dot(ctx,F.X(A.a),F.Y(A.c),tok('--warm'),7);dot(ctx,F.X(A.b),F.Y(A.d),tok('--warm'),7);
+    label(ctx,'a₁',F.X(A.a)+12,F.Y(A.c)+16,tok('--c-apl'));label(ctx,'a₂',F.X(A.b)-12,F.Y(A.d)-14,tok('--ink'),'right');
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+    const cx=(A.a+A.b)/2,cy=(A.c+A.d)/2;if(Math.abs(D)>0.05)label(ctx,(D>0?'+':'')+n2(D),F.X(cx),F.Y(cy),tok(col),'center');
+  });
+  function leer(){
+    const D=det(),ac=area(CASA);
+    ['a','b','c','d'].forEach(k=>{const e=$('#al4a-'+k);if(document.activeElement!==e)e.value=String(Math.round(A[k]*100)/100);});
+    const L=[];
+    L.push('<span class="big">det A = a·d − b·c = ('+n2(A.a)+')·('+n2(A.d)+') − ('+n2(A.b)+')·('+n2(A.c)+') = '+n2(D)+'</span>');
+    L.push('<span>El paralelogramo de las columnas tiene área |det A| = <b>'+n2(Math.abs(D))+'</b>. La casita, de área '+n2(ac)+', pasa a tener '+n2(ac)+' · '+n2(Math.abs(D))+' = <b>'+n2(ac*Math.abs(D))+'</b>.</span>');
+    if(Math.abs(D)<0.005)L.push('<span class="warn">det A = 0: las dos columnas están sobre una misma recta y todo el plano se aplasta sobre ella. La matriz no es invertible.</span>');
+    else if(D>0)L.push('<span class="ok">Signo +: de a₁ a a₂ se sigue girando en sentido antihorario, como de e₁ a e₂. La casita conserva su orientación.</span>');
+    else L.push('<span class="warn">Signo −: de a₁ a a₂ se gira en sentido horario. La orientación se invierte y la ventana de la casita queda del otro lado.</span>');
+    $('#al4a-out').innerHTML=L.join('');dibujar();
+  }
+  const lim=v=>Math.max(-4,Math.min(5,v));
+  ['a','b','c','d'].forEach(k=>$('#al4a-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){A[k]=lim(v);leer();}}));
+  $('#al4a-pre').addEventListener('change',()=>{const p=$('#al4a-pre').value.split(',').map(Number);A.a=p[0];A.b=p[1];A.c=p[2];A.d=p[3];leer();});
+  const cv=$('#al4a-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const c1=Math.hypot(F.X(A.a)-px,F.Y(A.c)-py),c2=Math.hypot(F.X(A.b)-px,F.Y(A.d)-py);if(Math.min(c1,c2)>24)return null;return c1<=c2?1:2;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();const x=Math.round(lim(F.IX(ev.clientX-r.left))*10)/10,y=Math.round(lim(F.IY(ev.clientY-r.top))*10)/10;
+    if(quien===1){A.a=x;A.c=y;}else{A.b=x;A.d=y;}leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al4b-br"><table class="al4b-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const PRE=[[[1,1,1],[2,-1,1],[1,2,-1]],[[1,2,3],[4,5,6],[7,8,9]],[[2,0,0],[0,1,0],[0,0,0.5]],[[1,0,0],[0,1,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]],[[1,0,1],[0,1,1],[0,0,1]]];
+  const cam={az:0.6,el:0.35};
+  let V=null,G=null;
+  const mat=()=>G.leer();
+  const mv=(M,p)=>[0,1,2].map(i=>M[i][0].val()*p[0]+M[i][1].val()*p[1]+M[i][2].val()*p[2]);
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const pto=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const dibujar=canvasWidget($('#al4b-cv'),w=>w<520?1.0:0.78,(ctx,w,h)=>{
+    if(!G)return;
+    const M=mat(),D=det3(M);
+    const cols=[0,1,2].map(j=>[M[0][j].val(),M[1][j].val(),M[2][j].val()]);
+    let ext=3.2;[0,1].forEach(a=>[0,1].forEach(b=>[0,1].forEach(c=>{const q=mv(M,[a,b,c]);q.forEach(t=>{ext=Math.max(ext,Math.abs(t));});})));
+    V=vista3d(w,h,cam,Math.min(8,ext*1.15));
+    const col=D.val()<0?'--warm':'--accent';
+    ejes3d(ctx,V,Math.floor(Math.min(7,ext)),coma);
+    // cubo unitario
+    const cubo=[];for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)cubo.push([a,b,c]);
+    cubo.forEach(p=>cubo.forEach(q=>{if(p<q&&Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2])===1)linea3d(ctx,V,p,q,tok('--muted'),1.6,[5,4]);}));
+    // caras del paralelepípedo, de atrás hacia delante
+    const caras=[];
+    for(let ax=0;ax<3;ax++)for(let v=0;v<2;v++){
+      const idx=[0,1,2].filter(i=>i!==ax),pts=[[0,0],[1,0],[1,1],[0,1]].map(([i,j])=>{const p=[0,0,0];p[ax]=v;p[idx[0]]=i;p[idx[1]]=j;return mv(M,p);});
+      caras.push([pts.reduce((s,q)=>s+V.prof(q),0)/4,pts]);}
+    caras.sort((a,b)=>a[0]-b[0]);
+    caras.forEach(([,pts])=>poli3d(ctx,V,pts,rgba(col,.14),tok(col),1.6));
+    cols.forEach((c,k)=>{linea3d(ctx,V,[0,0,0],c,tok(col),3);const q=V.P(c);label(ctx,'a'+sub(k+1),q[0]+8,q[1]-10,tok(col));});
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const sincro=()=>{const a=((cam.az%(2*Math.PI))+2*Math.PI)%(2*Math.PI);$('#al4b-az').value=a;$('#al4b-az-o').textContent=Math.round(a*180/Math.PI)+'°';};
+  function leer(){
+    const M=mat(),D=det3(M),cols=[0,1,2].map(j=>[M[0][j].val(),M[1][j].val(),M[2][j].val()]);
+    const vol=pto(cols[0],cruz(cols[1],cols[2])),d=D.val();
+    const L=[];
+    L.push('<span class="big">det A = '+D.str()+(D.d===1?'':' ≈ '+coma(Math.round(d*1000)/1000))+'</span>');
+    L.push('<span>Volumen del paralelepípedo por el producto mixto: |a₁ · (a₂ × a₃)| = |'+coma(Math.round(vol*1000)/1000)+'| = <b>'+coma(Math.round(Math.abs(vol)*1000)/1000)+'</b>. Es |det A|: el cubo, de volumen 1, queda multiplicado por ese número.</span>');
+    if(Math.abs(d)<1e-9)L.push('<span class="warn">det A = 0: las tres columnas están en un mismo plano (o una recta) y el cubo se aplasta. La matriz no es invertible.</span>');
+    else if(d>0)L.push('<span class="ok">Signo +: a₁, a₂, a₃ siguen la regla de la mano derecha, como e₁, e₂, e₃. La orientación se conserva.</span>');
+    else L.push('<span class="warn">Signo −: la orientación se invierte, como en un espejo (la imagen es naranja).</span>');
+    $('#al4b-out').innerHTML=L.join('');dibujar();
+  }
+  const armar=i=>{G=rejilla($('#al4b-A'),3,3,matFr(PRE[i]),leer,'0.5');leer();};
+  $('#al4b-pre').addEventListener('change',()=>armar(+$('#al4b-pre').value));
+  $('#al4b-az').addEventListener('input',()=>{cam.az=+$('#al4b-az').value;$('#al4b-az-o').textContent=Math.round(cam.az*180/Math.PI)+'°';dibujar();});
+  girar3d($('#al4b-cv'),cam,()=>{sincro();dibujar();},()=>false);
+  sincro();armar(0);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al4c-br"><table class="al4c-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const PRE=[[[1,1,1],[2,-1,1],[1,2,-1]],[[2,0,1,3],[1,3,0,2],[0,1,0,4],[4,2,5,1]],[[1,2,3],[0,0,0],[4,5,6]],[[1,2,3,1],[2,1,1,3],[1,3,2,2],[3,1,2,4]]];
+  const ESC=[['0',3],['1',4],['2',3],['3',4]];
+  let n=3,G=null,idx=0,terms=[],line={t:'f',k:0};
+  const det=M=>{if(M.length===1)return M[0][0];let s=F0;M[0].forEach((v,j)=>{if(!v.zero()){const m=M.slice(1).map(r=>r.filter((_,c)=>c!==j));const t=v.mul(det(m));s=(j%2)?s.sub(t):s.add(t);}});return s;};
+  const menor=(M,i,j)=>M.filter((_,r)=>r!==i).map(r=>r.filter((_,c)=>c!==j));
+  function armar(vals){
+    n=vals.length;$('#al4c-n').value=String(n);
+    G=rejilla($('#al4c-A'),n,n,matFr(vals),reiniciar,'1');
+    const s=$('#al4c-lin');s.innerHTML='';
+    for(let i=0;i<n;i++)s.insertAdjacentHTML('beforeend','<option value="f'+i+'">la fila '+(i+1)+'</option>');
+    for(let j=0;j<n;j++)s.insertAdjacentHTML('beforeend','<option value="c'+j+'">la columna '+(j+1)+'</option>');
+    reiniciar();
+  }
+  function reiniciar(){
+    const v=$('#al4c-lin').value||'f0';line={t:v[0],k:Math.min(+v.slice(1),n-1)};
+    const M=G.leer();terms=[];
+    for(let t=0;t<n;t++){const i=line.t==='f'?line.k:t,j=line.t==='f'?t:line.k;const a=M[i][j],sg=((i+j)%2)?-1:1,m=menor(M,i,j),dm=det(m);
+      terms.push({i:i,j:j,a:a,sg:sg,m:m,dm:dm,val:a.mul(dm).mul(fr(sg))});}
+    idx=0;pintar();
+  }
+  function pintar(){
+    const M=G.leer(),act=idx>0?terms[idx-1]:null;
+    let h='<div class="al4c-br"><table class="al4c-tabla">';
+    M.forEach((r,i)=>{h+='<tr>';r.forEach((v,j)=>{
+      const enLinea=line.t==='f'?i===line.k:j===line.k,esAct=act&&act.i===i&&act.j===j,tachado=act&&(act.i===i||act.j===j)&&!esAct;
+      h+='<td style="'+(enLinea?'background:var(--accent-soft);':'')+(esAct?'outline:2.5px solid var(--warm);border-radius:6px;':'')+(tachado?'opacity:.3;text-decoration:line-through;':'')+'">'+v.str()+'</td>';});h+='</tr>';});
+    h+='</table></div>';
+    if(act){h+='<span class="al4c-op">→</span><div><div class="hint">menor M'+sub(act.i+1)+sub(act.j+1)+' (signo '+(act.sg>0?'+':'−')+')</div>'+matHTML(act.m,[])+'</div>';}
+    $('#al4c-fig').innerHTML=h;
+    const L=[],tot=terms.reduce((s,t)=>s.add(t.val),F0),real=det(M);
+    L.push('<span class="big">'+(idx<n?'Término '+idx+' de '+n:'Desarrollo completo')+'</span>');
+    const hecho=terms.slice(0,idx);
+    hecho.forEach(t=>L.push('<span>'+(t.sg>0?'(+)':'(−)')+' · a'+sub(t.i+1)+sub(t.j+1)+' = '+t.a.str()+' · menor = '+t.dm.str()+(t.a.zero()?'  — como a = 0, el término es 0 y no hacía falta calcular el menor.':'')+'  →  <b>'+t.val.str()+'</b></span>'));
+    if(idx>0)L.push('<span>Suma hasta ahora: '+hecho.map(t=>t.val.str()).join(' + ').replace(/\+ −/g,'− ')+' = <b>'+hecho.reduce((s,t)=>s.add(t.val),F0).str()+'</b></span>');
+    if(idx===n){L.push('<span class="ok">det A = '+tot.str()+(tot.eq(real)?'. Es el mismo valor que da cualquier otra fila o columna (compruébalo cambiando la línea).':' (revisa).')+'</span>');
+      const ceros=terms.filter(t=>t.a.zero()).length;if(ceros)L.push('<span>En esta línea hay '+ceros+' ceros: te ahorras '+ceros+(ceros===1?' menor.':' menores.')+'</span>');}
+    $('#al4c-out').innerHTML=L.join('');
+    $('#al4c-sig').disabled=idx>=n;$('#al4c-todo').disabled=idx>=n;
+  }
+  $('#al4c-sig').addEventListener('click',()=>{if(idx<n){idx++;pintar();}});
+  $('#al4c-todo').addEventListener('click',()=>{idx=n;pintar();});
+  $('#al4c-reset').addEventListener('click',()=>{idx=0;pintar();});
+  $('#al4c-lin').addEventListener('change',reiniciar);
+  $('#al4c-pre').addEventListener('change',()=>armar(PRE[+$('#al4c-pre').value]));
+  $('#al4c-n').addEventListener('change',()=>{const m=+$('#al4c-n').value;const base=m===3?PRE[0]:PRE[1];$('#al4c-pre').value=m===3?'0':'1';armar(base);});
+  armar(PRE[0]);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al4d-br"><table class="al4d-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  let sem=1,pedido=null,resp=false,ok=0,tot=0;
+  const FAC=[[1,'× 1 (no cambia)'],[-1,'× (−1)'],[2,'× 2'],[3,'× 3'],[-2,'× (−2)'],[0,'× 0']];
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  function nuevo(){
+    const r=mulberry32(sem*7919+3);let M,d;
+    do{M=Array.from({length:3},()=>Array.from({length:3},()=>fr(Math.floor(r()*8)-3)));d=det3(M);}while(d.zero()||Math.abs(d.n)>40);
+    const t=['sw','sc','ad'][Math.floor(r()*3)],i=Math.floor(r()*3);let j=(i+1+Math.floor(r()*2))%3,c;
+    if(t==='sc')c=fr([2,3,-1,-2][Math.floor(r()*4)]);else c=fr([-2,-1,1,2,3][Math.floor(r()*5)]);
+    const o={t:t,i:i,j:j,c:c},M2=opSobre(M,o);
+    pedido={M:M,d:d,o:o,M2:M2,d2:det3(M2),f:t==='sw'?-1:(t==='sc'?c.val():1)};resp=false;pintar();
+  }
+  const nada=()=>{};
+  const dibujar=canvasWidget($('#al4d-cv'),w=>w<520?0.7:0.3,(ctx,w,h)=>{
+    if(!pedido)return;
+    const m=Math.max(1,Math.abs(pedido.d.val()),Math.abs(pedido.d2.val()))*1.5;
+    const F=frame(ctx,w,h,{x0:0,x1:4,y0:-m,y1:m,sx:1,etiqueta:v=>''});
+    const bar=(x,v,txt)=>{const y0=F.Y(0),y1=F.Y(v),col=v<0?'--warm':'--accent';ctx.fillStyle=rgba(col,.55);ctx.fillRect(F.X(x)-30,Math.min(y0,y1),60,Math.abs(y1-y0));ctx.strokeStyle=tok(col);ctx.lineWidth=2;ctx.strokeRect(F.X(x)-30,Math.min(y0,y1),60,Math.abs(y1-y0));
+      label(ctx,txt,F.X(x),v<0?y1+14:y1-14,tok(col),'center');};
+    bar(1,pedido.d.val(),'antes: '+coma(Math.round(pedido.d.val()*100)/100));
+    if(resp)bar(3,pedido.d2.val(),'después: '+coma(Math.round(pedido.d2.val()*100)/100));
+    label(ctx,'det',F.p.l+6,F.p.t+10,tok('--muted'));
+  });
+  function pintar(){
+    $('#al4d-sem').textContent=sem;$('#al4d-marc').textContent='Aciertos: '+ok+' de '+tot;
+    const P=pedido;
+    $('#al4d-fig').innerHTML='<div><div class="hint">A, con det A = '+P.d.str()+'</div>'+matHTML(P.M,P.o.t==='sw'?[P.o.i,P.o.j]:[P.o.i])+'</div>'+(resp?'<span class="al4d-op">→</span><div><div class="hint">después, con det = '+P.d2.str()+'</div>'+matHTML(P.M2,P.o.t==='sw'?[P.o.i,P.o.j]:[P.o.i])+'</div>':'');
+    $('#al4d-enun').textContent='Operación: '+textoOp(P.o)+'. ¿Por qué número queda multiplicado el determinante?';
+    const b=$('#al4d-ops');b.innerHTML='';
+    FAC.forEach(([v,t])=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.disabled=resp;e.addEventListener('click',()=>responder(v));b.appendChild(e);});
+    if(!resp)$('#al4d-out').innerHTML='<span class="big">Elige tu predicción</span>';
+    dibujar();
+  }
+  function responder(v){
+    if(resp)return;resp=true;tot++;const P=pedido,bien=Math.abs(v-P.f)<1e-9;
+    if(bien)ok++;
+    const L=[];
+    const real=P.d.zero()?'':P.d2.div(P.d).str();
+    L.push('<span class="'+(bien?'ok':'warn')+'">'+(bien?'¡Acertaste!':'No: el factor era '+P.f.toString().replace('.',',').replace('-','−')+'.')+'</span>');
+    L.push('<span class="big">det antes = '+P.d.str()+' · det después = '+P.d2.str()+' · cociente = '+real+'</span>');
+    L.push('<span>'+(P.o.t==='sw'?'Un intercambio de filas cambia el signo: el factor es −1.':P.o.t==='sc'?'Multiplicar una fila por '+P.o.c.str()+' multiplica el determinante por '+P.o.c.str()+'.':'Sumar a una fila un múltiplo de otra no cambia el determinante: el factor es 1.')+'</span>');
+    pintar();$('#al4d-out').innerHTML=L.join('');$('#al4d-marc').textContent='Aciertos: '+ok+' de '+tot;
+  }
+  $('#al4d-otra').addEventListener('click',()=>{sem++;nuevo();});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al4e-br"><table class="al4e-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const S={a1:[2,1],a2:[1,2],b:[5,4]};
+  let F=null,quien=null;
+  const D=(u,v)=>u[0]*v[1]-u[1]*v[0];
+  const trazo=(ctx,pts)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));ctx.closePath();};
+  const par=(u,v)=>[[0,0],u,[u[0]+v[0],u[1]+v[1]],v];
+  const sel=()=>+$('#al4e-col').value;
+  const dibujar=canvasWidget($('#al4e-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-3,x1:9,equal:true,cy:3,sx:1,etiqueta:coma});
+    const c=sel(),u=c===1?S.b:S.a1,v=c===1?S.a2:S.b,d0=D(S.a1,S.a2),d1=D(u,v);
+    ctx.setLineDash([6,5]);ctx.lineWidth=1.6;ctx.strokeStyle=tok('--muted');ctx.fillStyle=rgba('--muted',.1);trazo(ctx,par(S.a1,S.a2));ctx.fill();ctx.stroke();ctx.setLineDash([]);
+    const col=d1<0?'--warm':'--accent';
+    ctx.fillStyle=rgba(col,.2);trazo(ctx,par(u,v));ctx.fill();ctx.strokeStyle=tok(col);ctx.lineWidth=2.2;trazo(ctx,par(u,v));ctx.stroke();
+    const o=[F.X(0),F.Y(0)];
+    [[S.a1,'--c-apl','a₁'],[S.a2,'--ink','a₂'],[S.b,'--warm','b']].forEach(([p,cl,t])=>{arrow(ctx,o[0],o[1],F.X(p[0]),F.Y(p[1]),tok(cl),3);dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--warm'),7);label(ctx,t,F.X(p[0])+(t==='a₂'?-12:12),F.Y(p[1])+(t==='a₁'?16:-14),tok(cl),t==='a₂'?'right':'left');});
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const d0=D(S.a1,S.a2),d1=D(S.b,S.a2),d2=D(S.a1,S.b),L=[];
+    ['a1','a2','b'].forEach(k=>{});
+    L.push('<span class="big">det A = '+n2(d0)+' (área con signo del paralelogramo en guiones)</span>');
+    if(Math.abs(d0)<0.005){L.push('<span class="warn">det A = 0: las columnas son paralelas y el denominador se anula. La regla de Cramer no se puede aplicar: el sistema no tiene solución única (según b, no tiene ninguna o tiene infinitas).</span>');}
+    else{
+      const x1=d1/d0,x2=d2/d0,c=sel();
+      L.push('<span>Reemplazando la columna 1 por b: det[b a₂] = '+n2(d1)+', y x₁ = '+n2(d1)+' / '+n2(d0)+' = <b>'+n2(x1)+'</b>.</span>');
+      L.push('<span>Reemplazando la columna 2 por b: det[a₁ b] = '+n2(d2)+', y x₂ = '+n2(d2)+' / '+n2(d0)+' = <b>'+n2(x2)+'</b>.</span>');
+      const rx=S.a1[0]*x1+S.a2[0]*x2,ry=S.a1[1]*x1+S.a2[1]*x2;
+      L.push('<span class="ok">Comprobación: x₁·a₁ + x₂·a₂ = ('+n2(rx)+', '+n2(ry)+') = b = ('+n2(S.b[0])+', '+n2(S.b[1])+').</span>');
+      L.push('<span>Se muestra el paralelogramo de '+(c===1?'b y a₂':'a₁ y b')+': su área con signo es '+n2(c===1?d1:d2)+', que es '+n2(c===1?x1:x2)+' veces la del paralelogramo en guiones.</span>');
+    }
+    dibujar();$('#al4e-out').innerHTML=L.join('');
+  }
+  const limx=v=>Math.max(-3,Math.min(9,v)),limy=v=>Math.max(-1.5,Math.min(7.5,v));
+  const cv=$('#al4e-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let best=null,bd=24;
+    ['a1','a2','b'].forEach(k=>{const dd=Math.hypot(F.X(S[k][0])-px,F.Y(S[k][1])-py);if(dd<bd){bd=dd;best=k;}});return best;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();S[quien]=[Math.round(limx(F.IX(ev.clientX-r.left))*10)/10,Math.round(limy(F.IY(ev.clientY-r.top))*10)/10];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  $('#al4e-col').addEventListener('change',leer);
+  $('#al4e-pre').addEventListener('change',()=>{const p=$('#al4e-pre').value.split(',').map(Number);S.a1=[p[0],p[1]];S.a2=[p[2],p[3]];S.b=[p[4],p[5]];leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

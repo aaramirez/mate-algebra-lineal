@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espacio cociente · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="espacio-cociente">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>El espacio cociente</h1><p class="lede">En un edificio, dos personas están «en el mismo piso» si una llega a la otra caminando en horizontal. Para saber en qué piso estás no importa dónde, sino a qué altura. Un subespacio $W$ hace de «caminar en horizontal»: decimos que dos vectores son lo mismo si su diferencia está en $W$. Lo que queda, la lista de pisos, es un espacio vectorial nuevo, $V/W$, y su dimensión es lo que le falta a $W$ para llenar $V$.</p><p class="descargas"><a href="09-espacio-cociente.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>La relación de equivalencia inducida por un subespacio (las equivalencias están en Lógica y conjuntos)</h2><div class="prose"><p>Una pregunta tiene respuesta única cuando se ignora lo irrelevante. Para saber en qué piso de un edificio estás, da igual si estás en la oficina de la izquierda o en la de la derecha: dos puntos con la misma altura son «el mismo piso». En el plano, con <span class="math">W</span> el eje horizontal, los puntos <span class="math">(2,5)</span> y <span class="math">(-7,5)</span> difieren en <span class="math">(9,0)\in W</span> y tienen el mismo piso, el 5. La idea de este capítulo es hacer un espacio vectorial con los pisos.</p></div><div class="enunciado enunciado-definicion" id="c09-relacion"><p class="enunciado-t"><b>Definición 9.1</b> <span class="nombre">(la relación inducida por un subespacio)</span></p><p>Sean <span class="math">V</span> un espacio vectorial sobre <span class="math">\mathbb K</span> y <span class="math">W</span> un subespacio de <span class="math">V</span>. Dos vectores <span class="math">\mathbf u,\mathbf v\in V</span> son <b>congruentes módulo <span class="math">W</span></b> (<i>congruent modulo <span class="math">W</span></i>), y se escribe <span class="math">\mathbf u\sim_W\mathbf v</span>, cuando <span class="math">\mathbf u-\mathbf v\in W</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-relacion"><p class="enunciado-t"><b>Ejemplo 9.2</b> <span class="nombre">(en el plano)</span></p><p>Sea <span class="math">W=\operatorname{gen}\{(1,1)\}\subset\mathbb R^2</span>, la recta <span class="math">y=x</span>. Entonces <span class="math">(3,1)\sim_W(5,3)</span>, porque <span class="math">(3,1)-(5,3)=(-2,-2)=-2(1,1)\in W</span>. En cambio <span class="math">(3,1)\not\sim_W(4,1)</span>: la diferencia <span class="math">(-1,0)</span> no es múltiplo de <span class="math">(1,1)</span>.</p></div><div class="prose"><p>Si <span class="math">W=\{\mathbf 0\}</span>, <span class="math">\mathbf u\sim_W\mathbf v</span> solo si <span class="math">\mathbf u=\mathbf v</span>: nada se identifica. Si <span class="math">W=V</span>, todos son congruentes entre sí: todo se identifica.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Congruentes módulo W en el plano. A la izquierda, el plano con la recta W, de ecuación y igual a x, en azul, y dos rectas paralelas: la que pasa por u igual a tres, uno y v igual a cinco, tres, en rosa, y la que pasa por el punto cuatro, uno, en guiones grises. Una flecha naranja va de v a u y es el vector menos dos, menos dos, que está en W. A la derecha, el criterio: u y v son congruentes porque su diferencia está en W, y u y el punto cuatro, uno no lo son porque su diferencia menos uno, cero no es múltiplo de uno, uno.">
+<defs><marker id="m09-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DOS VECTORES SON LO MISMO SI SU DIFERENCIA ESTÁ EN W</text>
+<rect x="15" y="53.8" width="306" height="258.4" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M32 312.2 L32 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M66 312.2 L66 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M100 312.2 L100 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M134 312.2 L134 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M168 312.2 L168 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M202 312.2 L202 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M236 312.2 L236 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M270 312.2 L270 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M304 312.2 L304 53.8" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 302 L321 302" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 268 L321 268" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 234 L321 234" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 200 L321 200" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 166 L321 166" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 132 L321 132" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 98 L321 98" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 64 L321 64" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M15 268 L321 268" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M100 312.2 L100 53.8" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M55.8 312.2 L314.2 53.8" class="ln" style="stroke:var(--accent);stroke-width:2.6"/>
+<path d="M123.8 312.2 L321 115" class="ln" style="stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M157.8 312.2 L321 149" class="ln" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 5"/>
+<path d="M265 171 L207 229" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:3 4" marker-end="url(#m09-d1-warm)"/>
+<circle cx="202" cy="234" r="4" style="fill:var(--warm)"/>
+<text x="142" y="252" class="t t-s t-b t-mono" text-anchor="start" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">u = (3, 1)</text>
+<circle cx="270" cy="166" r="4" style="fill:var(--warm)"/>
+<text x="280" y="160" class="t t-s t-b t-mono" text-anchor="start" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">v = (5, 3)</text>
+<circle cx="236" cy="234" r="4" style="fill:var(--muted)"/>
+<text x="244" y="250" class="t t-s t-b t-mono" text-anchor="start" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">z = (4, 1)</text>
+<text x="246.2" y="77.6" class="t t-b" text-anchor="start" style="fill:var(--accent)">W</text>
+<text x="41.8" y="295" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">u + W</text>
+<text x="446" y="70" class="t t-b t-mono k-red" text-anchor="start">u ∼W v  ⇔  u − v ∈ W</text>
+<text x="446" y="110" class="t t-mono" text-anchor="start">u = (3, 1),  v = (5, 3)</text>
+<text x="446" y="134" class="t t-mono" text-anchor="start">u − v = (−2, −2) = −2·(1, 1) ∈ W</text>
+<text x="446" y="158" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">congruentes: están en la misma recta</text>
+<text x="446" y="204" class="t t-mono" text-anchor="start">u = (3, 1),  z = (4, 1)</text>
+<text x="446" y="228" class="t t-mono" text-anchor="start">u − z = (−1, 0) ∉ W</text>
+<text x="446" y="252" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no congruentes: rectas distintas</text>
+<text x="446" y="296" class="t t-s t-m" text-anchor="start">W = gen{(1, 1)}: la recta y = x.</text>
+</svg></div><figcaption><b>Congruentes módulo <span class="math">W</span>.</b> En <span class="math">\mathbb R^2</span>, con <span class="math">W</span> la recta <span class="math">y=x</span>, los puntos <span class="math">\mathbf u=(3,1)</span> y <span class="math">\mathbf v=(5,3)</span> difieren en un vector de <span class="math">W</span>, así que están en una misma recta paralela a <span class="math">W</span>. El punto <span class="math">(4,1)</span> queda en otra.</figcaption></figure><div class="prose"><p>Esta relación es de equivalencia, y por eso reparte <span class="math">V</span> en clases sin dejar nada fuera ni repetir nada. Las tres propiedades que define una <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">relación de equivalencia</a> son justo las tres condiciones del <a href="05-espacios-y-subespacios.html">criterio del subespacio</a>.</p></div><div class="enunciado enunciado-proposicion" id="c09-equivalencia"><p class="enunciado-t"><b>Proposición 9.3</b> <span class="nombre">(<span class="math">\sim_W</span> es una equivalencia)</span></p><p>La relación <span class="math">\sim_W</span> es reflexiva, simétrica y transitiva.</p></div><div class="prose"><p>La idea es traducir cada propiedad a una pertenencia a <span class="math">W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-equivalencia">Proposición 9.3</a></summary><p>Reflexiva: <span class="math">\mathbf u-\mathbf u=\mathbf 0\in W</span>. Simétrica: si <span class="math">\mathbf u-\mathbf v\in W</span>, entonces <span class="math">\mathbf v-\mathbf u=(-1)(\mathbf u-\mathbf v)\in W</span>, porque <span class="math">W</span> es cerrado por escalares. Transitiva: si <span class="math">\mathbf u-\mathbf v\in W</span> y <span class="math">\mathbf v-\mathbf z\in W</span>, entonces <span class="math">\mathbf u-\mathbf z=(\mathbf u-\mathbf v)+(\mathbf v-\mathbf z)\in W</span>, porque <span class="math">W</span> es cerrado por sumas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres propiedades de una relación de equivalencia y la condición del subespacio que cada una usa. Reflexiva: u menos u es el vector cero, que está en W porque W contiene al cero. Simétrica: si u menos v está en W, entonces v menos u es menos uno por u menos v, que está en W porque W es cerrado por escalares. Transitiva: u menos z es la suma de u menos v y v menos z, que está en W porque W es cerrado por sumas.">
+<defs><marker id="m09-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m09-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m09-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA PROPIEDAD USA UNA CONDICIÓN DEL SUBESPACIO</text>
+<rect x="20" y="48" width="230" height="250" rx="10" class="caja"/>
+<text x="135" y="76" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Reflexiva</text>
+<text x="135" y="106" class="t t-s t-mono" text-anchor="middle">u ∼ u</text>
+<circle cx="135" cy="168" r="5" style="fill:var(--warm)"/>
+<path d="M131 164 C105 128 165 128 139 164" style="stroke:var(--warm);stroke-width:2;stroke-linejoin:round;fill:none" marker-end="url(#m09-d2-warm)"/>
+<text x="135" y="196" class="t t-b" text-anchor="middle">u</text>
+<text x="135" y="232" class="t t-s t-mono" text-anchor="middle">u − u = 0</text>
+<text x="135" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">0 ∈ W</text>
+<text x="135" y="280" class="t t-s" text-anchor="middle">contiene al cero</text>
+<rect x="265" y="48" width="230" height="250" rx="10" class="caja"/>
+<text x="380" y="76" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Simétrica</text>
+<text x="380" y="106" class="t t-s t-mono" text-anchor="middle">u ∼ v  ⇒  v ∼ u</text>
+<circle cx="335" cy="168" r="5" style="fill:var(--warm)"/>
+<circle cx="425" cy="168" r="5" style="fill:var(--c-apl)"/>
+<path d="M342 158 C360 138 400 138 418 158" style="stroke:var(--good);stroke-width:2;stroke-linejoin:round;fill:none" marker-end="url(#m09-d2-good)"/>
+<path d="M418 178 C400 198 360 198 342 178" style="stroke:var(--good);stroke-width:2;stroke-linejoin:round;fill:none" marker-end="url(#m09-d2-good)"/>
+<text x="335" y="196" class="t t-b" text-anchor="middle">u</text>
+<text x="425" y="196" class="t t-b" text-anchor="middle">v</text>
+<text x="380" y="232" class="t t-s t-mono" text-anchor="middle">v − u = (−1)(u − v)</text>
+<text x="380" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">a·w ∈ W</text>
+<text x="380" y="280" class="t t-s" text-anchor="middle">cerrado por escalares</text>
+<rect x="510" y="48" width="230" height="250" rx="10" class="caja"/>
+<text x="625" y="76" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Transitiva</text>
+<text x="625" y="106" class="t t-s t-mono" text-anchor="middle">u ∼ v,  v ∼ z  ⇒  u ∼ z</text>
+<circle cx="560" cy="178" r="5" style="fill:var(--warm)"/>
+<circle cx="625" cy="148" r="5" style="fill:var(--c-apl)"/>
+<circle cx="690" cy="178" r="5" style="fill:var(--good)"/>
+<path d="M565 174 L618 152" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m09-d2-muted)"/>
+<path d="M632 152 L685 174" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m09-d2-muted)"/>
+<path d="M567 188 C605 214 645 214 683 188" style="stroke:var(--warm);stroke-width:2;stroke-linejoin:round;fill:none" marker-end="url(#m09-d2-warm)"/>
+<text x="560" y="204" class="t t-b" text-anchor="middle">u</text>
+<text x="625" y="138" class="t t-b" text-anchor="middle">v</text>
+<text x="690" y="204" class="t t-b" text-anchor="middle">z</text>
+<text x="625" y="232" class="t t-s t-mono" text-anchor="middle">u − z = (u − v) + (v − z)</text>
+<text x="625" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">w₁ + w₂ ∈ W</text>
+<text x="625" y="280" class="t t-s" text-anchor="middle">cerrado por sumas</text>
+</svg></div><figcaption><b>Tres propiedades, tres condiciones.</b> A cada propiedad de una relación de equivalencia le corresponde una condición del subespacio: el vector nulo, los múltiplos por <span class="math">-1</span> y las sumas.</figcaption></figure></section>
+<section><h2>Clases laterales: planos paralelos al subespacio</h2><div class="enunciado enunciado-definicion" id="c09-clase"><p class="enunciado-t"><b>Definición 9.4</b> <span class="nombre">(clase lateral)</span></p><p>La <b>clase lateral</b> (<i>coset</i>) de <span class="math">\mathbf v\in V</span> módulo <span class="math">W</span> es el conjunto <span class="math">\mathbf v+W=\{\mathbf v+\mathbf w:\mathbf w\in W\}</span>, que es la <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">clase de equivalencia</a> de <span class="math">\mathbf v</span> para <span class="math">\sim_W</span>. También se escribe <span class="math">[\mathbf v]</span>. Cualquier <span class="math">\mathbf u\in\mathbf v+W</span> es un <b>representante</b> (<i>representative</i>) de la clase.</p></div><div class="prose"><p>Como <span class="math">\mathbf u\sim_W\mathbf v</span> equivale a <span class="math">\mathbf u\in\mathbf v+W</span>, vale lo que dice el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">lema de las clases</a>: <span class="math">\mathbf u+W=\mathbf v+W</span> si y solo si <span class="math">\mathbf u-\mathbf v\in W</span>, y dos clases son iguales o no se tocan. Geométricamente, <span class="math">\mathbf v+W</span> es el subespacio <span class="math">W</span> <b>trasladado</b> por <span class="math">\mathbf v</span>: una recta paralela a <span class="math">W</span> en <span class="math">\mathbb R^2</span>, un plano paralelo a <span class="math">W</span> en <span class="math">\mathbb R^3</span>. Solo contiene al origen la clase <span class="math">\mathbf 0+W=W</span>, y <span class="math">\mathbf v+W=W</span> si y solo si <span class="math">\mathbf v\in W</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-planos"><p class="enunciado-t"><b>Ejemplo 9.5</b> <span class="nombre">(planos paralelos)</span></p><p>Sea <span class="math">W=\{(x,y,z):x+y+z=0\}\subset\mathbb R^3</span>, un plano por el origen. La clase de <span class="math">\mathbf v=(1,2,3)</span> es <span class="math">\mathbf v+W=\{(x,y,z):x+y+z=6\}</span>: la suma <span class="math">x+y+z</span> es la misma para todos sus puntos. Cada número <span class="math">s</span> da una clase, el plano <span class="math">x+y+z=s</span>, y así <span class="math">V/W</span> se parece a los números reales.</p></div><div class="prose"><p>Los espacios de funciones también tienen sus pisos. En <span class="math">V=\mathcal P_3</span> sea <span class="math">W=\operatorname{gen}\{x,x^2,x^3\}</span>, los polinomios sin término independiente. Dos polinomios están en la misma clase cuando su diferencia no tiene término independiente, es decir, cuando valen lo mismo en <span class="math">0</span>: la clase de <span class="math">p</span> es «todos los polinomios con <span class="math">p(0)=c</span>», y <span class="math">V/W</span> se nombra con un solo número. Con matrices, sea <span class="math">W</span> el subespacio de las matrices de <span class="math">2\times2</span> con traza <span class="math">0</span>: la clase de una matriz <span class="math">A</span> la nombra <span class="math">\operatorname{tr}A</span>, porque <span class="math">A-B</span> tiene traza <span class="math">0</span> si y solo si <span class="math">\operatorname{tr}A=\operatorname{tr}B</span>.</p><p>Hay que cuidar una distinción. Un subespacio contiene al origen; una clase lateral <span class="math">\mathbf v+W</span> con <span class="math">\mathbf v\notin W</span> <b>no</b> es un subespacio, aunque sea un plano o una recta. Lo que sí tiene es la forma «un punto más una dirección», la de la solución general de un sistema: la clase de una solución particular módulo el núcleo es el conjunto de todas las soluciones (<a href="08-rango.html">capítulo 8</a>).</p></div><figure class="fig fig-mapa" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Cada recta paralela a W se convierte en un punto. A la izquierda, el plano con la recta W, de ecuación y igual a x, en azul, y las rectas paralelas que corresponden a las clases menos dos, menos uno, uno y dos. Una flecha con la etiqueta pi lleva a la derecha, donde una recta numérica tiene un punto por cada clase: menos dos, menos uno, cero que es W, uno y dos.">
+<defs><marker id="m09-d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA RECTA PARALELA A W ES UN SOLO PUNTO DE V/W</text>
+<rect x="53.2" y="59.2" width="273.6" height="273.6" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M76 332.8 L76 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M114 332.8 L114 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M152 332.8 L152 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M190 332.8 L190 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M228 332.8 L228 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M266 332.8 L266 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M304 332.8 L304 59.2" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 310 L326.8 310" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 272 L326.8 272" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 234 L326.8 234" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 196 L326.8 196" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 158 L326.8 158" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 120 L326.8 120" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 82 L326.8 82" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M53.2 196 L326.8 196" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M190 332.8 L190 59.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="190" y="52" class="t t-b" text-anchor="middle">V = ℝ²</text>
+<path d="M53.2 256.8 L250.8 59.2" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M53.2 294.8 L288.8 59.2" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M91.2 332.8 L326.8 97.2" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M129.2 332.8 L326.8 135.2" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M53.2 332.8 L326.8 59.2" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<text x="146" y="153" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">-2</text>
+<text x="146" y="191" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">-1</text>
+<text x="146" y="229" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:3px;">W</text>
+<text x="146" y="267" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">1</text>
+<text x="146" y="305" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">2</text>
+<path d="M352 196 L420 196" class="ln" style="stroke:var(--warm);stroke-width:2.5" marker-end="url(#m09-d3-warm)"/>
+<text x="386" y="178" class="t t-b" text-anchor="middle" style="fill:var(--warm)">π</text>
+<text x="590" y="252" class="t t-s" text-anchor="middle">número de cada recta: c = x − y</text>
+<text x="386" y="222" class="t t-s" text-anchor="middle">colapsar</text>
+<text x="580" y="52" class="t t-b" text-anchor="middle">V/W</text>
+<path d="M440 196 L740 196" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<circle cx="480" cy="196" r="6" style="fill:var(--c-apl)"/>
+<text x="480" y="222" class="t t-s t-b t-mono" text-anchor="middle">[-2]</text>
+<circle cx="535" cy="196" r="6" style="fill:var(--c-apl)"/>
+<text x="535" y="222" class="t t-s t-b t-mono" text-anchor="middle">[-1]</text>
+<circle cx="590" cy="196" r="7" style="fill:var(--accent)"/>
+<text x="590" y="222" class="t t-s t-b t-mono" text-anchor="middle">W</text>
+<circle cx="645" cy="196" r="6" style="fill:var(--c-apl)"/>
+<text x="645" y="222" class="t t-s t-b t-mono" text-anchor="middle">[1]</text>
+<circle cx="700" cy="196" r="6" style="fill:var(--c-apl)"/>
+<text x="700" y="222" class="t t-s t-b t-mono" text-anchor="middle">[2]</text>
+<text x="590" y="150" class="t t-s" text-anchor="middle">cada recta de la izquierda</text>
+<text x="590" y="166" class="t t-s" text-anchor="middle">es un punto de esta recta</text>
+<text x="590" y="276" class="t t-s t-mono" text-anchor="middle">[c] = (c, 0) + W = recta y = x − c</text>
+<text x="590" y="300" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">V/W tiene dimensión 1 = 2 − 1</text>
+</svg></div><figcaption><b>Colapsar cada recta en un punto.</b> A la izquierda, el plano con <span class="math">W</span> y las clases <span class="math">c=-2,\dots,2</span> (rectas paralelas). A la derecha, la recta de las clases: cada recta de la izquierda queda convertida en un solo punto.</figcaption></figure><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rectas paralelas como vectores: en R², colapsa cada recta paralela a W en un punto y suma clases</h3></div><p class="hint">Elige la dirección de <span class="math">W</span> y arrastra <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span>. Cada uno pertenece a una recta paralela a <span class="math">W</span> (su clase). Mueve el deslizador «Colapsar» para empujar cada recta hasta un punto de una recta fija. Mira que la clase de <span class="math">\mathbf u+\mathbf v</span> es la suma de las clases de <span class="math">\mathbf u</span> y de <span class="math">\mathbf v</span>.</p><style>
+[id="09-lab-1"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Dirección de W
+    <select id="al9a-dir">
+      <option value="1,1" selected>W = gen{(1, 1)}</option>
+      <option value="1,0">W = gen{(1, 0)}: el eje x</option>
+      <option value="1,-1">W = gen{(1, −1)}</option>
+      <option value="2,1">W = gen{(2, 1)}</option>
+      <option value="1,2">W = gen{(1, 2)}</option>
+    </select></label>
+  <label>Qué vector mueves
+    <select id="al9a-sel"><option value="u" selected>u</option><option value="v">v</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">componente x <output id="al9a-x-o"></output><input id="al9a-x" type="range" min="-4" max="4" step="0.5" value="2"></label>
+  <label class="ctl">componente y <output id="al9a-y-o"></output><input id="al9a-y" type="range" min="-4" max="4" step="0.5" value="0.5"></label>
+  <label class="ctl">Colapsar <output id="al9a-t-o"></output><input id="al9a-t" type="range" min="0" max="1" step="0.05" value="0"></label>
+</div>
+<canvas id="al9a-cv" role="img" aria-label="Plano con la recta W en guiones, las rectas paralelas a W que son las clases, los puntos u y v que se arrastran y su suma u más v. El deslizador Colapsar empuja cada punto a lo largo de su recta hasta una recta transversal, y entonces cada clase es un solo punto."></canvas>
+<p class="hint">Arrastra u y v (los puntos naranjas) o usa los deslizadores. Con «Colapsar» en 0 se ve el plano; en 1, cada recta paralela a W es un punto.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>clase de u</span><span><i style="background:var(--c-apl)"></i>clase de v</span><span><i style="background:var(--good)"></i>clase de u + v</span><span><i style="background:var(--muted)"></i>W y las demás clases</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="al9a-out" aria-live="polite"></div></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clases laterales en R³: elige un plano W y mira la familia de planos paralelos; toca un vector y se ilumina su clase</h3></div><p class="hint">Elige el plano <span class="math">W</span> por una lista de normales. Los planos paralelos son sus clases. Toca uno de los puntos (o elígelo en la lista) y se ilumina su clase; la lectura dice a qué número corresponde y si el punto está en <span class="math">W</span>.</p><style>
+[id="09-lab-2"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>El plano W (por su normal n)
+    <select id="al9b-n">
+      <option value="0,0,1" selected>z = 0: n = (0, 0, 1)</option>
+      <option value="1,1,1">x + y + z = 0: n = (1, 1, 1)</option>
+      <option value="1,-1,0">x − y = 0: n = (1, −1, 0)</option>
+      <option value="1,0,0">x = 0: n = (1, 0, 0)</option>
+      <option value="1,2,-1">x + 2y − z = 0: n = (1, 2, −1)</option>
+    </select></label>
+  <label>Vector
+    <select id="al9b-p"></select></label>
+</div>
+<div class="ctls"><label class="ctl">Girar la vista <output id="al9b-az-o"></output><input id="al9b-az" type="range" min="0" max="6.28" step="0.02" value="0.6"></label></div>
+<canvas id="al9b-cv" role="img" aria-label="Espacio con el plano W por el origen, en azul, y la familia de planos paralelos a W, en gris, que son las clases laterales. Ocho puntos son vectores de ejemplo y el elegido tiene su clase, el plano paralelo que lo contiene, resaltada en naranja."></canvas>
+<p class="hint">Toca un punto para iluminar su clase (o elígelo en la lista). Arrastrar en un lugar vacío gira la vista.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>W (la clase del origen)</span><span><i style="background:var(--muted)"></i>otras clases</span><span><i style="background:var(--warm)"></i>el vector elegido y su clase</span></div>
+<div class="readout texto" id="al9b-out" aria-live="polite"></div></div></section>
+<section><h2>Las operaciones en V/W están bien definidas</h2><div class="prose"><p>Queremos sumar clases y multiplicarlas por escalares. La regla natural es sumar representantes: <span class="math">(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W</span>. El peligro es que una clase tiene muchos representantes, y la respuesta podría depender de cuáles se eligen. Es lo mismo que pasa con las horas del reloj: <span class="math">9+5</span> da 2 a las 14 h, pero también se puede sumar <span class="math">-3+5</span> y obtener el mismo 2. Hay que comprobar que la regla no depende del representante.</p></div><div class="enunciado enunciado-teorema" id="c09-cociente"><p class="enunciado-t"><b>Teorema 9.6</b> <span class="nombre">(el espacio cociente)</span></p><p>Sea <span class="math">W</span> un subespacio de <span class="math">V</span>. En el conjunto <span class="math">V/W=\{\mathbf v+W:\mathbf v\in V\}</span> las operaciones</p><div class="math-display">(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W,\qquad a\,(\mathbf v+W)=(a\mathbf v)+W</div><p>están bien definidas, y con ellas <span class="math">V/W</span> es un espacio vectorial, el <b>espacio cociente</b> (<i>quotient space</i>). Su vector nulo es la clase <span class="math">W</span>.</p></div><div class="prose"><p>Antes de demostrar, un caso concreto. Con <span class="math">W=\operatorname{gen}\{(1,1)\}</span>: los representantes <span class="math">(2,0)</span> y <span class="math">(5,3)</span> son de la misma clase (difieren en <span class="math">(-3,-3)</span>), y <span class="math">(0,3)</span> y <span class="math">(1,4)</span> también. Sus sumas, <span class="math">(2,3)</span> y <span class="math">(6,7)</span>, difieren en <span class="math">(-4,-4)\in W</span>: dan la misma clase. La demostración es esa cuenta en general.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-cociente">Teorema 9.6</a></summary><p>Buena definición. Sean <span class="math">\mathbf u'=\mathbf u+\mathbf w_1</span> y <span class="math">\mathbf v'=\mathbf v+\mathbf w_2</span> otros representantes, con <span class="math">\mathbf w_1,\mathbf w_2\in W</span>. Entonces <span class="math">(\mathbf u'+\mathbf v')-(\mathbf u+\mathbf v)=\mathbf w_1+\mathbf w_2\in W</span>, así que <span class="math">(\mathbf u'+\mathbf v')+W=(\mathbf u+\mathbf v)+W</span>. Y <span class="math">a\mathbf u'-a\mathbf u=a\mathbf w_1\in W</span>, así que <span class="math">a\mathbf u'+W=a\mathbf u+W</span>. Axiomas. Cada uno se hereda de <span class="math">V</span> operando con representantes: por ejemplo, <span class="math">(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W=(\mathbf v+\mathbf u)+W=(\mathbf v+W)+(\mathbf u+W)</span>. El neutro es <span class="math">\mathbf 0+W=W</span>, y el opuesto de <span class="math">\mathbf v+W</span> es <span class="math">(-\mathbf v)+W</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Cambiar de representante no cambia la clase de la suma. Con W la recta y igual a x, u igual a dos, cero y u prima igual a cuatro, dos están en la misma recta paralela a W. También v igual a cero, tres y v prima igual a menos uno, dos. Sus sumas, dos, tres y tres, cuatro, son puntos distintos, pero están en la misma recta paralela a W. A la derecha, la cuenta: la diferencia entre las sumas es uno, uno, que está en W.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA SUMA DE CLASES NO DEPENDE DE LOS REPRESENTANTES</text>
+<rect x="25.2" y="60.4" width="252" height="273.6" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M54 334 L54 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M90 334 L90 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M126 334 L126 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M162 334 L162 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M198 334 L198 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M234 334 L234 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M270 334 L270 60.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 316 L277.2 316" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 280 L277.2 280" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 244 L277.2 244" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 208 L277.2 208" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 172 L277.2 172" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 136 L277.2 136" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 100 L277.2 100" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 64 L277.2 64" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M25.2 280 L277.2 280" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M90 334 L90 60.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M36 334 L277.2 92.8" class="ln" style="stroke:var(--accent);stroke-width:2.6"/>
+<path d="M108 334 L277.2 164.8" class="ln" style="stroke:var(--c-apl);stroke-width:2"/>
+<path d="M25.2 236.8 L201.6 60.4" class="ln" style="stroke:var(--good);stroke-width:2"/>
+<path d="M25.2 308.8 L273.6 60.4" class="ln" style="stroke:var(--warm);stroke-width:2.2"/>
+<circle cx="162" cy="280" r="4.5" style="fill:var(--c-apl)"/>
+<text x="168" y="296" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">u</text>
+<circle cx="234" cy="208" r="4.5" style="fill:var(--c-apl)"/>
+<text x="242" y="202" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">u′</text>
+<circle cx="90" cy="172" r="4.5" style="fill:var(--good)"/>
+<text x="64" y="164" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">v</text>
+<circle cx="54" cy="208" r="4.5" style="fill:var(--good)"/>
+<text x="60" y="226" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">v′</text>
+<circle cx="162" cy="172" r="4.5" style="fill:var(--warm)"/>
+<text x="108" y="166" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">u + v</text>
+<circle cx="198" cy="136" r="4.5" style="fill:var(--warm)"/>
+<text x="206" y="130" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">u′ + v′</text>
+<text x="45.6" y="337.2" class="t t-b" text-anchor="start" style="fill:var(--accent)">W</text>
+<text x="400" y="70" class="t t-mono t-s" text-anchor="start">u′ = u + w₁,   w₁ = (2, 2) ∈ W</text>
+<text x="400" y="96" class="t t-mono t-s" text-anchor="start">v′ = v + w₂,   w₂ = (−1, −1) ∈ W</text>
+<text x="400" y="134" class="t t-mono t-s" text-anchor="start">u′ + v′ = (3, 4)</text>
+<text x="400" y="158" class="t t-mono t-s" text-anchor="start">u + v  = (2, 3)</text>
+<text x="400" y="188" class="t t-mono t-s t-b" text-anchor="start">(u′ + v′) − (u + v) = w₁ + w₂</text>
+<text x="400" y="212" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--good)">                    = (1, 1) ∈ W</text>
+<text x="400" y="250" class="t t-s" text-anchor="start">Las dos sumas son vectores distintos</text>
+<text x="400" y="270" class="t t-s" text-anchor="start">y están en la misma recta paralela a W:</text>
+<text x="400" y="290" class="t t-s t-b t-mono" text-anchor="start">(u + W) + (v + W) = (u + v) + W</text>
+</svg></div><figcaption><b>Cambiar de representante no cambia la suma.</b> Con <span class="math">W</span> la recta <span class="math">y=x</span>: <span class="math">\mathbf u</span> y <span class="math">\mathbf u'</span> están en una clase, <span class="math">\mathbf v</span> y <span class="math">\mathbf v'</span> en otra. Las sumas <span class="math">\mathbf u+\mathbf v</span> y <span class="math">\mathbf u'+\mathbf v'</span> son distintas, pero caen en la misma recta paralela a <span class="math">W</span>.</figcaption></figure><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia de representante: suma dos clases eligiendo representantes distintos y mira que el resultado cae siempre en la misma clase</h3></div><p class="hint">Elige las clases <span class="math">A</span> y <span class="math">B</span> y, con los deslizadores, un representante de cada una (un punto sobre su recta). El punto <span class="math">\mathbf u+\mathbf v</span> cambia al mover los representantes, pero siempre queda sobre la recta de la clase <span class="math">A+B</span>. El botón «Otros al azar» dibuja cinco parejas.</p><style>
+[id="09-lab-3"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Dirección de W <select id="al9c-dir"><option value="1,1" selected>W = gen{(1, 1)}</option><option value="1,0">W = gen{(1, 0)}</option><option value="1,-1">W = gen{(1, −1)}</option><option value="2,1">W = gen{(2, 1)}</option><option value="1,2">W = gen{(1, 2)}</option></select></label>
+  <label>Semilla <output id="al9c-sem-o"></output></label>
+</div>
+<div class="ctls">
+  <label class="ctl">clase A <output id="al9c-ca-o"></output><input id="al9c-ca" type="range" min="-3" max="3" step="1" value="2"></label>
+  <label class="ctl">clase B <output id="al9c-cb-o"></output><input id="al9c-cb" type="range" min="-3" max="3" step="1" value="-1"></label>
+  <label class="ctl">representante de A (posición sobre su recta) <output id="al9c-s-o"></output><input id="al9c-s" type="range" min="-3" max="3" step="0.5" value="0"></label>
+  <label class="ctl">representante de B <output id="al9c-r-o"></output><input id="al9c-r" type="range" min="-3" max="3" step="0.5" value="1"></label>
+</div>
+<div class="btns"><button type="button" id="al9c-azar">Otros al azar (cinco parejas)</button><button type="button" id="al9c-limpiar">Quitar los puntos al azar</button></div>
+<canvas id="al9c-cv" role="img" aria-label="Plano con la recta W en guiones, la recta de la clase A en azul, la de la clase B en rosa y la de la clase A más B en verde. Los puntos u y v, naranjas, son representantes de A y de B; su suma, verde, queda siempre en la recta de A más B, también cuando se cambian los representantes o se dibujan parejas al azar."></canvas>
+<p class="hint">Mueve los deslizadores de los representantes: u y v se deslizan por sus rectas, pero u + v nunca sale de la recta verde.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>clase A</span><span><i style="background:var(--c-apl)"></i>clase B</span><span><i style="background:var(--good)"></i>clase A + B y las sumas</span><span><i style="background:var(--warm)"></i>los representantes</span></div>
+<div class="readout texto" id="al9c-out" aria-live="polite"></div></div><div class="prose"><p>La función que lleva cada vector a su clase tiene nombre propio: la <b>proyección canónica</b> (<i>canonical projection</i>).</p></div><div class="enunciado enunciado-proposicion" id="c09-proyeccion"><p class="enunciado-t"><b>Proposición 9.7</b> <span class="nombre">(la proyección canónica)</span></p><p>La función <span class="math">\pi\colon V\to V/W</span>, <span class="math">\pi(\mathbf v)=\mathbf v+W</span>, es lineal y sobreyectiva, y su núcleo es <span class="math">W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-proyeccion">Proposición 9.7</a></summary><p>Es lineal porque <span class="math">\pi(\mathbf u+\mathbf v)=(\mathbf u+\mathbf v)+W=\pi(\mathbf u)+\pi(\mathbf v)</span> y <span class="math">\pi(a\mathbf v)=a\pi(\mathbf v)</span>, por la definición de las operaciones. Es sobreyectiva porque toda clase es <span class="math">\pi</span> de un representante. Y <span class="math">\pi(\mathbf v)=\mathbf 0+W</span> si y solo si <span class="math">\mathbf v-\mathbf 0\in W</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>dim(V/W) = dim V − dim W</h2><div class="enunciado enunciado-teorema" id="c09-dim"><p class="enunciado-t"><b>Teorema 9.8</b> <span class="nombre">(dimensión del cociente)</span></p><p>Si <span class="math">V</span> tiene dimensión finita, <span class="math">\dim(V/W)=\dim V-\dim W</span>.</p></div><div class="prose"><p>Antes de la demostración, el plano. Con <span class="math">W</span> una recta en <span class="math">\mathbb R^2</span>, cada clase es una recta paralela y se nombra con un solo número (cuánto te desplazas respecto a <span class="math">W</span> en la dirección transversal): <span class="math">1=2-1</span>. Con <span class="math">W</span> un plano en <span class="math">\mathbb R^3</span> pasa lo mismo, <span class="math">1=3-2</span>; con <span class="math">W</span> una recta en <span class="math">\mathbb R^3</span> hacen falta dos números, <span class="math">2=3-1</span>. En general, los parámetros que sobran para nombrar una clase son lo que <span class="math">W</span> no cubre.</p><p>La idea: se toma una base de <span class="math">W</span>, se completa a una base de <span class="math">V</span> y se ve que los vectores añadidos, vistos como clases, son una base del cociente. Los de <span class="math">W</span> desaparecen porque su clase es la nula.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-dim">Teorema 9.8</a></summary><p>Sea <span class="math">\{\mathbf w_1,\dots,\mathbf w_k\}</span> una base de <span class="math">W</span>. Por el teorema de completar a base (<a href="07-bases-y-dimension.html">capítulo 7</a>) se extiende a una base <span class="math">\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}</span> de <span class="math">V</span>. Basta ver que las <span class="math">n-k</span> clases <span class="math">[\mathbf v_{k+1}],\dots,[\mathbf v_n]</span> son una base de <span class="math">V/W</span>. <i>Generan.</i> Todo <span class="math">\mathbf v\in V</span> es <span class="math">\sum a_i\mathbf w_i+\sum b_j\mathbf v_j</span>. Como <span class="math">[\mathbf w_i]=\mathbf 0</span>, la linealidad de <span class="math">\pi</span> da <span class="math">[\mathbf v]=\sum b_j[\mathbf v_j]</span>. <i>Son independientes.</i> Si <span class="math">\sum b_j[\mathbf v_j]=\mathbf 0</span>, entonces <span class="math">\sum b_j\mathbf v_j\in W</span>, así que es <span class="math">\sum a_i\mathbf w_i</span> para ciertos <span class="math">a_i</span>. La igualdad <span class="math">\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0</span> es una combinación de la base de <span class="math">V</span>, y todos los coeficientes son <span class="math">0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Demostración de la dimensión del cociente. Arriba, una base de V formada por los vectores w uno a w k, que son una base de W, y los vectores v k más uno a v n que se añaden. Al pasar al cociente con la función pi, cada w se vuelve la clase cero y se pierde; los v quedan como clases v k más uno a v n, que son una base de V dividido W, con n menos k vectores.">
+<defs><marker id="m09-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m09-d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA BASE DE V SE PARTE EN DOS: LO DE W SE PIERDE EN EL COCIENTE</text>
+<text x="20" y="64" class="t t-b" text-anchor="start">Base de V  (n vectores)</text>
+<rect x="40" y="76" width="64" height="38" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;"/>
+<text x="72" y="100" class="t t-b t-mono" text-anchor="middle">w₁</text>
+<rect x="120" y="76" width="64" height="38" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;"/>
+<text x="152" y="100" class="t t-b t-mono" text-anchor="middle">w₂</text>
+<rect x="200" y="76" width="64" height="38" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;"/>
+<text x="232" y="100" class="t t-b t-mono" text-anchor="middle">wₖ</text>
+<text x="170" y="92" class="t t-b" text-anchor="middle" style="opacity:0">⋯</text>
+<text x="264" y="100" class="t t-b" text-anchor="middle">⋯</text>
+<text x="310" y="100" class="t t-b" text-anchor="middle">|</text>
+<rect x="344" y="76" width="72" height="38" rx="8" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="380" y="100" class="t t-b t-mono" text-anchor="middle">vₖ₊₁</text>
+<rect x="424" y="76" width="72" height="38" rx="8" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="460" y="100" class="t t-b t-mono" text-anchor="middle">vₖ₊₂</text>
+<rect x="504" y="76" width="72" height="38" rx="8" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="540" y="100" class="t t-b t-mono" text-anchor="middle">vₙ</text>
+<text x="580" y="100" class="t t-b" text-anchor="middle" style="opacity:0">⋯</text>
+<path d="M40 124 L40 132 L264 132 L264 124" style="stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="152" y="150" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">base de W: k vectores</text>
+<path d="M344 124 L344 132 L576 132 L576 124" style="stroke:var(--c-apl);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="460" y="150" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-apl)">los que se añaden: n − k vectores</text>
+<path d="M152 168 L152 214" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M460 168 L460 214" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#m09-d5-apl)"/>
+<text x="168" y="196" class="t t-b" text-anchor="start" style="fill:var(--warm)">π</text>
+<text x="476" y="196" class="t t-b" text-anchor="start" style="fill:var(--warm)">π</text>
+<rect x="40" y="222" width="224" height="60" rx="10" class="caja"/>
+<text x="152" y="248" class="t t-mono t-b" text-anchor="middle">[w₁] = [w₂] = … = 0</text>
+<text x="152" y="270" class="t t-s" text-anchor="middle" style="fill:var(--warm)">desaparecen</text>
+<rect x="344" y="222" width="320" height="60" rx="10" class="caja"/>
+<text x="504" y="248" class="t t-mono t-b" text-anchor="middle">[vₖ₊₁], …, [vₙ]</text>
+<text x="504" y="270" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">base de V/W: n − k vectores</text>
+<text x="20" y="312" class="t t-b t-mono k-red" text-anchor="start">dim V/W = n − k = dim V − dim W</text>
+</svg></div><figcaption><b>La demostración en una imagen.</b> Una base de <span class="math">V</span> se parte en dos: los vectores de <span class="math">W</span>, que al pasar al cociente se vuelven la clase nula, y los vectores añadidos, que quedan como base de <span class="math">V/W</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c09-ej-r4"><p class="enunciado-t"><b>Ejemplo 9.9</b> <span class="nombre">(un cociente en <span class="math">\mathbb R^4</span>)</span></p><p>Sea <span class="math">W=\operatorname{gen}\{(1,1,0,0),(0,0,1,1)\}</span>, de dimensión 2. Entonces <span class="math">\dim(\mathbb R^4/W)=2</span>, y <span class="math">\{(1,0,0,0),(0,0,1,0)\}</span> completa la base de <span class="math">W</span> a una de <span class="math">\mathbb R^4</span>. Escribiendo <span class="math">(3,1,4,2)=1\cdot(1,1,0,0)+2\cdot(0,0,1,1)+2\cdot(1,0,0,0)+2\cdot(0,0,1,0)</span>, su clase es <span class="math">2[\mathbf e_1]+2[\mathbf e_3]</span>, con nombre <span class="math">(2,2)</span>.</p></div><figure class="fig fig-mapa" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Cuántos números dan nombre a una clase en R4. Cinco filas, una por cada dimensión de W de cero a cuatro. En cada fila, cuatro casillas: las primeras k, de color azul, son la parte de W y no cuentan, y las otras cuatro menos k, de color rosa, son los números que dan nombre a la clase. A la derecha, la dimensión del cociente: cuatro, tres, dos, uno y cero.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUANTO MÁS GRANDE ES W, MENOS NÚMEROS NOMBRAN UNA CLASE</text>
+<text x="60" y="62" class="t t-s t-m" text-anchor="middle">dim W</text>
+<text x="150" y="62" class="t t-s t-m" text-anchor="start">las 4 coordenadas de v en la base de W + añadidos</text>
+<text x="690" y="62" class="t t-s t-m" text-anchor="middle">dim V/W</text>
+<text x="60" y="103" class="t t-b t-mono" text-anchor="middle">k = 0</text>
+<rect x="150" y="78" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="188" y="100" class="t t-mono t-b" text-anchor="middle">c₁</text>
+<rect x="234" y="78" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="272" y="100" class="t t-mono t-b" text-anchor="middle">c₂</text>
+<rect x="318" y="78" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="356" y="100" class="t t-mono t-b" text-anchor="middle">c₃</text>
+<rect x="402" y="78" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="440" y="100" class="t t-mono t-b" text-anchor="middle">c₄</text>
+<text x="690" y="103" class="t t-b" text-anchor="middle" style="font-size:18px">4</text>
+<text x="60" y="149" class="t t-b t-mono" text-anchor="middle">k = 1</text>
+<rect x="150" y="124" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="188" y="146" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₁</text>
+<rect x="234" y="124" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="272" y="146" class="t t-mono t-b" text-anchor="middle">c₂</text>
+<rect x="318" y="124" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="356" y="146" class="t t-mono t-b" text-anchor="middle">c₃</text>
+<rect x="402" y="124" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="440" y="146" class="t t-mono t-b" text-anchor="middle">c₄</text>
+<text x="690" y="149" class="t t-b" text-anchor="middle" style="font-size:18px">3</text>
+<text x="60" y="195" class="t t-b t-mono" text-anchor="middle">k = 2</text>
+<rect x="150" y="170" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="188" y="192" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₁</text>
+<rect x="234" y="170" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="272" y="192" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₂</text>
+<rect x="318" y="170" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="356" y="192" class="t t-mono t-b" text-anchor="middle">c₃</text>
+<rect x="402" y="170" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="440" y="192" class="t t-mono t-b" text-anchor="middle">c₄</text>
+<text x="690" y="195" class="t t-b" text-anchor="middle" style="font-size:18px">2</text>
+<text x="60" y="241" class="t t-b t-mono" text-anchor="middle">k = 3</text>
+<rect x="150" y="216" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="188" y="238" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₁</text>
+<rect x="234" y="216" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="272" y="238" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₂</text>
+<rect x="318" y="216" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="356" y="238" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₃</text>
+<rect x="402" y="216" width="76" height="34" rx="6" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2;"/>
+<text x="440" y="238" class="t t-mono t-b" text-anchor="middle">c₄</text>
+<text x="690" y="241" class="t t-b" text-anchor="middle" style="font-size:18px">1</text>
+<text x="60" y="287" class="t t-b t-mono" text-anchor="middle">k = 4</text>
+<rect x="150" y="262" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="188" y="284" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₁</text>
+<rect x="234" y="262" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="272" y="284" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₂</text>
+<rect x="318" y="262" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="356" y="284" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₃</text>
+<rect x="402" y="262" width="76" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="440" y="284" class="t t-mono" text-anchor="middle" style="fill:var(--muted)">c₄</text>
+<text x="690" y="287" class="t t-b" text-anchor="middle" style="font-size:18px">0</text>
+<text x="150" y="320" class="t t-s" text-anchor="start" style="fill:var(--accent)">azul: absorbido por W (no cuenta)</text>
+<text x="400" y="320" class="t t-s" text-anchor="start" style="fill:var(--c-apl)">rosa: el nombre de la clase</text>
+</svg></div><figcaption><b>Cuántos números dan nombre a una clase.</b> En <span class="math">\mathbb R^4</span>, la dimensión de <span class="math">W</span> va de 0 a 4. Cuando <span class="math">W</span> crece, quedan menos parámetros: <span class="math">\dim(\mathbb R^4/W)=4-\dim W</span>.</figcaption></figure><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contar dimensiones: mueve la dimensión de W dentro de R⁴ y mira cuántos parámetros hacen falta para nombrar una clase</h3></div><p class="hint">Elige <span class="math">k=\dim W</span> entre 0 y 4 y un vector <span class="math">\mathbf v\in\mathbb R^4</span>. La lectura lo escribe como combinación de la base de <span class="math">W</span> y de los vectores canónicos añadidos: los primeros <span class="math">k</span> coeficientes no cuentan (los absorbe <span class="math">W</span>) y los <span class="math">4-k</span> restantes son el nombre de la clase. El botón «Sumar un vector de <span class="math">W</span>» cambia <span class="math">\mathbf v</span> sin cambiar su nombre.</p><style>
+[id="09-lab-4"] .al9d-celdas{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+[id="09-lab-4"] .al9d-celdas div{min-width:5.2em;padding:8px 6px;text-align:center;border-radius:8px;border:2px solid var(--line);font:600 .9rem var(--f-mono)}
+[id="09-lab-4"] .al9d-celdas .w{background:var(--accent-soft);border-color:var(--accent);color:var(--muted)}
+[id="09-lab-4"] .al9d-celdas .c{background:var(--card);border-color:var(--c-apl);color:var(--ink)}
+[id="09-lab-4"] .al9d-celdas small{display:block;font:500 .7rem var(--f-body);color:var(--muted)}
+[id="09-lab-4"] .al9d-barra{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line);max-width:420px;margin:4px 0}
+[id="09-lab-4"] .al9d-barra i{display:block;height:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">dim W = k <output id="al9d-k-o"></output><input id="al9d-k" type="range" min="0" max="4" step="1" value="2"></label>
+  <label class="ctl">v₁ <output id="al9d-a-o"></output><input id="al9d-a" type="range" min="-8" max="8" step="1" value="3"></label>
+  <label class="ctl">v₂ <output id="al9d-b-o"></output><input id="al9d-b" type="range" min="-8" max="8" step="1" value="1"></label>
+  <label class="ctl">v₃ <output id="al9d-c-o"></output><input id="al9d-c" type="range" min="-8" max="8" step="1" value="4"></label>
+  <label class="ctl">v₄ <output id="al9d-e-o"></output><input id="al9d-e" type="range" min="-8" max="8" step="1" value="2"></label>
+</div>
+<div class="btns"><button type="button" id="al9d-suma">Sumar un vector de W a v</button></div>
+<div id="al9d-vis" role="img" aria-label="Cuatro casillas con los coeficientes de v en la base de W más los vectores canónicos añadidos. Las primeras k, en azul, las absorbe W; las restantes son el nombre de la clase. Debajo, una barra partida en dim W y dim V/W."></div>
+<p class="hint">Los vectores de W son w₁ = (1, 1, 0, 0), w₂ = (0, 1, 1, 0), w₃ = (0, 0, 1, 1), w₄ = (0, 0, 0, 1); W = gen{w₁, …, wₖ}. Los que se añaden son los canónicos e(k+1), …, e4.</p>
+<div class="readout texto" id="al9d-out" aria-live="polite"></div></div><div class="prose"><p>Un par de consecuencias que se usan todo el tiempo. Si <span class="math">\dim W=\dim V</span>, el cociente tiene dimensión <span class="math">0</span> y es <span class="math">\{\mathbf 0\}</span> (todo es una sola clase); si <span class="math">W=\{\mathbf 0\}</span>, el cociente tiene la dimensión de <span class="math">V</span> y cada clase es un solo vector, así que <span class="math">V/\{\mathbf 0\}</span> es <span class="math">V</span> con otro nombre. Y como la dimensión de <span class="math">W</span> nunca supera la de <span class="math">V</span>, un cociente nunca es «más grande» que el espacio original.</p><p>El teorema contiene lo que el <a href="08-rango.html">capítulo 8</a> contaba con matrices: si <span class="math">W=\operatorname{Nu}(A)</span>, la dimensión de <span class="math">\mathbb K^n/\operatorname{Nu}(A)</span> es <span class="math">n-\operatorname{nul}(A)=\operatorname{rg}(A)</span>. Cada clase de <span class="math">\mathbb K^n</span> módulo el núcleo es el conjunto de vectores que <span class="math">A</span> manda al mismo punto, y eso se volverá un teorema en el <a href="11-matriz-de-una-transformacion.html">capítulo 11</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Nombrar clases de R⁴ módulo W con NumPy</h3></div><p>Vas a elegir una base de <span class="math">W</span>, completarla con vectores canónicos y calcular el nombre de la clase de un vector. Después comprobarás que cambiar de representante no cambia el nombre y que el nombre de una suma es la suma de los nombres. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>cociente.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Clases de R^4 módulo W, con NumPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cociente.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=3, suppress=True)</span>
+<span class="ln"></span>
+<span class="ln"># W = gen{(1,1,0,0), (0,0,1,1)}: una base en las columnas</span>
+<span class="ln">Wb = np.array([[1, 1, 0, 0],</span>
+<span class="ln">               [0, 0, 1, 1]], dtype=float).T</span>
+<span class="ln"># Un complemento: e1 y e3. Wb y Cb forman una base de R^4</span>
+<span class="ln">Cb = np.array([[1, 0, 0, 0],</span>
+<span class="ln">               [0, 0, 1, 0]], dtype=float).T</span>
+<span class="ln">B = np.hstack([Wb, Cb])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def clase(v):</span>
+<span class="ln">    """Nombre de v + W: las 2 últimas coordenadas en la base B."""</span>
+<span class="ln">    return np.linalg.solve(B, v)[2:]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">u = np.array([3, 1, 4, 2], dtype=float)</span>
+<span class="ln">v = np.array([1, 0, 2, 5], dtype=float)</span>
+<span class="ln">dimW = np.linalg.matrix_rank(Wb)</span>
+<span class="ln">print("dim W =", dimW, "  dim V/W =", 4 - dimW)</span>
+<span class="ln">print("clase de u:", clase(u), " clase de v:", clase(v))</span>
+<span class="ln"></span>
+<span class="ln"># Otro representante de la clase de u: se suma un vector de W</span>
+<span class="ln">u2 = u + Wb @ np.array([2, 3])</span>
+<span class="ln">print("u2 = u + w:", u2, " su clase:", clase(u2))</span>
+<span class="ln"></span>
+<span class="ln"># La suma de clases no depende de los representantes</span>
+<span class="ln">v2 = v + Wb @ np.array([-1, 4])</span>
+<span class="ln">print("clase de u + v   :", clase(u + v))</span>
+<span class="ln">print("clase de u2 + v2 :", clase(u2 + v2))</span>
+<span class="ln">print("suma de las clases:", clase(u) + clase(v))</span>
+<span class="ln"></span>
+<span class="ln"># Un vector que no está en W cambia de clase</span>
+<span class="ln">e2 = np.array([0, 1, 0, 0])</span>
+<span class="ln">print("clase de u + e2  :", clase(u + e2))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cociente.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cociente.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">dim W = 2   dim V/W = 2</span>
+<span class="ln">clase de u: [2. 2.]  clase de v: [ 1. -3.]</span>
+<span class="ln">u2 = u + w: [5. 3. 7. 5.]  su clase: [2. 2.]</span>
+<span class="ln">clase de u + v   : [ 3. -1.]</span>
+<span class="ln">clase de u2 + v2 : [ 3. -1.]</span>
+<span class="ln">suma de las clases: [ 3. -1.]</span>
+<span class="ln">clase de u + e2  : [1. 2.]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">\mathbf u</span> y <span class="math">\mathbf u_2=\mathbf u+\mathbf w</span> son vectores distintos con el mismo nombre, <span class="math">(2,2)</span>: están en la misma clase. La clase de <span class="math">\mathbf u+\mathbf v</span> y la de <span class="math">\mathbf u_2+\mathbf v_2</span> coinciden con la suma de los nombres, <span class="math">(3,-1)</span>, como pide el teorema de buena definición. Sumar <span class="math">\mathbf e_2</span>, que no está en <span class="math">W</span>, sí cambia el nombre.</p></div></section>
+<section><h2>El cociente como herramienta: complementos y proyecciones</h2><div class="prose"><p>Para trabajar con <span class="math">V/W</span> conviene tener en cada clase un representante cómodo. Un <b>complemento</b> lo da.</p><p>Es la misma idea con la que se escoge un representante de cada hora del reloj: «las 2 de la tarde» y «las 14» son la misma hora, pero se acuerda usar un solo nombre. Aquí, en lugar de un número entre 0 y 11, se elige un punto en un subespacio que corte a cada clase una sola vez.</p></div><div class="enunciado enunciado-definicion" id="c09-complemento"><p class="enunciado-t"><b>Definición 9.10</b> <span class="nombre">(complemento)</span></p><p>Un subespacio <span class="math">U</span> de <span class="math">V</span> es un <b>complemento</b> (<i>complement</i>) de <span class="math">W</span> si <span class="math">V=W\oplus U</span>: todo vector de <span class="math">V</span> se escribe de una sola manera como <span class="math">\mathbf w+\mathbf u</span>, con <span class="math">\mathbf w\in W</span> y <span class="math">\mathbf u\in U</span> (la <a href="05-espacios-y-subespacios.html">suma directa</a>).</p></div><div class="prose"><p>Un complemento no es único. En <span class="math">\mathbb R^2</span>, con <span class="math">W</span> la recta <span class="math">y=x</span>, sirven <span class="math">U_1=\operatorname{gen}\{(1,0)\}</span> y <span class="math">U_2=\operatorname{gen}\{(0,1)\}</span>, pero <span class="math">W</span> mismo no sirve, porque <span class="math">W\cap W\ne\{\mathbf 0\}</span>. El cociente, en cambio, es uno solo, y los complementos son sus «copias» dentro de <span class="math">V</span>.</p><p>Lo que el <a href="07-bases-y-dimension.html">capítulo 7</a> dejó pendiente: en dimensión finita todo subespacio tiene al menos un complemento. Se completa una base <span class="math">\{\mathbf w_1,\dots,\mathbf w_k\}</span> de <span class="math">W</span> a una base de <span class="math">V</span> con los vectores <span class="math">\mathbf v_{k+1},\dots,\mathbf v_n</span>, y <span class="math">U=\operatorname{gen}\{\mathbf v_{k+1},\dots,\mathbf v_n\}</span> es un complemento: todo vector de <span class="math">V</span> es combinación de la base completa, o sea un vector de <span class="math">W</span> más uno de <span class="math">U</span>, y la independencia de la base completa obliga a que esa escritura sea única.</p></div><div class="enunciado enunciado-proposicion" id="c09-prop-complemento"><p class="enunciado-t"><b>Proposición 9.11</b> <span class="nombre">(cada clase corta al complemento en un punto)</span></p><p>Si <span class="math">U</span> es un complemento de <span class="math">W</span>, entonces cada clase <span class="math">\mathbf v+W</span> corta a <span class="math">U</span> en exactamente un vector, y la restricción de <span class="math">\pi</span> a <span class="math">U</span> es una biyección lineal <span class="math">U\to V/W</span>. En particular <span class="math">\dim U=\dim(V/W)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-prop-complemento">Proposición 9.11</a></summary><p>Dado <span class="math">\mathbf v\in V</span>, se escribe <span class="math">\mathbf v=\mathbf w+\mathbf u</span> de una sola manera, y <span class="math">\mathbf u=\mathbf v-\mathbf w\in(\mathbf v+W)\cap U</span>: la clase corta a <span class="math">U</span>. Si <span class="math">\mathbf u'\in(\mathbf v+W)\cap U</span> también, entonces <span class="math">\mathbf u-\mathbf u'\in W\cap U=\{\mathbf 0\}</span> (la suma es directa), así que <span class="math">\mathbf u'=\mathbf u</span>. Por tanto <span class="math">\pi|_U</span> es biyectiva, y lineal porque <span class="math">\pi</span> lo es. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Dos complementos distintos de la misma recta W. En el plano, con W la recta y igual a x, las clases son rectas paralelas a W. A la izquierda, el complemento U uno es el eje x y cada clase lo corta en un punto. A la derecha, el complemento U dos es el eje y y cada clase lo corta en un punto distinto. En los dos casos hay un punto por clase, y ambas rectas son copias del mismo cociente.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA CLASE CORTA AL COMPLEMENTO EN UN SOLO PUNTO</text>
+<rect x="47.2" y="67.6" width="285.6" height="244.8" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M54 312.4 L54 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M88 312.4 L88 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M122 312.4 L122 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M156 312.4 L156 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M190 312.4 L190 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M224 312.4 L224 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M258 312.4 L258 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M292 312.4 L292 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M326 312.4 L326 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 292 L332.8 292" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 258 L332.8 258" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 224 L332.8 224" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 190 L332.8 190" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 156 L332.8 156" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 122 L332.8 122" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 88 L332.8 88" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M47.2 190 L332.8 190" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M190 312.4 L190 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="190" y="60" class="t t-b" text-anchor="middle">U₁ = gen{(1, 0)}: el eje x</text>
+<path d="M47.2 230.8 L210.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M47.2 264.8 L244.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M47.2 298.8 L278.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M101.6 312.4 L332.8 81.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M135.6 312.4 L332.8 115.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M169.6 312.4 L332.8 149.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M67.6 312.4 L312.4 67.6" class="ln" style="stroke:var(--accent);stroke-width:2.8"/>
+<path d="M47.2 190 L332.8 190" class="ln" style="stroke:var(--good);stroke-width:3"/>
+<circle cx="88" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="88" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-3]</text>
+<circle cx="122" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="122" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-2]</text>
+<circle cx="156" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="156" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-1]</text>
+<circle cx="190" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="190" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[0]</text>
+<circle cx="224" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="224" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[1]</text>
+<circle cx="258" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="258" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[2]</text>
+<circle cx="292" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="292" y="208" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[3]</text>
+<text x="190" y="326" class="t t-s" text-anchor="middle">cada clase corta a U en un punto</text>
+<rect x="427.2" y="67.6" width="285.6" height="244.8" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M434 312.4 L434 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M468 312.4 L468 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M502 312.4 L502 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M536 312.4 L536 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M570 312.4 L570 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M604 312.4 L604 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M638 312.4 L638 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M672 312.4 L672 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M706 312.4 L706 67.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 292 L712.8 292" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 258 L712.8 258" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 224 L712.8 224" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 190 L712.8 190" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 156 L712.8 156" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 122 L712.8 122" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 88 L712.8 88" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M427.2 190 L712.8 190" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M570 312.4 L570 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="570" y="60" class="t t-b" text-anchor="middle">U₂ = gen{(0, 1)}: el eje y</text>
+<path d="M427.2 230.8 L590.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M427.2 264.8 L624.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M427.2 298.8 L658.4 67.6" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M481.6 312.4 L712.8 81.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M515.6 312.4 L712.8 115.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M549.6 312.4 L712.8 149.2" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4"/>
+<path d="M447.6 312.4 L692.4 67.6" class="ln" style="stroke:var(--accent);stroke-width:2.8"/>
+<path d="M570 312.4 L570 67.6" class="ln" style="stroke:var(--good);stroke-width:3"/>
+<circle cx="570" cy="88" r="5" style="fill:var(--warm)"/>
+<text x="588" y="92" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-3]</text>
+<circle cx="570" cy="122" r="5" style="fill:var(--warm)"/>
+<text x="588" y="126" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-2]</text>
+<circle cx="570" cy="156" r="5" style="fill:var(--warm)"/>
+<text x="588" y="160" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[-1]</text>
+<circle cx="570" cy="190" r="5" style="fill:var(--warm)"/>
+<text x="588" y="194" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[0]</text>
+<circle cx="570" cy="224" r="5" style="fill:var(--warm)"/>
+<text x="588" y="228" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[1]</text>
+<circle cx="570" cy="258" r="5" style="fill:var(--warm)"/>
+<text x="588" y="262" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[2]</text>
+<circle cx="570" cy="292" r="5" style="fill:var(--warm)"/>
+<text x="588" y="296" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:3px;">[3]</text>
+<text x="570" y="326" class="t t-s" text-anchor="middle">cada clase corta a U en un punto</text>
+<text x="572.6" y="64" class="t" text-anchor="start"></text>
+<text x="48" y="300" class="t t-b" text-anchor="start" style="fill:var(--accent)">W</text>
+</svg></div><figcaption><b>Dos complementos, un solo cociente.</b> La misma recta <span class="math">W</span> y las mismas clases cortan a dos complementos distintos, <span class="math">U_1</span> y <span class="math">U_2</span>, cada una en un punto. Los puntos de intersección cambian, pero las dos rectas son copias del mismo cociente.</figcaption></figure><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Complemento y cociente: elige un complemento de W y mira que cada clase lo corta en exactamente un punto</h3></div><p class="hint">Elige <span class="math">W</span> y una recta <span class="math">U</span> en <span class="math">\mathbb R^2</span> y mueve la clase con un deslizador. La lectura dice si <span class="math">U</span> es un complemento de <span class="math">W</span> y marca el punto donde la clase corta a <span class="math">U</span>. Prueba con <span class="math">U=W</span>: deja de ser un complemento y las clases dejan de cortarlo bien.</p><style>
+[id="09-lab-5"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Dirección de W <select id="al9e-w"><option value="1,1" selected>W = gen{(1, 1)}</option><option value="1,0">W = gen{(1, 0)}</option><option value="1,-1">W = gen{(1, −1)}</option><option value="2,1">W = gen{(2, 1)}</option></select></label>
+  <label>Recta U <select id="al9e-u"><option value="1,0" selected>U = gen{(1, 0)}</option><option value="0,1">U = gen{(0, 1)}</option><option value="1,-1">U = gen{(1, −1)}</option><option value="1,2">U = gen{(1, 2)}</option><option value="1,1">U = gen{(1, 1)}</option><option value="2,1">U = gen{(2, 1)}</option></select></label>
+</div>
+<div class="ctls"><label class="ctl">clase c <output id="al9e-c-o"></output><input id="al9e-c" type="range" min="-4" max="4" step="1" value="2"></label></div>
+<canvas id="al9e-cv" role="img" aria-label="Plano con la recta W en azul, la recta U en rosa y las clases, rectas paralelas a W, en gris. Una clase está resaltada en naranja y los puntos donde las clases cortan a U son verdes."></canvas>
+<p class="hint">Cambia U y la clase. Si U es un complemento de W, cada clase corta a U en un solo punto verde.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>W</span><span><i style="background:var(--c-apl)"></i>U</span><span><i style="background:var(--warm)"></i>la clase elegida</span><span><i style="background:var(--good)"></i>donde cada clase corta a U</span></div>
+<div class="readout texto" id="al9e-out" aria-live="polite"></div></div><div class="prose"><p>Esa copia es el uso práctico del cociente: en vez de trabajar con clases (conjuntos), se trabaja con un representante elegido en <span class="math">U</span>, y el cálculo es el de <span class="math">\mathbb K^{\,n-k}</span>. También explica las proyecciones. Si <span class="math">V=W\oplus U</span>, la <b>proyección sobre <span class="math">U</span> a lo largo de <span class="math">W</span></b> manda <span class="math">\mathbf w+\mathbf u</span> a <span class="math">\mathbf u</span>, es lineal y vale <span class="math">\pi</span> seguida del isomorfismo <span class="math">V/W\to U</span>. Con <span class="math">W</span> la recta <span class="math">y=x</span> y <span class="math">U_1</span> el eje <span class="math">x</span>, el vector <span class="math">(3,1)</span> se escribe <span class="math">1\cdot(1,1)+(2,0)</span>, y su proyección es <span class="math">(2,0)</span>. Es una matriz idempotente, como las del <a href="02-algebra-de-matrices.html">capítulo 2</a>: proyectar dos veces es proyectar una.</p><p>Por último, el cociente permite decir en una frase algo que el <a href="08-rango.html">capítulo 8</a> contaba con ecuaciones: dos soluciones del mismo sistema <span class="math">A\mathbf x=\mathbf b</span> difieren en un vector del núcleo, es decir, son congruentes módulo <span class="math">\operatorname{Nu}(A)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-sistema"><p class="enunciado-t"><b>Ejemplo 9.12</b> <span class="nombre">(las soluciones de un sistema)</span></p><p>Con el sistema de referencia del <a href="01-sistemas-lineales.html">capítulo 1</a>, cuya matriz <span class="math">A_0</span> es invertible, el núcleo es <span class="math">\{\mathbf 0\}</span> y la única solución es una clase de un solo vector: <span class="math">\mathbf x+\{\mathbf 0\}=\{(1,2,3)\}</span>. Con la matriz <span class="math">M</span> de rango 2 del <a href="08-rango.html">capítulo 8</a>, <span class="math">\operatorname{Nu}(M)</span> tiene dimensión 2 y las soluciones de <span class="math">M\mathbf x=\mathbf b</span> forman, cuando existen, una sola clase de <span class="math">\mathbb R^4</span> módulo ese plano: dos parámetros libres, dos direcciones del núcleo.</p></div><figure class="fig fig-comparacion" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Cuatro ejemplos de espacio cociente. Primero, R3 módulo el plano x más y más z igual a cero: el cociente es R, la clase se nombra con la suma x más y más z, dimensión uno. Segundo, R3 módulo la recta generada por uno, uno, uno: el cociente es R2, dimensión dos. Tercero, las matrices de dos por dos módulo las de traza cero: el cociente es R y la clase se nombra con la traza, dimensión uno. Cuarto, las funciones continuas en un intervalo módulo las que valen cero en a: el cociente es R, la clase se nombra con el valor en a, dimensión uno aunque V y W sean de dimensión infinita.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUATRO COCIENTES</text>
+<text x="28" y="64" class="t t-s t-b t-m" text-anchor="start">V</text>
+<text x="198" y="64" class="t t-s t-b t-m" text-anchor="start">W</text>
+<text x="388" y="64" class="t t-s t-b t-m" text-anchor="start">V/W  y cómo se nombra una clase</text>
+<text x="658" y="64" class="t t-s t-b t-m" text-anchor="start">dim V/W</text>
+<rect x="20" y="76" width="720" height="48" rx="8" class="caja"/>
+<text x="36" y="106" class="t t-b t-mono" text-anchor="start">ℝ³</text>
+<text x="200" y="106" class="t t-s t-mono" text-anchor="start">plano x + y + z = 0</text>
+<text x="390" y="106" class="t t-s t-mono" text-anchor="start">ℝ: la suma x + y + z</text>
+<text x="690" y="108" class="t t-b" text-anchor="middle" style="font-size:16px">1</text>
+<rect x="20" y="134" width="720" height="48" rx="8" class="caja"/>
+<text x="36" y="164" class="t t-b t-mono" text-anchor="start">ℝ³</text>
+<text x="200" y="164" class="t t-s t-mono" text-anchor="start">recta gen{(1, 1, 1)}</text>
+<text x="390" y="164" class="t t-s t-mono" text-anchor="start">ℝ²: dos números</text>
+<text x="690" y="166" class="t t-b" text-anchor="middle" style="font-size:16px">2</text>
+<rect x="20" y="192" width="720" height="48" rx="8" class="caja"/>
+<text x="36" y="222" class="t t-b t-mono" text-anchor="start">M₂(ℝ)</text>
+<text x="200" y="222" class="t t-s t-mono" text-anchor="start">matrices de traza 0</text>
+<text x="390" y="222" class="t t-s t-mono" text-anchor="start">ℝ: la traza</text>
+<text x="690" y="224" class="t t-b" text-anchor="middle" style="font-size:16px">1</text>
+<rect x="20" y="250" width="720" height="48" rx="8" class="caja"/>
+<text x="36" y="280" class="t t-b t-mono" text-anchor="start">C[a, b]</text>
+<text x="200" y="280" class="t t-s t-mono" text-anchor="start">funciones con f(a) = 0</text>
+<text x="390" y="280" class="t t-s t-mono" text-anchor="start">ℝ: el valor f(a)</text>
+<text x="690" y="282" class="t t-b" text-anchor="middle" style="font-size:16px">1</text>
+<text x="20" y="316" class="t t-s" text-anchor="start">En la última fila V y W tienen dimensión infinita: la resta ∞ − ∞ no dice nada, pero el cociente tiene dimensión 1.</text>
+</svg></div><figcaption><b>Cuatro cocientes.</b> Espacio, subespacio, cociente y dimensión en cuatro casos. En el último, <span class="math">V</span> y <span class="math">W</span> tienen dimensión infinita y la resta <span class="math">\infty-\infty</span> no dice nada, pero el cociente tiene dimensión 1.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Síndromes y códigos correctores.</b> Cuando un archivo o un mensaje viaja por un cable o un disco, algunos bits cambian. Un <b>código corrector</b> (<i>error-correcting code</i>) añade bits de control; el código de Hamming de <span class="math">7</span> bits (<span class="math">4</span> de datos y <span class="math">3</span> de control) trabaja sobre el cuerpo (<i>field</i>) <span class="math">\mathbb F_2=\{0,1\}</span> (que se define en <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra abstracta</a>). Las palabras válidas forman un subespacio <span class="math">C=\operatorname{Nu}(H)\subset\mathbb F_2^7</span> de dimensión 4. Al recibir <span class="math">\mathbf r</span>, el receptor calcula el <b>síndrome</b> (<i>syndrome</i>) <span class="math">H\mathbf r\in\mathbb F_2^3</span>. Dos palabras tienen el mismo síndrome si y solo si difieren en una palabra válida: el síndrome nombra la clase de <span class="math">\mathbf r</span> en <span class="math">\mathbb F_2^7/C</span>, que tiene <span class="math">2^{7-4}=8</span> clases. Una es la de las palabras válidas y las otras siete corresponden a «un error en la posición 1, 2, …, 7», y con eso el receptor sabe qué bit voltear. Es la fórmula de la dimensión del cociente, trabajando.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">W=\operatorname{gen}\{(1,2)\}\subset\mathbb R^2</span>. ¿Es <span class="math">(3,5)\sim_W(5,9)</span>? ¿Y <span class="math">(3,5)\sim_W(4,6)</span>?</p></div><details class="pista"><summary>Pista</summary><p>Resta los vectores y mira si el resultado es un múltiplo de <span class="math">(1,2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(3,5)-(5,9)=(-2,-4)=-2(1,2)\in W</span>: sí. <span class="math">(3,5)-(4,6)=(-1,-1)</span> no es múltiplo de <span class="math">(1,2)</span>: no.</p></details><div class="ejercicio" id="c09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">W=\{(x,y,z):x+y+z=0\}</span>. Describe la clase <span class="math">(1,2,3)+W</span> y decide si <span class="math">(0,0,6)</span> pertenece a ella.</p></div><details class="pista"><summary>Pista</summary><p>La suma <span class="math">x+y+z</span> es constante en cada clase.</p></details><details class="solucion"><summary>Solución</summary><p>Es el plano <span class="math">x+y+z=6</span>. Como <span class="math">0+0+6=6</span>, <span class="math">(0,0,6)</span> pertenece a la clase.</p></details><div class="ejercicio" id="c09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">W=\operatorname{gen}\{(1,1)\}</span>, calcula <span class="math">\bigl((2,0)+W\bigr)+\bigl((0,3)+W\bigr)</span> y <span class="math">3\bigl((2,0)+W\bigr)</span>, y da en cada caso otro representante.</p></div><details class="pista"><summary>Pista</summary><p>Suma representantes. Un vector <span class="math">(a,b)</span> y <span class="math">(a+t,b+t)</span> son de la misma clase.</p></details><details class="solucion"><summary>Solución</summary><p>La suma es <span class="math">(2,3)+W</span>, y otro representante es <span class="math">(0,1)</span>. El triple es <span class="math">(6,0)+W</span>, con otro representante <span class="math">(7,1)</span>.</p></details><div class="ejercicio" id="c09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">V=\mathbb R^5</span> y <span class="math">W</span> generado por <span class="math">(1,0,1,0,0)</span>, <span class="math">(0,1,0,1,0)</span> y <span class="math">(1,1,1,1,0)</span>. Halla <span class="math">\dim(V/W)</span>.</p></div><details class="pista"><summary>Pista</summary><p>El tercer vector se relaciona con los dos primeros: calcula primero <span class="math">\dim W</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El tercero es la suma de los dos primeros, y estos son independientes: <span class="math">\dim W=2</span>. Entonces <span class="math">\dim(V/W)=5-2=3</span>.</p></details><div class="ejercicio" id="c09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">V=\mathcal P_3</span>, sea <span class="math">W=\operatorname{gen}\{x,x^2,x^3\}</span>. ¿Qué dimensión tiene <span class="math">V/W</span> y cuándo <span class="math">p\sim_Wq</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p-q\in W</span> significa que <span class="math">p-q</span> no tiene término independiente.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dim V=4</span> y <span class="math">\dim W=3</span>, luego <span class="math">\dim(V/W)=1</span>. Se cumple <span class="math">p\sim_Wq</span> si y solo si <span class="math">p(0)=q(0)</span>: la clase de un polinomio la nombra su término independiente.</p></details><div class="ejercicio" id="c09-ejr-6"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">W=\operatorname{gen}\{(1,1,0,0),(0,0,1,1)\}</span> y el complemento <span class="math">\{\mathbf e_1,\mathbf e_3\}</span> del ejemplo, halla el nombre de la clase de <span class="math">(5,2,1,3)</span> y comprueba que <span class="math">(5,2,1,3)\sim_W(3,0,-1,1)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">(5,2,1,3)=a(1,1,0,0)+b(0,0,1,1)+c\,\mathbf e_1+d\,\mathbf e_3</span> y resuelve.</p></details><details class="solucion"><summary>Solución</summary><p>Coordenada a coordenada: <span class="math">a+c=5</span>, <span class="math">a=2</span>, <span class="math">b+d=1</span>, <span class="math">b=3</span>, de donde <span class="math">c=3</span> y <span class="math">d=-2</span>. El nombre es <span class="math">(3,-2)</span>. Además <span class="math">(5,2,1,3)-(3,0,-1,1)=(2,2,2,2)=2(1,1,0,0)+2(0,0,1,1)\in W</span>.</p></details><div class="ejercicio" id="c09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">W\subseteq U\subseteq V</span> subespacios de dimensión finita. Demuestra que <span class="math">U/W</span> se identifica con un subespacio de <span class="math">V/W</span> y que <span class="math">\dim(U/W)+\dim(V/U)=\dim(V/W)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Mira la imagen <span class="math">\pi(U)=\{\mathbf u+W:\mathbf u\in U\}</span> y usa la fórmula de la dimensión del cociente tres veces.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\pi(U)</span> es un subespacio de <span class="math">V/W</span> (imagen lineal de un subespacio) y sus elementos son las clases <span class="math">\mathbf u+W</span> con <span class="math">\mathbf u\in U</span>, que son las de <span class="math">U/W</span> (como <span class="math">W\subseteq U</span>, la relación es la misma). Con el teorema, <span class="math">\dim(U/W)=\dim U-\dim W</span>, <span class="math">\dim(V/U)=\dim V-\dim U</span> y <span class="math">\dim(V/W)=\dim V-\dim W</span>. La suma de las dos primeras es la tercera.</p></details><div class="ejercicio" id="c09-ejr-8"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">U_1</span> y <span class="math">U_2</span> son dos complementos de <span class="math">W</span> en <span class="math">V</span>, entonces <span class="math">\dim U_1=\dim U_2</span> y existe un isomorfismo lineal <span class="math">U_1\to U_2</span> que cumple <span class="math">\mathbf u_2-\mathbf u_1\in W</span> para cada <span class="math">\mathbf u_1\in U_1</span> y su imagen <span class="math">\mathbf u_2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Compón <span class="math">\pi|_{U_1}</span> con la inversa de <span class="math">\pi|_{U_2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por la proposición de los complementos, <span class="math">\pi|_{U_1}\colon U_1\to V/W</span> y <span class="math">\pi|_{U_2}\colon U_2\to V/W</span> son biyecciones lineales, así que las dimensiones coinciden y <span class="math">\varphi=(\pi|_{U_2})^{-1}\circ\pi|_{U_1}</span> es un isomorfismo <span class="math">U_1\to U_2</span>. Si <span class="math">\mathbf u_2=\varphi(\mathbf u_1)</span>, entonces <span class="math">\pi(\mathbf u_2)=\pi(\mathbf u_1)</span>, o sea <span class="math">\mathbf u_2-\mathbf u_1\in W</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi cociente favorito</h3></div><div class="code-copia"><pre><code>Te cuento un espacio $V$ y un subespacio $W$ (por ejemplo, las matrices de $2\times2$ y las de traza cero). Sin darme la respuesta, pregúntame: cuántos números hacen falta para nombrar una clase, qué dos elementos son congruentes y cómo comprobaría que la suma de clases no depende de los representantes.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te pego mi demostración de que $\dim(V/W)=\dim V-\dim W$. No la reescribas: dime si usé bien que las clases de los vectores de $W$ son nulas, dónde uso la independencia de la base de $V$ y qué falta si $V$ tuviera dimensión infinita.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cocientar por un subespacio es mirar el espacio sin distinguir lo que difiere en ese subespacio: las clases son copias trasladadas de <span class="math">W</span>, las operaciones con representantes están bien definidas, y el espacio resultante tiene dimensión <span class="math">\dim V-\dim W</span>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuándo dos vectores son congruentes módulo <span class="math">W</span>?</summary><p>Cuando su diferencia pertenece a <span class="math">W</span>.</p></details><details><summary>¿Por qué una clase lateral <span class="math">\mathbf v+W</span> con <span class="math">\mathbf v\notin W</span> no es un subespacio?</summary><p>No contiene al vector nulo.</p></details><details><summary>¿Qué hay que comprobar para que <span class="math">(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W</span> defina una suma?</summary><p>Que el resultado no dependa de los representantes: si cambias <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> por vectores de sus clases, la suma queda en la misma clase.</p></details><details><summary>¿Cuál es la dimensión de <span class="math">\mathbb R^7/W</span> si <span class="math">\dim W=3</span>?</summary><p><span class="math">7-3=4</span>.</p></details><details><summary>¿Qué núcleo tiene <span class="math">\pi\colon V\to V/W</span>?</summary><p>Es <span class="math">W</span>.</p></details><details><summary>¿Cuántos puntos de un complemento <span class="math">U</span> tiene cada clase?</summary><p>Exactamente uno.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué relación hay entre los restos módulo <span class="math">n</span> (aritmética del reloj) y el cociente <span class="math">V/W</span>?<small>Pista: busca «quotient group Z/nZ».</small></li><li>¿Qué es el espacio proyectivo y por qué sus puntos son clases de vectores no nulos módulo múltiplos escalares?<small>Pista: busca «projective space as quotient».</small></li><li>¿Qué es el primer teorema del isomorfismo y cómo lo explica un cociente por el núcleo?<small>Pista: busca «first isomorphism theorem vector spaces».</small></li><li>¿Qué es la matriz <span class="math">H</span> del código de Hamming y por qué es un código perfecto?<small>Pista: busca «Hamming code parity-check matrix perfect code».</small></li><li>¿Por qué en dimensión infinita la existencia de un complemento de cada subespacio necesita el axioma de elección?<small>Pista: busca «every subspace has a complement axiom of choice» y mira el capítulo de <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html" target="_blank" rel="noopener">Lógica y conjuntos</a>.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Quotient_space_%28linear_algebra%29" target="_blank" rel="noopener">Quotient space (linear algebra) <small>definición, ejemplos y propiedad universal, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Coset" target="_blank" rel="noopener">Coset <small>clases laterales en grupos y espacios vectoriales, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Hamming%287%2C4%29" target="_blank" rel="noopener">Hamming(7,4) <small>el código corrector que usa el cociente por síndrome, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Syndrome_decoding" target="_blank" rel="noopener">Syndrome decoding <small>cómo se corrige un error con el síndrome, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem" target="_blank" rel="noopener">Rank–nullity theorem <small>el teorema del capítulo siguiente, que da la misma dimensión de otra manera, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/routines.linalg.html" target="_blank" rel="noopener">Álgebra lineal con NumPy <small><code>solve</code>, <code>matrix_rank</code> y las demás funciones de la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  let d=[1,1];const S={u:[2,0.5],v:[-1,2]};let t=0,F=null,quien=null;
+  const pi=p=>d[1]*p[0]-d[0]*p[1];            // π(p) = b·x − a·y: vale 0 exactamente sobre W
+  const clamp=v=>Math.max(-4,Math.min(4,v));
+  const colapso=p=>{const nn=[d[1],-d[0]],k=(p[0]*nn[0]+p[1]*nn[1])/(nn[0]*nn[0]+nn[1]*nn[1]);return [p[0]+t*(k*nn[0]-p[0]),p[1]+t*(k*nn[1]-p[1])];};
+  const recta=(ctx,c,color,lw,dash)=>{const nn=d[0]*d[0]+d[1]*d[1],q=[c*d[1]/nn,-c*d[0]/nn];
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+    ctx.moveTo(F.X(q[0]-20*d[0]),F.Y(q[1]-20*d[1]));ctx.lineTo(F.X(q[0]+20*d[0]),F.Y(q[1]+20*d[1]));ctx.stroke();ctx.setLineDash([]);};
+  const dibujar=canvasWidget($('#al9a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-5,x1:5,equal:true,etiqueta:coma});
+    const u=S.u,v=S.v,s=[u[0]+v[0],u[1]+v[1]],cu=pi(u),cv=pi(v),cs=pi(s);
+    F.clip();
+    for(let c=-12;c<=12;c++)recta(ctx,c,rgba('--muted',.35),1,[]);
+    recta(ctx,0,tok('--muted'),2,[6,5]);
+    recta(ctx,cu,tok('--accent'),2.5);recta(ctx,cv,tok('--c-apl'),2.5);recta(ctx,cs,tok('--good'),2.5);
+    if(t>0){const nn=[d[1],-d[0]];ctx.strokeStyle=rgba('--muted',.7);ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(-20*nn[0]),F.Y(-20*nn[1]));ctx.lineTo(F.X(20*nn[0]),F.Y(20*nn[1]));ctx.stroke();ctx.setLineDash([]);}
+    ctx.restore();
+    for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){const q=colapso([x,y]);dot(ctx,F.X(q[0]),F.Y(q[1]),2,rgba('--muted',.55));}
+    const U=colapso(u),V=colapso(v),Sm=colapso(s);
+    dot(ctx,F.X(Sm[0]),F.Y(Sm[1]),6,tok('--good'));label(ctx,'u + v',F.X(Sm[0])+9,F.Y(Sm[1])-10,tok('--good'));
+    dot(ctx,F.X(U[0]),F.Y(U[1]),7,tok('--warm'));label(ctx,'u',F.X(U[0])+10,F.Y(U[1])-10,tok('--accent'));
+    dot(ctx,F.X(V[0]),F.Y(V[1]),7,tok('--warm'));label(ctx,'v',F.X(V[0])+10,F.Y(V[1])-10,tok('--c-apl'));
+  });
+  const par=p=>'('+n2(p[0])+'; '+n2(p[1])+')';
+  function leer(){
+    const u=S.u,v=S.v,s=[u[0]+v[0],u[1]+v[1]],cu=pi(u),cv=pi(v),cs=pi(s);
+    const L=[];
+    L.push('<span class="big">π(x, y) = '+(d[1]===1?'':n2(d[1])+'·')+'x − '+(d[0]===1?'':n2(d[0])+'·')+'y: vale lo mismo en toda recta paralela a W</span>');
+    L.push('<span>Clase de u = '+par(u)+': número <b>'+n2(cu)+'</b>. Clase de v = '+par(v)+': número <b>'+n2(cv)+'</b>.</span>');
+    L.push('<span class="ok">u + v = '+par(s)+', clase <b>'+n2(cs)+'</b> = '+n2(cu)+' + '+n2(cv)+'. Sumar clases es sumar sus números.</span>');
+    if(t>0.99)L.push('<span>Colapsado: cada recta es un punto de la recta transversal; la suma de los puntos u y v es el punto u + v.</span>');
+    $('#al9a-out').innerHTML=L.join('');
+    $('#al9a-t-o').textContent=n2(t);
+    dibujar();
+  }
+  const sinc=()=>{const q=S[$('#al9a-sel').value];$('#al9a-x').value=q[0];$('#al9a-y').value=q[1];$('#al9a-x-o').textContent=n2(q[0]);$('#al9a-y-o').textContent=n2(q[1]);};
+  $('#al9a-sel').addEventListener('change',()=>{sinc();});
+  ['x','y'].forEach((k,i)=>$('#al9a-'+k).addEventListener('input',e=>{S[$('#al9a-sel').value][i]=parseFloat(e.target.value);sinc();leer();}));
+  $('#al9a-t').addEventListener('input',e=>{t=parseFloat(e.target.value);leer();});
+  $('#al9a-dir').addEventListener('change',e=>{d=e.target.value.split(',').map(Number);leer();});
+  const cv=$('#al9a-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  cv.addEventListener('pointerdown',ev=>{if(!F||t>0)return;const [px,py]=pos(ev);let best=null,bd=24;
+    ['u','v'].forEach(k=>{const dd=Math.hypot(F.X(S[k][0])-px,F.Y(S[k][1])-py);if(dd<bd){bd=dd;best=k;}});
+    if(best){quien=best;$('#al9a-sel').value=best;cv.setPointerCapture(ev.pointerId);sinc();}});
+  cv.addEventListener('pointermove',ev=>{if(!quien)return;const [px,py]=pos(ev);S[quien]=[clamp(Math.round(F.IX(px)*2)/2),clamp(Math.round(F.IY(py)*2)/2)];sinc();leer();});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  sinc();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  function sincronizarGiro(cam,idSlider,idOut,redibujar){
+    const s=$(idSlider),o=$(idOut);
+    const poner=()=>{const a=((cam.az%(2*Math.PI))+2*Math.PI)%(2*Math.PI);s.value=a;o.textContent=Math.round(a*180/Math.PI)+'°';};
+    s.addEventListener('input',()=>{cam.az=+s.value;poner();redibujar();});
+    poner();return poner;
+  }
+  const punto3d=(ctx,V,p,c,r)=>{const q=V.P(p);dot(ctx,q[0],q[1],r,c);};
+  const etiq3d=(ctx,V,p,t,c)=>{const q=V.P(p);label(ctx,t,q[0]+9,q[1]-10,c);};
+  const cr3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const nm3=a=>Math.hypot(a[0],a[1],a[2]);
+  const ad3=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]];
+  const ml3=(k,a)=>[k*a[0],k*a[1],k*a[2]];
+  // plano n·x = c como paralelogramo de lado 2R, centrado en el pie de la perpendicular
+  function plano3(n,c,R){const nn=dt3(n,n),ctr=ml3(c/nn,n);let e=Math.abs(n[0])<0.9*nm3(n)?[1,0,0]:[0,1,0];
+    const a=cr3(n,e),a1=ml3(1/nm3(a),a),b=cr3(n,a1),b1=ml3(1/nm3(b),b);
+    return [ad3(ad3(ctr,a1,R),b1,R),ad3(ad3(ctr,a1,-R),b1,R),ad3(ad3(ctr,a1,-R),b1,-R),ad3(ad3(ctr,a1,R),b1,-R)];}
+
+  const cam={az:0.6,el:0.35};
+  const PTS=[[2,1,0],[-1,2,1],[1,1,2],[0,-2,1],[-2,-1,-1],[1,-1,2],[2,2,-1],[0,0,2]];
+  const PASO={'0,0,1':1,'1,1,1':2,'1,-1,0':2,'1,0,0':1,'1,2,-1':3};
+  let n=[0,0,1],sel=0,V=null,tocando=false;
+  const planoTxt=n=>{let o='';n.forEach((v,i)=>{if(!v)return;const a=Math.abs(v)===1?'':String(Math.abs(v));o+=(o?(v<0?' − ':' + '):(v<0?'−':''))+a+'xyz'[i];});return o;};
+  const ptxt=p=>'('+p.map(n2).join('; ')+')';
+  const sp=$('#al9b-p');PTS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent='P'+(i+1)+' = ('+p.join(', ').replace(/-/g,'−')+')';sp.appendChild(o);});
+  const dibujar=canvasWidget($('#al9b-cv'),w=>w<520?1.0:.8,(ctx,w,h)=>{
+    V=vista3d(w,h,cam,5);
+    const paso=PASO[n.join(',')],c0=dt3(n,PTS[sel]);
+    ejes3d(ctx,V,4,coma);
+    const lista=[];
+    for(let k=-2;k<=2;k++)lista.push({c:k*paso,tipo:k===0?'W':'o'});
+    if(!lista.some(l=>l.c===c0))lista.push({c:c0,tipo:'sel'});
+    else lista.forEach(l=>{if(l.c===c0)l.tipo=c0===0?'W':'sel';});
+    lista.sort((a,b)=>V.prof(plano3(n,a.c,3.5)[0])*0+V.prof(ml3(a.c/dt3(n,n),n))-V.prof(ml3(b.c/dt3(n,n),n)));
+    lista.forEach(l=>{const q=plano3(n,l.c,3.6);
+      if(l.tipo==='W')poli3d(ctx,V,q,rgba('--accent',.22),tok('--accent'),2);
+      else if(l.tipo==='sel')poli3d(ctx,V,q,rgba('--warm',.25),tok('--warm'),2.5);
+      else poli3d(ctx,V,q,rgba('--muted',.10),tok('--muted'),1);});
+    PTS.forEach((p,i)=>{punto3d(ctx,V,p,i===sel?tok('--warm'):tok('--ink'),i===sel?7:4.5);});
+    // etiquetas: cada una busca un sitio libre para no encimarse con otras ni con los puntos
+    const pos=PTS.map(p=>V.P(p)),ocu=[],ancho=22,alto=14;
+    const choca=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+    const orden=PTS.map((_,i)=>i).sort((a,b)=>(a===sel?-1:0)-(b===sel?-1:0));
+    const cand=[[9,-10,'l'],[9,12,'l'],[-9,-10,'r'],[-9,12,'r'],[9,-26,'l'],[9,28,'l'],[-9,-26,'r'],[-9,28,'r'],[24,0,'l'],[-24,0,'r'],[24,-18,'l'],[-24,-18,'r'],[24,18,'l'],[-24,18,'r']];
+    orden.forEach(i=>{const [x,y]=pos[i];let mejor=null;
+      for(const [dx,dy,al] of cand){const x0=al==='l'?x+dx:x+dx-ancho,r=[x0,y+dy-alto/2,x0+ancho,y+dy+alto/2];
+        const libre=!ocu.some(o=>choca(r,o))&&!pos.some(q=>choca(r,[q[0]-5,q[1]-5,q[0]+5,q[1]+5]));
+        if(libre){mejor=[dx,dy,al,r];break;}}
+      if(!mejor){const [dx,dy,al]=cand[0],x0=al==='l'?x+dx:x+dx-ancho;mejor=[dx,dy,al,[x0,y+dy-alto/2,x0+ancho,y+dy+alto/2]];}
+      ocu.push(mejor[3]);label(ctx,'P'+(i+1),x+mejor[0],y+mejor[1],i===sel?tok('--warm'):tok('--muted'),mejor[2]==='r'?'right':'left');});
+  });
+  const reponer=sincronizarGiro(cam,'#al9b-az','#al9b-az-o',()=>dibujar());
+  function leer(){
+    const p=PTS[sel],c=dt3(n,p),paso=PASO[n.join(',')];
+    const nt=n.map(n2).join('; ');
+    const L=['<span class="big">Clase de P'+(sel+1)+' = '+ptxt(p)+': el plano '+planoTxt(n)+' = '+n2(c)+'</span>'];
+    L.push('<span>El número de la clase es n · P = ('+nt+') · '+ptxt(p)+' = <b>'+n2(c)+'</b>. Todos los puntos de ese plano son congruentes a P'+(sel+1)+' módulo W.</span>');
+    if(c===0)L.push('<span class="ok">El número es 0: P'+(sel+1)+' está en W, y su clase es W mismo.</span>');
+    else L.push('<span>No está en W: su clase es un plano paralelo a W, a '+n2(Math.abs(c)/nm3(n))+' unidades. Los planos grises de la figura son las clases de números '+[-2,-1,1,2].map(k=>n2(k*paso)).join(', ')+'.</span>');
+    L.push('<span>Hay un plano por cada número real: V/W se identifica con ℝ, dimensión 3 − 2 = 1.</span>');
+    $('#al9b-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al9b-n').addEventListener('change',e=>{n=e.target.value.split(',').map(Number);leer();});
+  sp.addEventListener('change',e=>{sel=+e.target.value;leer();});
+  const cv=$('#al9b-cv');
+  cv.addEventListener('pointerdown',ev=>{if(!V)return;const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;let b=-1,bd=24;
+    PTS.forEach((p,i)=>{const q=V.P(p),dd=Math.hypot(q[0]-mx,q[1]-my);if(dd<bd){bd=dd;b=i;}});
+    if(b>=0){tocando=true;sel=b;sp.value=b;leer();}});
+  const fin=()=>{tocando=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  girar3d(cv,cam,()=>{reponer();dibujar();},()=>tocando);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  const R0={"1,1":[1,0],"1,0":[0,-1],"1,-1":[-1,0],"2,1":[1,0],"1,2":[0,-1]};
+  let d=[1,1],ca=2,cb=-1,s=0,r=1,semilla=1,extra=[],F=null;
+  const rep=(c,t)=>{const q=R0[d.join(',')];return [c*q[0]+t*d[0],c*q[1]+t*d[1]];};
+  const pi=p=>d[1]*p[0]-d[0]*p[1];
+  const recta=(ctx,c,color,lw,dash)=>{const q=rep(c,0);ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+    ctx.moveTo(F.X(q[0]-30*d[0]),F.Y(q[1]-30*d[1]));ctx.lineTo(F.X(q[0]+30*d[0]),F.Y(q[1]+30*d[1]));ctx.stroke();ctx.setLineDash([]);};
+  const par=p=>'('+n2(p[0])+'; '+n2(p[1])+')';
+  const dibujar=canvasWidget($('#al9c-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    F.clip();recta(ctx,0,tok('--muted'),1.8,[6,5]);recta(ctx,ca,tok('--accent'),2.5);recta(ctx,cb,tok('--c-apl'),2.5);recta(ctx,ca+cb,tok('--good'),2.5);ctx.restore();
+    extra.forEach(([u,v])=>{const sm=[u[0]+v[0],u[1]+v[1]];dot(ctx,F.X(u[0]),F.Y(u[1]),3.5,rgba('--warm',.6));dot(ctx,F.X(v[0]),F.Y(v[1]),3.5,rgba('--warm',.6));
+      ctx.beginPath();ctx.arc(F.X(sm[0]),F.Y(sm[1]),6,0,7);ctx.lineWidth=2;ctx.strokeStyle=tok('--good');ctx.stroke();});
+    const u=rep(ca,s),v=rep(cb,r),sm=[u[0]+v[0],u[1]+v[1]];
+    dot(ctx,F.X(u[0]),F.Y(u[1]),7,tok('--warm'));label(ctx,'u',F.X(u[0])+10,F.Y(u[1])-10,tok('--accent'));
+    dot(ctx,F.X(v[0]),F.Y(v[1]),7,tok('--warm'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-10,tok('--c-apl'));
+    dot(ctx,F.X(sm[0]),F.Y(sm[1]),7,tok('--good'));label(ctx,'u + v',F.X(sm[0])+10,F.Y(sm[1])-10,tok('--good'));
+  });
+  function leer(){
+    const u=rep(ca,s),v=rep(cb,r),sm=[u[0]+v[0],u[1]+v[1]];
+    ['ca','cb','s','r'].forEach(k=>{$('#al9c-'+k+'-o').textContent=n2({ca,cb,s,r}[k]);});
+    $('#al9c-sem-o').textContent=semilla;
+    const L=['<span class="big">u = '+par(u)+' ∈ A,  v = '+par(v)+' ∈ B,  u + v = '+par(sm)+'</span>'];
+    L.push('<span class="ok">Clase de u + v: '+n2(pi(sm))+' = '+n2(pi(u))+' + '+n2(pi(v))+' = A + B = '+n2(ca+cb)+', sean cuales sean los representantes.</span>');
+    if(extra.length)L.push('<span>Las cinco parejas al azar dan sumas distintas (anillos verdes), todas en la recta de la clase '+n2(ca+cb)+'.</span>');
+    $('#al9c-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al9c-dir').addEventListener('change',e=>{d=e.target.value.split(',').map(Number);extra=[];leer();});
+  [['ca',v=>ca=v],['cb',v=>cb=v],['s',v=>s=v],['r',v=>r=v]].forEach(([k,f])=>$('#al9c-'+k).addEventListener('input',e=>{f(parseFloat(e.target.value));if(k==='ca'||k==='cb')extra=[];leer();}));
+  $('#al9c-azar').addEventListener('click',()=>{const rn=mulberry32(semilla++);extra=[];for(let i=0;i<5;i++){const a=Math.round((rn()*8-4)*2)/2,b=Math.round((rn()*8-4)*2)/2;extra.push([rep(ca,a),rep(cb,b)]);}leer();});
+  $('#al9c-limpiar').addEventListener('click',()=>{extra=[];leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  const WV=[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]];
+  let k=2,v=[3,1,4,2],cuenta=0;
+  function base(k){const B=[];for(let i=0;i<4;i++)B.push(i<k?WV[i]:[0,1,2,3].map(j=>j===i?1:0));return B;} // vectores de la base
+  function coords(B,v){ // resuelve Σ cᵢ Bᵢ = v con fracciones (Gauss-Jordan)
+    const M=[0,1,2,3].map(r=>[...B.map(b=>new Frac(b[r])),new Frac(v[r])]);
+    for(let c=0;c<4;c++){let p=c;while(p<4&&M[p][c].zero())p++;[M[c],M[p]]=[M[p],M[c]];
+      const piv=M[c][c];M[c]=M[c].map(x=>x.div(piv));
+      for(let r=0;r<4;r++)if(r!==c&&!M[r][c].zero()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r[4]);}
+  const vtxt=a=>'('+a.map(x=>x.txt?x.txt():n2(x)).join(', ')+')';
+  function leer(){
+    const B=base(k),c=coords(B,v),L=[];
+    const nom=c.slice(k);
+    $('#al9d-k-o').textContent=k;
+    [['a',0],['b',1],['c',2],['e',3]].forEach(([id,i])=>{$('#al9d-'+id).value=v[i];$('#al9d-'+id+'-o').textContent=n2(v[i]);});
+    let h='<div class="al9d-celdas">';
+    c.forEach((x,i)=>{h+='<div class="'+(i<k?'w':'c')+'"><small>'+(i<k?'coef. de w'+(i+1):'coef. de e'+(i+1))+'</small>'+x.txt()+'</div>';});
+    h+='</div><div class="al9d-barra"><i style="width:'+k*25+'%;background:var(--accent)"></i><i style="width:'+(4-k)*25+'%;background:var(--c-apl)"></i></div>';
+    $('#al9d-vis').innerHTML=h;
+    L.push('<span class="big">dim W = '+k+',  dim V/W = 4 − '+k+' = '+(4-k)+'</span>');
+    L.push('<span>v = '+vtxt(v.map(x=>new Frac(x)))+' se escribe '+c.map((x,i)=>'('+x.txt()+')·'+(i<k?'w'+(i+1):'e'+(i+1))).join(' + ')+'.</span>');
+    if(k===0)L.push('<span class="ok">W = {0}: no hay nada que absorber. El nombre de la clase de v es v entero, '+vtxt(c)+'.</span>');
+    else if(k===4)L.push('<span class="ok">W = V: todo se absorbe. El nombre de la clase tiene 0 números: V/W = {0}.</span>');
+    else L.push('<span class="ok">Los primeros '+k+' coeficientes los absorbe W. El nombre de la clase de v son los otros '+(4-k)+': <b>'+vtxt(nom)+'</b>.</span>');
+    $('#al9d-out').innerHTML=L.join('');
+  }
+  $('#al9d-k').addEventListener('input',e=>{k=+e.target.value;leer();});
+  [['a',0],['b',1],['c',2],['e',3]].forEach(([id,i])=>$('#al9d-'+id).addEventListener('input',e=>{v[i]=+e.target.value;leer();}));
+  $('#al9d-suma').addEventListener('click',()=>{if(k===0){$('#al9d-out').innerHTML='<span class="warn">Con k = 0, W = {0} y no hay ningún vector que sumar: sube k.</span>';return;}
+    const i=cuenta++%k,pref=(Math.floor((cuenta-1)/k)%2?-1:1);
+    const dentro=m=>v.every((x,j)=>Math.abs(x+m*WV[i][j])<=8);
+    const m=dentro(pref)?pref:(dentro(-pref)?-pref:0);
+    if(!m){leer();$('#al9d-out').insertAdjacentHTML('beforeend','<span class="warn">Con esos valores w'+(i+1)+' sacaría a v del rango de los deslizadores: mueve v un poco.</span>');return;}
+    v=v.map((x,j)=>x+m*WV[i][j]);leer();
+    $('#al9d-out').insertAdjacentHTML('beforeend','<span>Se sumó '+(m>0?'+':'−')+'w'+(i+1)+': v cambió, y el nombre de la clase es el mismo.</span>');});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  let dw=[1,1],du=[1,0],c=2,F=null;
+  const pi=p=>dw[1]*p[0]-dw[0]*p[1];
+  const clase=(k,x)=>{const nn=dw[0]*dw[0]+dw[1]*dw[1],q=[k*dw[1]/nn,-k*dw[0]/nn];return q;};
+  const recta=(ctx,q,d,color,lw,dash)=>{ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+    ctx.moveTo(F.X(q[0]-30*d[0]),F.Y(q[1]-30*d[1]));ctx.lineTo(F.X(q[0]+30*d[0]),F.Y(q[1]+30*d[1]));ctx.stroke();ctx.setLineDash([]);};
+  const compl=()=>pi(du)!==0;
+  const punto=k=>{const m=pi(du);return m===0?null:[k/m*du[0],k/m*du[1]];};
+  const dibujar=canvasWidget($('#al9e-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    F.clip();
+    for(let k=-6;k<=6;k++)if(k!==c)recta(ctx,clase(k),dw,rgba('--muted',.4),1);
+    recta(ctx,[0,0],du,tok('--c-apl'),2.5);recta(ctx,[0,0],dw,tok('--accent'),2.5);recta(ctx,clase(c),dw,tok('--warm'),3);
+    ctx.restore();
+    if(compl())for(let k=-6;k<=6;k++){const p=punto(k);dot(ctx,F.X(p[0]),F.Y(p[1]),k===c?7:4,k===c?tok('--good'):rgba('--good',.8));}
+    label(ctx,'W',F.X(4.6*dw[0]/Math.hypot(...dw)),F.Y(4.6*dw[1]/Math.hypot(...dw))-12,tok('--accent'));
+    label(ctx,'U',F.X(4.6*du[0]/Math.hypot(...du)),F.Y(4.6*du[1]/Math.hypot(...du))+14,tok('--c-apl'));
+  });
+  function leer(){
+    $('#al9e-c-o').textContent=n2(c);
+    const L=[];const p=punto(c);
+    if(compl()){
+      L.push('<span class="big">U es un complemento de W: ℝ² = W ⊕ U</span>');
+      L.push('<span class="ok">La clase c = '+n2(c)+' corta a U en un solo punto: '+'('+n2(p[0])+'; '+n2(p[1])+'). Cada número c da un punto de U y viceversa: U es una copia de V/W.</span>');
+    }else{
+      L.push('<span class="big">U = W: no es un complemento</span>');
+      L.push('<span class="warn">'+(c===0?'La clase 0 es W y corta a U en toda la recta (infinitos puntos).':'La clase c = '+n2(c)+' es paralela a U y no la corta en ningún punto.')+' Para que cada clase corte a U en un solo punto hace falta una recta que no sea W.</span>');
+    }
+    $('#al9e-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al9e-w').addEventListener('change',e=>{dw=e.target.value.split(',').map(Number);leer();});
+  $('#al9e-u').addEventListener('change',e=>{du=e.target.value.split(',').map(Number);leer();});
+  $('#al9e-c').addEventListener('input',e=>{c=+e.target.value;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autovectores en R² y R³ · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="primer-vistazo-autovectores">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Un primer vistazo: vectores que no cambian de dirección</h1><p class="lede">Si estiras una banda de goma en todas direcciones, casi todo lo que dibujaste sobre ella se tuerce; pero hay una o dos direcciones en que los puntos solo se alejan o se acercan, sin torcerse. Esas direcciones son los autovectores de la transformación. Si se escoge una base hecha con ellos, la matriz se vuelve diagonal, y entonces repetir la transformación mil veces es tan fácil como elevar números a una potencia. Este capítulo lo hace en el plano y en el espacio; la teoría completa queda para el curso siguiente.</p><p class="descargas"><a href="12-primer-vistazo-autovectores.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Direcciones que la transformación solo estira</h2><div class="prose"><p>Una matriz cuadrada <span class="math">A</span> transforma cada vector <span class="math">\mathbf v</span> en otro, <span class="math">A\mathbf v</span>. Casi siempre el resultado apunta a otro lado. La pregunta del capítulo es qué vectores son la excepción: aquellos para los que <span class="math">A\mathbf v</span> queda en la misma recta que <span class="math">\mathbf v</span>, a lo sumo más largo, más corto o volteado.</p></div><div class="enunciado enunciado-definicion" id="c12-autovector"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(autovalor y autovector)</span></p><p>Sea <span class="math">A\in M_n(\mathbb K)</span>. Un escalar <span class="math">\lambda\in\mathbb K</span> es un <b>autovalor</b> (<i>eigenvalue</i>) de <span class="math">A</span> si existe un vector <span class="math">\mathbf v\neq\mathbf 0</span> con <span class="math">A\mathbf v=\lambda\mathbf v</span>; ese <span class="math">\mathbf v</span> es un <b>autovector</b> (<i>eigenvector</i>) de <span class="math">A</span> para <span class="math">\lambda</span>. El conjunto <span class="math">E_\lambda=\operatorname{Nu}(A-\lambda I)</span>, formado por <span class="math">\mathbf 0</span> y los autovectores para <span class="math">\lambda</span>, es el <b>autoespacio</b> (<i>eigenspace</i>) de <span class="math">\lambda</span>.</p></div><div class="prose"><p>También se dice valor propio y vector propio, como en Geometría; «eigen» es «propio» en alemán, y el nombre viene de que son los vectores propios de la matriz, los que le pertenecen. La condición <span class="math">\mathbf v\ne\mathbf 0</span> no es un detalle: como <span class="math">A\mathbf 0=\lambda\mathbf 0</span> para todo <span class="math">\lambda</span>, sin ella todos los números serían autovalores. El autoespacio <span class="math">E_\lambda</span> es un subespacio, porque es el núcleo de una matriz. Y <span class="math">0</span> es autovalor exactamente cuando <span class="math">A</span> no es invertible, porque entonces <span class="math">\operatorname{Nu}(A)\neq\{\mathbf 0\}</span> (por el <a href="03-inversa-y-matrices-elementales.html">teorema de la matriz invertible</a>).</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-a1"><p class="enunciado-t"><b>Ejemplo 12.2</b> <span class="nombre">(la simétrica A₁)</span></p><p>Con <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>: <span class="math">A_1(1,1)=(3,3)=3\,(1,1)</span>, así que <span class="math">(1,1)</span> es autovector de autovalor <span class="math">3</span>; <span class="math">A_1(1,-1)=(1,-1)</span>, autovector de autovalor <span class="math">1</span>; y <span class="math">A_1(1,0)=(2,1)</span> no está en la recta de <span class="math">(1,0)</span>: no es autovector. Cualquier múltiplo no nulo de <span class="math">(1,1)</span> también lo es.</p></div><figure class="fig fig-esquema" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Direcciones que la transformación solo estira, con la simétrica A uno de matriz dos, uno, uno, dos. El vector uno, cero va a dos, uno: cambia de dirección. El vector uno, uno va a tres, tres: sigue en su recta y se estira tres veces, es un autovector de autovalor tres. El vector uno, menos uno va a sí mismo: autovector de autovalor uno. A la derecha, la definición: A v igual a lambda v con v distinto de cero.">
+<defs><marker id="m12-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m12-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m12-d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m12-d1-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN AUTOVECTOR NO CAMBIA DE DIRECCIÓN: A v = λ v</text>
+<path d="M20 325 L20 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M60 325 L60 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M100 325 L100 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M140 325 L140 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M180 325 L180 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M220 325 L220 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M260 325 L260 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 325 L260 325" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 285 L260 285" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 245 L260 245" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 205 L260 205" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 165 L260 165" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 125 L260 125" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 85 L260 85" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 205 L260 205" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M100 325 L100 85" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M20 285 L236.0 69.0" class="ln" style="stroke:var(--good);stroke-width:1.2;stroke-dasharray:4 4"/>
+<path d="M40.0 145.0 L180 285" class="ln" style="stroke:var(--good);stroke-width:1.2;stroke-dasharray:4 4"/>
+<path d="M100 205 L140 205" class="ln" style="stroke:var(--muted);stroke-width:3" marker-end="url(#m12-d1-muted)"/>
+<text x="142" y="221" class="t t-s t-b" text-anchor="start" style="fill:var(--muted)">v = (1, 0)</text>
+<path d="M100 205 L180 165" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m12-d1-accent)"/>
+<text x="186" y="179" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">Av = (2, 1)</text>
+<path d="M100 205 L140 165" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m12-d1-good)"/>
+<text x="132" y="157" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">(1, 1)</text>
+<path d="M140 165 L220 85" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m12-d1-good)"/>
+<text x="226" y="89" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">A(1, 1) = (3, 3)</text>
+<path d="M100 205 L140 245" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m12-d1-c-apl)"/>
+<text x="148" y="261" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">(1, −1) = A(1, −1)</text>
+<text x="570" y="80" class="t t-mono t-b" text-anchor="middle">A v = λ v,  v ≠ 0</text>
+<text x="570" y="100" class="t t-s" text-anchor="middle">v se estira (o se voltea) pero sigue en su recta</text>
+<text x="570" y="140" class="t t-mono t-s" text-anchor="middle">(1, 1): λ = 3</text>
+<text x="570" y="162" class="t t-mono t-s" text-anchor="middle">(1, −1): λ = 1</text>
+<text x="570" y="184" class="t t-mono t-s" text-anchor="middle">(1, 0): no es autovector</text>
+<text x="570" y="230" class="t t-s t-m" text-anchor="middle">las rectas verdes son las direcciones propias</text>
+</svg></div><figcaption><b>Direcciones que solo se estiran.</b> Con <span class="math">A_1</span>, el vector <span class="math">(1,0)</span> cambia de dirección; <span class="math">(1,1)</span> se estira tres veces sin salir de su recta, y <span class="math">(1,-1)</span> queda igual. Las rectas verdes son las direcciones propias.</figcaption></figure><div class="prose"><p>La imagen completa es la del círculo unitario: <span class="math">A_1</span> lo convierte en una elipse, y los ejes de la elipse están justo en las direcciones propias. Eso pasa porque <span class="math">A_1</span> es simétrica; con una matriz cualquiera, los ejes de la elipse no tienen por qué coincidir con los autovectores.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="El círculo unitario y su imagen por la simétrica de matriz dos, uno, uno, dos. La imagen es una elipse cuyos ejes están en las direcciones de los autovectores uno, uno y uno, menos uno: el semieje en la dirección uno, uno mide tres, que es el autovalor mayor, y el semieje en la dirección uno, menos uno mide uno. Los autovectores marcan las direcciones en que la transformación solo estira.">
+<defs><marker id="m12-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m12-d2-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL CÍRCULO SE VUELVE UNA ELIPSE CON EJES EN LOS AUTOVECTORES</text>
+<path d="M64 301 L64 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M106 301 L106 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M148 301 L148 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M190 301 L190 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M232 301 L232 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M274 301 L274 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M316 301 L316 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 301 L337.0 301" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 259 L337.0 259" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 217 L337.0 217" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 175 L337.0 175" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 133 L337.0 133" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 91 L337.0 91" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 49 L337.0 49" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M43.0 175 L337.0 175" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M190 301 L190 49" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M232.0 175.0 L231.9 172.8 L231.8 170.6 L231.5 168.4 L231.1 166.3 L230.6 164.1 L229.9 162.0 L229.2 159.9 L228.4 157.9 L227.4 155.9 L226.4 154.0 L225.2 152.1 L224.0 150.3 L222.6 148.6 L221.2 146.9 L219.7 145.3 L218.1 143.8 L216.4 142.4 L214.7 141.0 L212.9 139.8 L211.0 138.6 L209.1 137.6 L207.1 136.6 L205.1 135.8 L203.0 135.1 L200.9 134.4 L198.7 133.9 L196.6 133.5 L194.4 133.2 L192.2 133.1 L190.0 133.0 L187.8 133.1 L185.6 133.2 L183.4 133.5 L181.3 133.9 L179.1 134.4 L177.0 135.1 L174.9 135.8 L172.9 136.6 L170.9 137.6 L169.0 138.6 L167.1 139.8 L165.3 141.0 L163.6 142.4 L161.9 143.8 L160.3 145.3 L158.8 146.9 L157.4 148.6 L156.0 150.3 L154.8 152.1 L153.6 154.0 L152.6 155.9 L151.6 157.9 L150.8 159.9 L150.1 162.0 L149.4 164.1 L148.9 166.3 L148.5 168.4 L148.2 170.6 L148.1 172.8 L148.0 175.0 L148.1 177.2 L148.2 179.4 L148.5 181.6 L148.9 183.7 L149.4 185.9 L150.1 188.0 L150.8 190.1 L151.6 192.1 L152.6 194.1 L153.6 196.0 L154.8 197.9 L156.0 199.7 L157.4 201.4 L158.8 203.1 L160.3 204.7 L161.9 206.2 L163.6 207.6 L165.3 209.0 L167.1 210.2 L169.0 211.4 L170.9 212.4 L172.9 213.4 L174.9 214.2 L177.0 214.9 L179.1 215.6 L181.3 216.1 L183.4 216.5 L185.6 216.8 L187.8 216.9 L190.0 217.0 L192.2 216.9 L194.4 216.8 L196.6 216.5 L198.7 216.1 L200.9 215.6 L203.0 214.9 L205.1 214.2 L207.1 213.4 L209.1 212.4 L211.0 211.4 L212.9 210.2 L214.7 209.0 L216.4 207.6 L218.1 206.2 L219.7 204.7 L221.2 203.1 L222.6 201.4 L224.0 199.7 L225.2 197.9 L226.4 196.0 L227.4 194.1 L228.4 192.1 L229.2 190.1 L229.9 188.0 L230.6 185.9 L231.1 183.7 L231.5 181.6 L231.8 179.4 L231.9 177.2z" style="stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:5 4;fill:none"/>
+<path d="M274.0 133.0 L276.1 128.7 L277.9 124.4 L279.5 120.4 L280.9 116.5 L282.0 112.7 L282.9 109.1 L283.5 105.7 L283.8 102.5 L283.9 99.4 L283.7 96.6 L283.3 94.0 L282.6 91.6 L281.7 89.5 L280.5 87.6 L279.1 85.9 L277.4 84.5 L275.5 83.3 L273.4 82.4 L271.0 81.7 L268.4 81.3 L265.6 81.1 L262.5 81.2 L259.3 81.5 L255.9 82.1 L252.3 83.0 L248.5 84.1 L244.6 85.5 L240.6 87.1 L236.3 88.9 L232.0 91.0 L227.5 93.3 L223.0 95.9 L218.3 98.6 L213.6 101.6 L208.8 104.7 L204.0 108.1 L199.1 111.6 L194.2 115.3 L189.3 119.2 L184.4 123.3 L179.5 127.4 L174.6 131.7 L169.8 136.2 L165.0 140.7 L160.3 145.3 L155.7 150.0 L151.2 154.8 L146.7 159.6 L142.4 164.5 L138.3 169.4 L134.2 174.3 L130.3 179.2 L126.6 184.1 L123.1 189.0 L119.7 193.8 L116.6 198.6 L113.6 203.3 L110.9 208.0 L108.3 212.5 L106.0 217.0 L103.9 221.3 L102.1 225.6 L100.5 229.6 L99.1 233.5 L98.0 237.3 L97.1 240.9 L96.5 244.3 L96.2 247.5 L96.1 250.6 L96.3 253.4 L96.7 256.0 L97.4 258.4 L98.3 260.5 L99.5 262.4 L100.9 264.1 L102.6 265.5 L104.5 266.7 L106.6 267.6 L109.0 268.3 L111.6 268.7 L114.4 268.9 L117.5 268.8 L120.7 268.5 L124.1 267.9 L127.7 267.0 L131.5 265.9 L135.4 264.5 L139.4 262.9 L143.7 261.1 L148.0 259.0 L152.5 256.7 L157.0 254.1 L161.7 251.4 L166.4 248.4 L171.2 245.3 L176.0 241.9 L180.9 238.4 L185.8 234.7 L190.7 230.8 L195.6 226.7 L200.5 222.6 L205.4 218.3 L210.2 213.8 L215.0 209.3 L219.7 204.7 L224.3 200.0 L228.8 195.2 L233.3 190.4 L237.6 185.5 L241.7 180.6 L245.8 175.7 L249.7 170.8 L253.4 165.9 L256.9 161.0 L260.3 156.2 L263.4 151.4 L266.4 146.7 L269.1 142.0 L271.7 137.5z" style="stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.14"/>
+<path d="M57.7 307.3 L322.3 42.7" class="ln" style="stroke:var(--good);stroke-width:1.2;stroke-dasharray:4 4"/>
+<path d="M190 175 L279.1 85.9" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m12-d2-good)"/>
+<text x="287.1" y="81.9" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">semieje 3</text>
+<path d="M190 175 L219.7 204.7" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m12-d2-c-apl)"/>
+<text x="227.7" y="218.7" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">semieje 1</text>
+<text x="139.6" y="230.8" class="t t-s t-m" text-anchor="end">círculo (guiones)</text>
+<text x="500" y="100" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--good)">v₁ = (1, 1), λ₁ = 3</text>
+<text x="500" y="124" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--c-apl)">v₂ = (1, −1), λ₂ = 1</text>
+<text x="500" y="164" class="t t-s" text-anchor="start">Los ejes de la elipse son</text>
+<text x="500" y="182" class="t t-s" text-anchor="start">las direcciones propias</text>
+<text x="500" y="200" class="t t-s" text-anchor="start">(porque A₁ es simétrica).</text>
+<text x="500" y="226" class="t t-s" text-anchor="start">El semieje largo mide 3,</text>
+<text x="500" y="244" class="t t-s" text-anchor="start">el corto mide 1.</text>
+<text x="500" y="270" class="t t-s t-m" text-anchor="start">(el área pasa de π a 3π: det = 3)</text>
+</svg></div><figcaption><b>El círculo y su imagen.</b> El semieje largo de la elipse mide 3 (el autovalor mayor) y el corto 1, y los dos apuntan a <span class="math">(1,1)</span> y a <span class="math">(1,-1)</span>. Como el determinante es <span class="math">3\cdot1=3</span>, el área pasa de <span class="math">\pi</span> a <span class="math">3\pi</span>.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Busca las direcciones fijas: gira un vector unitario alrededor del origen y mira cuándo Av queda alineado con v</h3></div><p class="hint">Gira el vector <span class="math">\mathbf v</span> (arrastrándolo o con el deslizador) y mira <span class="math">A\mathbf v</span>. La curva de abajo mide cuánto se desalinean los dos, <span class="math">\mathbf v\times A\mathbf v</span>: los ceros son las direcciones propias. Prueba una matriz simétrica, una cizalla (<i>shear</i>: la matriz que inclina el plano deslizando cada fila de puntos, como una baraja empujada de lado) y una rotación.</p><style>
+[id="12-lab-1"] .al12a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="12-lab-1"] .al12a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="12-lab-1"] .al12a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="12-lab-1"] .al12a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="12-lab-1"] .al12a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-1"] .al12a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="12-lab-1"] .al12a-par canvas{min-width:0}
+@media (max-width:640px){[id="12-lab-1"] .al12a-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Matriz A
+    <select id="al12a-pre">
+      <option value="2,1,1,2" selected>La simétrica A₁ = (2 1 ; 1 2)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="2,0,0,1">Estiramiento (2 0 ; 0 1)</option>
+      <option value="0,-1,1,0">Rotación de 90°</option>
+      <option value="1,2,3,2">No simétrica (1 2 ; 3 2)</option>
+      <option value="2,0,0,2">Homotecia (2 0 ; 0 2)</option>
+    </select></label>
+</div>
+<div class="al12a-fila">
+  <div><b>A</b> <div class="al12a-ed" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-4" max="4" value="2" id="al12a-a" aria-label="a11"><input type="number" step="1" min="-4" max="4" value="1" id="al12a-b" aria-label="a12"><input type="number" step="1" min="-4" max="4" value="1" id="al12a-c" aria-label="a21"><input type="number" step="1" min="-4" max="4" value="2" id="al12a-d" aria-label="a22"></div></div>
+  <label>ángulo de v <input type="range" id="al12a-th" min="0" max="359" step="1" value="20"> <output id="al12a-th-o"></output></label>
+  <label><input type="checkbox" id="al12a-ver"> mostrar las direcciones propias</label>
+</div>
+<canvas id="al12a-cv" role="img" aria-label="Plano con el círculo unitario en guiones, la elipse que es su imagen, el vector unitario v en azul claro con un punto naranja en su extremo y su imagen Av en azul. Si se activa, rectas verdes marcan las direcciones propias."></canvas>
+<canvas id="al12a-c2" role="img" aria-label="Gráfica del desalineamiento, el producto cruzado de v y Av, según el ángulo de v de cero a trescientos sesenta grados. Los puntos verdes donde la curva corta el eje son las direcciones en que v y Av están alineados; una línea naranja marca el ángulo actual."></canvas>
+<p class="hint">Arrastra sobre el plano (o usa el deslizador) para girar el vector unitario v. Abajo, la curva mide cuánto se desalinean v y Av; donde vale 0, v es un autovector.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>v</span><span><i style="background:var(--accent)"></i>Av y la elipse imagen</span><span><i style="background:var(--muted)"></i>el círculo unitario</span><span><i style="background:var(--good)"></i>direcciones propias</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="al12a-out" aria-live="polite"></div></div><div class="prose"><p>Una propiedad que se usará a cada paso: los autovectores de autovalores distintos no se estorban.</p></div><div class="enunciado enunciado-proposicion" id="c12-independientes"><p class="enunciado-t"><b>Proposición 12.3</b> <span class="nombre">(autovectores de autovalores distintos)</span></p><p>Si <span class="math">\mathbf v_1,\dots,\mathbf v_k</span> son autovectores de <span class="math">A</span> con autovalores <span class="math">\lambda_1,\dots,\lambda_k</span> distintos dos a dos, entonces son linealmente independientes. En particular, si <span class="math">A\in M_n</span> tiene <span class="math">n</span> autovalores distintos, hay una base de <span class="math">\mathbb K^n</span> formada por autovectores.</p></div><div class="prose"><p>La idea: si hubiera una relación de dependencia, se aplica <span class="math">A</span> para acortarla hasta llegar a una contradicción.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-independientes">Proposición 12.3</a></summary><p>Si fueran dependientes, hay una relación <span class="math">c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0</span> con el menor número posible de coeficientes no nulos; se pueden numerar de modo que sean los de <span class="math">\mathbf v_1,\dots,\mathbf v_s</span>, con <span class="math">s\ge2</span> (un solo término <span class="math">c\mathbf v=\mathbf 0</span> obligaría a <span class="math">c=0</span>). Aplicando <span class="math">A</span> queda <span class="math">\sum c_i\lambda_i\mathbf v_i=\mathbf 0</span>, y restando <span class="math">\lambda_s</span> veces la relación original, <span class="math">\sum_{i&lt;s}c_i(\lambda_i-\lambda_s)\mathbf v_i=\mathbf 0</span>: una relación con menos términos y coeficientes <span class="math">c_i(\lambda_i-\lambda_s)\neq0</span>, contra la minimalidad. Para la última afirmación, <span class="math">n</span> vectores independientes en <span class="math">\mathbb K^n</span> son una base (<a href="07-bases-y-dimension.html">capítulo 7</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Calcular autovalores en <span class="math">\mathbb R^2</span> y <span class="math">\mathbb R^3</span> con el determinante</h2><div class="prose"><p>Probar vectores uno por uno no es un método. Hay una manera de encontrar los autovalores sin adivinar, y usa el determinante.</p></div><div class="enunciado enunciado-teorema" id="c12-det-cero"><p class="enunciado-t"><b>Teorema 12.4</b> <span class="nombre">(los autovalores son las raíces del determinante)</span></p><p>Un escalar <span class="math">\lambda</span> es autovalor de <span class="math">A\in M_n(\mathbb K)</span> si y solo si <span class="math">\det(A-\lambda I)=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-det-cero">Teorema 12.4</a></summary><p><span class="math">\lambda</span> es autovalor <span class="math">\iff</span> el sistema <span class="math">(A-\lambda I)\mathbf v=\mathbf 0</span> tiene una solución no trivial <span class="math">\iff</span> <span class="math">A-\lambda I</span> no es invertible (teorema de la matriz invertible, <a href="03-inversa-y-matrices-elementales.html">capítulo 3</a>) <span class="math">\iff</span> <span class="math">\det(A-\lambda I)=0</span> (<a href="04-determinantes.html">capítulo 4</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="c12-caracteristico"><p class="enunciado-t"><b>Definición 12.5</b> <span class="nombre">(polinomio característico)</span></p><p>El <b>polinomio característico</b> (<i>characteristic polynomial</i>) de <span class="math">A\in M_n(\mathbb K)</span> es <span class="math">p_A(\lambda)=\det(A-\lambda I)</span>, un polinomio de grado <span class="math">n</span> en <span class="math">\lambda</span>. Sus raíces son los autovalores.</p></div><div class="prose"><p>Desarrollado, para <span class="math">A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> queda <span class="math">p_A(\lambda)=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)</span>, es decir,</p><div class="math-display">p_A(\lambda)=\lambda^2-(\operatorname{tr}A)\,\lambda+\det A.</div><p>Para una de <span class="math">3\times3</span>, <span class="math">p_A(\lambda)=-\lambda^3+(\operatorname{tr}A)\lambda^2-c\,\lambda+\det A</span>, con <span class="math">c</span> la suma de los tres menores principales de <span class="math">2\times2</span>. En los dos casos el término constante es <span class="math">p_A(0)=\det A</span> y el siguiente coeficiente trae la traza. Un polinomio de grado <span class="math">n</span> tiene a lo sumo <span class="math">n</span> raíces, así que una matriz de <span class="math">n\times n</span> tiene a lo sumo <span class="math">n</span> autovalores. Y como un polinomio real de grado impar cambia de signo, toda matriz real de <span class="math">3\times3</span> tiene al menos un autovalor real: es la razón de que toda rotación del espacio tenga un eje. Si la matriz es ortogonal con determinante <span class="math">1</span> (una rotación), ese autovalor real es <span class="math">1</span>, y su autovector es el eje.</p></div><figure class="fig fig-flujo" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Cómo se calculan los autovalores y autovectores. Primer paso: escribir el polinomio característico, el determinante de A menos lambda por la identidad. Segundo paso: hallar sus raíces, que son los autovalores. Tercer paso: para cada autovalor resolver el sistema A menos lambda I por v igual a cero. Cuarto paso: los vectores no nulos de ese núcleo son los autovectores. Con el ejemplo de la matriz dos, uno, uno, dos: el polinomio es lambda al cuadrado menos cuatro lambda más tres, con raíces tres y uno, y autovectores uno, uno y uno, menos uno.">
+<defs><marker id="m12-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CÓMO SE CALCULAN: CUATRO PASOS</text>
+<rect x="20" y="60" width="160" height="190" rx="10" class="caja c-red"/>
+<text x="100" y="88" class="t t-b" text-anchor="middle">1. Polinomio</text>
+<text x="100" y="128" class="t t-s t-mono" text-anchor="middle">p(λ) = det(A − λI)</text>
+<text x="100" y="176" class="t t-xs t-m" text-anchor="middle">con A = (2 1 ; 1 2):</text>
+<text x="100" y="204" class="t t-s t-mono t-b" text-anchor="middle">λ² − 4λ + 3</text>
+<path d="M182 155 L200 155" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-accent)"/>
+<rect x="202" y="60" width="160" height="190" rx="10" class="caja c-enl"/>
+<text x="282" y="88" class="t t-b" text-anchor="middle">2. Raíces</text>
+<text x="282" y="128" class="t t-s t-mono" text-anchor="middle">p(λ) = 0</text>
+<text x="282" y="176" class="t t-xs t-m" text-anchor="middle">con A = (2 1 ; 1 2):</text>
+<text x="282" y="204" class="t t-s t-mono t-b" text-anchor="middle">λ = 3  y  λ = 1</text>
+<path d="M364 155 L382 155" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-accent)"/>
+<rect x="384" y="60" width="160" height="190" rx="10" class="caja c-apl"/>
+<text x="464" y="88" class="t t-b" text-anchor="middle">3. Núcleo</text>
+<text x="464" y="128" class="t t-s t-mono" text-anchor="middle">(A − λI) v = 0</text>
+<text x="464" y="176" class="t t-xs t-m" text-anchor="middle">con A = (2 1 ; 1 2):</text>
+<text x="464" y="204" class="t t-s t-mono t-b" text-anchor="middle">λ=3: (−1 1 ; 1 −1)</text>
+<path d="M546 155 L564 155" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-accent)"/>
+<rect x="566" y="60" width="160" height="190" rx="10" class="caja c-fis"/>
+<text x="646" y="88" class="t t-b" text-anchor="middle">4. Autovectores</text>
+<text x="646" y="128" class="t t-s t-mono" text-anchor="middle">v ≠ 0 en el núcleo</text>
+<text x="646" y="176" class="t t-xs t-m" text-anchor="middle">con A = (2 1 ; 1 2):</text>
+<text x="646" y="204" class="t t-s t-mono t-b" text-anchor="middle">(1, 1)  y  (1, −1)</text>
+<text x="380" y="290" class="t t-s" text-anchor="middle">Para 2×2: p(λ) = λ² − (traza)·λ + (determinante).</text>
+<text x="380" y="312" class="t t-s" text-anchor="middle">Para 3×3: p(λ) = −λ³ + (traza)·λ² − c·λ + det A, con c = suma de los menores principales 2×2.</text>
+<text x="380" y="356" class="t t-s t-b" text-anchor="middle">Un autovalor λ de verdad existe cuando A − λI no es invertible, es decir, det(A − λI) = 0.</text>
+<text x="380" y="384" class="t t-s t-m" text-anchor="middle">Con λ = 1: (A − I) = (1 1 ; 1 1) y el núcleo es la recta de (1, −1).</text>
+</svg></div><figcaption><b>Cuatro pasos.</b> Polinomio característico, raíces, núcleo de <span class="math">A-\lambda I</span> para cada raíz, y autovectores. Con <span class="math">A_1</span>: <span class="math">\lambda^2-4\lambda+3</span>, raíces <span class="math">3</span> y <span class="math">1</span>, y vectores <span class="math">(1,1)</span> y <span class="math">(1,-1)</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c12-ej-2x2"><p class="enunciado-t"><b>Ejemplo 12.6</b> <span class="nombre">(la simétrica A₁ paso a paso)</span></p><p><span class="math">p_{A_1}(\lambda)=\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1)</span>. Para <span class="math">\lambda=3</span>: <span class="math">A_1-3I=\begin{pmatrix}-1&amp;1\\1&amp;-1\end{pmatrix}</span>, con núcleo <span class="math">\operatorname{gen}\{(1,1)\}</span>. Para <span class="math">\lambda=1</span>: <span class="math">A_1-I=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>, con núcleo <span class="math">\operatorname{gen}\{(1,-1)\}</span>. Se cumple que <span class="math">3+1=4=\operatorname{tr}A_1</span> y <span class="math">3\cdot1=3=\det A_1</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-3x3"><p class="enunciado-t"><b>Ejemplo 12.7</b> <span class="nombre">(una de 3×3 con un autovalor repetido)</span></p><p>Sea <span class="math">A_3=\begin{pmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{pmatrix}</span>. Su traza es 6 y su determinante 4, y <span class="math">p_{A_3}(\lambda)=-(\lambda-4)(\lambda-1)^2</span>. Para <span class="math">\lambda=4</span>, el núcleo de <span class="math">A_3-4I</span> es <span class="math">\operatorname{gen}\{(1,1,1)\}</span>. Para <span class="math">\lambda=1</span> (raíz doble), <span class="math">A_3-I</span> es la matriz de unos, de rango 1, y su núcleo es el plano <span class="math">x+y+z=0</span>, de dimensión 2: <span class="math">\operatorname{gen}\{(1,-1,0),(1,0,-1)\}</span>. Hay tres autovectores independientes aunque solo haya dos autovalores distintos. Otra vez, <span class="math">4+1+1=6=\operatorname{tr}A_3</span> y <span class="math">4\cdot1\cdot1=4=\det A_3</span>.</p></div><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El polinomio característico: mueve las entradas de una matriz 2×2 y mira la parábola det(A − λI) cortar el eje en los autovalores</h3></div><p class="hint">Cambia las cuatro entradas. La parábola <span class="math">p(\lambda)=\lambda^2-(\operatorname{tr}A)\lambda+\det A</span> se mueve, y donde corta el eje horizontal están los autovalores, con sus autovectores en la lectura. Cuando no corta el eje, los autovalores son complejos.</p><style>
+[id="12-lab-3"] .al12c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="12-lab-3"] .al12c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="12-lab-3"] .al12c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="12-lab-3"] .al12c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="12-lab-3"] .al12c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-3"] .al12c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="12-lab-3"] .al12c-par canvas{min-width:0}
+@media (max-width:640px){[id="12-lab-3"] .al12c-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al12c-pre">
+      <option value="2,1,1,2" selected>La simétrica A₁ = (2 1 ; 1 2)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="0,-1,1,0">Rotación de 90°</option>
+      <option value="1,2,3,2">(1 2 ; 3 2)</option>
+      <option value="3,0,0,3">Múltiplo de la identidad (3 0 ; 0 3)</option>
+    </select></label>
+</div>
+<div class="al12c-fila">
+  <div><b>A</b> <div class="al12c-ed" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-5" max="5" value="2" id="al12c-a" aria-label="a11"><input type="number" step="1" min="-5" max="5" value="1" id="al12c-b" aria-label="a12"><input type="number" step="1" min="-5" max="5" value="1" id="al12c-c" aria-label="a21"><input type="number" step="1" min="-5" max="5" value="2" id="al12c-d" aria-label="a22"></div></div>
+</div>
+<canvas id="al12c-cv" role="img" aria-label="Gráfica de la parábola p de lambda igual a lambda al cuadrado menos la traza por lambda más el determinante. Los puntos verdes donde corta el eje horizontal son los autovalores; el vértice está en la mitad de la traza. Si la parábola no corta el eje, los autovalores son complejos."></canvas>
+<p class="hint">Cambia las entradas (enteras) y mira cómo se mueve la parábola. Sus cortes con el eje horizontal son los autovalores; el vértice está siempre en λ = traza/2.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(λ) = det(A − λI)</span><span><i style="background:var(--good)"></i>los autovalores (los ceros de p)</span><span><i style="background:var(--muted)"></i>el vértice, en traza/2</span></div>
+<div class="readout texto" id="al12c-out" aria-live="polite"></div></div></section>
+<section><h2>Autovectores y la matriz en una base de autovectores</h2><div class="prose"><p>Aquí el capítulo anterior da su fruto. Si se elige una base formada por autovectores, la matriz de la transformación en ella es diagonal.</p></div><div class="enunciado enunciado-teorema" id="c12-base-propia"><p class="enunciado-t"><b>Teorema 12.8</b> <span class="nombre">(la matriz en una base de autovectores)</span></p><p>Sea <span class="math">T\colon V\to V</span> lineal y <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span> una base de <span class="math">V</span>. Entonces cada <span class="math">\mathbf v_j</span> es un autovector de <span class="math">T</span>, con autovalor <span class="math">\lambda_j</span>, si y solo si <span class="math">[T]_{\mathcal B}=\operatorname{diag}(\lambda_1,\dots,\lambda_n)</span>. En forma matricial: si las columnas de <span class="math">P</span> son autovectores independientes de <span class="math">A\in M_n(\mathbb K)</span> y <span class="math">D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)</span>, entonces <span class="math">P^{-1}AP=D</span>, es decir, <span class="math">A=PDP^{-1}</span>.</p></div><div class="prose"><p>La idea: la columna <span class="math">j</span> de la matriz son las coordenadas de <span class="math">T(\mathbf v_j)</span>; si <span class="math">T(\mathbf v_j)=\lambda_j\mathbf v_j</span>, esas coordenadas son <span class="math">\lambda_j\mathbf e_j</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-base-propia">Teorema 12.8</a></summary><p>La columna <span class="math">j</span> de <span class="math">[T]_{\mathcal B}</span> es <span class="math">[T(\mathbf v_j)]_{\mathcal B}</span> (<a href="11-matriz-de-una-transformacion.html">capítulo 11</a>). Si <span class="math">T(\mathbf v_j)=\lambda_j\mathbf v_j</span>, es <span class="math">\lambda_j[\mathbf v_j]_{\mathcal B}=\lambda_j\mathbf e_j</span>, y las columnas forman la matriz diagonal. Recíprocamente, si <span class="math">[T]_{\mathcal B}</span> es diagonal, su columna <span class="math">j</span> es <span class="math">\lambda_j\mathbf e_j</span>, o sea <span class="math">T(\mathbf v_j)=\lambda_j\mathbf v_j</span>. La versión matricial es el <a href="11-matriz-de-una-transformacion.html">teorema de cambio de base</a> con <span class="math">\mathcal B'</span> de vectores las columnas de <span class="math">P</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-base"><p class="enunciado-t"><b>Ejemplo 12.9</b> <span class="nombre">(la diagonalización de A₁ y de A₃)</span></p><p>Con <span class="math">P=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}</span> (las columnas son <span class="math">(1,1)</span> y <span class="math">(1,-1)</span>) y <span class="math">P^{-1}=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}</span>: <span class="math">A_1P=\begin{pmatrix}3&amp;1\\3&amp;-1\end{pmatrix}</span> y <span class="math">P^{-1}A_1P=\begin{pmatrix}3&amp;0\\0&amp;1\end{pmatrix}=\operatorname{diag}(3,1)</span>. Para <span class="math">A_3</span>, con las columnas <span class="math">(1,1,1)</span>, <span class="math">(1,-1,0)</span> y <span class="math">(1,0,-1)</span>, sale <span class="math">P^{-1}A_3P=\operatorname{diag}(4,1,1)</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="La matriz en una base de autovectores. Un cuadrado de cuatro flechas con la simétrica de matriz dos, uno, uno, dos: arriba, las coordenadas en la base de autovectores con la matriz diagonal tres, cero, cero, uno; abajo, las coordenadas canónicas con A; las flechas verticales son P, cuyas columnas son los autovectores uno, uno y uno, menos uno. A la derecha, el cuadrado de la base de autovectores y su imagen: un rectángulo alargado tres veces en la dirección del primer autovector y sin cambio en la otra.">
+<defs><marker id="m12-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m12-d5-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m12-d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EN UNA BASE DE AUTOVECTORES, LA MATRIZ ES DIAGONAL: A = P D P⁻¹</text>
+<rect x="30" y="60" width="170" height="64" rx="10" class="caja c-red"/>
+<text x="115" y="86" class="t t-b t-mono" text-anchor="middle">[v]_B</text>
+<text x="115" y="108" class="t t-xs" text-anchor="middle">base de autovectores</text>
+<rect x="290" y="60" width="170" height="64" rx="10" class="caja c-red"/>
+<text x="375" y="86" class="t t-b t-mono" text-anchor="middle">[Av]_B</text>
+<text x="375" y="108" class="t t-xs" text-anchor="middle">base de autovectores</text>
+<rect x="30" y="226" width="170" height="64" rx="10" class="caja c-enl"/>
+<text x="115" y="252" class="t t-b t-mono" text-anchor="middle">v</text>
+<text x="115" y="274" class="t t-xs" text-anchor="middle">base canónica</text>
+<rect x="290" y="226" width="170" height="64" rx="10" class="caja c-enl"/>
+<text x="375" y="252" class="t t-b t-mono" text-anchor="middle">Av</text>
+<text x="375" y="274" class="t t-xs" text-anchor="middle">base canónica</text>
+<path d="M204 92 L286 92" class="ln" style="stroke:var(--accent);stroke-width:2.6" marker-end="url(#m12-d5-accent)"/>
+<text x="245" y="82" class="t t-b t-mono" text-anchor="middle">D</text>
+<path d="M204 258 L286 258" class="ln" style="stroke:var(--accent);stroke-width:2.6" marker-end="url(#m12-d5-accent)"/>
+<text x="245" y="248" class="t t-b t-mono" text-anchor="middle">A</text>
+<path d="M115 128 L115 222" class="ln" style="stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m12-d5-c-apl)"/>
+<text x="127" y="178" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-apl)">P</text>
+<path d="M375 128 L375 222" class="ln" style="stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m12-d5-c-apl)"/>
+<text x="387" y="178" class="t t-b t-mono" text-anchor="start" style="fill:var(--c-apl)">P</text>
+<path d="M78.0 326.0 Q70.0 350 78.0 374.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M142.0 326.0 Q150.0 350 142.0 374.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="95.0" y="343.8" class="t t-mono" text-anchor="middle" style="fill:var(-)">3</text>
+<text x="125.0" y="343.8" class="t t-mono" text-anchor="middle" style="fill:var(-)">0</text>
+<text x="95.0" y="365.8" class="t t-mono" text-anchor="middle" style="fill:var(-)">0</text>
+<text x="125.0" y="365.8" class="t t-mono" text-anchor="middle" style="fill:var(-)">1</text>
+<text x="165" y="354" class="t t-b" text-anchor="middle">=</text>
+<text x="300" y="354" class="t t-s t-mono t-b" text-anchor="middle">P⁻¹ A P, con P = (1 1 ; 1 −1)</text>
+<text x="245" y="396" class="t t-s t-m" text-anchor="middle">D = diag(3, 1): el eje de (1, 1) se estira 3 veces y el de (1, −1) queda igual</text>
+<path d="M532 250 L674.8 250" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M600 358.8 L600 141.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M600 250 L634 216 L668 250 L634 284z" style="stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:5 4;fill:var(--muted);fill-opacity:0.1"/>
+<path d="M600 250 L702 148 L736 182 L634 284z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.18"/>
+<path d="M600 250 L634 216" class="ln" style="stroke:var(--good);stroke-width:2.6" marker-end="url(#m12-d5-good)"/>
+<path d="M600 250 L634 284" class="ln" style="stroke:var(--c-apl);stroke-width:2.6" marker-end="url(#m12-d5-c-apl)"/>
+<text x="640" y="88" class="t t-s t-b" text-anchor="middle">base de autovectores:</text>
+<text x="640" y="106" class="t t-s" text-anchor="middle">el cuadrado crece 3 veces</text>
+</svg></div><figcaption><b>El cuadrado, con una base propia.</b> Es el mismo cuadrado de coordenadas del capítulo 11, pero ahora la flecha de arriba es diagonal: en la base de autovectores, la transformación solo multiplica cada coordenada por su autovalor. A la derecha, el cuadrado de la base propia se estira tres veces en la dirección de <span class="math">(1,1)</span>.</figcaption></figure><div class="prose"><p>Las matrices <span class="math">A</span> y <span class="math">D=P^{-1}AP</span> son semejantes (<a href="11-matriz-de-una-transformacion.html">capítulo 11</a>): describen la misma transformación, una en la base canónica y otra en la base propia. Por eso conservan el determinante y la traza, y por eso <span class="math">\det A=\lambda_1\cdots\lambda_n</span> y <span class="math">\operatorname{tr}A=\lambda_1+\cdots+\lambda_n</span> en los dos ejemplos de arriba. Cuando existe una base de autovectores se dice que la matriz es <b>diagonalizable</b> (<i>diagonalizable</i>); el <a class="ref" href="#c12-independientes">Proposición 12.3</a> garantiza que lo es si tiene <span class="math">n</span> autovalores distintos.</p></div></section>
+<section><h2>Ejemplos: estiramiento, cizalla y rotación (sin autovalores reales)</h2><div class="prose"><p>Tres matrices del plano muestran los tres comportamientos posibles de una matriz de <span class="math">2\times2</span> real.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-tres"><p class="enunciado-t"><b>Ejemplo 12.10</b> <span class="nombre">(estiramiento, cizalla y rotación)</span></p><p><b>Estiramiento</b> <span class="math">\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}</span>: <span class="math">p(\lambda)=(\lambda-2)(\lambda-1)</span>, autovectores <span class="math">\mathbf e_1</span> (autovalor 2) y <span class="math">\mathbf e_2</span> (autovalor 1). Si ambos factores coincidieran, <span class="math">kI</span>, todo vector sería autovector. <b>Cizalla</b> <span class="math">S=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span>: <span class="math">p(\lambda)=(\lambda-1)^2</span>, un solo autovalor, <span class="math">1</span>; pero <span class="math">S-I=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span> tiene núcleo <span class="math">\operatorname{gen}\{\mathbf e_1\}</span>, de dimensión 1, así que solo hay autovectores en la dirección de <span class="math">\mathbf e_1</span> y <b>no existe una base de autovectores</b>. <b>Rotación</b> <span class="math">R_\theta</span>: <span class="math">p(\lambda)=\lambda^2-2\cos\theta\,\lambda+1</span>, de discriminante (<i>discriminant</i>, lo que va bajo la raíz de la fórmula de la ecuación cuadrática) <span class="math">4\cos^2\theta-4=-4\operatorname{sen}^2\theta</span>, negativo salvo cuando <span class="math">\theta=0</span> o <span class="math">\theta=\pi</span>: ninguna recta del plano queda en su sitio, y no hay autovalores reales.</p></div><figure class="fig fig-comparacion" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Tres comportamientos. A la izquierda, el estiramiento de matriz dos, cero, cero, uno: el círculo se vuelve una elipse y los dos ejes son direcciones propias, con autovalores dos y uno. En el centro, la cizalla uno, uno, cero, uno: el círculo se inclina y solo la dirección del eje x se conserva, con autovalor uno doble. A la derecha, la rotación de noventa grados: el círculo gira sobre sí mismo y no hay ninguna dirección real que se conserve; los autovalores son i y menos i.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRES COMPORTAMIENTOS: ESTIRAMIENTO, CIZALLA Y ROTACIÓN</text>
+<rect x="15" y="48" width="230" height="300" rx="10" class="caja"/>
+<text x="130" y="72" class="t t-b" text-anchor="middle">Estiramiento</text>
+<path d="M46.8 170 L213.2 170" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M130 240.4 L130 99.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M162.0 170.0 L161.9 168.0 L161.7 166.0 L161.4 164.0 L161.0 162.0 L160.4 160.1 L159.8 158.2 L159.0 156.4 L158.0 154.6 L157.0 152.9 L155.9 151.2 L154.7 149.6 L153.3 148.1 L151.9 146.7 L150.4 145.3 L148.8 144.1 L147.1 143.0 L145.4 142.0 L143.6 141.0 L141.8 140.2 L139.9 139.6 L138.0 139.0 L136.0 138.6 L134.0 138.3 L132.0 138.1 L130.0 138.0 L128.0 138.1 L126.0 138.3 L124.0 138.6 L122.0 139.0 L120.1 139.6 L118.2 140.2 L116.4 141.0 L114.6 142.0 L112.9 143.0 L111.2 144.1 L109.6 145.3 L108.1 146.7 L106.7 148.1 L105.3 149.6 L104.1 151.2 L103.0 152.9 L102.0 154.6 L101.0 156.4 L100.2 158.2 L99.6 160.1 L99.0 162.0 L98.6 164.0 L98.3 166.0 L98.1 168.0 L98.0 170.0 L98.1 172.0 L98.3 174.0 L98.6 176.0 L99.0 178.0 L99.6 179.9 L100.2 181.8 L101.0 183.6 L102.0 185.4 L103.0 187.1 L104.1 188.8 L105.3 190.4 L106.7 191.9 L108.1 193.3 L109.6 194.7 L111.2 195.9 L112.9 197.0 L114.6 198.0 L116.4 199.0 L118.2 199.8 L120.1 200.4 L122.0 201.0 L124.0 201.4 L126.0 201.7 L128.0 201.9 L130.0 202.0 L132.0 201.9 L134.0 201.7 L136.0 201.4 L138.0 201.0 L139.9 200.4 L141.8 199.8 L143.6 199.0 L145.4 198.0 L147.1 197.0 L148.8 195.9 L150.4 194.7 L151.9 193.3 L153.3 191.9 L154.7 190.4 L155.9 188.8 L157.0 187.1 L158.0 185.4 L159.0 183.6 L159.8 181.8 L160.4 179.9 L161.0 178.0 L161.4 176.0 L161.7 174.0 L161.9 172.0z" style="stroke:var(--muted);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:4 3;fill:none"/>
+<path d="M194.0 170.0 L193.9 168.0 L193.5 166.0 L192.9 164.0 L192.0 162.0 L190.9 160.1 L189.5 158.2 L187.9 156.4 L186.1 154.6 L184.0 152.9 L181.8 151.2 L179.3 149.6 L176.7 148.1 L173.8 146.7 L170.8 145.3 L167.6 144.1 L164.3 143.0 L160.8 142.0 L157.2 141.0 L153.6 140.2 L149.8 139.6 L145.9 139.0 L142.0 138.6 L138.0 138.3 L134.0 138.1 L130.0 138.0 L126.0 138.1 L122.0 138.3 L118.0 138.6 L114.1 139.0 L110.2 139.6 L106.4 140.2 L102.8 141.0 L99.2 142.0 L95.7 143.0 L92.4 144.1 L89.2 145.3 L86.2 146.7 L83.3 148.1 L80.7 149.6 L78.2 151.2 L76.0 152.9 L73.9 154.6 L72.1 156.4 L70.5 158.2 L69.1 160.1 L68.0 162.0 L67.1 164.0 L66.5 166.0 L66.1 168.0 L66.0 170.0 L66.1 172.0 L66.5 174.0 L67.1 176.0 L68.0 178.0 L69.1 179.9 L70.5 181.8 L72.1 183.6 L73.9 185.4 L76.0 187.1 L78.2 188.8 L80.7 190.4 L83.3 191.9 L86.2 193.3 L89.2 194.7 L92.4 195.9 L95.7 197.0 L99.2 198.0 L102.8 199.0 L106.4 199.8 L110.2 200.4 L114.1 201.0 L118.0 201.4 L122.0 201.7 L126.0 201.9 L130.0 202.0 L134.0 201.9 L138.0 201.7 L142.0 201.4 L145.9 201.0 L149.8 200.4 L153.6 199.8 L157.2 199.0 L160.8 198.0 L164.3 197.0 L167.6 195.9 L170.8 194.7 L173.8 193.3 L176.7 191.9 L179.3 190.4 L181.8 188.8 L184.0 187.1 L186.1 185.4 L187.9 183.6 L189.5 181.8 L190.9 179.9 L192.0 178.0 L192.9 176.0 L193.5 174.0 L193.9 172.0z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.14"/>
+<path d="M56.4 170.0 L203.6 170.0" class="ln" style="stroke:var(--good);stroke-width:1.6;stroke-dasharray:5 3"/>
+<path d="M130.0 243.6 L130.0 96.4" class="ln" style="stroke:var(--good);stroke-width:1.6;stroke-dasharray:5 3"/>
+<path d="M98.0 240.0 Q90.0 262 98.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M162.0 240.0 Q170.0 262 162.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="115.0" y="256.4" class="t t-mono" text-anchor="middle">2</text>
+<text x="145.0" y="256.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="115.0" y="276.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="145.0" y="276.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="130" y="300" class="t t-s t-mono t-b" text-anchor="middle">λ = 2 y λ = 1</text>
+<text x="130" y="320" class="t t-s" text-anchor="middle" style="fill:var(--good)">dos direcciones propias</text>
+<rect x="265" y="48" width="230" height="300" rx="10" class="caja"/>
+<text x="380" y="72" class="t t-b" text-anchor="middle">Cizalla</text>
+<path d="M296.8 170 L463.2 170" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M380 240.4 L380 99.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M412.0 170.0 L411.9 168.0 L411.7 166.0 L411.4 164.0 L411.0 162.0 L410.4 160.1 L409.8 158.2 L409.0 156.4 L408.0 154.6 L407.0 152.9 L405.9 151.2 L404.7 149.6 L403.3 148.1 L401.9 146.7 L400.4 145.3 L398.8 144.1 L397.1 143.0 L395.4 142.0 L393.6 141.0 L391.8 140.2 L389.9 139.6 L388.0 139.0 L386.0 138.6 L384.0 138.3 L382.0 138.1 L380.0 138.0 L378.0 138.1 L376.0 138.3 L374.0 138.6 L372.0 139.0 L370.1 139.6 L368.2 140.2 L366.4 141.0 L364.6 142.0 L362.9 143.0 L361.2 144.1 L359.6 145.3 L358.1 146.7 L356.7 148.1 L355.3 149.6 L354.1 151.2 L353.0 152.9 L352.0 154.6 L351.0 156.4 L350.2 158.2 L349.6 160.1 L349.0 162.0 L348.6 164.0 L348.3 166.0 L348.1 168.0 L348.0 170.0 L348.1 172.0 L348.3 174.0 L348.6 176.0 L349.0 178.0 L349.6 179.9 L350.2 181.8 L351.0 183.6 L352.0 185.4 L353.0 187.1 L354.1 188.8 L355.3 190.4 L356.7 191.9 L358.1 193.3 L359.6 194.7 L361.2 195.9 L362.9 197.0 L364.6 198.0 L366.4 199.0 L368.2 199.8 L370.1 200.4 L372.0 201.0 L374.0 201.4 L376.0 201.7 L378.0 201.9 L380.0 202.0 L382.0 201.9 L384.0 201.7 L386.0 201.4 L388.0 201.0 L389.9 200.4 L391.8 199.8 L393.6 199.0 L395.4 198.0 L397.1 197.0 L398.8 195.9 L400.4 194.7 L401.9 193.3 L403.3 191.9 L404.7 190.4 L405.9 188.8 L407.0 187.1 L408.0 185.4 L409.0 183.6 L409.8 181.8 L410.4 179.9 L411.0 178.0 L411.4 176.0 L411.7 174.0 L411.9 172.0z" style="stroke:var(--muted);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:4 3;fill:none"/>
+<path d="M412.0 170.0 L413.9 168.0 L415.8 166.0 L417.4 164.0 L419.0 162.0 L420.3 160.1 L421.5 158.2 L422.6 156.4 L423.5 154.6 L424.2 152.9 L424.7 151.2 L425.1 149.6 L425.2 148.1 L425.2 146.7 L425.1 145.3 L424.7 144.1 L424.2 143.0 L423.5 142.0 L422.6 141.0 L421.5 140.2 L420.3 139.6 L419.0 139.0 L417.4 138.6 L415.8 138.3 L413.9 138.1 L412.0 138.0 L409.9 138.1 L407.7 138.3 L405.4 138.6 L403.0 139.0 L400.5 139.6 L398.0 140.2 L395.3 141.0 L392.6 142.0 L389.9 143.0 L387.1 144.1 L384.3 145.3 L381.4 146.7 L378.6 148.1 L375.7 149.6 L372.9 151.2 L370.1 152.9 L367.4 154.6 L364.7 156.4 L362.0 158.2 L359.5 160.1 L357.0 162.0 L354.6 164.0 L352.3 166.0 L350.1 168.0 L348.0 170.0 L346.1 172.0 L344.2 174.0 L342.6 176.0 L341.0 178.0 L339.7 179.9 L338.5 181.8 L337.4 183.6 L336.5 185.4 L335.8 187.1 L335.3 188.8 L334.9 190.4 L334.8 191.9 L334.8 193.3 L334.9 194.7 L335.3 195.9 L335.8 197.0 L336.5 198.0 L337.4 199.0 L338.5 199.8 L339.7 200.4 L341.0 201.0 L342.6 201.4 L344.2 201.7 L346.1 201.9 L348.0 202.0 L350.1 201.9 L352.3 201.7 L354.6 201.4 L357.0 201.0 L359.5 200.4 L362.0 199.8 L364.7 199.0 L367.4 198.0 L370.1 197.0 L372.9 195.9 L375.7 194.7 L378.6 193.3 L381.4 191.9 L384.3 190.4 L387.1 188.8 L389.9 187.1 L392.6 185.4 L395.3 183.6 L398.0 181.8 L400.5 179.9 L403.0 178.0 L405.4 176.0 L407.7 174.0 L409.9 172.0z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.14"/>
+<path d="M306.4 170.0 L453.6 170.0" class="ln" style="stroke:var(--good);stroke-width:1.6;stroke-dasharray:5 3"/>
+<path d="M348.0 240.0 Q340.0 262 348.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M412.0 240.0 Q420.0 262 412.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="365.0" y="256.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="395.0" y="256.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="365.0" y="276.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="395.0" y="276.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="380" y="300" class="t t-s t-mono t-b" text-anchor="middle">λ = 1 (doble)</text>
+<text x="380" y="320" class="t t-s" text-anchor="middle" style="fill:var(--good)">una sola dirección</text>
+<rect x="515" y="48" width="230" height="300" rx="10" class="caja"/>
+<text x="630" y="72" class="t t-b" text-anchor="middle">Rotación de 90°</text>
+<path d="M546.8 170 L713.2 170" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M630 240.4 L630 99.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M662.0 170.0 L661.9 168.0 L661.7 166.0 L661.4 164.0 L661.0 162.0 L660.4 160.1 L659.8 158.2 L659.0 156.4 L658.0 154.6 L657.0 152.9 L655.9 151.2 L654.7 149.6 L653.3 148.1 L651.9 146.7 L650.4 145.3 L648.8 144.1 L647.1 143.0 L645.4 142.0 L643.6 141.0 L641.8 140.2 L639.9 139.6 L638.0 139.0 L636.0 138.6 L634.0 138.3 L632.0 138.1 L630.0 138.0 L628.0 138.1 L626.0 138.3 L624.0 138.6 L622.0 139.0 L620.1 139.6 L618.2 140.2 L616.4 141.0 L614.6 142.0 L612.9 143.0 L611.2 144.1 L609.6 145.3 L608.1 146.7 L606.7 148.1 L605.3 149.6 L604.1 151.2 L603.0 152.9 L602.0 154.6 L601.0 156.4 L600.2 158.2 L599.6 160.1 L599.0 162.0 L598.6 164.0 L598.3 166.0 L598.1 168.0 L598.0 170.0 L598.1 172.0 L598.3 174.0 L598.6 176.0 L599.0 178.0 L599.6 179.9 L600.2 181.8 L601.0 183.6 L602.0 185.4 L603.0 187.1 L604.1 188.8 L605.3 190.4 L606.7 191.9 L608.1 193.3 L609.6 194.7 L611.2 195.9 L612.9 197.0 L614.6 198.0 L616.4 199.0 L618.2 199.8 L620.1 200.4 L622.0 201.0 L624.0 201.4 L626.0 201.7 L628.0 201.9 L630.0 202.0 L632.0 201.9 L634.0 201.7 L636.0 201.4 L638.0 201.0 L639.9 200.4 L641.8 199.8 L643.6 199.0 L645.4 198.0 L647.1 197.0 L648.8 195.9 L650.4 194.7 L651.9 193.3 L653.3 191.9 L654.7 190.4 L655.9 188.8 L657.0 187.1 L658.0 185.4 L659.0 183.6 L659.8 181.8 L660.4 179.9 L661.0 178.0 L661.4 176.0 L661.7 174.0 L661.9 172.0z" style="stroke:var(--muted);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:4 3;fill:none"/>
+<path d="M630.0 138.0 L628.0 138.1 L626.0 138.3 L624.0 138.6 L622.0 139.0 L620.1 139.6 L618.2 140.2 L616.4 141.0 L614.6 142.0 L612.9 143.0 L611.2 144.1 L609.6 145.3 L608.1 146.7 L606.7 148.1 L605.3 149.6 L604.1 151.2 L603.0 152.9 L602.0 154.6 L601.0 156.4 L600.2 158.2 L599.6 160.1 L599.0 162.0 L598.6 164.0 L598.3 166.0 L598.1 168.0 L598.0 170.0 L598.1 172.0 L598.3 174.0 L598.6 176.0 L599.0 178.0 L599.6 179.9 L600.2 181.8 L601.0 183.6 L602.0 185.4 L603.0 187.1 L604.1 188.8 L605.3 190.4 L606.7 191.9 L608.1 193.3 L609.6 194.7 L611.2 195.9 L612.9 197.0 L614.6 198.0 L616.4 199.0 L618.2 199.8 L620.1 200.4 L622.0 201.0 L624.0 201.4 L626.0 201.7 L628.0 201.9 L630.0 202.0 L632.0 201.9 L634.0 201.7 L636.0 201.4 L638.0 201.0 L639.9 200.4 L641.8 199.8 L643.6 199.0 L645.4 198.0 L647.1 197.0 L648.8 195.9 L650.4 194.7 L651.9 193.3 L653.3 191.9 L654.7 190.4 L655.9 188.8 L657.0 187.1 L658.0 185.4 L659.0 183.6 L659.8 181.8 L660.4 179.9 L661.0 178.0 L661.4 176.0 L661.7 174.0 L661.9 172.0 L662.0 170.0 L661.9 168.0 L661.7 166.0 L661.4 164.0 L661.0 162.0 L660.4 160.1 L659.8 158.2 L659.0 156.4 L658.0 154.6 L657.0 152.9 L655.9 151.2 L654.7 149.6 L653.3 148.1 L651.9 146.7 L650.4 145.3 L648.8 144.1 L647.1 143.0 L645.4 142.0 L643.6 141.0 L641.8 140.2 L639.9 139.6 L638.0 139.0 L636.0 138.6 L634.0 138.3 L632.0 138.1z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.14"/>
+<path d="M598.0 240.0 Q590.0 262 598.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M662.0 240.0 Q670.0 262 662.0 284.0" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="615.0" y="256.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="645.0" y="256.4" class="t t-mono" text-anchor="middle">-1</text>
+<text x="615.0" y="276.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="645.0" y="276.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="630" y="300" class="t t-s t-mono t-b" text-anchor="middle">λ = i  y  λ = −i</text>
+<text x="630" y="320" class="t t-s" text-anchor="middle" style="fill:var(--warm)">ninguna dirección real</text>
+<text x="380" y="386" class="t t-s t-m" text-anchor="middle">En verde, las rectas de autovectores reales; en rosa claro, lo que hace cada matriz con el círculo.</text>
+</svg></div><figcaption><b>Tres comportamientos.</b> El círculo de vectores y su imagen: el estiramiento deja dos direcciones, la cizalla una y la rotación ninguna. Debajo de cada una, su matriz y sus autovalores.</figcaption></figure><div class="prose"><p>Con números complejos (<a href="https://aaramirez.github.io/mate-numeros/10-complejos.html" target="_blank" rel="noopener">Sistemas numéricos</a>) la rotación sí tiene autovalores: <span class="math">\lambda=\cos\theta\pm i\operatorname{sen}\theta</span>. Para <span class="math">R_{90^\circ}=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span> son <span class="math">\pm i</span>, con autovectores <span class="math">(1,\mp i)</span>: por ejemplo, <span class="math">R_{90^\circ}(1,-i)=(i,1)=i\,(1,-i)</span>. Como el polinomio tiene coeficientes reales, los autovalores complejos aparecen siempre en pares conjugados. Hay más gestos de Geometría con sus autovalores: la reflexión en una recta tiene <span class="math">1</span> (en la recta) y <span class="math">-1</span> (en la perpendicular); la proyección sobre el eje <span class="math">x</span>, <span class="math">\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}</span>, tiene <span class="math">1</span> y <span class="math">0</span>, y el <span class="math">0</span> confirma que no es invertible.</p><p>El discriminante del polinomio de <span class="math">2\times2</span> resume todo en un árbol de decisión.</p></div><figure class="fig fig-comparacion" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Árbol de decisión para los autovalores de una matriz de dos por dos. Se calcula el discriminante: traza al cuadrado menos cuatro veces el determinante. Si es positivo hay dos autovalores reales distintos y dos direcciones propias, como el estiramiento. Si es cero hay un autovalor doble: si la matriz es un múltiplo de la identidad, toda dirección es propia; si no es un múltiplo de la identidad, sino una matriz como la cizalla (un bloque de Jordan), hay una sola dirección propia. Si es negativo, los autovalores son complejos conjugados y no hay dirección real, como en la rotación de noventa grados.">
+<defs><marker id="m12-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">¿QUÉ AUTOVALORES TIENE UNA MATRIZ 2×2? EL DISCRIMINANTE LO DICE</text>
+<rect x="220" y="50" width="320" height="54" rx="10" class="caja c-red"/>
+<text x="380" y="74" class="t t-b t-mono" text-anchor="middle">Δ = (traza)² − 4·det</text>
+<text x="380" y="94" class="t t-xs" text-anchor="middle">discriminante de λ² − tr·λ + det</text>
+<path d="M380 106 L130 150" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="15" y="152" width="230" height="60" rx="10" class="caja c-enl"/>
+<text x="130" y="176" class="t t-b t-mono" text-anchor="middle">Δ &gt; 0</text>
+<text x="130" y="196" class="t t-xs" text-anchor="middle">dos autovalores reales distintos</text>
+<path d="M380 106 L380 150" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="265" y="152" width="230" height="60" rx="10" class="caja c-fis"/>
+<text x="380" y="176" class="t t-b t-mono" text-anchor="middle">Δ = 0</text>
+<text x="380" y="196" class="t t-xs" text-anchor="middle">un autovalor doble λ = tr/2</text>
+<path d="M380 106 L630 150" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="515" y="152" width="230" height="60" rx="10" class="caja c-apl"/>
+<text x="630" y="176" class="t t-b t-mono" text-anchor="middle">Δ &lt; 0</text>
+<text x="630" y="196" class="t t-xs" text-anchor="middle">dos complejos conjugados a ± bi</text>
+<path d="M130 214 L130 262" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="15" y="264" width="230" height="120" rx="10" class="caja c-enl"/>
+<text x="130" y="290" class="t t-s t-b" text-anchor="middle">dos direcciones propias</text>
+<text x="130" y="312" class="t t-s" text-anchor="middle">hay base de autovectores</text>
+<text x="130" y="336" class="t t-s t-mono" text-anchor="middle">ejemplo: (2 0 ; 0 1)</text>
+<text x="130" y="358" class="t t-s t-mono" text-anchor="middle">o la simétrica (2 1 ; 1 2)</text>
+<path d="M380 214 L310 262" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<path d="M380 214 L450 262" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="262" y="264" width="100" height="84" rx="10" class="caja c-fis"/>
+<text x="312" y="288" class="t t-s t-b t-mono" text-anchor="middle">A = λI</text>
+<text x="312" y="308" class="t t-xs" text-anchor="middle">toda dirección</text>
+<text x="312" y="322" class="t t-xs" text-anchor="middle">es propia</text>
+<text x="312" y="340" class="t t-xs t-mono" text-anchor="middle">(5 0 ; 0 5)</text>
+<rect x="398" y="264" width="100" height="84" rx="10" class="caja c-fis"/>
+<text x="448" y="288" class="t t-s t-b t-mono" text-anchor="middle">A ≠ λI</text>
+<text x="448" y="308" class="t t-xs" text-anchor="middle">una sola</text>
+<text x="448" y="322" class="t t-xs" text-anchor="middle">dirección</text>
+<text x="448" y="340" class="t t-xs" text-anchor="middle">como la cizalla</text>
+<path d="M630 214 L630 262" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#m12-d6-accent)"/>
+<rect x="515" y="264" width="230" height="120" rx="10" class="caja c-apl"/>
+<text x="630" y="290" class="t t-s t-b" text-anchor="middle">ninguna dirección real</text>
+<text x="630" y="312" class="t t-s" text-anchor="middle">gira, no se estira</text>
+<text x="630" y="336" class="t t-s t-mono" text-anchor="middle">ejemplo: (0 −1 ; 1 0)</text>
+<text x="630" y="358" class="t t-s t-mono" text-anchor="middle">λ = i y λ = −i</text>
+<text x="380" y="420" class="t t-s t-m" text-anchor="middle">Con matrices reales, los complejos aparecen siempre en pares conjugados.</text>
+<text x="380" y="444" class="t t-xs t-m" text-anchor="middle">Δ = 16 − 12 = 4 &gt; 0 para (2 1 ; 1 2); Δ = 4 − 4 = 0 para la cizalla; Δ = 0 − 4 &lt; 0 para la rotación.</text>
+</svg></div><figcaption><b>El discriminante decide.</b> Con <span class="math">\Delta=(\operatorname{tr}A)^2-4\det A</span>: si <span class="math">\Delta&gt;0</span>, dos autovalores reales distintos y una base de autovectores; si <span class="math">\Delta=0</span>, un autovalor doble (y entonces o <span class="math">A=\lambda I</span> o es una matriz como la cizalla, un bloque de Jordan); si <span class="math">\Delta&lt;0</span>, un par de complejos conjugados y ninguna dirección real.</figcaption></figure><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres comportamientos: aplica un estiramiento, una cizalla y una rotación a un círculo de vectores y mira sus autovectores marcados o ausentes</h3></div><p class="hint">Elige el tipo de transformación y mueve su parámetro. Se dibuja el círculo de vectores y su imagen; las rectas verdes son las direcciones propias reales, y la lectura da el polinomio característico y los autovalores. Con la rotación no se marca ninguna.</p><style>
+[id="12-lab-4"] .al12d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="12-lab-4"] .al12d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="12-lab-4"] .al12d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="12-lab-4"] .al12d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="12-lab-4"] .al12d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-4"] .al12d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="12-lab-4"] .al12d-par canvas{min-width:0}
+@media (max-width:640px){[id="12-lab-4"] .al12d-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Transformación
+    <select id="al12d-tipo">
+      <option value="est" selected>Estiramiento diag(p, q)</option>
+      <option value="ciz">Cizalla (1 k ; 0 1)</option>
+      <option value="rot">Rotación de ángulo θ</option>
+    </select></label>
+</div>
+<div class="al12d-fila">
+  <label id="al12d-lp">p <input type="range" id="al12d-p" min="-3" max="3" step="0.1" value="2"> <output id="al12d-p-o"></output></label>
+  <label id="al12d-lq">q <input type="range" id="al12d-q" min="-3" max="3" step="0.1" value="1"> <output id="al12d-q-o"></output></label>
+  <label id="al12d-lk">k <input type="range" id="al12d-k" min="-3" max="3" step="0.1" value="1"> <output id="al12d-k-o"></output></label>
+  <label id="al12d-lt">θ <input type="range" id="al12d-t" min="0" max="360" step="1" value="90"> <output id="al12d-t-o"></output></label>
+</div>
+<canvas id="al12d-cv" role="img" aria-label="Plano con un círculo de vectores unitarios en guiones, su imagen por la transformación elegida en azul, segmentos finos de cada vector a su imagen, y, cuando existen, rectas verdes que marcan las direcciones de los autovectores reales. Con la rotación no hay rectas verdes."></canvas>
+<p class="hint">Mueve el parámetro. Los segmentos grises unen cada vector con su imagen; los verdes son los vectores que quedan en su recta. Con la rotación ninguno lo hace (salvo ángulo 0° o 180°).</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>el círculo de vectores</span><span><i style="background:var(--accent)"></i>su imagen</span><span><i style="background:var(--good)"></i>autovectores reales</span></div>
+<div class="readout texto" id="al12d-out" aria-live="polite"></div></div></section>
+<section><h2>Potencias de una matriz y el comportamiento a largo plazo</h2><div class="prose"><p>Repetir una transformación, <span class="math">A\mathbf x,\ A^2\mathbf x,\ A^3\mathbf x,\dots</span>, describe procesos que se repiten cada paso: un año, un día, una vuelta del algoritmo. Elevar una matriz a la potencia <span class="math">k</span> cuesta <span class="math">k-1</span> productos, pero en una base propia es elevar números.</p></div><div class="enunciado enunciado-proposicion" id="c12-potencias"><p class="enunciado-t"><b>Proposición 12.11</b> <span class="nombre">(potencias de una matriz diagonalizable)</span></p><p>Si <span class="math">A=PDP^{-1}</span> con <span class="math">D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)</span>, entonces para todo <span class="math">k\ge1</span>,</p><div class="math-display">A^k=PD^kP^{-1},\qquad D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-potencias">Proposición 12.11</a></summary><p>Por inducción: <span class="math">A^{k+1}=A^kA=PD^kP^{-1}\,PDP^{-1}=PD^{k+1}P^{-1}</span>, porque <span class="math">P^{-1}P=I</span> en el medio (es el <a href="11-matriz-de-una-transformacion.html">ejercicio 7 del capítulo 11</a>). La potencia de una diagonal eleva cada entrada, pues el producto de diagonales multiplica entrada por entrada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-potencia"><p class="enunciado-t"><b>Ejemplo 12.12</b> <span class="nombre">(A₁ elevada a la k)</span></p><p>Con <span class="math">P</span> y <span class="math">D=\operatorname{diag}(3,1)</span> de arriba, <span class="math">A_1^k=P\operatorname{diag}(3^k,1)P^{-1}=\tfrac12\begin{pmatrix}3^k+1&amp;3^k-1\\3^k-1&amp;3^k+1\end{pmatrix}</span>. Con <span class="math">k=1</span> da <span class="math">A_1</span> y con <span class="math">k=10</span>, <span class="math">\begin{pmatrix}29525&amp;29524\\29524&amp;29525\end{pmatrix}</span>, sin multiplicar diez veces.</p></div><div class="prose"><p>A largo plazo manda el autovalor de mayor valor absoluto. Si <span class="math">\mathbf x=c_1\mathbf v_1+c_2\mathbf v_2</span>, entonces <span class="math">A^k\mathbf x=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2</span>. Con <span class="math">\lvert\lambda_1\rvert&gt;\lvert\lambda_2\rvert</span> y <span class="math">c_1\neq0</span>, el primer sumando termina dominando y <span class="math">A^k\mathbf x</span> se alinea con <span class="math">\mathbf v_1</span>, el <b>autovector dominante</b> (<i>dominant eigenvector</i>). Con <span class="math">A_1</span> y <span class="math">\mathbf x=(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)</span> se tiene <span class="math">A_1^k\mathbf x=\tfrac12 3^k(1,1)+\tfrac12(1,-1)</span>: los puntos son <span class="math">(1,0),(2,1),(5,4),(14,13),\dots</span> y se acercan a la recta <span class="math">y=x</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Iterar la matriz A uno de dos, uno, uno, dos a partir del punto uno, cero. Los puntos A elevada a k por x son uno, cero; dos, uno; cinco, cuatro; catorce, trece; cuarenta y uno, cuarenta. Cada vez quedan más cerca de la recta de dirección uno, uno, la del autovector de autovalor tres, y se alejan del origen. A la derecha, una tabla con el ángulo respecto del autovector: cuarenta y cinco, dieciocho coma cuatro, seis coma tres, dos coma uno y cero coma siete grados.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ITERAR: A^k x SE ALINEA CON EL AUTOVECTOR DOMINANTE</text>
+<path d="M39 350 L354 350" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M60 371 L60 56" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M60 347 L60 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="60" y="366" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M102 347 L102 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="102" y="366" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M144 347 L144 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="144" y="366" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M186 347 L186 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="186" y="366" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M228 347 L228 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="228" y="366" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M270 347 L270 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="270" y="366" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M312 347 L312 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="312" y="366" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M354 347 L354 353" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="354" y="366" class="t t-xs t-m" text-anchor="middle">14</text>
+<path d="M49.5 360.5 L358.2 51.8" class="ln" style="stroke:var(--good);stroke-width:1.5;stroke-dasharray:5 4"/>
+<text x="318.5" y="50" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">dirección (1, 1), λ = 3</text>
+<path d="M81 350 L102 329 L165 266 L354 77" class="ln" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3"/>
+<circle cx="81" cy="350" r="5.5" style="fill:var(--warm)"/>
+<text x="89" y="366" class="t t-xs t-mono" text-anchor="start">A^0x = (1, 0)</text>
+<circle cx="102" cy="329" r="5.5" style="fill:var(--accent)"/>
+<text x="110" y="345" class="t t-xs t-mono" text-anchor="start">A^1x = (2, 1)</text>
+<circle cx="165" cy="266" r="5.5" style="fill:var(--accent)"/>
+<text x="173" y="282" class="t t-xs t-mono" text-anchor="start">A^2x = (5, 4)</text>
+<circle cx="354" cy="77" r="5.5" style="fill:var(--accent)"/>
+<text x="344" y="81" class="t t-xs t-mono" text-anchor="end">A^3x = (14, 13)</text>
+<rect x="430" y="60" width="310" height="250" rx="10" class="caja"/>
+<text x="585" y="86" class="t t-s t-b" text-anchor="middle">ángulo entre A^k x y la recta (1, 1)</text>
+<text x="450" y="126" class="t t-s t-mono t-b" text-anchor="start">k = 0</text>
+<text x="530" y="126" class="t t-s t-mono" text-anchor="start">(1, 0)</text>
+<text x="720" y="126" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--accent)">45,0°</text>
+<text x="450" y="160" class="t t-s t-mono t-b" text-anchor="start">k = 1</text>
+<text x="530" y="160" class="t t-s t-mono" text-anchor="start">(2, 1)</text>
+<text x="720" y="160" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--accent)">18,4°</text>
+<text x="450" y="194" class="t t-s t-mono t-b" text-anchor="start">k = 2</text>
+<text x="530" y="194" class="t t-s t-mono" text-anchor="start">(5, 4)</text>
+<text x="720" y="194" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--accent)">6,3°</text>
+<text x="450" y="228" class="t t-s t-mono t-b" text-anchor="start">k = 3</text>
+<text x="530" y="228" class="t t-s t-mono" text-anchor="start">(14, 13)</text>
+<text x="720" y="228" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--accent)">2,1°</text>
+<text x="450" y="262" class="t t-s t-mono t-b" text-anchor="start">k = 4</text>
+<text x="530" y="262" class="t t-s t-mono" text-anchor="start">(41, 40)</text>
+<text x="720" y="262" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--accent)">0,7°</text>
+<text x="585" y="296" class="t t-xs t-m" text-anchor="middle">el ángulo cae por factores: (1/3)^k</text>
+<text x="585" y="336" class="t t-xs t-mono" text-anchor="middle">con x = (1,0) = ½(1,1) + ½(1,−1): A^k x = ½·3^k(1,1) + ½(1,−1)</text>
+</svg></div><figcaption><b>Iterar.</b> Los primeros puntos <span class="math">A_1^k(1,0)</span> y el ángulo que forman con la dirección <span class="math">(1,1)</span> del autovector dominante: de <span class="math">45^\circ</span> baja a <span class="math">18{,}4^\circ</span>, <span class="math">6{,}3^\circ</span>, <span class="math">2{,}1^\circ</span>, <span class="math">0{,}7^\circ</span>.</figcaption></figure><div class="prose"><p>La regla para el tamaño: con <span class="math">\lvert\lambda\rvert&lt;1</span> la componente en esa dirección se encoge hacia el origen, con <span class="math">\lvert\lambda\rvert&gt;1</span> crece, y con <span class="math">\lvert\lambda\rvert=1</span> ni crece ni se encoge. Si los dos autovalores son menores que 1 en valor absoluto, todos los puntos caen al origen; si ambos son mayores, escapan; si uno es menor y otro mayor, escapan casi todos, salvo los que empiezan exactamente en la dirección del autovalor menor.</p></div><figure class="fig fig-comparacion" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Tres regímenes según el tamaño de los autovalores, con matrices diagonales. Con valores absolutos menores que uno, los puntos iterados caen hacia el origen. Con valores absolutos mayores que uno, se alejan. Con un autovalor mayor y otro menor que uno, los puntos se acercan al origen a lo largo de un eje y se alejan a lo largo del otro, como en una silla de montar; solo los que empiezan exactamente sobre el eje del autovalor menor caen al origen. Con valor absoluto uno, el punto ni crece ni decae.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SEGÚN |λ|: LOS PUNTOS CAEN, ESCAPAN O HACEN LAS DOS COSAS</text>
+<rect x="15" y="48" width="230" height="300" rx="10" class="caja c-enl"/>
+<text x="130" y="72" class="t t-s t-b" text-anchor="middle">|λ| &lt; 1 para los dos</text>
+<path d="M40 170 L220 170" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M130 260 L130 80" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M190 110 L166.0 122.0 L151.6 131.6 L143.0 139.3 L137.8 145.4 L134.7 150.3 L132.8 154.3 L131.7 157.4" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="190" cy="110" r="4" style="fill:var(--warm)"/>
+<circle cx="166.0" cy="122.0" r="3" style="fill:var(--accent)"/>
+<circle cx="151.6" cy="131.6" r="3" style="fill:var(--accent)"/>
+<circle cx="143.0" cy="139.3" r="3" style="fill:var(--accent)"/>
+<circle cx="137.8" cy="145.4" r="3" style="fill:var(--accent)"/>
+<circle cx="134.7" cy="150.3" r="3" style="fill:var(--accent)"/>
+<circle cx="132.8" cy="154.3" r="3" style="fill:var(--accent)"/>
+<circle cx="131.7" cy="157.4" r="3" style="fill:var(--accent)"/>
+<path d="M190 218.0 L166.0 208.4 L151.6 200.7 L143.0 194.6 L137.8 189.7 L134.7 185.7 L132.8 182.6 L131.7 180.1" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="190" cy="218.0" r="4" style="fill:var(--warm)"/>
+<circle cx="166.0" cy="208.4" r="3" style="fill:var(--accent)"/>
+<circle cx="151.6" cy="200.7" r="3" style="fill:var(--accent)"/>
+<circle cx="143.0" cy="194.6" r="3" style="fill:var(--accent)"/>
+<circle cx="137.8" cy="189.7" r="3" style="fill:var(--accent)"/>
+<circle cx="134.7" cy="185.7" r="3" style="fill:var(--accent)"/>
+<circle cx="132.8" cy="182.6" r="3" style="fill:var(--accent)"/>
+<circle cx="131.7" cy="180.1" r="3" style="fill:var(--accent)"/>
+<path d="M70 125.0 L94.0 134.0 L108.4 141.2 L117.0 147.0 L122.2 151.6 L125.3 155.3 L127.2 158.2 L128.3 160.6" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="70" cy="125.0" r="4" style="fill:var(--warm)"/>
+<circle cx="94.0" cy="134.0" r="3" style="fill:var(--accent)"/>
+<circle cx="108.4" cy="141.2" r="3" style="fill:var(--accent)"/>
+<circle cx="117.0" cy="147.0" r="3" style="fill:var(--accent)"/>
+<circle cx="122.2" cy="151.6" r="3" style="fill:var(--accent)"/>
+<circle cx="125.3" cy="155.3" r="3" style="fill:var(--accent)"/>
+<circle cx="127.2" cy="158.2" r="3" style="fill:var(--accent)"/>
+<circle cx="128.3" cy="160.6" r="3" style="fill:var(--accent)"/>
+<path d="M76.0 230 L97.6 218.0 L110.6 208.4 L118.3 200.7 L123.0 194.6 L125.8 189.7 L127.5 185.7 L128.5 182.6" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="76.0" cy="230" r="4" style="fill:var(--warm)"/>
+<circle cx="97.6" cy="218.0" r="3" style="fill:var(--accent)"/>
+<circle cx="110.6" cy="208.4" r="3" style="fill:var(--accent)"/>
+<circle cx="118.3" cy="200.7" r="3" style="fill:var(--accent)"/>
+<circle cx="123.0" cy="194.6" r="3" style="fill:var(--accent)"/>
+<circle cx="125.8" cy="189.7" r="3" style="fill:var(--accent)"/>
+<circle cx="127.5" cy="185.7" r="3" style="fill:var(--accent)"/>
+<circle cx="128.5" cy="182.6" r="3" style="fill:var(--accent)"/>
+<text x="130" y="282" class="t t-s t-mono t-b" text-anchor="middle">D = diag(0,6; 0,8)</text>
+<text x="130" y="304" class="t t-s" text-anchor="middle" style="fill:var(--ink)">todos caen al origen</text>
+<text x="130" y="328" class="t t-xs t-m" text-anchor="middle">punto naranja: x; azules: Ax, A²x, …</text>
+<rect x="265" y="48" width="230" height="300" rx="10" class="caja c-red"/>
+<text x="380" y="72" class="t t-s t-b" text-anchor="middle">|λ| &gt; 1 para los dos</text>
+<path d="M290 170 L470 170" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M380 260 L380 80" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M389.0 161.0 L392.1 159.2 L396.4 157.0 L402.1 154.4 L409.9 151.3 L420.4 147.6 L434.5 143.1 L453.5 137.8" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="389.0" cy="161.0" r="4" style="fill:var(--warm)"/>
+<circle cx="392.1" cy="159.2" r="3" style="fill:var(--accent)"/>
+<circle cx="396.4" cy="157.0" r="3" style="fill:var(--accent)"/>
+<circle cx="402.1" cy="154.4" r="3" style="fill:var(--accent)"/>
+<circle cx="409.9" cy="151.3" r="3" style="fill:var(--accent)"/>
+<circle cx="420.4" cy="147.6" r="3" style="fill:var(--accent)"/>
+<circle cx="434.5" cy="143.1" r="3" style="fill:var(--accent)"/>
+<circle cx="453.5" cy="137.8" r="3" style="fill:var(--accent)"/>
+<path d="M392.0 179.0 L396.2 180.8 L401.9 183.0 L409.5 185.6 L419.9 188.7 L433.8 192.4 L452.6 196.9 L470 202.2" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="392.0" cy="179.0" r="4" style="fill:var(--warm)"/>
+<circle cx="396.2" cy="180.8" r="3" style="fill:var(--accent)"/>
+<circle cx="401.9" cy="183.0" r="3" style="fill:var(--accent)"/>
+<circle cx="409.5" cy="185.6" r="3" style="fill:var(--accent)"/>
+<circle cx="419.9" cy="188.7" r="3" style="fill:var(--accent)"/>
+<circle cx="433.8" cy="192.4" r="3" style="fill:var(--accent)"/>
+<circle cx="452.6" cy="196.9" r="3" style="fill:var(--accent)"/>
+<circle cx="470" cy="202.2" r="3" style="fill:var(--accent)"/>
+<path d="M371.0 158.0 L367.9 155.6 L363.6 152.7 L357.9 149.3 L350.1 145.1 L339.6 140.1 L325.5 134.2 L306.5 127.0" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="371.0" cy="158.0" r="4" style="fill:var(--warm)"/>
+<circle cx="367.9" cy="155.6" r="3" style="fill:var(--accent)"/>
+<circle cx="363.6" cy="152.7" r="3" style="fill:var(--accent)"/>
+<circle cx="357.9" cy="149.3" r="3" style="fill:var(--accent)"/>
+<circle cx="350.1" cy="145.1" r="3" style="fill:var(--accent)"/>
+<circle cx="339.6" cy="140.1" r="3" style="fill:var(--accent)"/>
+<circle cx="325.5" cy="134.2" r="3" style="fill:var(--accent)"/>
+<circle cx="306.5" cy="127.0" r="3" style="fill:var(--accent)"/>
+<path d="M371.0 180.5 L367.9 182.6 L363.6 185.1 L357.9 188.1 L350.1 191.8 L339.6 196.1 L325.5 201.4 L306.5 207.6" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="371.0" cy="180.5" r="4" style="fill:var(--warm)"/>
+<circle cx="367.9" cy="182.6" r="3" style="fill:var(--accent)"/>
+<circle cx="363.6" cy="185.1" r="3" style="fill:var(--accent)"/>
+<circle cx="357.9" cy="188.1" r="3" style="fill:var(--accent)"/>
+<circle cx="350.1" cy="191.8" r="3" style="fill:var(--accent)"/>
+<circle cx="339.6" cy="196.1" r="3" style="fill:var(--accent)"/>
+<circle cx="325.5" cy="201.4" r="3" style="fill:var(--accent)"/>
+<circle cx="306.5" cy="207.6" r="3" style="fill:var(--accent)"/>
+<text x="380" y="282" class="t t-s t-mono t-b" text-anchor="middle">D = diag(1,35; 1,2)</text>
+<text x="380" y="304" class="t t-s" text-anchor="middle" style="fill:var(--ink)">todos escapan</text>
+<text x="380" y="328" class="t t-xs t-m" text-anchor="middle">punto naranja: x; azules: Ax, A²x, …</text>
+<rect x="515" y="48" width="230" height="300" rx="10" class="caja c-fis"/>
+<text x="630" y="72" class="t t-s t-b" text-anchor="middle">uno de cada lado</text>
+<path d="M540 170 L720 170" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M630 260 L630 80" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M642.0 110 L648.0 140.0 L657.0 155.0 L670.5 162.5 L690.8 166.2 L720 168.1 L720 169.1 L720 169.5" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="642.0" cy="110" r="4" style="fill:var(--warm)"/>
+<circle cx="648.0" cy="140.0" r="3" style="fill:var(--accent)"/>
+<circle cx="657.0" cy="155.0" r="3" style="fill:var(--accent)"/>
+<circle cx="670.5" cy="162.5" r="3" style="fill:var(--accent)"/>
+<circle cx="690.8" cy="166.2" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="168.1" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="169.1" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="169.5" r="3" style="fill:var(--accent)"/>
+<path d="M642.0 230 L648.0 200.0 L657.0 185.0 L670.5 177.5 L690.8 173.8 L720 171.9 L720 170.9 L720 170.5" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="642.0" cy="230" r="4" style="fill:var(--warm)"/>
+<circle cx="648.0" cy="200.0" r="3" style="fill:var(--accent)"/>
+<circle cx="657.0" cy="185.0" r="3" style="fill:var(--accent)"/>
+<circle cx="670.5" cy="177.5" r="3" style="fill:var(--accent)"/>
+<circle cx="690.8" cy="173.8" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="171.9" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.9" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.5" r="3" style="fill:var(--accent)"/>
+<path d="M618.0 110 L612.0 140.0 L603.0 155.0 L589.5 162.5 L569.2 166.2 L540 168.1 L540 169.1 L540 169.5" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="618.0" cy="110" r="4" style="fill:var(--warm)"/>
+<circle cx="612.0" cy="140.0" r="3" style="fill:var(--accent)"/>
+<circle cx="603.0" cy="155.0" r="3" style="fill:var(--accent)"/>
+<circle cx="589.5" cy="162.5" r="3" style="fill:var(--accent)"/>
+<circle cx="569.2" cy="166.2" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="168.1" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="169.1" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="169.5" r="3" style="fill:var(--accent)"/>
+<path d="M618.0 230 L612.0 200.0 L603.0 185.0 L589.5 177.5 L569.2 173.8 L540 171.9 L540 170.9 L540 170.5" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="618.0" cy="230" r="4" style="fill:var(--warm)"/>
+<circle cx="612.0" cy="200.0" r="3" style="fill:var(--accent)"/>
+<circle cx="603.0" cy="185.0" r="3" style="fill:var(--accent)"/>
+<circle cx="589.5" cy="177.5" r="3" style="fill:var(--accent)"/>
+<circle cx="569.2" cy="173.8" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="171.9" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="170.9" r="3" style="fill:var(--accent)"/>
+<circle cx="540" cy="170.5" r="3" style="fill:var(--accent)"/>
+<path d="M657.0 170.0 L670.5 170.0 L690.8 170.0 L720 170.0 L720 170.0 L720 170.0 L720 170.0 L720 170.0" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3"/>
+<circle cx="657.0" cy="170.0" r="4" style="fill:var(--warm)"/>
+<circle cx="670.5" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="690.8" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.0" r="3" style="fill:var(--accent)"/>
+<circle cx="720" cy="170.0" r="3" style="fill:var(--accent)"/>
+<text x="630" y="282" class="t t-s t-mono t-b" text-anchor="middle">D = diag(1,5; 0,5)</text>
+<text x="630" y="304" class="t t-s" text-anchor="middle" style="fill:var(--ink)">escapan casi todos (silla)</text>
+<text x="630" y="328" class="t t-xs t-m" text-anchor="middle">punto naranja: x; azules: Ax, A²x, …</text>
+<text x="380" y="382" class="t t-s t-m" text-anchor="middle">Con |λ| = 1 no hay caída ni escape en esa dirección: el punto se queda o gira (rotaciones).</text>
+</svg></div><figcaption><b>Tres regímenes.</b> Con <span class="math">D=\operatorname{diag}(0{,}6;\,0{,}8)</span> todo cae; con <span class="math">\operatorname{diag}(1{,}35;\,1{,}2)</span> todo escapa; con <span class="math">\operatorname{diag}(1{,}5;\,0{,}5)</span> hay una dirección que cae y otra que escapa.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Iterar una matriz: aplica A muchas veces a un punto y mira cómo se alinea con el autovector dominante</h3></div><p class="hint">Arrastra el punto inicial y aplica <span class="math">A</span> paso a paso. Los puntos <span class="math">A^k\mathbf x</span> se dibujan (si activas «solo la dirección», sobre un círculo) y la lectura da el ángulo con el autovector dominante y la razón entre un paso y el anterior, que se acerca al autovalor dominante.</p><style>
+[id="12-lab-2"] .al12b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="12-lab-2"] .al12b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="12-lab-2"] .al12b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="12-lab-2"] .al12b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="12-lab-2"] .al12b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-2"] .al12b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="12-lab-2"] .al12b-par canvas{min-width:0}
+@media (max-width:640px){[id="12-lab-2"] .al12b-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Matriz A
+    <select id="al12b-pre">
+      <option value="2,1,1,2" selected>La simétrica A₁ = (2 1 ; 1 2)</option>
+      <option value="0.9,0.5,0.1,0.5">El clima: (0,9 0,5 ; 0,1 0,5)</option>
+      <option value="1.2,0.4,0.1,0.9">(1,2 0,4 ; 0,1 0,9): autovalores 1,3 y 0,8</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="0.866,-0.5,0.5,0.866">Rotación de 30°</option>
+    </select></label>
+</div>
+<div class="al12b-fila">
+  <div><b>A</b> <div class="al12b-ed" role="group" aria-label="Entradas de la matriz A"><input type="number" step="0.1" min="-3" max="3" value="2" id="al12b-a" aria-label="a11"><input type="number" step="0.1" min="-3" max="3" value="1" id="al12b-b" aria-label="a12"><input type="number" step="0.1" min="-3" max="3" value="1" id="al12b-c" aria-label="a21"><input type="number" step="0.1" min="-3" max="3" value="2" id="al12b-d" aria-label="a22"></div></div>
+  <label>pasos k <input type="range" id="al12b-k" min="0" max="15" step="1" value="3"> <output id="al12b-k-o"></output></label>
+  <label><input type="checkbox" id="al12b-nor" checked> solo la dirección (sobre un círculo)</label>
+</div>
+<canvas id="al12b-cv" role="img" aria-label="Plano con el punto inicial en naranja, los puntos que resultan de aplicar la matriz una, dos, tres y más veces unidos por una línea de guiones azul, y, si existe, la recta del autovector dominante en verde. Los puntos se acercan a esa recta."></canvas>
+<p class="hint">Arrastra el punto naranja (el punto inicial x) o escribe la matriz. Con «solo la dirección», cada A^k x se reescala al tamaño de x para que se vea cómo gira hacia el autovector dominante.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>el punto inicial x</span><span><i style="background:var(--accent)"></i>A x, A² x, … A^k x</span><span><i style="background:var(--good)"></i>el autovector dominante</span><span><i style="background:var(--muted)"></i>el círculo del tamaño de x</span></div>
+<div class="readout texto" id="al12b-out" aria-live="polite"></div></div><div class="lab" id="12-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predice con los autovalores: con |λ| mayor o menor que 1, predice si los puntos escapan o caen al origen y compruébalo</h3></div><p class="hint">La página propone una matriz con autovalores escondidos. Predice qué hará una nube de puntos al aplicar la matriz muchas veces, comprueba y mira el marcador. La semilla visible permite que dos personas comparen.</p><style>
+[id="12-lab-5"] .al12e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="12-lab-5"] .al12e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="12-lab-5"] .al12e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="12-lab-5"] .al12e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="12-lab-5"] .al12e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-5"] .al12e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="12-lab-5"] .al12e-par canvas{min-width:0}
+@media (max-width:640px){[id="12-lab-5"] .al12e-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-5"] .readout .big{display:block}
+[id="12-lab-5"] .al12e-op{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+[id="12-lab-5"] .al12e-op legend{font:700 .85rem var(--f-display);color:var(--muted);padding:0 6px}
+</style>
+<div class="al12e-fila">
+  <label>Semilla <input type="number" id="al12e-sem" value="11" step="1" min="1" max="999" style="width:4.5em"></label>
+  <div class="btns"><button type="button" id="al12e-otra">Otra matriz</button></div>
+  <span id="al12e-marc" aria-live="polite"></span>
+</div>
+<div class="readout texto" id="al12e-mat" aria-live="polite"></div>
+<fieldset class="al12e-op"><legend>Tu predicción: al aplicar A muchas veces a una nube de puntos…</legend>
+  <label><input type="radio" name="al12e-pr" value="caen"> todos caen al origen</label>
+  <label><input type="radio" name="al12e-pr" value="escapan"> todos escapan</label>
+  <label><input type="radio" name="al12e-pr" value="depende"> unos caen y otros escapan, según la dirección</label>
+</fieldset>
+<div class="al12e-fila"><div class="btns"><button type="button" class="primary" id="al12e-ver">Comprobar</button></div>
+  <label>pasos k <input type="range" id="al12e-k" min="0" max="12" step="1" value="0" disabled> <output id="al12e-k-o"></output></label></div>
+<canvas id="al12e-cv" role="img" aria-label="Plano con una nube de dieciséis puntos repartidos en un círculo de radio dos, y los puntos que resultan de aplicar la matriz k veces. Antes de comprobar, k es cero; después de comprobar se puede avanzar con el deslizador."></canvas>
+<p class="hint">Mira la matriz, decide qué crees que pasará y pulsa «Comprobar»: se revelan los autovalores y se desbloquea el deslizador de pasos.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>la nube inicial</span><span><i style="background:var(--accent)"></i>la nube después de k pasos</span></div>
+<div class="readout texto" id="al12e-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="c12-ej-markov"><p class="enunciado-t"><b>Ejemplo 12.13</b> <span class="nombre">(el clima como cadena de dos estados)</span></p><p>Un lugar tiene días soleados y lluviosos. Después de un día soleado, el siguiente es soleado con probabilidad <span class="math">\tfrac9{10}</span> y lluvioso con <span class="math">\tfrac1{10}</span>; después de un día lluvioso, es soleado con <span class="math">\tfrac12</span> y lluvioso con <span class="math">\tfrac12</span>. Si el reparto de hoy es el vector (soleado, lluvioso), el de mañana es <span class="math">M\mathbf x</span> con <span class="math">M=\begin{pmatrix}\tfrac9{10}&amp;\tfrac12\\\tfrac1{10}&amp;\tfrac12\end{pmatrix}</span>. Su polinomio característico es <span class="math">\lambda^2-\tfrac75\lambda+\tfrac25=(\lambda-1)(\lambda-\tfrac25)</span>: autovalores <span class="math">1</span> y <span class="math">\tfrac25</span>, con autovectores <span class="math">(5,1)</span> para <span class="math">1</span> y <span class="math">(-1,1)</span> para <span class="math">\tfrac25</span>. El autovalor <span class="math">\tfrac25&lt;1</span> hace desaparecer la segunda componente, y el reparto se acerca, desde cualquier punto de partida, a <span class="math">\tfrac16(5,1)</span>: a largo plazo, cinco de cada seis días son soleados. Un modelo así, en que el estado de mañana depende solo del de hoy, es una cadena de Markov (<i>Markov chain</i>), y se estudia con más cuidado en <a href="https://aaramirez.github.io/mate-procesos-estocasticos/temario.html" target="_blank" rel="noopener">Procesos estocásticos</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>PageRank y poblaciones.</b> El <i>PageRank</i> que usó el buscador de Google en sus comienzos (Brin y Page, 1998) es el autovector de autovalor 1 de una matriz enorme: la de enlaces entre páginas, normalizada para que cada columna sume 1 y combinada con un factor de amortiguación (la probabilidad de seguir un enlace en vez de saltar a una página al azar). Es también su autovector dominante y se calcula justo como en el laboratorio de iterar: se parte de un reparto cualquiera y se aplica la matriz hasta que deja de cambiar. En ecología, la matriz de Leslie (Patrick Leslie, 1945) reparte una población en clases de edad; su autovalor dominante dice si la población crece (<span class="math">&gt;1</span>), se mantiene (<span class="math">=1</span>) o se extingue (<span class="math">&lt;1</span>) por generación, y su autovector dominante da la proporción de cada edad a largo plazo. En las dos aplicaciones, nadie calcula los autovalores con el polinomio característico: se usan métodos iterativos de las bibliotecas de álgebra lineal, que es el tema de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Autovalores y autovectores con NumPy</h3></div><p>Vas a calcular con <code>np.linalg.eig</code> los autovalores y autovectores de una simétrica, de una cizalla y de una rotación, y a ver cómo se alinean las potencias con el autovector dominante. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>autovectores.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Autovalores y autovectores con NumPy: simétrica, cizalla y rotación.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python autovectores.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=4, suppress=True)</span>
+<span class="ln"></span>
+<span class="ln">matrices = {</span>
+<span class="ln">    "simétrica (2 1 ; 1 2)": np.array([[2, 1], [1, 2]], dtype=float),</span>
+<span class="ln">    "cizalla (1 1 ; 0 1)": np.array([[1, 1], [0, 1]], dtype=float),</span>
+<span class="ln">    "rotación de 90 grados": np.array([[0, -1], [1, 0]], dtype=float),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def autos(A):</span>
+<span class="ln">    """eig de NumPy; si todos los autovalores son reales, devuelve arreglos reales."""</span>
+<span class="ln">    valores, vectores = np.linalg.eig(A)  # las columnas de "vectores" son los autovectores</span>
+<span class="ln">    if np.all(np.abs(valores.imag) &lt; 1e-12):</span>
+<span class="ln">        valores, vectores = valores.real, vectores.real</span>
+<span class="ln">    return valores, vectores</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for nombre, A in matrices.items():</span>
+<span class="ln">    valores, vectores = autos(A)</span>
+<span class="ln">    print(nombre)</span>
+<span class="ln">    print("  autovalores:", valores)</span>
+<span class="ln">    print("  autovectores (columnas):\n", vectores)</span>
+<span class="ln">    print("  rango de la matriz de autovectores:", np.linalg.matrix_rank(vectores, tol=1e-8))</span>
+<span class="ln">    for k in range(2):</span>
+<span class="ln">        v = vectores[:, k]</span>
+<span class="ln">        print(f"  comprobación A v = lambda v para la columna {k + 1}:", np.allclose(A @ v, valores[k] * v))</span>
+<span class="ln">    print()</span>
+<span class="ln"></span>
+<span class="ln"># La simétrica: autovectores perpendiculares y A = P D P^-1</span>
+<span class="ln">A = matrices["simétrica (2 1 ; 1 2)"]</span>
+<span class="ln">valores, P = autos(A)</span>
+<span class="ln">print("producto escalar de los dos autovectores:", round(float(P[:, 0] @ P[:, 1]), 10))</span>
+<span class="ln">D = np.diag(valores)</span>
+<span class="ln">print("P D P^-1 =\n", P @ D @ np.linalg.inv(P))</span>
+<span class="ln"></span>
+<span class="ln"># Potencias: A^10 = P D^10 P^-1, y la dirección de A^k x se acerca al autovector dominante</span>
+<span class="ln">A10 = P @ np.diag(valores ** 10) @ np.linalg.inv(P)</span>
+<span class="ln">print("\nA^10 con P D^10 P^-1:\n", A10)</span>
+<span class="ln">print("A^10 con matrix_power:\n", np.linalg.matrix_power(A, 10))</span>
+<span class="ln">x = np.array([1.0, 0.0])</span>
+<span class="ln">for k in (0, 1, 2, 3, 5, 10):</span>
+<span class="ln">    y = np.linalg.matrix_power(A, k) @ x</span>
+<span class="ln">    print(f"k = {k:2d}   A^k x = {y}   dirección = {y / np.linalg.norm(y)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Desde NumPy 2.5, <code>eig</code> devuelve siempre arreglos complejos, aunque los autovalores sean reales (por ejemplo <code>3.+0.j</code>); en versiones anteriores devolvía reales cuando podía. La función <code>autos</code> deja reales los resultados cuando la parte imaginaria es cero, así que la salida es igual en ambas.</p><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python autovectores.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 autovectores.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (el orden de los autovalores y el signo de los autovectores pueden cambiar de una versión de NumPy a otra):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">simétrica (2 1 ; 1 2)</span>
+<span class="ln">  autovalores: [3. 1.]</span>
+<span class="ln">  autovectores (columnas):</span>
+<span class="ln"> [[ 0.7071 -0.7071]</span>
+<span class="ln"> [ 0.7071  0.7071]]</span>
+<span class="ln">  rango de la matriz de autovectores: 2</span>
+<span class="ln">  comprobación A v = lambda v para la columna 1: True</span>
+<span class="ln">  comprobación A v = lambda v para la columna 2: True</span>
+<span class="ln"></span>
+<span class="ln">cizalla (1 1 ; 0 1)</span>
+<span class="ln">  autovalores: [1. 1.]</span>
+<span class="ln">  autovectores (columnas):</span>
+<span class="ln"> [[ 1. -1.]</span>
+<span class="ln"> [ 0.  0.]]</span>
+<span class="ln">  rango de la matriz de autovectores: 1</span>
+<span class="ln">  comprobación A v = lambda v para la columna 1: True</span>
+<span class="ln">  comprobación A v = lambda v para la columna 2: True</span>
+<span class="ln"></span>
+<span class="ln">rotación de 90 grados</span>
+<span class="ln">  autovalores: [0.+1.j 0.-1.j]</span>
+<span class="ln">  autovectores (columnas):</span>
+<span class="ln"> [[0.7071+0.j     0.7071-0.j    ]</span>
+<span class="ln"> [0.    -0.7071j 0.    +0.7071j]]</span>
+<span class="ln">  rango de la matriz de autovectores: 2</span>
+<span class="ln">  comprobación A v = lambda v para la columna 1: True</span>
+<span class="ln">  comprobación A v = lambda v para la columna 2: True</span>
+<span class="ln"></span>
+<span class="ln">producto escalar de los dos autovectores: 0.0</span>
+<span class="ln">P D P^-1 =</span>
+<span class="ln"> [[2. 1.]</span>
+<span class="ln"> [1. 2.]]</span>
+<span class="ln"></span>
+<span class="ln">A^10 con P D^10 P^-1:</span>
+<span class="ln"> [[29525. 29524.]</span>
+<span class="ln"> [29524. 29525.]]</span>
+<span class="ln">A^10 con matrix_power:</span>
+<span class="ln"> [[29525. 29524.]</span>
+<span class="ln"> [29524. 29525.]]</span>
+<span class="ln">k =  0   A^k x = [1. 0.]   dirección = [1. 0.]</span>
+<span class="ln">k =  1   A^k x = [2. 1.]   dirección = [0.8944 0.4472]</span>
+<span class="ln">k =  2   A^k x = [5. 4.]   dirección = [0.7809 0.6247]</span>
+<span class="ln">k =  3   A^k x = [14. 13.]   dirección = [0.7328 0.6805]</span>
+<span class="ln">k =  5   A^k x = [122. 121.]   dirección = [0.71   0.7042]</span>
+<span class="ln">k = 10   A^k x = [29525. 29524.]   dirección = [0.7071 0.7071]</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la rotación tiene autovalores complejos, <span class="math">\pm i</span>, y ninguna dirección real. La simétrica tiene autovectores perpendiculares (producto escalar 0), y <span class="math">PDP^{-1}</span> devuelve la matriz original. La cizalla tiene el autovalor 1 repetido, pero sus dos «autovectores» son paralelos: la matriz de autovectores tiene rango 1, así que no hay base de autovectores. Y las potencias de la simétrica se alinean con <span class="math">(1,1)/\sqrt2\approx(0{,}7071;\,0{,}7071)</span>.</p></div></section>
+<section><h2>La teoría completa (diagonalización, Jordan, teorema espectral) está en Álgebra lineal avanzada</h2><div class="prose"><p>Este capítulo dejó varias preguntas abiertas a propósito. ¿Cuándo una matriz es diagonalizable? La cizalla no lo es, y <span class="math">A_3</span>, con un autovalor repetido, sí; la diferencia la miden la multiplicidad (<i>multiplicity</i>, cuántas veces aparece la raíz) de la raíz del polinomio característico y la dimensión del autoespacio. ¿Qué forma sencilla tienen las que no se diagonalizan? La <b>forma de Jordan</b> (<i>Jordan normal form</i>) las deja casi diagonales, con unos justo encima de la diagonal. ¿Por qué la simétrica <span class="math">A_1</span> tiene autovectores perpendiculares? Porque toda matriz real simétrica los tiene: es el <b>teorema espectral</b> (<i>spectral theorem</i>), que es la versión general de la diagonalización de formas cuadráticas que Geometría hizo en el plano. Y una curiosidad que se puede comprobar ya: toda matriz anula a su polinomio característico (teorema de Cayley y Hamilton, <i>Cayley–Hamilton theorem</i>); con <span class="math">A_1</span>, <span class="math">A_1^2-4A_1+3I=\begin{pmatrix}5&amp;4\\4&amp;5\end{pmatrix}-\begin{pmatrix}8&amp;4\\4&amp;8\end{pmatrix}+\begin{pmatrix}3&amp;0\\0&amp;3\end{pmatrix}=O</span>. Todo eso está en <a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/temario.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a>.</p></div><figure class="fig fig-mapa" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Qué se ve en este capítulo y qué queda para Álgebra lineal avanzada. En este capítulo: autovalor y autovector, el polinomio característico, la matriz diagonal en una base de autovectores y las potencias de una matriz. En Álgebra lineal avanzada: cuándo una matriz es diagonalizable y las multiplicidades algebraica y geométrica, la forma de Jordan para las que no lo son, el teorema espectral para las simétricas y el teorema de Cayley y Hamilton.">
+<defs><marker id="m12-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DÓNDE ESTÁ CADA PIEZA: ESTE CAPÍTULO Y LA CONTINUACIÓN</text>
+<rect x="20" y="56" width="350" height="340" rx="10" class="caja c-enl"/>
+<text x="195" y="84" class="t t-b" text-anchor="middle" style="fill:var(--c-enl)">En este capítulo (R² y R³)</text>
+<rect x="36" y="104" width="318" height="44" rx="8" class="caja"/>
+<text x="195" y="131" class="t t-s" text-anchor="middle">autovalor y autovector: A v = λ v</text>
+<rect x="36" y="160" width="318" height="44" rx="8" class="caja"/>
+<text x="195" y="187" class="t t-s" text-anchor="middle">polinomio característico det(A − λI)</text>
+<rect x="36" y="216" width="318" height="44" rx="8" class="caja"/>
+<text x="195" y="243" class="t t-s" text-anchor="middle">base de autovectores: A = P D P⁻¹</text>
+<rect x="36" y="272" width="318" height="44" rx="8" class="caja"/>
+<text x="195" y="299" class="t t-s" text-anchor="middle">estiramiento, cizalla, rotación</text>
+<rect x="36" y="328" width="318" height="44" rx="8" class="caja"/>
+<text x="195" y="355" class="t t-s" text-anchor="middle">potencias Aᵏ y comportamiento a largo plazo</text>
+<rect x="390" y="56" width="350" height="340" rx="10" class="caja c-red"/>
+<text x="565" y="84" class="t t-b" text-anchor="middle" style="fill:var(--c-red)">En Álgebra lineal avanzada</text>
+<rect x="406" y="104" width="318" height="44" rx="8" class="caja"/>
+<text x="565" y="131" class="t t-s" text-anchor="middle">¿cuándo es diagonalizable una matriz?</text>
+<rect x="406" y="160" width="318" height="44" rx="8" class="caja"/>
+<text x="565" y="187" class="t t-s" text-anchor="middle">multiplicidad algebraica y geométrica</text>
+<rect x="406" y="216" width="318" height="44" rx="8" class="caja"/>
+<text x="565" y="243" class="t t-s" text-anchor="middle">forma de Jordan (las que no se diagonalizan)</text>
+<rect x="406" y="272" width="318" height="44" rx="8" class="caja"/>
+<text x="565" y="299" class="t t-s" text-anchor="middle">teorema espectral (simétricas, ortogonales)</text>
+<rect x="406" y="328" width="318" height="44" rx="8" class="caja"/>
+<text x="565" y="355" class="t t-s" text-anchor="middle">teorema de Cayley–Hamilton: p_A(A) = O</text>
+<path d="M372 226 L388 226" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m12-d9-accent)"/>
+<text x="380" y="414" class="t t-xs t-m t-mono" text-anchor="middle">mate-algebra-lineal-avanzada: aaramirez.github.io/mate-algebra-lineal-avanzada/temario.html</text>
+</svg></div><figcaption><b>Qué hay aquí y qué sigue.</b> A la izquierda, lo que este capítulo muestra en <span class="math">\mathbb R^2</span> y <span class="math">\mathbb R^3</span>. A la derecha, lo que el curso de Álgebra lineal avanzada demuestra en general.</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">N=\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}</span>. ¿Cuáles de los vectores <span class="math">(1,1)</span>, <span class="math">(1,0)</span>, <span class="math">(1,-1)</span> y <span class="math">(2,2)</span> son autovectores de <span class="math">N</span> y con qué autovalor?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">N\mathbf v</span> y mira si es un múltiplo de <span class="math">\mathbf v</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N(1,1)=(3,3)</span>: sí, autovalor <span class="math">3</span>. <span class="math">N(1,0)=(1,2)</span>: no. <span class="math">N(1,-1)=(-1,1)=-1\cdot(1,-1)</span>: sí, autovalor <span class="math">-1</span>. <span class="math">N(2,2)=(6,6)=3\,(2,2)</span>: sí, autovalor <span class="math">3</span> (los múltiplos de un autovector son autovectores).</p></details><div class="ejercicio" id="c12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla los autovalores y autovectores de <span class="math">\begin{pmatrix}4&amp;1\\2&amp;3\end{pmatrix}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p(\lambda)=\lambda^2-(\operatorname{tr})\lambda+\det</span>, con traza 7 y determinante 10.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)</span>. Para <span class="math">5</span>: <span class="math">\begin{pmatrix}-1&amp;1\\2&amp;-2\end{pmatrix}</span> tiene núcleo <span class="math">\operatorname{gen}\{(1,1)\}</span>. Para <span class="math">2</span>: <span class="math">\begin{pmatrix}2&amp;1\\2&amp;1\end{pmatrix}</span> tiene núcleo <span class="math">\operatorname{gen}\{(1,-2)\}</span>.</p></details><div class="ejercicio" id="c12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Para <span class="math">A=\begin{pmatrix}1&amp;2\\3&amp;2\end{pmatrix}</span> halla los autovalores, una matriz <span class="math">P</span> y una diagonal <span class="math">D</span> con <span class="math">P^{-1}AP=D</span>.</p></div><details class="pista"><summary>Pista</summary><p>Traza <span class="math">3</span>, determinante <span class="math">-4</span>. Resuelve <span class="math">(A-\lambda I)\mathbf v=\mathbf 0</span> para cada autovalor.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)</span>. Para <span class="math">4</span>: <span class="math">\begin{pmatrix}-3&amp;2\\3&amp;-2\end{pmatrix}</span>, núcleo <span class="math">\operatorname{gen}\{(2,3)\}</span>. Para <span class="math">-1</span>: <span class="math">\begin{pmatrix}2&amp;2\\3&amp;3\end{pmatrix}</span>, núcleo <span class="math">\operatorname{gen}\{(1,-1)\}</span>. Con <span class="math">P=\begin{pmatrix}2&amp;1\\3&amp;-1\end{pmatrix}</span> y <span class="math">D=\operatorname{diag}(4,-1)</span> se tiene <span class="math">P^{-1}AP=D</span>.</p></details><div class="ejercicio" id="c12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla los autovalores de <span class="math">B=\begin{pmatrix}2&amp;0&amp;0\\0&amp;3&amp;4\\0&amp;4&amp;9\end{pmatrix}</span> y comprueba que su suma es la traza y su producto es el determinante.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">B</span> es diagonal por bloques: un autovalor <span class="math">2</span> y el de la matriz <span class="math">\begin{pmatrix}3&amp;4\\4&amp;9\end{pmatrix}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p_B(\lambda)=(2-\lambda)\bigl(\lambda^2-12\lambda+11\bigr)=(2-\lambda)(\lambda-1)(\lambda-11)</span>: autovalores <span class="math">2</span>, <span class="math">1</span> y <span class="math">11</span>. Suma: <span class="math">14=\operatorname{tr}B=2+3+9</span>. Producto: <span class="math">22=\det B=2\,(27-16)</span>. Los autovectores son <span class="math">(1,0,0)</span>, <span class="math">(0,2,-1)</span> y <span class="math">(0,1,2)</span>, perpendiculares entre sí porque <span class="math">B</span> es simétrica.</p></details><div class="ejercicio" id="c12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la cizalla <span class="math">\begin{pmatrix}1&amp;k\\0&amp;1\end{pmatrix}</span> con <span class="math">k\ne0</span> no tiene una base de <span class="math">\mathbb R^2</span> formada por autovectores.</p></div><details class="pista"><summary>Pista</summary><p>Calcula el único autovalor y el autoespacio correspondiente.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p(\lambda)=(1-\lambda)^2</span>, el único autovalor es <span class="math">1</span> y <span class="math">E_1=\operatorname{Nu}\begin{pmatrix}0&amp;k\\0&amp;0\end{pmatrix}=\{(x,0)\}</span>, de dimensión 1 porque <span class="math">k\ne0</span>. Dos autovectores cualesquiera estarían en esa recta y serían dependientes, así que no hay dos independientes.</p></details><div class="ejercicio" id="c12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">A_1^5</span>, con <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>, usando <span class="math">A_1=PDP^{-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">A_1^k=\tfrac12\begin{pmatrix}3^k+1&amp;3^k-1\\3^k-1&amp;3^k+1\end{pmatrix}</span> con <span class="math">k=5</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">3^5=243</span>, así que <span class="math">A_1^5=\tfrac12\begin{pmatrix}244&amp;242\\242&amp;244\end{pmatrix}=\begin{pmatrix}122&amp;121\\121&amp;122\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">A\mathbf v=\lambda\mathbf v</span> con <span class="math">\mathbf v\ne\mathbf 0</span>, entonces <span class="math">A^k\mathbf v=\lambda^k\mathbf v</span> para todo <span class="math">k\ge1</span>; y que si además <span class="math">A</span> es invertible, <span class="math">\lambda\neq0</span> y <span class="math">\mathbf v</span> es autovector de <span class="math">A^{-1}</span> con autovalor <span class="math">1/\lambda</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la potencia usa inducción. Para la inversa, aplica <span class="math">A^{-1}</span> a los dos lados de <span class="math">A\mathbf v=\lambda\mathbf v</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A^{k+1}\mathbf v=A(A^k\mathbf v)=A(\lambda^k\mathbf v)=\lambda^k A\mathbf v=\lambda^{k+1}\mathbf v</span>. Si <span class="math">A</span> es invertible, <span class="math">0</span> no es autovalor (el núcleo es trivial), luego <span class="math">\lambda\ne0</span>. De <span class="math">A\mathbf v=\lambda\mathbf v</span> sale <span class="math">\mathbf v=\lambda A^{-1}\mathbf v</span>, es decir, <span class="math">A^{-1}\mathbf v=\tfrac1\lambda\mathbf v</span>.</p></details><div class="ejercicio" id="c12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Cada año, el <span class="math">10\,\%</span> de las personas que viven en la ciudad se va al campo y el <span class="math">20\,\%</span> de las que viven en el campo se va a la ciudad. Con <span class="math">M=\begin{pmatrix}\tfrac9{10}&amp;\tfrac15\\\tfrac1{10}&amp;\tfrac45\end{pmatrix}</span> (reparto ciudad, campo), halla los autovalores de <span class="math">M</span> y el reparto a largo plazo.</p></div><details class="pista"><summary>Pista</summary><p>Uno de los autovalores es <span class="math">1</span>. El reparto a largo plazo es el autovector de ese autovalor, con suma de entradas igual a 1.</p></details><details class="solucion"><summary>Solución</summary><p>Traza <span class="math">\tfrac{17}{10}</span> y determinante <span class="math">\tfrac{7}{10}</span>: <span class="math">\lambda^2-\tfrac{17}{10}\lambda+\tfrac7{10}=(\lambda-1)(\lambda-\tfrac7{10})</span>. Para <span class="math">\lambda=1</span>: <span class="math">M-I=\begin{pmatrix}-\tfrac1{10}&amp;\tfrac15\\\tfrac1{10}&amp;-\tfrac15\end{pmatrix}</span>, núcleo <span class="math">\operatorname{gen}\{(2,1)\}</span>. El otro autovalor, <span class="math">\tfrac7{10}</span>, es menor que 1 en valor absoluto, así que su componente desaparece, y el reparto tiende a <span class="math">\tfrac13(2,1)</span>: dos tercios en la ciudad y un tercio en el campo.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mis autovalores</h3></div><div class="code-copia"><pre><code>Te paso una matriz de $2\times2$ o de $3\times3$ y los autovalores y autovectores que obtuve. No me des la respuesta: dime si mi polinomio característico es correcto (comprobando traza y determinante), si cada vector cumple $A\mathbf v=\lambda\mathbf v$ y si me falta alguna dirección propia.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Predecir el largo plazo</h3></div><div class="code-copia"><pre><code>Dame cinco matrices de $2\times2$ con autovalores reales. Yo te digo si, al aplicarlas muchas veces a un punto cualquiera, los puntos caen al origen, escapan o dependen de la dirección, y a qué recta se alinean. Corrige mi predicción pidiéndome primero los autovalores y qué pasa con $\lvert\lambda\rvert$ mayor o menor que 1.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En una base de autovectores, la transformación solo estira cada eje: <span class="math">A=PDP^{-1}</span> con <span class="math">D</span> diagonal. Los autovalores son las raíces de <span class="math">\det(A-\lambda I)</span>, los autovectores son los núcleos de <span class="math">A-\lambda I</span>, y las potencias <span class="math">A^k=PD^kP^{-1}</span> las gobierna el autovalor de mayor valor absoluto. No toda matriz tiene base de autovectores (la cizalla no) ni autovalores reales (la rotación no); eso queda para Álgebra lineal avanzada.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa <span class="math">A\mathbf v=\lambda\mathbf v</span> para <span class="math">\mathbf v\neq\mathbf 0</span>?</summary><p>Que <span class="math">\mathbf v</span> es un autovector de <span class="math">A</span> con autovalor <span class="math">\lambda</span>: <span class="math">A</span> solo lo estira (o lo voltea, o lo encoge), sin sacarlo de su recta.</p></details><details><summary>¿Cómo se calculan los autovalores de una matriz de <span class="math">2\times2</span>?</summary><p>Como raíces de <span class="math">\lambda^2-(\operatorname{tr}A)\lambda+\det A</span>.</p></details><details><summary>Si <span class="math">P</span> tiene por columnas autovectores independientes, ¿qué es <span class="math">P^{-1}AP</span>?</summary><p>La matriz diagonal de los autovalores, en el mismo orden.</p></details><details><summary>¿Por qué una rotación del plano no tiene autovalores reales (salvo <span class="math">0</span> y <span class="math">\pi</span>)?</summary><p>Porque no deja ninguna recta en su sitio: el discriminante <span class="math">-4\operatorname{sen}^2\theta</span> es negativo.</p></details><details><summary>¿Qué pasa con <span class="math">A^k\mathbf x</span> cuando <span class="math">\lvert\lambda_1\rvert&gt;\lvert\lambda_2\rvert</span> y <span class="math">\mathbf x</span> tiene componente en <span class="math">\mathbf v_1</span>?</summary><p>Se alinea cada vez más con <span class="math">\mathbf v_1</span>, el autovector dominante.</p></details><details><summary>¿Tiene la cizalla <span class="math">\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span> una base de autovectores?</summary><p>No: su único autovalor, <span class="math">1</span>, tiene autoespacio de dimensión 1.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un bloque de Jordan y qué diferencia hay entre la multiplicidad algebraica y la geométrica de un autovalor?<small>Pista: busca «Jordan block algebraic geometric multiplicity».</small></li><li>¿Qué es el factor de amortiguación de PageRank y qué le pasa al resultado si se cambia de 0,85 a 0,99?<small>Pista: busca «PageRank damping factor».</small></li><li>¿Por qué las bibliotecas numéricas no calculan autovalores con el polinomio característico?<small>Pista: busca «QR algorithm eigenvalues numerical» (QR es la factorización en una matriz ortogonal Q por una triangular superior R).</small></li><li>¿Qué es la tasa de reproducción neta de una población y cómo se relaciona con el autovalor dominante de una matriz de Leslie con tres clases de edad?<small>Pista: busca «net reproduction rate Leslie matrix».</small></li><li>¿Por qué los autovalores de una matriz simétrica real siempre son reales?<small>Pista: busca «spectral theorem real symmetric matrix».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.3blue1brown.com/lessons/eigenvalues" target="_blank" rel="noopener">Eigenvectors and eigenvalues, de 3Blue1Brown <small>la idea geométrica de los autovectores, con animaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors" target="_blank" rel="noopener">Eigenvalues and eigenvectors <small>definición, ejemplos y aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Characteristic_polynomial" target="_blank" rel="noopener">Characteristic polynomial <small>coeficientes, traza y determinante, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Leslie_matrix" target="_blank" rel="noopener">Leslie matrix <small>el modelo de poblaciones por edades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/PageRank" target="_blank" rel="noopener">PageRank <small>el autovector que ordena las páginas, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.eig.html" target="_blank" rel="noopener"><code>numpy.linalg.eig</code> <small>la función de la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+
+  const eigs=(a,b,c,d)=>{const tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    if(D<-1e-9)return {cx:true,re:tr/2,im:Math.sqrt(-D)/2,tr,det,D,list:[]};
+    const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[tr/2]:[(tr+s)/2,(tr-s)/2];
+    const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+    const list=ls.map(l=>{let v;if(Math.abs(b)>1e-9)v=[b,l-a];else if(Math.abs(c)>1e-9)v=[l-d,c];else v=Math.abs(l-a)<1e-9?[1,0]:[0,1];return {l,v:nm(v)};});
+    const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+    return {cx:false,tr,det,D,list,escalar};};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+
+  const A=[[2,1],[1,2]];let th=20;
+  const cruz=t=>{const x=Math.cos(t),y=Math.sin(t);const ax=A[0][0]*x+A[0][1]*y,ay=A[1][0]*x+A[1][1]*y;return x*ay-y*ax;};
+  let F=null;
+  const dib=canvasWidget($('#al12a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-4.5,x1:4.5,equal:true,etiqueta:coma});
+    const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);
+    const T=([x,y])=>[A[0][0]*x+A[0][1]*y,A[1][0]*x+A[1][1]*y];
+    const circ=Array.from({length:121},(_,i)=>[Math.cos(i*Math.PI/60),Math.sin(i*Math.PI/60)]);
+    ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;trazo(ctx,F,circ,true);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=rgba('--accent',.1);trazo(ctx,F,circ.map(T),true);ctx.fill();ctx.strokeStyle=rgba('--accent',.6);ctx.lineWidth=1.8;trazo(ctx,F,circ.map(T),true);ctx.stroke();
+    if($('#al12a-ver').checked&&!e.cx){F.clip();ctx.setLineDash([5,5]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;
+      if(e.escalar){[0,Math.PI/4,Math.PI/2,3*Math.PI/4].forEach(t=>{trazo(ctx,F,[[-9*Math.cos(t),-9*Math.sin(t)],[9*Math.cos(t),9*Math.sin(t)]],false);ctx.stroke();});}
+      else e.list.forEach(q=>{trazo(ctx,F,[[-9*q.v[0],-9*q.v[1]],[9*q.v[0],9*q.v[1]]],false);ctx.stroke();});
+      ctx.setLineDash([]);ctx.restore();}
+    const t=th*Math.PI/180,v=[Math.cos(t),Math.sin(t)],av=T(v),o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(av[0]),F.Y(av[1]),tok('--accent'),3);
+    arrow(ctx,o[0],o[1],F.X(v[0]),F.Y(v[1]),tok('--c-apl'),3);
+    dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);
+    label(ctx,'v',F.X(v[0])+9,F.Y(v[1])-11,tok('--c-apl'));label(ctx,'Av',F.X(av[0])+9,F.Y(av[1])-11,tok('--accent'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const dib2=canvasWidget($('#al12a-c2'),w=>w<520?0.55:0.28,(ctx,w,h)=>{
+    let m=0;for(let i=0;i<=360;i++)m=Math.max(m,Math.abs(cruz(i*Math.PI/180)));m=Math.max(m,0.5)*1.15;
+    const G=frame(ctx,w,h,{x0:0,x1:360,y0:-m,y1:m,sx:90,etiqueta:v=>Lab.short(v).replace('.',',').replace('-','−')});
+    const zeros=[];let prev=cruz(0);for(let i=1;i<=1440;i++){const t=i/4,cur=cruz(t*Math.PI/180);if(prev===0||prev*cur<0)zeros.push(t-(cur===prev?0:0.25*cur/(cur-prev)));prev=cur;}
+    curve(ctx,G,x=>cruz(x*Math.PI/180),tok('--accent'),2.5);
+    G.clip();ctx.setLineDash([4,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(G.X(th),G.p.t);ctx.lineTo(G.X(th),G.p.t+G.ph);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    zeros.forEach(z=>dot(ctx,G.X(z),G.Y(0),tok('--good'),5));
+    label(ctx,'v × Av',G.p.l+6,G.p.t+10,tok('--muted'));
+  });
+  function leer(){
+    const t=th*Math.PI/180,v=[Math.cos(t),Math.sin(t)],av=[A[0][0]*v[0]+A[0][1]*v[1],A[1][0]*v[0]+A[1][1]*v[1]];
+    const nav=Math.hypot(av[0],av[1]),cr=v[0]*av[1]-v[1]*av[0];
+    const ang=nav<1e-9?0:Math.atan2(cr,v[0]*av[0]+v[1]*av[1])*180/Math.PI;
+    const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);const L=[];
+    L.push('<span class="big">v = ('+num(v[0])+', '+num(v[1])+'),  A v = ('+num(av[0])+', '+num(av[1])+'),  desalineamiento v × Av = '+num(cr)+'</span>');
+    L.push('<span>Ángulo entre v y Av: '+num(ang)+'°.</span>');
+    if(Math.abs(cr)<0.02&&nav>1e-9){const lam=(v[0]*av[0]+v[1]*av[1]);L.push('<span class="ok">v y Av están alineados: v es (casi) un autovector, con autovalor ≈ '+num(lam)+'.</span>');}
+    else if(nav<1e-9)L.push('<span class="warn">Av = 0: v está en el núcleo (autovalor 0).</span>');
+    else L.push('<span>No están alineados: A cambia la dirección de v.</span>');
+    if(e.cx)L.push('<span class="warn">Esta matriz no tiene autovalores reales ('+num(e.re)+' ± '+num(e.im)+' i): la curva de abajo nunca corta el eje, ningún vector conserva su dirección.</span>');
+    else if(e.escalar)L.push('<span class="ok">A es un múltiplo de la identidad: todos los vectores son autovectores, con autovalor '+num(e.tr/2)+'.</span>');
+    else L.push('<span class="ok">Autovalores: '+e.list.map(q=>num(q.l)+' (dirección '+num(q.v[0])+', '+num(q.v[1])+')').join(' y ')+'. '+(e.list.length===1?'Solo hay una dirección propia.':'')+'</span>');
+    $('#al12a-th-o').textContent=th+'°';$('#al12a-th').value=th;
+    ['a','b','c','d'].forEach((k,i)=>{const el=$('#al12a-'+k);if(document.activeElement!==el)el.value=A[i>>1][i&1];});
+    dib();dib2();$('#al12a-out').innerHTML=L.join('');
+  }
+  $('#al12a-th').addEventListener('input',e=>{th=+e.target.value;leer();});
+  $('#al12a-ver').addEventListener('change',leer);
+  $('#al12a-pre').addEventListener('change',()=>{const p=$('#al12a-pre').value.split(',').map(Number);A[0][0]=p[0];A[0][1]=p[1];A[1][0]=p[2];A[1][1]=p[3];leer();});
+  [['a',0,0],['b',0,1],['c',1,0],['d',1,1]].forEach(([k,i,j])=>$('#al12a-'+k).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[i][j]=Math.max(-4,Math.min(4,v));leer();}}));
+  const cv=$('#al12a-cv');cv.style.touchAction='none';let arr=false;
+  const mover=ev=>{const r=cv.getBoundingClientRect();let a=Math.atan2(F.IY(ev.clientY-r.top),F.IX(ev.clientX-r.left))*180/Math.PI;if(a<0)a+=360;th=Math.round(a)%360;leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  const fin=()=>{arr=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+
+  const eigs=(a,b,c,d)=>{const tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    if(D<-1e-9)return {cx:true,re:tr/2,im:Math.sqrt(-D)/2,tr,det,D,list:[]};
+    const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[tr/2]:[(tr+s)/2,(tr-s)/2];
+    const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+    const list=ls.map(l=>{let v;if(Math.abs(b)>1e-9)v=[b,l-a];else if(Math.abs(c)>1e-9)v=[l-d,c];else v=Math.abs(l-a)<1e-9?[1,0]:[0,1];return {l,v:nm(v)};});
+    const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+    return {cx:false,tr,det,D,list,escalar};};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+
+  const A=[[2,1],[1,2]];
+  const pf=l=>l*l-(A[0][0]+A[1][1])*l+(A[0][0]*A[1][1]-A[0][1]*A[1][0]);
+  const entero=v=>{let [a,b]=[Math.abs(v[0]),Math.abs(v[1])];const g=mg(a,b)||1;let w=[v[0]/g,v[1]/g];if(w[0]<0||(w[0]===0&&w[1]<0))w=[-w[0],-w[1]];return w;};
+  const dibujar=canvasWidget($('#al12c-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const tr=A[0][0]+A[1][1],det=A[0][0]*A[1][1]-A[0][1]*A[1][0],vx=tr/2,vy=pf(vx);
+    const x0=vx-6,x1=vx+6,y0=Math.min(vy,0)-4,y1=Math.max(vy+40,10);
+    const F=frame(ctx,w,h,{x0,x1,y0,y1,etiqueta:coma});
+    ctx.setLineDash([4,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(F.X(vx),F.p.t);ctx.lineTo(F.X(vx),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    curve(ctx,F,pf,tok('--accent'),3);
+    dot(ctx,F.X(vx),F.Y(vy),tok('--muted'),5);
+    const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);
+    if(!e.cx)e.list.forEach((q,i)=>{dot(ctx,F.X(q.l),F.Y(0),tok('--good'),7);label(ctx,'λ = '+num(q.l),F.X(q.l)+(i?-9:9),F.Y(0)-16,tok('--good'),i?'right':'left');});
+    label(ctx,'p(λ)',F.p.l+8,F.p.t+10,tok('--muted'));
+  });
+  function leer(){
+    const [a,b,c,d]=[A[0][0],A[0][1],A[1][0],A[1][1]],tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    const sg=(n,s)=>(n<0?'− ':'+ ')+Math.abs(n)+s;
+    const e=eigs(a,b,c,d),L=[];
+    L.push('<span class="big">p(λ) = (a − λ)(d − λ) − b c = λ² '+(tr<0?'+ ':'− ')+Math.abs(tr)+'·λ '+(det<0?'− ':'+ ')+Math.abs(det)+'   (traza '+tr+', determinante '+det+')</span>'.replace('−  ','− '));
+    L.push('<span>Discriminante Δ = traza² − 4·det = '+tr*tr+(det<0?' + '+(-4*det):' − '+4*det)+' = '+String(D).replace('-','−')+'.</span>');
+    if(e.cx){L.push('<span class="warn">Δ < 0: la parábola no corta el eje. Los autovalores son complejos: '+num(e.re)+' ± '+num(e.im)+' i. No hay ninguna dirección real que se conserve.</span>');}
+    else if(e.escalar){L.push('<span class="ok">Δ = 0 y A = '+num(tr/2)+'·I: un autovalor doble, '+num(tr/2)+', y todo vector es autovector.</span>');}
+    else{
+      const sq=Math.sqrt(D),exacto=Number.isInteger(sq);
+      L.push('<span class="ok">'+(D===0?'Δ = 0: un autovalor doble, ':'Δ > 0: dos autovalores reales, ')+e.list.map(q=>(exacto?'':'≈ ')+num(q.l)).join(' y ')+'.</span>');
+      e.list.forEach(q=>{let txt;
+        if(exacto){const l=fr(Math.round(2*q.l),2);let v=Math.abs(b)>1e-9?[fr(b),l.sub(fr(a))]:(Math.abs(c)>1e-9?[l.sub(fr(d)),fr(c)]:(Math.abs(q.l-a)<1e-9?[fr(1),fr(0)]:[fr(0),fr(1)]));
+          const den=v.reduce((s,x)=>s*x.d/mg(s,x.d),1);const w=entero(v.map(x=>x.n*den/x.d));txt='('+w[0]+', '+w[1]+')'.replace('-','−');}
+        else txt='≈ ('+num(q.v[0])+', '+num(q.v[1])+')';
+        L.push('<span>Para λ = '+(exacto?'':'≈ ')+num(q.l)+': núcleo de A − λI, el autovector '+txt.replace(/-/g,'−')+'.</span>');});
+      if(e.list.length===1)L.push('<span class="warn">Con un solo autovalor y una sola dirección propia: A no tiene una base de autovectores (es una matriz como la cizalla).</span>');
+    }
+    ['a','b','c','d'].forEach((k,i)=>{const el=$('#al12c-'+k);if(document.activeElement!==el)el.value=A[i>>1][i&1];});
+    $('#al12c-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al12c-pre').addEventListener('change',()=>{const p=$('#al12c-pre').value.split(',').map(Number);A[0][0]=p[0];A[0][1]=p[1];A[1][0]=p[2];A[1][1]=p[3];leer();});
+  [['a',0,0],['b',0,1],['c',1,0],['d',1,1]].forEach(([k,i,j])=>$('#al12c-'+k).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[i][j]=Math.max(-5,Math.min(5,v));leer();}}));
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+
+  const eigs=(a,b,c,d)=>{const tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    if(D<-1e-9)return {cx:true,re:tr/2,im:Math.sqrt(-D)/2,tr,det,D,list:[]};
+    const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[tr/2]:[(tr+s)/2,(tr-s)/2];
+    const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+    const list=ls.map(l=>{let v;if(Math.abs(b)>1e-9)v=[b,l-a];else if(Math.abs(c)>1e-9)v=[l-d,c];else v=Math.abs(l-a)<1e-9?[1,0]:[0,1];return {l,v:nm(v)};});
+    const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+    return {cx:false,tr,det,D,list,escalar};};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+
+  let A=[[2,0],[0,1]];
+  const dibujar=canvasWidget($('#al12d-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-4.5,x1:4.5,equal:true,etiqueta:coma});
+    const T=([x,y])=>[A[0][0]*x+A[0][1]*y,A[1][0]*x+A[1][1]*y];
+    const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);
+    const N=72,pts=Array.from({length:N},(_,i)=>[Math.cos(i*2*Math.PI/N),Math.sin(i*2*Math.PI/N)]);
+    ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;trazo(ctx,F,pts,true);ctx.stroke();ctx.setLineDash([]);
+    if(!e.cx&&!e.escalar){F.clip();ctx.setLineDash([5,5]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.6;
+      e.list.forEach(q=>{trazo(ctx,F,[[-9*q.v[0],-9*q.v[1]],[9*q.v[0],9*q.v[1]]],false);ctx.stroke();});ctx.setLineDash([]);ctx.restore();}
+    ctx.fillStyle=rgba('--accent',.12);trazo(ctx,F,pts.map(T),true);ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;trazo(ctx,F,pts.map(T),true);ctx.stroke();
+    pts.forEach((p,i)=>{if(i%3)return;const q=T(p),al=Math.abs(p[0]*q[1]-p[1]*q[0])<0.03;
+      ctx.strokeStyle=al?tok('--good'):rgba('--muted',.7);ctx.lineWidth=al?2.5:1;trazo(ctx,F,[p,q],false);ctx.stroke();
+      if(al)dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--good'),5);});
+    if(!e.cx&&!e.escalar)e.list.forEach(q=>{const im=T(q.v);dot(ctx,F.X(im[0]),F.Y(im[1]),tok('--good'),5);});
+    dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+  });
+  function leer(){
+    const tipo=$('#al12d-tipo').value,L=[];
+    ['p','q','k','t'].forEach(k=>$('#al12d-l'+(k==='t'?'t':k)).style.display='none');
+    const p=+$('#al12d-p').value,q=+$('#al12d-q').value,k=+$('#al12d-k').value,t=+$('#al12d-t').value;
+    if(tipo==='est'){A=[[p,0],[0,q]];$('#al12d-lp').style.display='';$('#al12d-lq').style.display='';}
+    else if(tipo==='ciz'){A=[[1,k],[0,1]];$('#al12d-lk').style.display='';}
+    else{const c=Math.cos(t*Math.PI/180),s=Math.sin(t*Math.PI/180);A=[[Math.abs(c)<1e-12?0:c,Math.abs(s)<1e-12?0:-s],[Math.abs(s)<1e-12?0:s,Math.abs(c)<1e-12?0:c]];$('#al12d-lt').style.display='';}
+    $('#al12d-p-o').textContent=num(p);$('#al12d-q-o').textContent=num(q);$('#al12d-k-o').textContent=num(k);$('#al12d-t-o').textContent=t+'°';
+    const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);
+    const tr=A[0][0]+A[1][1],det=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+    L.push('<span class="big">A = ('+num(A[0][0])+' '+num(A[0][1])+' ; '+num(A[1][0])+' '+num(A[1][1])+'),  p(λ) = λ² '+(tr<0?'+ ':'− ')+num(Math.abs(tr))+' λ '+(det<0?'− ':'+ ')+num(Math.abs(det))+'</span>');
+    if(e.cx)L.push('<span class="warn">Δ = '+num(e.D)+' < 0: autovalores complejos '+num(e.re)+' ± '+num(e.im)+' i. Ninguna dirección real se conserva: no hay rectas verdes. Gira (y quizá estira), pero no deja ningún vector en su recta.</span>');
+    else if(e.escalar)L.push('<span class="ok">A es '+num(tr/2)+'·I: un autovalor doble y todas las direcciones son propias.</span>');
+    else if(e.list.length===1)L.push('<span class="warn">Un solo autovalor, '+num(e.list[0].l)+', y una sola dirección propia (la recta verde): es una cizalla; no hay base de autovectores.</span>');
+    else L.push('<span class="ok">Dos autovalores reales, '+e.list.map(q=>num(q.l)+' (dirección '+num(q.v[0])+', '+num(q.v[1])+')').join(' y ')+': dos direcciones propias.</span>');
+    $('#al12d-out').innerHTML=L.join('');dibujar();
+  }
+  ['tipo','p','q','k','t'].forEach(k=>$('#al12d-'+k).addEventListener('input',leer));
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+
+  const eigs=(a,b,c,d)=>{const tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    if(D<-1e-9)return {cx:true,re:tr/2,im:Math.sqrt(-D)/2,tr,det,D,list:[]};
+    const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[tr/2]:[(tr+s)/2,(tr-s)/2];
+    const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+    const list=ls.map(l=>{let v;if(Math.abs(b)>1e-9)v=[b,l-a];else if(Math.abs(c)>1e-9)v=[l-d,c];else v=Math.abs(l-a)<1e-9?[1,0]:[0,1];return {l,v:nm(v)};});
+    const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+    return {cx:false,tr,det,D,list,escalar};};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+
+  const A=[[2,1],[1,2]];let k=3,x0=[1,0],F=null,quien=false;
+  const ap=v=>[A[0][0]*v[0]+A[0][1]*v[1],A[1][0]*v[0]+A[1][1]*v[1]];
+  const pots=n=>{const L=[x0];for(let i=0;i<n;i++)L.push(ap(L[L.length-1]));return L;};
+  const dom=()=>{const e=eigs(A[0][0],A[0][1],A[1][0],A[1][1]);if(e.cx||!e.list.length)return {e,q:null,empate:false};
+    if(e.escalar)return {e,q:null,empate:true};
+    const L=e.list.slice().sort((p,q)=>Math.abs(q.l)-Math.abs(p.l));const empate=L.length>1&&Math.abs(Math.abs(L[0].l)-Math.abs(L[1].l))<1e-6;return {e,q:L[0],empate};};
+  const dibujar=canvasWidget($('#al12b-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-4,x1:4,equal:true,etiqueta:coma});
+    const r0=Math.hypot(x0[0],x0[1]),nor=$('#al12b-nor').checked,{q,empate}=dom();
+    if(nor&&r0>0.01){ctx.setLineDash([5,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;trazo(ctx,F,Array.from({length:121},(_,i)=>[r0*Math.cos(i*Math.PI/60),r0*Math.sin(i*Math.PI/60)]),true);ctx.stroke();ctx.setLineDash([]);}
+    if(q&&!empate){F.clip();ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.8;trazo(ctx,F,[[-9*q.v[0],-9*q.v[1]],[9*q.v[0],9*q.v[1]]],false);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+    const P=pots(k).map(p=>{if(!nor)return p;const n=Math.hypot(p[0],p[1]);return n<1e-12?[0,0]:[p[0]*r0/n,p[1]*r0/n];});
+    ctx.strokeStyle=rgba('--accent',.7);ctx.lineWidth=1.5;ctx.setLineDash([4,4]);trazo(ctx,F,P,false);ctx.stroke();ctx.setLineDash([]);
+    const o=[F.X(0),F.Y(0)],u=P[P.length-1];
+    if(k>0)arrow(ctx,o[0],o[1],F.X(u[0]),F.Y(u[1]),tok('--accent'),3);
+    P.forEach((p,i)=>{if(i>0)dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--accent'),i===P.length-1?6:3.5);});
+    dot(ctx,F.X(x0[0]),F.Y(x0[1]),tok('--warm'),7.5);
+    label(ctx,'x',F.X(x0[0])+10,F.Y(x0[1])-11,tok('--warm'));
+    if(k>0)label(ctx,'A'+(k>1?'^'+k:'')+'x',F.X(u[0])+10,F.Y(u[1])-11,tok('--accent'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const gr=a=>a*180/Math.PI;
+  const big=v=>Math.abs(v)>=10000?v.toExponential(2).replace('.',',').replace('-','−').replace('e+','×10^').replace('e','×10^'):num(v);
+  function leer(){
+    const P=pots(k),u=P[k],{e,q,empate}=dom(),L=[];
+    L.push('<span class="big">A'+(k>1?'^'+k:'')+' x = ('+big(u[0])+', '+big(u[1])+'),  x = ('+num(x0[0])+', '+num(x0[1])+')</span>');
+    if(k>=1){const n1=Math.hypot(P[k][0],P[k][1]),n0=Math.hypot(P[k-1][0],P[k-1][1]);
+      if(n0>1e-12&&n1>1e-12)L.push('<span>Razón de tamaños ‖A^k x‖ / ‖A^(k−1) x‖ = '+num(n1/n0)+'.</span>');}
+    if(e.cx)L.push('<span class="warn">Autovalores complejos ('+num(e.re)+' ± '+num(e.im)+' i), de módulo '+num(Math.hypot(e.re,e.im))+': los puntos giran y no se alinean con ninguna recta real.</span>');
+    else if(empate)L.push('<span class="warn">No hay un autovalor dominante (dos con el mismo valor absoluto, o A es múltiplo de la identidad): la dirección no converge a una sola recta.</span>');
+    else if(q){const n=Math.hypot(u[0],u[1]);let txt='Autovalor dominante: '+num(q.l)+'. ';
+      if(n>1e-12){let c=Math.abs((u[0]*q.v[0]+u[1]*q.v[1])/n);c=Math.min(1,c);txt+='Ángulo entre A^k x y la recta del autovector dominante: '+num(gr(Math.acos(c)))+'°.';}
+      L.push('<span class="ok">'+txt+(Math.abs(q.l)<1?' Como |λ| < 1, los puntos tienden al origen.':'')+'</span>');
+      if(e.list.length===1)L.push('<span>Con un solo autovalor y una sola dirección propia (cizalla), los puntos tienden a esa recta pero muy despacio.</span>');}
+    $('#al12b-k-o').textContent=k;$('#al12b-k').value=k;
+    ['a','b','c','d'].forEach((kk,i)=>{const el=$('#al12b-'+kk);if(document.activeElement!==el)el.value=A[i>>1][i&1];});
+    $('#al12b-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al12b-k').addEventListener('input',ev=>{k=+ev.target.value;leer();});
+  $('#al12b-nor').addEventListener('change',leer);
+  $('#al12b-pre').addEventListener('change',()=>{const p=$('#al12b-pre').value.split(',').map(Number);A[0][0]=p[0];A[0][1]=p[1];A[1][0]=p[2];A[1][1]=p[3];leer();});
+  [['a',0,0],['b',0,1],['c',1,0],['d',1,1]].forEach(([kk,i,j])=>$('#al12b-'+kk).addEventListener('input',ev=>{const v=parseFloat(ev.target.value);if(Number.isFinite(v)){A[i][j]=Math.max(-3,Math.min(3,v));leer();}}));
+  const cv=$('#al12b-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const r=cv.getBoundingClientRect();const d=Math.hypot(F.X(x0[0])-(ev.clientX-r.left),F.Y(x0[1])-(ev.clientY-r.top));if(d<=26){quien=true;cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!quien)return;const r=cv.getBoundingClientRect();x0=[Math.max(-3.5,Math.min(3.5,Math.round(F.IX(ev.clientX-r.left)*10)/10)),Math.max(-3.5,Math.min(3.5,Math.round(F.IY(ev.clientY-r.top)*10)/10))];leer();});
+  const fin=()=>{quien=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+
+  const eigs=(a,b,c,d)=>{const tr=a+d,det=a*d-b*c,D=tr*tr-4*det;
+    if(D<-1e-9)return {cx:true,re:tr/2,im:Math.sqrt(-D)/2,tr,det,D,list:[]};
+    const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[tr/2]:[(tr+s)/2,(tr-s)/2];
+    const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+    const list=ls.map(l=>{let v;if(Math.abs(b)>1e-9)v=[b,l-a];else if(Math.abs(c)>1e-9)v=[l-d,c];else v=Math.abs(l-a)<1e-9?[1,0]:[0,1];return {l,v:nm(v)};});
+    const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+    return {cx:false,tr,det,D,list,escalar};};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+
+  const PS=[[[1,1],[1,-1]],[[2,1],[1,1]],[[1,1],[0,1]],[[1,0],[1,1]],[[1,2],[1,3]]];
+  const SMALL=[[1,2],[-1,2],[4,5],[-4,5],[3,5]],BIG=[[6,5],[3,2],[2,1],[-3,2],[7,5]];
+  let est,hecho=false,aciertos=0,intentos=0,sem=11;const nube=Array.from({length:16},(_,i)=>[2*Math.cos(i*Math.PI/8),2*Math.sin(i*Math.PI/8)]);
+  function gen(){
+    const r=mulberry32(sem*7919+3),pick=a=>a[Math.floor(r()*a.length)];
+    const cls=['caen','escapan','depende'][Math.floor(r()*3)];let l1,l2;
+    if(cls==='caen'){l1=pick(SMALL);l2=pick(SMALL);}else if(cls==='escapan'){l1=pick(BIG);l2=pick(BIG);}else{l1=pick(SMALL);l2=pick(BIG);if(r()<.5)[l1,l2]=[l2,l1];}
+    const P=fm(pick(PS)),D=[[fr(l1[0],l1[1]),fr(0)],[fr(0),fr(l2[0],l2[1])]];
+    const Am=mmul(mmul(P,D),inv2(P));
+    est={cls,l:[fr(l1[0],l1[1]),fr(l2[0],l2[1])],A:Am,Af:Am.map(r=>r.map(x=>x.v()))};hecho=false;
+    document.querySelectorAll('input[name="al12e-pr"]').forEach(x=>x.checked=false);$('#al12e-k').disabled=true;$('#al12e-k').value=0;$('#al12e-ver').disabled=false;
+  }
+  const ap=(v)=>[est.Af[0][0]*v[0]+est.Af[0][1]*v[1],est.Af[1][0]*v[0]+est.Af[1][1]*v[1]];
+  const pot=(n)=>nube.map(p=>{let v=p;for(let i=0;i<n;i++)v=ap(v);return v;});
+  const dibujar=canvasWidget($('#al12e-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    if(!est)return;const F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    nube.forEach(p=>dot(ctx,F.X(p[0]),F.Y(p[1]),rgba('--muted',.8),3.5));
+    const k=+$('#al12e-k').value;if(k>0){F.clip();pot(k).forEach(p=>dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--accent'),4.5));ctx.restore();}
+    dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+  });
+  const big=v=>v>=10000?v.toExponential(1).replace('.',',').replace('e+','×10^'):(v<0.001&&v>0?v.toExponential(1).replace('.',',').replace('e-','×10^−'):num(v));
+  function leer(){
+    $('#al12e-mat').innerHTML='<span class="big">A = '+mhtml('al12e-m',est.A)+'  (semilla '+sem+')</span>';
+    $('#al12e-marc').textContent='Aciertos: '+aciertos+' de '+intentos;
+    const k=+$('#al12e-k').value;$('#al12e-k-o').textContent=k;
+    const L=[];
+    if(!hecho)L.push('<span>Todavía no se conocen los autovalores. Elige una opción y pulsa «Comprobar».</span>');
+    else{
+      const P=pot(k).map(p=>Math.hypot(p[0],p[1]));
+      L.push('<span>Autovalores: <b>'+est.l[0].s()+'</b> y <b>'+est.l[1].s()+'</b>. Con k = '+k+', los puntos más cercano y más lejano del origen están a '+big(Math.min(...P))+' y '+big(Math.max(...P))+' (al principio, 2).</span>');
+      const txt={caen:'todos caen: los dos autovalores tienen |λ| < 1',escapan:'todos escapan: los dos autovalores tienen |λ| > 1',depende:'depende de la dirección: un autovalor con |λ| < 1 y otro con |λ| > 1; escapan casi todos, salvo los que empiezan sobre la dirección del menor'}[est.cls];
+      L.push('<span class="ok">Respuesta correcta: '+txt+'.</span>');
+    }
+    $('#al12e-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al12e-ver').addEventListener('click',()=>{const sel=document.querySelector('input[name="al12e-pr"]:checked');
+    if(!sel){$('#al12e-out').innerHTML='<span class="warn">Primero elige una predicción.</span>';return;}
+    hecho=true;intentos++;const ok=sel.value===est.cls;if(ok)aciertos++;
+    $('#al12e-k').disabled=false;$('#al12e-k').value=8;$('#al12e-ver').disabled=true;leer();
+    $('#al12e-out').insertAdjacentHTML('afterbegin','<span class="'+(ok?'ok':'warn')+'"><b>'+(ok?'¡Acertaste!':'No era esa.')+'</b> Mueve el deslizador de pasos para ver la nube.</span>');});
+  $('#al12e-k').addEventListener('input',leer);
+  $('#al12e-otra').addEventListener('click',()=>{sem=sem%999+1;$('#al12e-sem').value=sem;gen();leer();});
+  $('#al12e-sem').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){sem=v;gen();leer();}});
+  gen();leer();
+
+})();
+</script>
+</body>
+</html>

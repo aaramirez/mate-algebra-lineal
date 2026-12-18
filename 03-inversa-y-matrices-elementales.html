@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La inversa · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="inversa-y-matrices-elementales">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Matrices elementales e inversa</h1><p class="lede">En el capítulo 1 un sistema se resolvía con operaciones de fila, una por una, como una receta. Aquí la receta se vuelve álgebra: cada operación de fila es multiplicar por una matriz, y con esa idea se calcula la inversa, se decide cuándo existe y se parte una matriz en dos triangulares (A = LU) para resolver muchos sistemas con el costo de uno.</p><p class="descargas"><a href="03-inversa-y-matrices-elementales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Matrices elementales: una operación de fila como producto</h2><div class="prose"><p>Resolver un sistema por Gauss es una lista de gestos sobre la matriz: intercambiar dos filas, multiplicar una por un número, sumarle a una un múltiplo de otra (<a href="01-sistemas-lineales.html">capítulo 1</a>). Un gesto que se repite tanto merece ser un objeto: una matriz que, al multiplicar, hace el gesto.</p></div><div class="enunciado enunciado-definicion" id="c03-elemental"><p class="enunciado-t"><b>Definición 3.1</b> <span class="nombre">(matriz elemental)</span></p><p>Una <b>matriz elemental</b> (<i>elementary matrix</i>) es la que resulta de aplicar a la identidad <span class="math">I_n</span> una sola operación de fila. Hay tres tipos:</p><ul><li><span class="math">P_{ij}</span>, del intercambio <span class="math">F_i\leftrightarrow F_j</span>;</li><li><span class="math">D_i(c)</span>, del escalamiento <span class="math">F_i\to cF_i</span>, con <span class="math">c\neq0</span>;</li><li><span class="math">T_{ij}(c)</span>, de la suma <span class="math">F_i\to F_i+cF_j</span>, con <span class="math">i\neq j</span>.</li></ul></div><div class="prose"><p>Con <span class="math">n=3</span>: <span class="math">P_{12}</span> es la identidad con las dos primeras filas cambiadas, <span class="math">D_2(-3)</span> tiene <span class="math">-3</span> en la posición <span class="math">(2,2)</span> y <span class="math">T_{21}(-2)</span> tiene <span class="math">-2</span> en la posición <span class="math">(2,1)</span>:</p><div class="math-display">P_{12}=\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix},\quad
+D_2(-3)=\begin{pmatrix}1&amp;0&amp;0\\0&amp;-3&amp;0\\0&amp;0&amp;1\end{pmatrix},\quad
+T_{21}(-2)=\begin{pmatrix}1&amp;0&amp;0\\-2&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.</div></div><div class="enunciado enunciado-teorema" id="c03-ea"><p class="enunciado-t"><b>Teorema 3.2</b> <span class="nombre">(operar por filas es multiplicar por la izquierda)</span></p><p>Sea <span class="math">E</span> la matriz elemental de una operación de fila y <span class="math">A</span> una matriz con <span class="math">n</span> filas. Entonces <span class="math">EA</span> es el resultado de aplicar esa operación a <span class="math">A</span>.</p></div><div class="prose"><p>La idea: la fila <span class="math">i</span> de un producto <span class="math">EA</span> es una combinación de las filas de <span class="math">A</span> con los coeficientes de la fila <span class="math">i</span> de <span class="math">E</span>, y <span class="math">E</span> casi no se diferencia de <span class="math">I</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-ea">Teorema 3.2</a></summary><p>Por la definición del producto, <span class="math">(EA)_{ij}=\sum_k e_{ik}a_{kj}</span>: la fila <span class="math">i</span> de <span class="math">EA</span> es <span class="math">\sum_k e_{ik}\,(\text{fila }k\text{ de }A)</span>. Las filas de <span class="math">E</span> que no cambiaron respecto de <span class="math">I</span> son <span class="math">\mathbf e_k^{\mathsf T}</span>, y dan la fila <span class="math">k</span> de <span class="math">A</span> sin tocar. La fila que sí cambió depende del tipo. En <span class="math">P_{ij}</span>, la fila <span class="math">i</span> es <span class="math">\mathbf e_j^{\mathsf T}</span> (y la <span class="math">j</span> es <span class="math">\mathbf e_i^{\mathsf T}</span>): las filas <span class="math">i</span> y <span class="math">j</span> de <span class="math">A</span> se cambian de lugar. En <span class="math">D_i(c)</span>, la fila <span class="math">i</span> es <span class="math">c\,\mathbf e_i^{\mathsf T}</span>: sale <span class="math">c</span> por la fila <span class="math">i</span> de <span class="math">A</span>. En <span class="math">T_{ij}(c)</span>, la fila <span class="math">i</span> es <span class="math">\mathbf e_i^{\mathsf T}+c\,\mathbf e_j^{\mathsf T}</span>: sale la fila <span class="math">i</span> de <span class="math">A</span> más <span class="math">c</span> por la fila <span class="math">j</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el sistema de referencia del curso, <span class="math">A_0=\begin{pmatrix}1&amp;1&amp;1\\2&amp;-1&amp;1\\1&amp;2&amp;-1\end{pmatrix}</span>, la operación <span class="math">F_2\to F_2-2F_1</span> del primer paso de Gauss es multiplicar por <span class="math">T_{21}(-2)</span>:</p><div class="math-display">T_{21}(-2)\,A_0=\begin{pmatrix}1&amp;0&amp;0\\-2&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;1&amp;1\\2&amp;-1&amp;1\\1&amp;2&amp;-1\end{pmatrix}=\begin{pmatrix}1&amp;1&amp;1\\0&amp;-3&amp;-1\\1&amp;2&amp;-1\end{pmatrix}.</div></div><figure class="fig fig-comparacion" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres tipos de matriz elemental actuando sobre la casita del plano. A la izquierda, D uno de dos, matriz dos cero cero uno, estira la casita al doble en horizontal. En el centro, T uno dos de uno, matriz uno uno cero uno, es la cizalla: inclina la casita sin cambiar su área. A la derecha, P uno dos, matriz cero uno uno cero, intercambia las coordenadas y refleja la casita en la recta y igual a x; la ventana pasa al otro lado. La casita original está en guiones grises y su imagen en azul.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRES MATRICES ELEMENTALES ACTÚAN SOBRE LA CASITA</text>
+<rect x="15" y="40" width="236" height="306" rx="10" class="caja"/>
+<text x="133" y="62" class="t t-s t-b" text-anchor="middle">D₁(2): F₁ → 2F₁</text>
+<path d="M21.4 244 L223 244" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M43 262 L43 114.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M43 244 L115 244 L115 172 L79 136 L43 172z" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none;stroke-linejoin:round"/>
+<path d="M53.8 211.6 L75.4 211.6 L75.4 190 L53.8 190z" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none"/>
+<path d="M43 244 L187 244 L187 172 L115 136 L43 172z" style="stroke:var(--accent);stroke-width:2.5;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M64.6 211.6 L107.8 211.6 L107.8 190 L64.6 190z" style="stroke:var(--accent);stroke-width:1.6;fill:var(--accent);fill-opacity:.12"/>
+<text x="105" y="291.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="141" y="291.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="105" y="313.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="141" y="313.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M96 274 L83 274 L83 322 L96 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M150 274 L163 274 L163 322 L150 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="133" y="336" class="t t-s" text-anchor="middle">estira en x (área ×2)</text>
+<rect x="263" y="40" width="236" height="306" rx="10" class="caja"/>
+<text x="381" y="62" class="t t-s t-b" text-anchor="middle">T₁₂(1): F₁ → F₁ + F₂</text>
+<path d="M269.4 244 L471 244" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M291 262 L291 114.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M291 244 L363 244 L363 172 L327 136 L291 172z" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none;stroke-linejoin:round"/>
+<path d="M301.8 211.6 L323.4 211.6 L323.4 190 L301.8 190z" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none"/>
+<path d="M291 244 L363 244 L435 172 L435 136 L363 172z" style="stroke:var(--accent);stroke-width:2.5;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M334.2 211.6 L355.8 211.6 L377.4 190 L355.8 190z" style="stroke:var(--accent);stroke-width:1.6;fill:var(--accent);fill-opacity:.12"/>
+<text x="353" y="291.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="389" y="291.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="353" y="313.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="389" y="313.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M344 274 L331 274 L331 322 L344 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M398 274 L411 274 L411 322 L398 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="381" y="336" class="t t-s" text-anchor="middle">cizalla (área igual)</text>
+<rect x="511" y="40" width="236" height="306" rx="10" class="caja"/>
+<text x="629" y="62" class="t t-s t-b" text-anchor="middle">P₁₂: F₁ ↔ F₂</text>
+<path d="M517.4 244 L719 244" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M539 262 L539 114.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M539 244 L611 244 L611 172 L575 136 L539 172z" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none;stroke-linejoin:round"/>
+<path d="M549.8 211.6 L571.4 211.6 L571.4 190 L549.8 190z" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none"/>
+<path d="M539 244 L539 172 L611 172 L647 208 L611 244z" style="stroke:var(--accent);stroke-width:2.5;fill:var(--accent);fill-opacity:.16;stroke-linejoin:round"/>
+<path d="M571.4 233.2 L571.4 211.6 L593 211.6 L593 233.2z" style="stroke:var(--accent);stroke-width:1.6;fill:var(--accent);fill-opacity:.12"/>
+<text x="601" y="291.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="637" y="291.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="601" y="313.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="637" y="313.5" class="t t-mono" text-anchor="middle">0</text>
+<path d="M592 274 L579 274 L579 322 L592 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M646 274 L659 274 L659 322 L646 322" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="629" y="336" class="t t-s" text-anchor="middle">espejo en y = x (área igual)</text>
+</svg></div><figcaption><b>Tres tipos de matriz elemental, vistos en el plano.</b> La casita de Geometría (en guiones) y su imagen (en azul) bajo <span class="math">D_1(2)</span>, que estira en <span class="math">x</span>; <span class="math">T_{12}(1)</span>, la cizalla del <a href="https://aaramirez.github.io/mate-geometria/08-transformaciones-del-plano.html" target="_blank" rel="noopener">capítulo 8 de Geometría</a>; y <span class="math">P_{12}</span>, que intercambia las coordenadas y refleja en la recta <span class="math">y=x</span>.</figcaption></figure><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Producto de la matriz elemental T veintiuno de menos dos por la matriz A cero. La matriz elemental es la identidad con menos dos en la posición dos uno. Multiplicada por A cero, deja iguales las filas uno y tres y cambia la fila dos, que pasa de dos, menos uno, uno a cero, menos tres, menos uno, que es la fila dos menos dos veces la fila uno.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">MULTIPLICAR POR E ES HACER LA OPERACIÓN F₂ → F₂ − 2F₁</text>
+<text x="70" y="56" class="t t-s t-b k-apl" text-anchor="middle">E = T₂₁(−2)</text>
+<rect x="30" y="99" width="108" height="26" rx="4" style="fill:var(--c-apl);fill-opacity:.2"/>
+<text x="48" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="84" y="88.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="120" y="88.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="48" y="116.5" class="t t-mono" text-anchor="middle" style="fill:var(--c-apl);font-weight:700">−2</text>
+<text x="84" y="116.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="120" y="116.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="48" y="144.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="84" y="144.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="120" y="144.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M39 68 L26 68 L26 156 L39 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M129 68 L142 68 L142 156 L129 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="165" y="119" class="t" text-anchor="middle" style="font-size:22px">×</text>
+<text x="300" y="56" class="t t-s t-b" text-anchor="middle">A₀</text>
+<text x="253" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="289" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="325" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="253" y="116.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="289" y="116.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="325" y="116.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="253" y="144.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="289" y="144.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="325" y="144.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M244 68 L231 68 L231 156 L244 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M334 68 L347 68 L347 156 L334 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="385" y="119" class="t" text-anchor="middle" style="font-size:22px">=</text>
+<text x="515" y="56" class="t t-s t-b k-red" text-anchor="middle">E A₀</text>
+<rect x="450" y="99" width="108" height="26" rx="4" style="fill:var(--accent);fill-opacity:.16"/>
+<text x="468" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="504" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="540" y="88.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="468" y="116.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent);font-weight:700">0</text>
+<text x="504" y="116.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent);font-weight:700">−3</text>
+<text x="540" y="116.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent);font-weight:700">−1</text>
+<text x="468" y="144.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="504" y="144.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="540" y="144.5" class="t t-mono" text-anchor="middle">−1</text>
+<path d="M459 68 L446 68 L446 156 L459 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M549 68 L562 68 L562 156 L549 156" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="30" y="175" width="700" height="52" rx="8" class="caja"/>
+<text x="380" y="197.5" class="t t-s t-mono" text-anchor="middle">Fila 2 nueva = (−2)·(fila 1) + 1·(fila 2) + 0·(fila 3)</text>
+<text x="380" y="212.5" class="t t-s t-mono" text-anchor="middle">= (−2, −2, −2) + (2, −1, 1) = (0, −3, −1)</text>
+<text x="30" y="262" class="t t-s" text-anchor="start">Las filas 1 y 3 de E son las de la identidad: esas filas de A₀ pasan sin tocarse.</text>
+<text x="30" y="282" class="t t-s" text-anchor="start">La fila 2 de E guarda la receta de la operación: «−2 veces la fila 1, más 1 vez la fila 2».</text>
+</svg></div><figcaption><b>Multiplicar por <span class="math">E</span> es hacer la operación.</b> El producto <span class="math">T_{21}(-2)\,A_0</span>: la fila 2 de <span class="math">E</span> dice «<span class="math">-2</span> veces la fila 1, más 1 vez la fila 2» y es la única fila de <span class="math">A_0</span> que cambia.</figcaption></figure><div class="prose"><p>Las del plano ya las conocías sin saberlo: la cizalla <span class="math">S=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span> de Geometría es <span class="math">T_{12}(1)</span>, el estiramiento <span class="math">\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}</span> es <span class="math">D_1(2)</span> y el intercambio de coordenadas es <span class="math">P_{12}</span>. El laboratorio deja elegir la operación y comprobar que la matriz y la operación hacen exactamente lo mismo.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una operación, una matriz: aplica una operación de fila a I y mira que multiplicar por ella hace la misma operación en cualquier A</h3></div><p class="hint">Elige el tipo de operación, las filas y el número. A la izquierda aparece la matriz elemental <span class="math">E</span> (la identidad con esa operación), en el centro la matriz <span class="math">A</span> que tú escribes y a la derecha <span class="math">EA</span>; debajo, la misma operación hecha directamente sobre <span class="math">A</span>, para comprobar que dan lo mismo, y la inversa de <span class="math">E</span>, que es la operación contraria.</p><style>
+[id="03-lab-2"] .al3b-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="03-lab-2"] .al3b-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-2"] .al3b-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="03-lab-2"] .al3b-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="03-lab-2"] .al3b-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="03-lab-2"] .al3b-tabla td,[id="03-lab-2"] .al3b-tabla tr{border:0;background:transparent}
+[id="03-lab-2"] .al3b-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="03-lab-2"] .al3b-caja{overflow-x:auto;max-width:100%}
+[id="03-lab-2"] .al3b-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="03-lab-2"] #al3b-tipo{width:27ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Tipo de operación
+    <select id="al3b-tipo"><option value="ad" selected>Suma: Fi → Fi + c·Fj</option><option value="sc">Escalamiento: Fi → c·Fi</option><option value="sw">Intercambio: Fi ↔ Fj</option></select></label>
+  <label>Fila i <select id="al3b-i"><option value="0">1</option><option value="1" selected>2</option><option value="2">3</option></select></label>
+  <label>Fila j <select id="al3b-j"><option value="0" selected>1</option><option value="1">2</option><option value="2">3</option></select></label>
+  <label>Número c (admite fracciones, como −1/3) <input id="al3b-c" type="text" value="-2" style="width:6em;font:600 .9rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>
+</div>
+<div class="al3b-fila">
+  <div><div class="hint">La matriz A que tú escribes</div><div class="al3b-mat" id="al3b-A" role="group" aria-label="Entradas de la matriz A"></div></div>
+  <div class="btns"><button type="button" id="al3b-r1">A₀</button><button type="button" id="al3b-r2">Una al azar</button></div>
+</div>
+<div class="al3b-fila" id="al3b-fig" role="img" aria-label="Producto de la matriz elemental E por la matriz A, igual a la matriz E por A, con la fila que cambia resaltada"></div>
+<p class="hint">La fila resaltada es la que cambia (o las dos, en un intercambio). Prueba cualquier operación con cualquier matriz A: el resultado de multiplicar por E y el de hacer la operación a mano coinciden siempre.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la fila que cambia</span></div>
+<div class="readout texto" id="al3b-out" aria-live="polite"></div></div></section>
+<section><h2>Matrices invertibles y sus propiedades</h2><div class="prose"><p>Toda operación de fila se puede deshacer: lo que hizo <span class="math">T_{21}(-2)</span> lo deshace <span class="math">T_{21}(2)</span>. Que una matriz se pueda deshacer es lo que se llama ser invertible.</p></div><div class="enunciado enunciado-definicion" id="c03-invertible"><p class="enunciado-t"><b>Definición 3.3</b> <span class="nombre">(matriz invertible)</span></p><p>Una matriz cuadrada <span class="math">A\in M_n(\mathbb K)</span> es <b>invertible</b> (<i>invertible</i>, o <i>nonsingular</i>) si existe <span class="math">B\in M_n(\mathbb K)</span> con <span class="math">AB=BA=I</span>. Esa <span class="math">B</span> es la <b>inversa</b> de <span class="math">A</span> y se escribe <span class="math">A^{-1}</span>. Si no existe, <span class="math">A</span> es <b>singular</b>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}=I=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>. Contraejemplo: <span class="math">A=\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}</span> no tiene inversa. Si la tuviera, de <span class="math">A\mathbf x=\mathbf 0</span> con <span class="math">\mathbf x=(2,-1)</span> saldría <span class="math">\mathbf x=A^{-1}A\mathbf x=\mathbf 0</span>, absurdo. Para <span class="math">2\times2</span> hay una fórmula: <span class="math">A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> es invertible si <span class="math">ad-bc\neq0</span>, con <span class="math">A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}</span> (el número <span class="math">ad-bc</span> es el determinante de Geometría, y el <a href="04-determinantes.html">capítulo 4</a> lo generaliza).</p></div><div class="enunciado enunciado-proposicion" id="c03-propiedades"><p class="enunciado-t"><b>Proposición 3.4</b> <span class="nombre">(propiedades de la inversa)</span></p><p>Sean <span class="math">A</span> y <span class="math">B</span> matrices invertibles de <span class="math">n\times n</span>. Entonces:</p><ol class="steps"><li><span>la inversa es única;</span></li><li><span><span class="math">A^{-1}</span> es invertible y <span class="math">(A^{-1})^{-1}=A</span>;</span></li><li><span><span class="math">AB</span> es invertible y <span class="math">(AB)^{-1}=B^{-1}A^{-1}</span> (el orden se invierte);</span></li><li><span><span class="math">A^{\mathsf T}</span> es invertible y <span class="math">(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}</span>;</span></li><li><span>las elementales son invertibles y su inversa es la operación contraria: <span class="math">P_{ij}^{-1}=P_{ij}</span>, <span class="math">D_i(c)^{-1}=D_i(1/c)</span>, <span class="math">T_{ij}(c)^{-1}=T_{ij}(-c)</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-propiedades">Proposición 3.4</a></summary><p>(1) Si <span class="math">B</span> y <span class="math">C</span> son inversas de <span class="math">A</span>, <span class="math">B=BI=B(AC)=(BA)C=IC=C</span>. (2) La igualdad <span class="math">AA^{-1}=A^{-1}A=I</span> dice que <span class="math">A</span> es inversa de <span class="math">A^{-1}</span>. (3) <span class="math">(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I</span> y, igual, <span class="math">(B^{-1}A^{-1})(AB)=I</span>. (4) Como <span class="math">(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}</span> (<a href="02-algebra-de-matrices.html">capítulo 2</a>), <span class="math">A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I</span>, y de la misma forma en el otro orden. (5) Por el <a class="ref" href="#c03-ea">Teorema 3.2</a>, multiplicar por la elemental de la operación contraria deshace la operación: <span class="math">T_{ij}(-c)\,T_{ij}(c)</span> es la identidad con la operación hecha y deshecha, es decir, <span class="math">I</span>; igual con las otras dos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El orden invertido de (3) es el de ponerse y quitarse la ropa: si primero te pones las medias y luego los zapatos, para deshacerlo te quitas primero los zapatos. Es el error más común al invertir un producto: <span class="math">(AB)^{-1}</span> casi nunca es <span class="math">A^{-1}B^{-1}</span>.</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="La inversa de un producto invierte el orden. Arriba, el producto AB aplica primero B, que es ponerse las medias, y luego A, que es ponerse los zapatos. Abajo, para deshacerlo hay que aplicar primero A inversa, quitarse los zapatos, y luego B inversa, quitarse las medias. Por eso la inversa de AB es B inversa por A inversa.">
+<defs><marker id="m03-d3-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA INVERSA DE UN PRODUCTO INVIERTE EL ORDEN</text>
+<text x="20" y="66" class="t t-s t-b" text-anchor="start">AB hace:</text>
+<rect x="40" y="84" width="90" height="44" rx="8" class="caja"/>
+<text x="85" y="110" class="t t-b" text-anchor="middle">x</text>
+<rect x="220" y="78" width="150" height="56" rx="8" class="c-red"/>
+<text x="295" y="102.5" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="295" y="117.5" class="t t-s" text-anchor="middle">ponerse las medias</text>
+<rect x="450" y="78" width="150" height="56" rx="8" class="c-tra"/>
+<text x="525" y="102.5" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="525" y="117.5" class="t t-s" text-anchor="middle">ponerse los zapatos</text>
+<rect x="650" y="84" width="90" height="44" rx="8" class="caja"/>
+<text x="695" y="110" class="t t-b" text-anchor="middle">ABx</text>
+<path d="M130 106 L218 106" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<path d="M370 106 L448 106" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<path d="M600 106 L648 106" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<text x="174" y="98" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">primero</text>
+<text x="409" y="98" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">luego</text>
+<text x="20" y="196" class="t t-s t-b" text-anchor="start">Deshacerlo exige:</text>
+<rect x="650" y="214" width="90" height="44" rx="8" class="caja"/>
+<text x="695" y="240" class="t t-b" text-anchor="middle">ABx</text>
+<rect x="450" y="208" width="150" height="56" rx="8" class="c-tra"/>
+<text x="525" y="232.5" class="t t-s t-b" text-anchor="middle">A⁻¹</text>
+<text x="525" y="247.5" class="t t-s" text-anchor="middle">quitarse los zapatos</text>
+<rect x="220" y="208" width="150" height="56" rx="8" class="c-red"/>
+<text x="295" y="232.5" class="t t-s t-b" text-anchor="middle">B⁻¹</text>
+<text x="295" y="247.5" class="t t-s" text-anchor="middle">quitarse las medias</text>
+<rect x="40" y="214" width="90" height="44" rx="8" class="caja"/>
+<text x="85" y="240" class="t t-b" text-anchor="middle">x</text>
+<path d="M648 236 L602 236" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<path d="M448 236 L372 236" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<path d="M218 236 L132 236" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d3-aink)"/>
+<text x="625" y="228" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">primero</text>
+<text x="410" y="228" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">luego</text>
+<rect x="190" y="284" width="380" height="36" rx="8" class="caja" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="380" y="306" class="t t-b t-mono" text-anchor="middle">(AB)⁻¹ = B⁻¹ A⁻¹</text>
+</svg></div><figcaption><b>La inversa de un producto invierte el orden.</b> Arriba, <span class="math">AB</span> aplica primero <span class="math">B</span> y luego <span class="math">A</span> (medias y luego zapatos). Abajo, deshacerlo exige primero <span class="math">A^{-1}</span> y luego <span class="math">B^{-1}</span> (zapatos fuera y luego medias): <span class="math">(AB)^{-1}=B^{-1}A^{-1}</span>.</figcaption></figure><div class="prose"><p>Dos avisos. Solo las matrices <b>cuadradas</b> pueden ser invertibles (el motivo de fondo, con el rango, está en el <a href="08-rango.html">capítulo 8</a>). Y la inversa, si existe, es de los dos lados: ese detalle se demuestra más abajo, en el <a class="ref" href="#c03-unilateral">Corolario 3.7</a>.</p></div></section>
+<section><h2>Calcular la inversa con Gauss-Jordan</h2><div class="prose"><p>Si una cadena de operaciones de fila lleva <span class="math">A</span> a la identidad, <span class="math">E_k\cdots E_2E_1A=I</span>, la matriz <span class="math">E_k\cdots E_1</span> es la inversa de <span class="math">A</span>: es lo que hay que multiplicar para llegar a <span class="math">I</span>. Y esa matriz se obtiene sin escribirla, aplicando las mismas operaciones a la identidad: <span class="math">E_k\cdots E_1\,I</span>. Todo cabe en una sola tabla: la aumentada <span class="math">[A\mid I]</span> del capítulo 1, con la identidad a la derecha.</p></div><div class="enunciado enunciado-teorema" id="c03-gauss-jordan"><p class="enunciado-t"><b>Teorema 3.5</b> <span class="nombre">(el método [A | I])</span></p><p>Sea <span class="math">A\in M_n(\mathbb K)</span>. Si la forma escalonada reducida de <span class="math">[A\mid I]</span> es <span class="math">[I\mid B]</span>, entonces <span class="math">A</span> es invertible y <span class="math">B=A^{-1}</span>. Si la reducida de <span class="math">A</span> no es <span class="math">I</span>, <span class="math">A</span> no es invertible.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-gauss-jordan">Teorema 3.5</a></summary><p>Si las operaciones que llevan <span class="math">[A\mid I]</span> a <span class="math">[I\mid B]</span> son <span class="math">E_1,\dots,E_k</span>, por el <a class="ref" href="#c03-ea">Teorema 3.2</a> se tiene <span class="math">E_k\cdots E_1\,[A\mid I]=[E_k\cdots E_1A\mid E_k\cdots E_1]</span>, de modo que <span class="math">B=E_k\cdots E_1</span> y <span class="math">BA=I</span>. Como <span class="math">B</span> es un producto de matrices invertibles, es invertible (<a class="ref" href="#c03-propiedades">Proposición 3.4</a>) y <span class="math">A=B^{-1}</span>, de donde <span class="math">AB=I</span> y <span class="math">B=A^{-1}</span>. La segunda afirmación es la implicación (a)<span class="math">\Rightarrow</span>(b) del <a class="ref" href="#c03-equivalencias">Teorema 3.6</a>, que se demuestra enseguida. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 560" role="img" aria-label="Diagrama de flujo del algoritmo de Gauss-Jordan para calcular la inversa. Se arma la matriz aumentada A con la identidad y se empieza en la columna uno. Si en la columna actual no hay pivote distinto de cero de la fila actual hacia abajo, A no es invertible. Si lo hay, se intercambian filas si hace falta, se divide la fila del pivote para que valga uno y se anula el resto de la columna, arriba y abajo. Si era la última columna, a la derecha queda la inversa; si no, se pasa a la columna siguiente.">
+<defs><marker id="m03-d4-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker><marker id="m03-d4-awarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker><marker id="m03-d4-agood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m03-d4-aaccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">GAUSS-JORDAN PARA LA INVERSA, COLUMNA POR COLUMNA</text>
+<rect x="120" y="46" width="300" height="40" rx="8" class="c-red"/>
+<text x="270" y="70" class="t t-s" text-anchor="middle">Armar [A | I]</text>
+<path d="M270 86 L270 108" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d4-aink)"/>
+<rect x="120" y="108" width="300" height="40" rx="8" class="caja"/>
+<text x="270" y="132" class="t t-s" text-anchor="middle">Empezar con la columna j = 1</text>
+<path d="M270 148 L270 170" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d4-aink)"/>
+<path d="M270 170 L420 212 L270 254 L120 212z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="270" y="209" class="t t-s" text-anchor="middle">¿Hay un pivote ≠ 0 en la</text>
+<text x="270" y="223" class="t t-s" text-anchor="middle">columna j, de la fila j abajo?</text>
+<path d="M420 212 L520 212" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#m03-d4-awarm)"/>
+<text x="428" y="204" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="522" y="186" width="220" height="52" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="632" y="208.5" class="t t-s t-b" text-anchor="middle">A no es invertible</text>
+<text x="632" y="223.5" class="t t-s" text-anchor="middle">(falta un pivote)</text>
+<path d="M270 254 L270 286" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#m03-d4-agood)"/>
+<text x="278" y="274" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="120" y="286" width="300" height="46" rx="8" class="caja"/>
+<text x="270" y="305.5" class="t t-s" text-anchor="middle">Intercambiar filas si hace falta</text>
+<text x="270" y="320.5" class="t t-s" text-anchor="middle">(el pivote queda en la fila j)</text>
+<path d="M270 332 L270 354" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d4-aink)"/>
+<rect x="120" y="354" width="300" height="46" rx="8" class="caja"/>
+<text x="270" y="373.5" class="t t-s" text-anchor="middle">Dividir la fila j entre el pivote:</text>
+<text x="270" y="388.5" class="t t-s" text-anchor="middle">ahora el pivote vale 1</text>
+<path d="M270 400 L270 422" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d4-aink)"/>
+<rect x="120" y="422" width="300" height="46" rx="8" class="caja"/>
+<text x="270" y="441.5" class="t t-s" text-anchor="middle">Anular el resto de la columna j</text>
+<text x="270" y="456.5" class="t t-s" text-anchor="middle">con F_i → F_i − c·F_j (arriba y abajo)</text>
+<path d="M270 468 L270 490" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d4-aink)"/>
+<path d="M270 496 L420 526 L270 556 L120 526z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="270" y="530" class="t t-s" text-anchor="middle">¿Era la última columna?</text>
+<path d="M420 526 L520 526" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#m03-d4-agood)"/>
+<text x="428" y="518" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="522" y="500" width="220" height="52" rx="8" class="c-enl"/>
+<text x="632" y="522.5" class="t t-s t-b" text-anchor="middle">Listo: [I | A⁻¹]</text>
+<text x="632" y="537.5" class="t t-s" text-anchor="middle">a la derecha queda la inversa</text>
+<path d="M120 526 L52 526 L52 212 L120 212" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>
+<text x="60" y="380" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">no:</text>
+<text x="60" y="396" class="t t-s" text-anchor="start" style="fill:var(--accent)">j = j + 1</text>
+<path d="M52 212 L120 212" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#m03-d4-aaccent)"/>
+</svg></div><figcaption><b>El algoritmo de Gauss-Jordan para la inversa.</b> Se arma <span class="math">[A\mid I]</span> y se recorre columna por columna: buscar pivote, llevarlo a 1 y anular el resto de la columna. Si falta un pivote en alguna columna, no hay inversa; si se llega al final, a la derecha queda <span class="math">A^{-1}</span>.</figcaption></figure><div class="prose"><p>Con el sistema de referencia, <span class="math">A_0=\begin{pmatrix}1&amp;1&amp;1\\2&amp;-1&amp;1\\1&amp;2&amp;-1\end{pmatrix}</span>, bastan ocho operaciones en cinco pasos:</p><ol class="steps"><li><span><span class="math">F_2\to F_2-2F_1</span> y <span class="math">F_3\to F_3-F_1</span> (anulan la columna 1);</span></li><li><span><span class="math">F_2\to-\tfrac13F_2</span> (pivote 1 en la columna 2);</span></li><li><span><span class="math">F_1\to F_1-F_2</span> y <span class="math">F_3\to F_3-F_2</span> (anulan la columna 2);</span></li><li><span><span class="math">F_3\to-\tfrac37F_3</span> (pivote 1 en la columna 3);</span></li><li><span><span class="math">F_1\to F_1-\tfrac23F_3</span> y <span class="math">F_2\to F_2-\tfrac13F_3</span> (anulan la columna 3).</span></li></ol><p>El resultado es</p><div class="math-display">\left(\begin{array}{ccc|ccc}1&amp;1&amp;1&amp;1&amp;0&amp;0\\2&amp;-1&amp;1&amp;0&amp;1&amp;0\\1&amp;2&amp;-1&amp;0&amp;0&amp;1\end{array}\right)\longrightarrow\left(\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;-\tfrac17&amp;\tfrac37&amp;\tfrac27\\0&amp;1&amp;0&amp;\tfrac37&amp;-\tfrac27&amp;\tfrac17\\0&amp;0&amp;1&amp;\tfrac57&amp;-\tfrac17&amp;-\tfrac37\end{array}\right),</div><p>es decir, <span class="math">A_0^{-1}=\tfrac17\begin{pmatrix}-1&amp;3&amp;2\\3&amp;-2&amp;1\\5&amp;-1&amp;-3\end{pmatrix}</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres instantáneas de la matriz aumentada A cero con la identidad. Al inicio, a la izquierda A cero, uno uno uno, dos menos uno uno, uno dos menos uno, y a la derecha la identidad. A mitad de camino, después de anular las columnas uno y dos, la izquierda es uno cero dos tercios, cero uno un tercio, cero cero menos siete tercios. Al final, la izquierda es la identidad y la derecha es un séptimo de menos uno tres dos, tres menos dos uno, cinco menos uno menos tres, que es la inversa de A cero.">
+<defs><marker id="m03-d5-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">[A₀ | I] → [I | A₀⁻¹] EN TRES INSTANTÁNEAS</text>
+<rect x="14" y="44" width="218" height="172" rx="10" class="caja"/>
+<text x="123" y="66" class="t t-s t-b" text-anchor="middle">Al inicio</text>
+<text x="42" y="101.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="74" y="101.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="106" y="101.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="138" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="170" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="202" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="42" y="131.5" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="74" y="131.5" class="t t-s t-mono" text-anchor="middle">−1</text>
+<text x="106" y="131.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="138" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="170" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="202" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="42" y="161.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="74" y="161.5" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="106" y="161.5" class="t t-s t-mono" text-anchor="middle">−1</text>
+<text x="138" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="170" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="202" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<path d="M35 80 L22 80 L22 174 L35 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M209 80 L222 80 L222 174 L209 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M122 80 L122 174" class="ln" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>
+<rect x="266" y="44" width="218" height="172" rx="10" class="caja"/>
+<text x="375" y="66" class="t t-s t-b" text-anchor="middle">Columnas 1 y 2 listas</text>
+<text x="294" y="101.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="326" y="101.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="358" y="101.5" class="t t-s t-mono" text-anchor="middle">2/3</text>
+<text x="390" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1/3</text>
+<text x="422" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1/3</text>
+<text x="454" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="294" y="131.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="326" y="131.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="358" y="131.5" class="t t-s t-mono" text-anchor="middle">1/3</text>
+<text x="390" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">2/3</text>
+<text x="422" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−1/3</text>
+<text x="454" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="294" y="161.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="326" y="161.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="358" y="161.5" class="t t-s t-mono" text-anchor="middle">−7/3</text>
+<text x="390" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−5/3</text>
+<text x="422" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1/3</text>
+<text x="454" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<path d="M287 80 L274 80 L274 174 L287 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M461 80 L474 80 L474 174 L461 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M374 80 L374 174" class="ln" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>
+<rect x="518" y="44" width="218" height="172" rx="10" class="caja"/>
+<text x="627" y="66" class="t t-s t-b" text-anchor="middle">Al final</text>
+<text x="546" y="101.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="578" y="101.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="610" y="101.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="642" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−1/7</text>
+<text x="674" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">3/7</text>
+<text x="706" y="101.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">2/7</text>
+<text x="546" y="131.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="578" y="131.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="610" y="131.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="642" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">3/7</text>
+<text x="674" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−2/7</text>
+<text x="706" y="131.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">1/7</text>
+<text x="546" y="161.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="578" y="161.5" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="610" y="161.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="642" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">5/7</text>
+<text x="674" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−1/7</text>
+<text x="706" y="161.5" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">−3/7</text>
+<path d="M539 80 L526 80 L526 174 L539 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M713 80 L726 80 L726 174 L713 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M626 80 L626 174" class="ln" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M234 130 L264 130" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d5-aink)"/>
+<path d="M486 130 L516 130" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d5-aink)"/>
+<text x="249" y="120" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">1–3</text>
+<text x="501" y="120" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">4–5</text>
+<text x="20" y="250" class="t t-s" text-anchor="start">Pasos 1 a 3: F₂−2F₁, F₃−F₁, F₂→−⅓F₂, F₁−F₂, F₃−F₂ (la columna 1 y la 2 quedan listas).</text>
+<text x="20" y="272" class="t t-s" text-anchor="start">Pasos 4 y 5: F₃→−³⁄₇F₃, F₁−⅔F₃, F₂−⅓F₃ (la columna 3 queda lista).</text>
+<text x="20" y="302" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">En azul, la mitad derecha: parte de I y termina en A₀⁻¹ = ⅐ (−1 3 2 ; 3 −2 1 ; 5 −1 −3).</text>
+</svg></div><figcaption><b>Tres instantáneas de <span class="math">[A_0\mid I]</span>.</b> Al inicio, a mitad (las columnas 1 y 2 ya están listas) y al final, cuando la identidad pasó a la izquierda y la inversa quedó a la derecha. Cada flecha dice qué operaciones se hicieron.</figcaption></figure><div class="prose"><p>Cuando no hay inversa, el método lo dice solo. Con la singular <span class="math">\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{pmatrix}</span>, tras <span class="math">F_2\to F_2-4F_1</span>, <span class="math">F_3\to F_3-7F_1</span> y <span class="math">F_3\to F_3-2F_2</span> queda una fila <span class="math">(0\ 0\ 0\mid 1\ -2\ 1)</span>: a la izquierda, nada; a la derecha, la receta <span class="math">F_1-2F_2+F_3=0</span> que lo explica. Sin pivote en la tercera columna, no hay inversa.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>[A | I] → [I | A⁻¹]: aplica las operaciones y mira cómo la identidad se convierte en la inversa</h3></div><p class="hint">Escribe una matriz <span class="math">A</span> (de <span class="math">2\times2</span> a <span class="math">4\times4</span>) y avanza con «Siguiente paso», que hace el paso del algoritmo, o aplica tú mismo las operaciones de fila con sus botones. Las filas que cambian se resaltan. Al final, la lectura comprueba <span class="math">A\,A^{-1}=I</span> con fracciones exactas; con una matriz singular, avisa que falta un pivote.</p><style>
+[id="03-lab-1"] .al3a-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="03-lab-1"] .al3a-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-1"] .al3a-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="03-lab-1"] .al3a-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="03-lab-1"] .al3a-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="03-lab-1"] .al3a-tabla td,[id="03-lab-1"] .al3a-tabla tr{border:0;background:transparent}
+[id="03-lab-1"] .al3a-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="03-lab-1"] .al3a-caja{overflow-x:auto;max-width:100%}
+[id="03-lab-1"] select{max-width:100%}
+[id="03-lab-1"] .al3a-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="03-lab-1"] #al3a-pre{width:30ch;max-width:calc(100vw - 5rem)}
+[id="03-lab-1"] #al3a-tipo{width:27ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al3a-pre">
+      <option value="0" selected>Referencia A₀ (3×3)</option>
+      <option value="1">La singular de 3×3</option>
+      <option value="2">La de Geometría, 2×2</option>
+      <option value="3">Una de 4×4 con intercambio</option>
+      <option value="4">Una triangular de 3×3</option>
+    </select></label>
+</div>
+<div class="al3a-fila">
+  <div class="al3a-mat" id="al3a-A" role="group" aria-label="Entradas de la matriz A"></div>
+  <div class="btns"><button type="button" class="primary" id="al3a-sig">Siguiente paso</button><button type="button" id="al3a-fin">Hasta el final</button><button type="button" id="al3a-reset">Reiniciar</button></div>
+</div>
+<div class="al3a-caja"><table class="al3a-tabla" id="al3a-aum" aria-label="Matriz aumentada: A a la izquierda y la identidad a la derecha"></table></div>
+<div class="opciones">
+  <label>Tu propia operación de fila
+    <select id="al3a-tipo"><option value="ad">Suma: Fi → Fi + c·Fj</option><option value="sc">Escalamiento: Fi → c·Fi</option><option value="sw">Intercambio: Fi ↔ Fj</option></select></label>
+  <label>Fila i <select id="al3a-i"></select></label>
+  <label>Fila j <select id="al3a-j"></select></label>
+  <label>Número c (admite fracciones, como −1/3) <input id="al3a-c" type="text" value="-2" style="width:6em;font:600 .9rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>
+</div>
+<div class="btns"><button type="button" id="al3a-ap">Aplicar mi operación</button></div>
+<p class="hint">«Siguiente paso» hace la operación que haría el algoritmo, columna por columna. Puedes mezclar: aplica una operación tuya y sigue con el botón. Se resaltan las filas que cambiaron. Si cambias la matriz A, la tabla vuelve a empezar.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>izquierda: A → I</span><span><i style="background:var(--accent)"></i>derecha: I → A⁻¹</span></div>
+<div class="readout texto" id="al3a-out" aria-live="polite"></div></div></section>
+<section><h2>Teorema: las condiciones equivalentes a ser invertible</h2><div class="prose"><p>Hasta aquí, «invertible» se ha definido con una matriz <span class="math">B</span> que hay que encontrar. El teorema central del capítulo, el <b>teorema de la matriz invertible</b> (<i>invertible matrix theorem</i>), dice que basta mirar a la matriz sin buscar nada: sus pivotes, sus sistemas y sus operaciones cuentan la misma historia. Un caso del plano para sentir la idea: la cizalla <span class="math">\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span> tiene dos pivotes, <span class="math">A\mathbf x=\mathbf 0</span> solo en <span class="math">\mathbf 0</span> y se deshace con <span class="math">\begin{pmatrix}1&amp;-1\\0&amp;1\end{pmatrix}</span>; la proyección <span class="math">\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}</span> tiene un pivote, mata todo el eje <span class="math">y</span> y no se puede deshacer. Ninguna condición falla sin que fallen todas.</p></div><div class="enunciado enunciado-teorema" id="c03-equivalencias"><p class="enunciado-t"><b>Teorema 3.6</b> <span class="nombre">(el teorema de la matriz invertible)</span></p><p>Sea <span class="math">A\in M_n(\mathbb K)</span>. Son equivalentes:</p><ul><li>(a) <span class="math">A</span> es invertible.</li><li>(b) La forma escalonada reducida de <span class="math">A</span> es <span class="math">I_n</span> (Gauss-Jordan la lleva a la identidad).</li><li>(c) <span class="math">A</span> tiene <span class="math">n</span> pivotes.</li><li>(d) <span class="math">A\mathbf x=\mathbf 0</span> solo tiene la solución <span class="math">\mathbf x=\mathbf 0</span>.</li><li>(e) <span class="math">A\mathbf x=\mathbf b</span> tiene exactamente una solución para cada <span class="math">\mathbf b\in\mathbb K^n</span>.</li><li>(f) <span class="math">A</span> es un producto de matrices elementales.</li></ul></div><div class="prose"><p>La idea es recorrer un ciclo de implicaciones, (a)<span class="math">\Rightarrow</span>(e)<span class="math">\Rightarrow</span>(d)<span class="math">\Rightarrow</span>(c)<span class="math">\Rightarrow</span>(b)<span class="math">\Rightarrow</span>(f)<span class="math">\Rightarrow</span>(a): al cerrarse, cada condición implica todas las demás.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-equivalencias">Teorema 3.6</a></summary><p>(a)<span class="math">\Rightarrow</span>(e): <span class="math">\mathbf x=A^{-1}\mathbf b</span> es solución, y si <span class="math">A\mathbf x=\mathbf b</span>, multiplicando por <span class="math">A^{-1}</span> se obtiene <span class="math">\mathbf x=A^{-1}\mathbf b</span>. (e)<span class="math">\Rightarrow</span>(d): es el caso <span class="math">\mathbf b=\mathbf 0</span>, que ya tiene la solución <span class="math">\mathbf 0</span>. (d)<span class="math">\Rightarrow</span>(c): si hubiera menos de <span class="math">n</span> pivotes, habría una variable libre y el sistema homogéneo tendría una solución no trivial (la solución general con variables libres, <a href="01-sistemas-lineales.html">capítulo 1</a>). (c)<span class="math">\Rightarrow</span>(b): <span class="math">n</span> pivotes en una matriz de <span class="math">n\times n</span> son uno por fila y uno por columna, y la reducida, con ceros sobre y bajo cada pivote y pivotes iguales a 1, es <span class="math">I</span>. (b)<span class="math">\Rightarrow</span>(f): si <span class="math">E_k\cdots E_1A=I</span>, entonces <span class="math">A=E_1^{-1}\cdots E_k^{-1}</span>, y las inversas de elementales son elementales (<a class="ref" href="#c03-propiedades">Proposición 3.4</a>). (f)<span class="math">\Rightarrow</span>(a): un producto de matrices invertibles es invertible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Las seis condiciones del teorema de la matriz invertible dispuestas en círculo, con una flecha por cada implicación demostrada. La condición a, A invertible, implica la e, Ax igual a b tiene solución única para todo b. La e implica la d, Ax igual a cero solo tiene la solución trivial. La d implica la c, A tiene n pivotes. La c implica la b, Gauss-Jordan lleva A a la identidad. La b implica la f, A es producto de matrices elementales. La f implica la a. Como el ciclo se cierra, las seis son equivalentes.">
+<defs><marker id="m03-d6-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL CICLO DE IMPLICACIONES: SEIS CONDICIONES EQUIVALENTES</text>
+<path d="M473.8 119 L513.1 132" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="509.4" y="117.5" class="t t-xs" text-anchor="start" style="fill:var(--muted);letter-spacing:0">x = A⁻¹b</text>
+<path d="M606.9 194 L606.9 282" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="622.9" y="230" class="t t-xs" text-anchor="start" style="fill:var(--muted);letter-spacing:0">caso b = 0</text>
+<path d="M513.1 344 L473.8 357" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="509.4" y="364.5" class="t t-xs" text-anchor="start" style="fill:var(--muted);letter-spacing:0">variable libre ⇒ no trivial</text>
+<path d="M286.2 357 L246.9 344" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="250.6" y="364.5" class="t t-xs" text-anchor="end" style="fill:var(--muted);letter-spacing:0">reducida = I</text>
+<path d="M153.1 282 L153.1 194" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="137.1" y="252" class="t t-xs" text-anchor="end" style="fill:var(--muted);letter-spacing:0">E⁻¹ también elemental</text>
+<path d="M246.9 132 L286.2 119" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d6-aink)"/>
+<text x="250.6" y="117.5" class="t t-xs" text-anchor="end" style="fill:var(--muted);letter-spacing:0">producto de invertibles</text>
+<rect x="286" y="63" width="188" height="50" rx="8" class="c-red"/>
+<text x="380" y="92" class="t t-s" text-anchor="middle">(a) A es invertible</text>
+<rect x="512.9" y="138" width="188" height="50" rx="8" class="c-tra"/>
+<text x="606.9" y="159.5" class="t t-s" text-anchor="middle">(e) Ax = b tiene solución</text>
+<text x="606.9" y="174.5" class="t t-s" text-anchor="middle">única para todo b</text>
+<rect x="512.9" y="288" width="188" height="50" rx="8" class="c-enl"/>
+<text x="606.9" y="309.5" class="t t-s" text-anchor="middle">(d) Ax = 0 solo tiene</text>
+<text x="606.9" y="324.5" class="t t-s" text-anchor="middle">la solución x = 0</text>
+<rect x="286" y="363" width="188" height="50" rx="8" class="c-fis"/>
+<text x="380" y="392" class="t t-s" text-anchor="middle">(c) A tiene n pivotes</text>
+<rect x="59.1" y="288" width="188" height="50" rx="8" class="c-apl"/>
+<text x="153.1" y="309.5" class="t t-s" text-anchor="middle">(b) Gauss-Jordan lleva</text>
+<text x="153.1" y="324.5" class="t t-s" text-anchor="middle">A a la identidad</text>
+<rect x="59.1" y="138" width="188" height="50" rx="8" class="caja"/>
+<text x="153.1" y="159.5" class="t t-s" text-anchor="middle">(f) A es producto</text>
+<text x="153.1" y="174.5" class="t t-s" text-anchor="middle">de matrices elementales</text>
+<text x="380" y="234" class="t t-b" text-anchor="middle">Todas equivalentes</text>
+<text x="380" y="254" class="t t-s" text-anchor="middle" style="fill:var(--muted)">las flechas dan la vuelta completa</text>
+</svg></div><figcaption><b>El ciclo de implicaciones.</b> Seis condiciones en círculo; cada flecha es una implicación demostrada. Como se puede ir de cualquiera a cualquiera dando la vuelta, las seis son equivalentes. El capítulo 4 le agrega una condición (el determinante) y el 8 varias más (rango <span class="math">n</span>, columnas independientes y otras).</figcaption></figure><div class="prose"><p>Una consecuencia que se había prometido: basta una inversa de un lado.</p></div><div class="enunciado enunciado-corolario" id="c03-unilateral"><p class="enunciado-t"><b>Corolario 3.7</b> <span class="nombre">(una inversa de un lado basta)</span></p><p>Si <span class="math">A,B\in M_n(\mathbb K)</span> y <span class="math">AB=I</span>, entonces <span class="math">BA=I</span> y <span class="math">B=A^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-unilateral">Corolario 3.7</a></summary><p>Si <span class="math">B\mathbf x=\mathbf 0</span>, entonces <span class="math">\mathbf x=I\mathbf x=AB\mathbf x=\mathbf 0</span>: <span class="math">B</span> cumple (d), así que es invertible. Multiplicando <span class="math">AB=I</span> por <span class="math">B^{-1}</span> a la derecha, <span class="math">A=B^{-1}</span>, y por tanto <span class="math">BA=I</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema es un tablero de control. Para decidir si una matriz es invertible se puede usar la condición que salga más barata, y para usar que lo es, la más cómoda. El <a href="04-determinantes.html">capítulo 4</a> agrega «<span class="math">\det A\neq0</span>» a la lista y el <a href="08-rango.html">capítulo 8</a> agrega «rango <span class="math">n</span>» y «columnas independientes». El árbol de abajo es la versión práctica.</p></div><figure class="fig fig-mapa" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Árbol de decisión para saber si una matriz cuadrada tiene inversa. Se reduce A por filas y se cuentan los pivotes. Con n pivotes, A es invertible: existe la inversa, Ax igual a b tiene solución única, Ax igual a cero solo tiene la solución trivial y A es producto de elementales; ejemplo, A cero con tres pivotes. Con menos de n pivotes, A es singular: hay variables libres, Ax igual a cero tiene soluciones no triviales, algún b no tiene solución y no hay inversa; ejemplo, la matriz de uno a nueve, con dos pivotes.">
+<defs><marker id="m03-d7-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker><marker id="m03-d7-agood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--good)"/></marker><marker id="m03-d7-awarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">¿TIENE INVERSA? CONTAR PIVOTES</text>
+<rect x="250" y="44" width="260" height="42" rx="8" class="caja"/>
+<text x="380" y="69" class="t t-s t-b" text-anchor="middle">Reducir A por filas</text>
+<path d="M380 86 L380 112" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d7-aink)"/>
+<path d="M380 112 L520 148 L380 184 L240 148z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380" y="144" class="t t-s" text-anchor="middle">¿Cuántos pivotes</text>
+<text x="380" y="160" class="t t-s" text-anchor="middle">tiene (n×n)?</text>
+<path d="M266 164 L170 218" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#m03-d7-agood)"/>
+<text x="190" y="190" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">n</text>
+<path d="M494 164 L590 218" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#m03-d7-awarm)"/>
+<text x="570" y="190" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">menos de n</text>
+<rect x="20" y="220" width="340" height="160" rx="10" class="c-enl"/>
+<text x="190" y="246" class="t t-b" text-anchor="middle" style="fill:var(--c-enl)">INVERTIBLE</text>
+<text x="38" y="272" class="t t-s" text-anchor="start">• existe A⁻¹</text>
+<text x="38" y="292" class="t t-s" text-anchor="start">• Ax = b: una sola solución, para todo b</text>
+<text x="38" y="312" class="t t-s" text-anchor="start">• Ax = 0: solo x = 0</text>
+<text x="38" y="332" class="t t-s" text-anchor="start">• A es producto de elementales</text>
+<text x="38" y="360" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">Ejemplo: A₀ = (1 1 1 ; 2 −1 1 ; 1 2 −1), 3 pivotes</text>
+<rect x="400" y="220" width="340" height="160" rx="10" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="570" y="246" class="t t-b" text-anchor="middle" style="fill:var(--warm)">SINGULAR</text>
+<text x="418" y="272" class="t t-s" text-anchor="start">• hay variables libres</text>
+<text x="418" y="292" class="t t-s" text-anchor="start">• Ax = 0 tiene soluciones no triviales</text>
+<text x="418" y="312" class="t t-s" text-anchor="start">• algún b no tiene solución</text>
+<text x="418" y="332" class="t t-s" text-anchor="start">• no existe A⁻¹</text>
+<text x="418" y="360" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">Ejemplo: (1 2 3 ; 4 5 6 ; 7 8 9), 2 pivotes</text>
+</svg></div><figcaption><b>¿Tiene inversa?</b> Se reduce <span class="math">A</span> por filas y se cuentan los pivotes. Con <span class="math">n</span> pivotes, todas las condiciones del teorema valen; con menos, todas fallan a la vez: aparecen variables libres, <span class="math">A\mathbf x=\mathbf 0</span> tiene soluciones no triviales y algunos <span class="math">\mathbf b</span> no tienen solución.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las condiciones equivalentes: mueve una entrada hasta que la matriz deja de ser invertible y mira caer a la vez el rango, la independencia de las columnas y la unicidad de la solución</h3></div><p class="hint">La matriz de partida es <span class="math">\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;x\end{pmatrix}</span> con <span class="math">x</span> en el valor que elijas (con <span class="math">9</span> es la singular de siempre). Mueve <span class="math">x</span>, o elige otra entrada para mover. Una tabla de condiciones, con la forma reducida, los pivotes y el sistema <span class="math">A\mathbf x=\mathbf b</span> con <span class="math">\mathbf b=(1,1,1)</span> y con <span class="math">\mathbf b=(1,0,0)</span>, se enciende o se apaga toda junta en el valor singular.</p><style>
+[id="03-lab-3"] .al3c-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="03-lab-3"] .al3c-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-3"] .al3c-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="03-lab-3"] .al3c-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="03-lab-3"] .al3c-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="03-lab-3"] .al3c-tabla td,[id="03-lab-3"] .al3c-tabla tr{border:0;background:transparent}
+[id="03-lab-3"] .al3c-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="03-lab-3"] .al3c-caja{overflow-x:auto;max-width:100%}
+[id="03-lab-3"] .al3c-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+</style>
+
+<div class="opciones">
+  <label>Entrada que mueves
+    <select id="al3c-ent"><option value="0,0">fila 1, columna 1</option><option value="0,1">fila 1, columna 2</option><option value="0,2">fila 1, columna 3</option><option value="1,0">fila 2, columna 1</option><option value="1,1">fila 2, columna 2</option><option value="1,2">fila 2, columna 3</option><option value="2,0">fila 3, columna 1</option><option value="2,1">fila 3, columna 2</option><option value="2,2" selected>fila 3, columna 3</option></select></label>
+</div>
+<div class="ctls"><label class="ctl">Valor de esa entrada <output id="al3c-x-o"></output><input id="al3c-x" type="range" min="-10" max="14" step="1" value="12"></label></div>
+<div class="al3c-fila"><div id="al3c-M"></div><div class="btns"><button type="button" id="al3c-sing">Ir al valor singular</button></div></div>
+<canvas id="al3c-cv" role="img" aria-label="Gráfica del determinante de la matriz en función del valor de la entrada que mueves: una recta que cruza el cero justo en el valor singular. Un punto naranja marca el valor actual y un punto verde marca el cruce por cero."></canvas>
+<div class="al3c-caja"><table class="al3c-tabla" id="al3c-cond" style="text-align:left"></table></div>
+<p class="hint">Mueve el deslizador: cuando la matriz es invertible las siete condiciones se cumplen y cuando no lo es, fallan todas a la vez. La gráfica muestra por qué hay un solo valor malo: el determinante crece en línea recta con la entrada y cruza el cero una sola vez.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>el valor que eliges</span><span><i style="background:var(--good)"></i>donde el determinante vale 0</span></div>
+<div class="readout texto" id="al3c-out" aria-live="polite"></div></div></section>
+<section><h2>Resolver Ax = b con la inversa, y por qué casi nunca conviene</h2><div class="prose"><p>Si <span class="math">A</span> es invertible, el teorema da la solución de <span class="math">A\mathbf x=\mathbf b</span> en una línea: <span class="math">\mathbf x=A^{-1}\mathbf b</span>. Con el sistema de referencia,</p><div class="math-display">\mathbf x=\tfrac17\begin{pmatrix}-1&amp;3&amp;2\\3&amp;-2&amp;1\\5&amp;-1&amp;-3\end{pmatrix}\begin{pmatrix}6\\3\\2\end{pmatrix}=\tfrac17\begin{pmatrix}7\\14\\21\end{pmatrix}=\begin{pmatrix}1\\2\\3\end{pmatrix}.</div><p>La fórmula es hermosa y sirve para escribir teoremas. Para calcular, casi nunca conviene, por tres razones.</p><ol class="steps"><li><span><b>Cuesta más.</b> Resolver por eliminación gaussiana con sustitución hacia atrás hace unas <span class="math">\tfrac13n^3</span> multiplicaciones (y otras tantas sumas: en total, las <span class="math">\tfrac23n^3</span> operaciones del <a href="01-sistemas-lineales.html">capítulo 1</a>). Calcular <span class="math">A^{-1}</span> por Gauss-Jordan hace entre <span class="math">n^3</span> y <span class="math">\tfrac32n^3</span> (según cuánto se aproveche la estructura de la identidad), y todavía falta multiplicar <span class="math">A^{-1}\mathbf b</span>, otras <span class="math">n^2</span>. Es de tres a cuatro veces y media más trabajo para la misma respuesta.</span></li><li><span><b>Es menos exacta.</b> Cada operación de computadora redondea; la inversa acumula más errores que la eliminación y, además, destruye estructura: la inversa de una matriz con casi todos sus ceros suele ser densa y enorme. Cuando una matriz está cerca de ser singular, la inversa magnifica los errores: eso es lo que mide el <b>número de condición</b> (<i>condition number</i>) de la matriz, el factor máximo por el que un error en los datos se amplifica en la solución, tema de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>.</span></li><li><span><b>No hace falta.</b> Casi siempre se necesita <span class="math">A^{-1}\mathbf b</span> y no <span class="math">A^{-1}</span>: es mejor resolver el sistema directamente.</span></li></ol></div><figure class="fig fig-comparacion" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Comparación de costos para n igual a cien. Resolver Ax igual a b por eliminación con sustitución hacia atrás cuesta 343 300 multiplicaciones y divisiones. Invertir A con un Gauss-Jordan sencillo y después multiplicar la inversa por b cuesta 1 505 100, unas 4,4 veces más. Con la factorización LU ya hecha, cada vector b nuevo cuesta solo 10 000.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">RESOLVER O INVERTIR, CON n = 100 (MULTIPLICACIONES Y DIVISIONES)</text>
+<text x="20" y="70" class="t t-s t-b" text-anchor="start">Eliminación y sustitución</text>
+<rect x="20" y="80" width="104.9" height="26" rx="4" class="caja" style="fill:var(--accent);fill-opacity:.55;stroke:var(--accent)"/>
+<text x="132.9" y="99" class="t t-s t-mono t-b" text-anchor="start">343 300</text>
+<text x="20" y="136" class="t t-s t-b" text-anchor="start">Invertir y luego A⁻¹b</text>
+<rect x="20" y="146" width="460" height="26" rx="4" class="caja" style="fill:var(--c-apl);fill-opacity:.55;stroke:var(--c-apl)"/>
+<text x="488" y="165" class="t t-s t-mono t-b" text-anchor="start">1 505 100</text>
+<text x="20" y="202" class="t t-s t-b" text-anchor="start">Con L y U ya hechas: un b nuevo</text>
+<rect x="20" y="212" width="3.1" height="26" rx="4" class="caja" style="fill:var(--good);fill-opacity:.55;stroke:var(--good)"/>
+<text x="31.1" y="231" class="t t-s t-mono t-b" text-anchor="start">10 000</text>
+<text x="20" y="276" class="t t-s" text-anchor="start">Invertir cuesta unas 4,4 veces más que eliminar, y todavía hay que multiplicar A⁻¹b.</text>
+</svg></div><figcaption><b>Resolver o invertir, con <span class="math">n=100</span>.</b> Multiplicaciones y divisiones de una eliminación con sustitución, frente a invertir con un Gauss-Jordan sencillo y luego multiplicar <span class="math">A^{-1}\mathbf b</span>. El valor exacto de cada barra sale de contar las operaciones del algoritmo.</figcaption></figure><div class="prose"><p>La inversa sí es útil cuando la matriz es de <span class="math">2\times2</span> o <span class="math">3\times3</span> y se quiere una fórmula, cuando se necesita de verdad toda la inversa (algunas fórmulas estadísticas con matrices de covarianza) o cuando se quiere razonar en símbolos. Y si hay que resolver muchos sistemas con la misma <span class="math">A</span> y distintos <span class="math">\mathbf b</span>, hay algo mejor que invertir: factorizar una vez.</p></div><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inversa o eliminación: resuelve Ax = b de las dos formas y compara el número de operaciones al crecer n</h3></div><p class="hint">Elige el tamaño <span class="math">n</span> y mira el costo de cada camino en multiplicaciones y divisiones, con una gráfica y con una lectura. Para <span class="math">n\le8</span>, la página genera un sistema, lo resuelve de las dos formas contando las operaciones y compara los resultados.</p><style>
+[id="03-lab-4"] .al3d-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="03-lab-4"] .al3d-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-4"] .al3d-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="03-lab-4"] .al3d-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="03-lab-4"] .al3d-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="03-lab-4"] .al3d-tabla td,[id="03-lab-4"] .al3d-tabla tr{border:0;background:transparent}
+[id="03-lab-4"] .al3d-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="03-lab-4"] .al3d-caja{overflow-x:auto;max-width:100%}
+[id="03-lab-4"] .al3d-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+</style>
+
+<div class="ctls"><label class="ctl">Tamaño de la matriz, n <output id="al3d-n-o"></output><input id="al3d-n" type="range" min="2" max="100" step="1" value="20"></label></div>
+<canvas id="al3d-cv" role="img" aria-label="Gráfica del número de multiplicaciones y divisiones en función de n para dos caminos: resolver por eliminación con sustitución hacia atrás, en azul, e invertir la matriz con Gauss-Jordan y luego multiplicar la inversa por b, en rosa. La curva rosa crece unas cuatro veces más rápido. Un punto marca el valor elegido de n."></canvas>
+<div class="al3d-fila"><div class="btns"><button type="button" class="primary" id="al3d-corre">Resolver un sistema de verdad (n ≤ 8)</button><button type="button" id="al3d-otra">Otra</button></div><span class="hint">Semilla: <b id="al3d-sem">1</b></span></div>
+<p class="hint">Mueve n y compara las dos curvas. El botón genera un sistema con entradas enteras, lo resuelve de las dos formas contando cada multiplicación y división que hace el programa, y compara resultados y cuentas con las fórmulas.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>eliminación y sustitución</span><span><i style="background:var(--c-apl)"></i>invertir y luego A⁻¹b</span><span><i style="background:var(--warm)"></i>el n que eliges</span></div>
+<div class="readout texto" id="al3d-out" aria-live="polite"></div></div></section>
+<section><h2>La factorización LU (su uso numérico está en Análisis numérico)</h2><div class="prose"><p>Al hacer la eliminación hacia adelante, los multiplicadores se usan una vez y se tiran. Guardados, resultan ser la mitad de una factorización.</p></div><div class="enunciado enunciado-definicion" id="c03-lu"><p class="enunciado-t"><b>Definición 3.8</b> <span class="nombre">(factorización LU)</span></p><p>Una <b>factorización LU</b> (<i>LU decomposition</i>, de <i>lower</i> y <i>upper</i>, inferior y superior) de <span class="math">A\in M_n(\mathbb K)</span> es una igualdad <span class="math">A=LU</span> con <span class="math">L</span> triangular inferior con unos en la diagonal y <span class="math">U</span> triangular superior (la escalonada que deja la eliminación).</p></div><div class="enunciado enunciado-teorema" id="c03-lu-existe"><p class="enunciado-t"><b>Teorema 3.9</b> <span class="nombre">(LU por eliminación)</span></p><p>Si la eliminación gaussiana de <span class="math">A</span> se puede hacer sin intercambios de fila (todos los pivotes salen distintos de cero), entonces <span class="math">A=LU</span>, donde <span class="math">U</span> es la matriz escalonada obtenida y <span class="math">L</span> tiene en la posición <span class="math">(i,j)</span>, para <span class="math">i&gt;j</span>, el multiplicador <span class="math">\ell_{ij}</span> usado para anular la entrada <span class="math">(i,j)</span> (la operación <span class="math">F_i\to F_i-\ell_{ij}F_j</span>).</p></div><div class="prose"><p>La idea es ver la eliminación como producto de elementales <span class="math">T_{ij}(-\ell_{ij})</span> y despejar <span class="math">A</span>: las inversas son <span class="math">T_{ij}(\ell_{ij})</span> y, al multiplicarlas en el orden correcto, los multiplicadores caen cada uno en su lugar sin mezclarse.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-lu-existe">Teorema 3.9</a></summary><p>Para <span class="math">n=3</span> (el caso general es el mismo cálculo, columna por columna), la eliminación es <span class="math">T_{32}(-\ell_{32})\,T_{31}(-\ell_{31})\,T_{21}(-\ell_{21})\,A=U</span>. Despejando con <a class="ref" href="#c03-propiedades">Proposición 3.4</a>, <span class="math">A=T_{21}(\ell_{21})\,T_{31}(\ell_{31})\,T_{32}(\ell_{32})\,U</span>. El producto de los tres primeros factores es</p><div class="math-display">\begin{pmatrix}1&amp;0&amp;0\\\ell_{21}&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\\ell_{31}&amp;0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;\ell_{32}&amp;1\end{pmatrix}=\begin{pmatrix}1&amp;0&amp;0\\\ell_{21}&amp;1&amp;0\\\ell_{31}&amp;\ell_{32}&amp;1\end{pmatrix}=L,</div><p>porque multiplicar por la derecha por <span class="math">T_{32}(\ell_{32})</span> suma <span class="math">\ell_{32}</span> veces la columna 3 a la columna 2, y la columna 3 del producto anterior es <span class="math">(0,0,1)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el sistema de referencia, <span class="math">\ell_{21}=2</span>, <span class="math">\ell_{31}=1</span> y, después del primer paso, <span class="math">\ell_{32}=\frac{1}{-3}=-\tfrac13</span>, y queda</p><div class="math-display">A_0=\underbrace{\begin{pmatrix}1&amp;0&amp;0\\2&amp;1&amp;0\\1&amp;-\tfrac13&amp;1\end{pmatrix}}_{L}\underbrace{\begin{pmatrix}1&amp;1&amp;1\\0&amp;-3&amp;-1\\0&amp;0&amp;-\tfrac73\end{pmatrix}}_{U}.</div><p>La diagonal de <span class="math">U</span> multiplica <span class="math">1\cdot(-3)\cdot(-\tfrac73)=7</span>, el determinante de <span class="math">A_0</span> (el capítulo 4 explica por qué).</p></div><figure class="fig fig-esquema" id="03-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 410" role="img" aria-label="La factorización A cero igual a L por U. A la izquierda, L es uno cero cero, dos uno cero, uno menos un tercio uno, con los multiplicadores dos, uno y menos un tercio bajo la diagonal, y U es uno uno uno, cero menos tres menos uno, cero cero menos siete tercios. A la derecha, resolver Ax igual a b son dos sustituciones: Ly igual a b da y igual a seis, menos nueve, menos siete, y Ux igual a y da x igual a uno, dos, tres.">
+<defs><marker id="m03-d9-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">A₀ = L U Y CÓMO SE USA</text>
+<text x="20" y="62" class="t t-s t-b k-apl" text-anchor="start">L (multiplicadores)</text>
+<text x="46" y="96.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="90" y="96.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="134" y="96.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="46" y="124.5" class="t t-mono" text-anchor="middle" style="fill:var(--c-apl);font-weight:700">2</text>
+<text x="90" y="124.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="134" y="124.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="46" y="152.5" class="t t-mono" text-anchor="middle" style="fill:var(--c-apl);font-weight:700">1</text>
+<text x="90" y="152.5" class="t t-mono" text-anchor="middle" style="fill:var(--c-apl);font-weight:700">−1/3</text>
+<text x="134" y="152.5" class="t t-mono" text-anchor="middle">1</text>
+<path d="M33 76 L20 76 L20 164 L33 164" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M147 76 L160 76 L160 164 L147 164" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="176" y="128" class="t" text-anchor="middle" style="font-size:22px">×</text>
+<text x="200" y="62" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">U (la escalonada)</text>
+<text x="226" y="96.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="270" y="96.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="314" y="96.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="226" y="124.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="270" y="124.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">−3</text>
+<text x="314" y="124.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">−1</text>
+<text x="226" y="152.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="270" y="152.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="314" y="152.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">−7/3</text>
+<path d="M213 76 L200 76 L200 164 L213 164" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M327 76 L340 76 L340 164 L327 164" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="360" y="128" class="t" text-anchor="start" style="font-size:18px">= A₀</text>
+<rect x="20" y="190" width="400" height="200" rx="10" class="caja"/>
+<text x="34" y="214" class="t t-s t-b" text-anchor="start">De dónde sale cada multiplicador</text>
+<text x="34" y="240" class="t t-s t-mono" text-anchor="start">F₂ → F₂ − 2·F₁       ℓ₂₁ = 2/1 = 2</text>
+<text x="34" y="262" class="t t-s t-mono" text-anchor="start">F₃ → F₃ − 1·F₁       ℓ₃₁ = 1/1 = 1</text>
+<text x="34" y="284" class="t t-s t-mono" text-anchor="start">F₃ → F₃ + (1/3)·F₂       ℓ₃₂ = 1/(−3) = −1/3</text>
+<text x="34" y="316" class="t t-s" text-anchor="start">Lo que queda tras anular bajo cada pivote es U.</text>
+<text x="34" y="336" class="t t-s" text-anchor="start">Producto de la diagonal de U: 1·(−3)·(−7/3) = 7</text>
+<text x="34" y="364" class="t t-s" text-anchor="start" style="fill:var(--muted)">No hace falta guardar los ceros: L ocupa su lugar.</text>
+<text x="450" y="62" class="t t-s t-b" text-anchor="start">Resolver A x = b en dos pasos</text>
+<rect x="450" y="76" width="290" height="46" rx="8" class="caja"/>
+<text x="595" y="103" class="t t-s t-mono" text-anchor="middle">b = (6, 3, 2)</text>
+<path d="M595 122 L595 148" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d9-aink)"/>
+<rect x="450" y="148" width="290" height="52" rx="8" class="c-apl"/>
+<text x="595" y="170.5" class="t t-s t-mono" text-anchor="middle">L y = b  (hacia adelante)</text>
+<text x="595" y="185.5" class="t t-s t-mono" text-anchor="middle">y = (6, −9, −7)</text>
+<path d="M595 200 L595 226" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d9-aink)"/>
+<rect x="450" y="226" width="290" height="52" rx="8" class="c-red"/>
+<text x="595" y="248.5" class="t t-s t-mono" text-anchor="middle">U x = y  (hacia atrás)</text>
+<text x="595" y="263.5" class="t t-s t-mono" text-anchor="middle">x = (1, 2, 3)</text>
+<text x="450" y="306" class="t t-s" text-anchor="start">Cada sustitución es triangular:</text>
+<text x="450" y="326" class="t t-s" text-anchor="start">del orden de n² operaciones.</text>
+<text x="450" y="354" class="t t-s" text-anchor="start">L y U se calculan una vez; cada b nuevo</text>
+<text x="450" y="374" class="t t-s" text-anchor="start">solo paga las dos sustituciones.</text>
+</svg></div><figcaption><b><span class="math">A_0=LU</span> y cómo se usa.</b> A la izquierda, de dónde sale cada entrada de <span class="math">L</span> (los multiplicadores, en rosa) y de <span class="math">U</span> (lo que queda de la eliminación, en azul). A la derecha, resolver <span class="math">A\mathbf x=\mathbf b</span> son dos sustituciones sencillas: <span class="math">L\mathbf y=\mathbf b</span> hacia adelante y <span class="math">U\mathbf x=\mathbf y</span> hacia atrás.</figcaption></figure><div class="prose"><p>¿Para qué sirve? <span class="math">A\mathbf x=\mathbf b</span> se parte en <span class="math">L(U\mathbf x)=\mathbf b</span>: primero <span class="math">L\mathbf y=\mathbf b</span> (sustitución hacia adelante, <i>forward substitution</i>) y luego <span class="math">U\mathbf x=\mathbf y</span> (sustitución hacia atrás, la del <a href="01-sistemas-lineales.html">capítulo 1</a>), dos sistemas triangulares de unas <span class="math">\tfrac12n^2</span> multiplicaciones cada uno. Con <span class="math">\mathbf b_0=(6,3,2)</span>: <span class="math">y_1=6</span>, <span class="math">y_2=3-2\cdot6=-9</span>, <span class="math">y_3=2-6-(-\tfrac13)(-9)=-7</span>; y luego <span class="math">-\tfrac73x_3=-7</span> da <span class="math">x_3=3</span>, <span class="math">-3x_2-3=-9</span> da <span class="math">x_2=2</span> y <span class="math">x_1=6-2-3=1</span>. La factorización, que cuesta <span class="math">\tfrac13n^3</span>, se hace una vez, y cada nuevo <span class="math">\mathbf b</span> cuesta apenas unas <span class="math">n^2</span> multiplicaciones. Si en algún paso aparece un pivote cero, hay que intercambiar filas y la factorización es <span class="math">PA=LU</span> con <span class="math">P</span> una <b>matriz de permutación</b> (<i>permutation matrix</i>: un producto de matrices <span class="math">P_{ij}</span>). Las bibliotecas intercambian filas aunque ningún pivote sea cero: eligen como pivote el mayor de la columna, el pivoteo parcial del <a href="01-sistemas-lineales.html">capítulo 1</a>, para mantener los multiplicadores pequeños, y por eso su <span class="math">L</span> y su <span class="math">U</span> no son las de la mano.</p></div><figure class="fig fig-flujo" id="03-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 436" role="img" aria-label="Diagrama de flujo de la factorización LU y de las dos sustituciones. Participantes: la matriz A, L, U y los vectores b, y, x. Paso uno: la eliminación de A guarda sus multiplicadores en L. Paso dos: lo que queda de la eliminación es U. Estos dos pasos se hacen una sola vez y cuestan unas un tercio de n al cubo multiplicaciones. Paso tres: con cada b se resuelve L y igual a b hacia adelante y se obtiene y, por ejemplo seis, menos nueve, menos siete. Paso cuatro: se resuelve U x igual a y hacia atrás y se obtiene x, uno, dos, tres. Los pasos tres y cuatro cuestan unas n al cuadrado multiplicaciones y se repiten con cada b nuevo, sin tocar L ni U. Si un pivote sale cero se intercambian filas y la factorización es P A igual a L U.">
+<defs><marker id="m03-d10-aink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker><marker id="m03-d10-aapl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m03-d10-aaccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d10-amut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">LU Y LAS DOS SUSTITUCIONES</text>
+<rect x="600" y="92" width="150" height="86" rx="8" class="c-red"/>
+<text x="612" y="112" class="t t-s t-b" text-anchor="start">Una sola vez</text>
+<text x="612" y="130" class="t t-s" text-anchor="start">factorizar A = L U</text>
+<text x="612" y="148" class="t t-s" text-anchor="start">≈ n³/3 multiplicaciones</text>
+<text x="612" y="166" class="t t-s" text-anchor="start">(n = tamaño de A)</text>
+<rect x="600" y="196" width="150" height="132" rx="8" class="c-enl"/>
+<text x="612" y="216" class="t t-s t-b" text-anchor="start">Con cada b nuevo</text>
+<text x="612" y="234" class="t t-s" text-anchor="start">dos sistemas</text>
+<text x="612" y="250" class="t t-s" text-anchor="start">triangulares:</text>
+<text x="612" y="268" class="t t-s" text-anchor="start">≈ n² multiplicaciones</text>
+<text x="612" y="286" class="t t-s" text-anchor="start">en total, sin volver</text>
+<text x="612" y="302" class="t t-s" text-anchor="start">a factorizar</text>
+<rect x="10" y="40" width="100" height="34" rx="8" class="caja"/>
+<text x="60" y="62" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="160" y="40" width="100" height="34" rx="8" class="c-apl"/>
+<text x="210" y="62" class="t t-s t-b" text-anchor="middle">L</text>
+<rect x="310" y="40" width="100" height="34" rx="8" class="caja" style="stroke:var(--accent)"/>
+<text x="360" y="62" class="t t-s t-b" text-anchor="middle">U</text>
+<rect x="460" y="40" width="100" height="34" rx="8" class="c-enl"/>
+<text x="510" y="62" class="t t-s t-b" text-anchor="middle">b → y → x</text>
+<path d="M60 74 L60 340 M210 74 L210 340 M360 74 L360 340 M510 74 L510 340" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4"/>
+<circle cx="60" cy="112" r="10" class="caja" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="60" y="116" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M70 112 L200 112" style="fill:none;stroke:var(--c-apl);stroke-width:2" marker-end="url(#m03-d10-aapl)"/>
+<text x="135" y="104" class="t t-s" text-anchor="middle">multiplicadores</text>
+<circle cx="60" cy="152" r="10" class="caja" style="stroke:var(--accent);stroke-width:1.8"/>
+<text x="60" y="156" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M70 152 L350 152" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#m03-d10-aaccent)"/>
+<text x="285" y="144" class="t t-s" text-anchor="middle">lo que queda</text>
+<circle cx="510" cy="200" r="10" class="caja" style="stroke:var(--ink);stroke-width:1.8"/>
+<text x="510" y="204" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M500 200 L220 200" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d10-aink)"/>
+<text x="290" y="192" class="t t-s" text-anchor="middle">L y = b</text>
+<text x="290" y="216" class="t t-s" text-anchor="middle">hacia adelante</text>
+<path d="M220 236 L500 236" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#m03-d10-amut)"/>
+<text x="290" y="252" class="t t-s" text-anchor="middle">y = (6, −9, −7)</text>
+<circle cx="510" cy="280" r="10" class="caja" style="stroke:var(--ink);stroke-width:1.8"/>
+<text x="510" y="284" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M500 280 L370 280" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#m03-d10-aink)"/>
+<text x="435" y="272" class="t t-s" text-anchor="middle">U x = y</text>
+<text x="435" y="294" class="t t-s" text-anchor="middle">hacia atrás</text>
+<path d="M370 312 L500 312" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#m03-d10-amut)"/>
+<text x="435" y="330" class="t t-s" text-anchor="middle">x = (1, 2, 3)</text>
+<rect x="20" y="356" width="560" height="64" rx="8" class="caja"/>
+<text x="32" y="376" class="t t-s" text-anchor="start">Con otro b se repiten solo los pasos 3 y 4. Si un pivote sale 0 hay que intercambiar</text>
+<text x="32" y="392" class="t t-s" text-anchor="start">filas: la factorización es P A = L U (P, matriz de permutaciones) y el paso 3 resuelve L y = P b.</text>
+<text x="32" y="408" class="t t-s t-m" text-anchor="start">Ejemplo: A₀ y b₀ = (6, 3, 2).</text>
+</svg></div><figcaption><b>LU y las dos sustituciones.</b> Cómo leerla: cada columna punteada es un participante (la matriz <span class="math">A</span>, los factores <span class="math">L</span> y <span class="math">U</span> y los vectores <span class="math">\mathbf b</span>, <span class="math">\mathbf y</span>, <span class="math">\mathbf x</span>) y el tiempo baja. Los pasos 1 y 2 se hacen una sola vez: la eliminación manda sus multiplicadores a <span class="math">L</span> y lo que queda a <span class="math">U</span>. Los pasos 3 y 4 se repiten con cada <span class="math">\mathbf b</span>: hacia adelante (<span class="math">L\mathbf y=\mathbf b</span>) y hacia atrás (<span class="math">U\mathbf x=\mathbf y</span>). Los números son los de <span class="math">A_0</span> y <span class="math">\mathbf b_0=(6,3,2)</span>.</figcaption></figure><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>LU paso a paso: mira la eliminación guardar sus multiplicadores bajo la diagonal hasta formar L</h3></div><p class="hint">Escribe una matriz de <span class="math">3\times3</span> o <span class="math">4\times4</span> (por defecto, <span class="math">A_0</span>) y avanza paso a paso. En cada paso se elige un pivote, se calculan los multiplicadores y se guardan en el lugar de los ceros que acaban de aparecer. Al final se separan <span class="math">L</span> y <span class="math">U</span> y se comprueba <span class="math">LU=A</span>. Si el pivote es cero, la página avisa que haría falta un intercambio.</p><style>
+[id="03-lab-5"] .al3e-mat{display:inline-grid;gap:4px 6px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;align-self:center}
+[id="03-lab-5"] .al3e-mat input{width:3.2em;font:600 .9rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-5"] .al3e-fila{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+[id="03-lab-5"] .al3e-br{display:inline-block;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;padding:2px 2px;vertical-align:middle}
+[id="03-lab-5"] .al3e-tabla{width:auto;margin:0;border:0;border-collapse:collapse;font:600 .86rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="03-lab-5"] .al3e-tabla td,[id="03-lab-5"] .al3e-tabla tr{border:0;background:transparent}
+[id="03-lab-5"] .al3e-tabla td{padding:5px 8px;text-align:center;min-width:2.5em}
+[id="03-lab-5"] .al3e-caja{overflow-x:auto;max-width:100%}
+[id="03-lab-5"] .al3e-op{display:inline-block;padding:0 8px;font:600 1.1rem var(--f-mono)}
+[id="03-lab-5"] #al3e-pre{width:45ch;max-width:calc(100vw - 5rem)}
+</style>
+
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al3e-pre">
+      <option value="0" selected>El sistema de referencia A₀ (3×3)</option>
+      <option value="1">Un clásico de 3×3 (2 1 1 ; 4 3 3 ; 8 7 9)</option>
+      <option value="2">Una de 4×4</option>
+      <option value="3">Una que pide intercambio de filas</option>
+    </select></label>
+</div>
+<div class="al3e-fila">
+  <div class="al3e-mat" id="al3e-A" role="group" aria-label="Entradas de la matriz A"></div>
+  <div class="btns"><button type="button" class="primary" id="al3e-sig">Siguiente paso</button><button type="button" id="al3e-fin">Hasta el final</button><button type="button" id="al3e-reset">Reiniciar</button></div>
+</div>
+<div class="al3e-caja" id="al3e-W" role="img" aria-label="Matriz de trabajo de la eliminación: sobre la diagonal y en ella queda U, y bajo la diagonal se guardan los multiplicadores, que forman L."></div>
+<div class="al3e-fila" id="al3e-LU"></div>
+<p class="hint">Cada clic anula una entrada bajo un pivote: se calcula el multiplicador, se hace la operación de fila y el multiplicador se guarda en el lugar del cero. El pivote actual lleva un recuadro naranja.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>multiplicadores (serán L)</span><span><i style="background:var(--accent)"></i>lo que queda (será U)</span><span><i style="background:var(--warm)"></i>el pivote</span></div>
+<div class="readout texto" id="al3e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Factorizar con SciPy y reconstruir A con P·L·U</h3></div><p>Vas a factorizar <span class="math">A_0</span> de tres maneras: a mano, con SymPy (aritmética exacta, sin intercambios) y con <code>scipy.linalg.lu</code> (con pivoteo), y a resolver <span class="math">A\mathbf x=\mathbf b</span> con la factorización y con la inversa. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a ella y activa el entorno; si no, crea la carpeta y el entorno con los comandos del capítulo 1.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>lu.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Factorización LU del sistema de referencia, de tres maneras.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python lu.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln">from scipy.linalg import lu, lu_factor, lu_solve</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=3, suppress=True)</span>
+<span class="ln"></span>
+<span class="ln">A = sp.Matrix([[1, 1, 1], [2, -1, 1], [1, 2, -1]])</span>
+<span class="ln">b = sp.Matrix([6, 3, 2])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def lu_a_mano(M):</span>
+<span class="ln">    """Eliminación sin intercambios: devuelve L (con los multiplicadores) y U."""</span>
+<span class="ln">    n = M.shape[0]</span>
+<span class="ln">    U = M.copy()</span>
+<span class="ln">    L = sp.eye(n)</span>
+<span class="ln">    for j in range(n - 1):</span>
+<span class="ln">        for i in range(j + 1, n):</span>
+<span class="ln">            L[i, j] = U[i, j] / U[j, j]       # el multiplicador</span>
+<span class="ln">            U[i, :] = U[i, :] - L[i, j] * U[j, :]</span>
+<span class="ln">    return L, U</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">L, U = lu_a_mano(A)</span>
+<span class="ln">print("L a mano =", L.tolist())</span>
+<span class="ln">print("U a mano =", U.tolist())</span>
+<span class="ln">print("¿L U = A?", L * U == A)</span>
+<span class="ln">Ls, Us, perm = A.LUdecomposition()</span>
+<span class="ln">print("SymPy da lo mismo:", Ls == L and Us == U, "| intercambios:", perm)</span>
+<span class="ln">print("det A = producto de la diagonal de U =", U[0, 0] * U[1, 1] * U[2, 2])</span>
+<span class="ln"></span>
+<span class="ln"># SciPy trabaja con decimales y con intercambio de filas</span>
+<span class="ln">An = np.array(A.tolist(), dtype=float)</span>
+<span class="ln">bn = np.array(b.T.tolist()[0], dtype=float)</span>
+<span class="ln">P, Ln, Un = lu(An)</span>
+<span class="ln">print("\nP =\n", P, "\nL =\n", Ln, "\nU =\n", Un)</span>
+<span class="ln">print("¿P L U = A?", np.allclose(P @ Ln @ Un, An))</span>
+<span class="ln"></span>
+<span class="ln"># Resolver con la factorización y comparar con la inversa</span>
+<span class="ln">x_lu = lu_solve(lu_factor(An), bn)</span>
+<span class="ln">x_inv = np.linalg.inv(An) @ bn</span>
+<span class="ln">print("\nx con LU      =", x_lu)</span>
+<span class="ln">print("x con inversa =", x_inv)</span>
+<span class="ln">print("x con solve   =", np.linalg.solve(An, bn))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 47 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python lu.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 lu.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">L a mano = [[1, 0, 0], [2, 1, 0], [1, -1/3, 1]]</span>
+<span class="ln">U a mano = [[1, 1, 1], [0, -3, -1], [0, 0, -7/3]]</span>
+<span class="ln">¿L U = A? True</span>
+<span class="ln">SymPy da lo mismo: True | intercambios: []</span>
+<span class="ln">det A = producto de la diagonal de U = 7</span>
+<span class="ln"></span>
+<span class="ln">P =</span>
+<span class="ln"> [[0. 0. 1.]</span>
+<span class="ln"> [1. 0. 0.]</span>
+<span class="ln"> [0. 1. 0.]]</span>
+<span class="ln">L =</span>
+<span class="ln"> [[1.  0.  0. ]</span>
+<span class="ln"> [0.5 1.  0. ]</span>
+<span class="ln"> [0.5 0.6 1. ]]</span>
+<span class="ln">U =</span>
+<span class="ln"> [[ 2.  -1.   1. ]</span>
+<span class="ln"> [ 0.   2.5 -1.5]</span>
+<span class="ln"> [ 0.   0.   1.4]]</span>
+<span class="ln">¿P L U = A? True</span>
+<span class="ln"></span>
+<span class="ln">x con LU      = [1. 2. 3.]</span>
+<span class="ln">x con inversa = [1. 2. 3.]</span>
+<span class="ln">x con solve   = [1. 2. 3.]</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el <span class="math">L</span> de la mano guarda los multiplicadores de la eliminación (<span class="math">2</span>, <span class="math">1</span> y <span class="math">-\tfrac13</span>, los que se calcularon arriba) y <span class="math">U</span> es la escalonada, con diagonal de producto <span class="math">7</span>. SciPy da otro <span class="math">L</span> y otro <span class="math">U</span> porque su <span class="math">P</span> no es la identidad: elige como pivote el valor más grande de cada columna (el <span class="math">2</span> de la fila 2, no el <span class="math">1</span> de la fila 1), y por eso sus multiplicadores son <span class="math">\tfrac12</span>, <span class="math">\tfrac12</span> y <span class="math">\tfrac35</span>, todos de tamaño menor que 1. Las dos factorizaciones son correctas: <span class="math">P\,L\,U</span> reconstruye <span class="math">A_0</span> y las tres formas de resolver dan <span class="math">(1,2,3)</span>.</p></div></section>
+<section><h2>Matrices ortogonales en una primera mirada</h2><div class="prose"><p>Hay matrices cuya inversa no cuesta nada. Son las que conservan longitudes y ángulos, como las rotaciones y las reflexiones del plano.</p></div><div class="enunciado enunciado-definicion" id="c03-ortogonal"><p class="enunciado-t"><b>Definición 3.10</b> <span class="nombre">(matriz ortogonal)</span></p><p>Una matriz cuadrada real <span class="math">Q</span> es <b>ortogonal</b> (<i>orthogonal</i>) si <span class="math">Q^{\mathsf T}Q=I</span>.</p></div><div class="enunciado enunciado-proposicion" id="c03-ortogonal-prop"><p class="enunciado-t"><b>Proposición 3.11</b> <span class="nombre">(propiedades de las ortogonales)</span></p><p>Si <span class="math">Q</span> es ortogonal de <span class="math">n\times n</span>:</p><ol class="steps"><li><span><span class="math">Q</span> es invertible y <span class="math">Q^{-1}=Q^{\mathsf T}</span>; también <span class="math">QQ^{\mathsf T}=I</span>;</span></li><li><span>las columnas de <span class="math">Q</span> tienen longitud 1 y son perpendiculares dos a dos, y recíprocamente;</span></li><li><span><span class="math">Q</span> conserva el producto escalar, y con él longitudes y ángulos: <span class="math">(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x\cdot\mathbf y</span>;</span></li><li><span>el producto de ortogonales y la inversa de una ortogonal son ortogonales.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-ortogonal-prop">Proposición 3.11</a></summary><p>(1) <span class="math">Q^{\mathsf T}Q=I</span> y el <a class="ref" href="#c03-unilateral">Corolario 3.7</a> dan <span class="math">QQ^{\mathsf T}=I</span> y <span class="math">Q^{-1}=Q^{\mathsf T}</span>. (2) La entrada <span class="math">(i,j)</span> de <span class="math">Q^{\mathsf T}Q</span> es <span class="math">\mathbf q_i\cdot\mathbf q_j</span>, el producto escalar de las columnas <span class="math">i</span> y <span class="math">j</span>: es <span class="math">1</span> si <span class="math">i=j</span> y <span class="math">0</span> si no, que es lo que dice la propiedad. (3) <span class="math">(Q\mathbf x)\cdot(Q\mathbf y)=(Q\mathbf x)^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y</span>. (4) <span class="math">(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}(Q_1^{\mathsf T}Q_1)Q_2=I</span>; y <span class="math">(Q^{-1})^{\mathsf T}Q^{-1}=QQ^{\mathsf T}=I</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las rotaciones <span class="math">R_\theta=\begin{pmatrix}\cos\theta&amp;-\operatorname{sen}\theta\\\operatorname{sen}\theta&amp;\cos\theta\end{pmatrix}</span> y las reflexiones del <a href="https://aaramirez.github.io/mate-geometria/08-transformaciones-del-plano.html" target="_blank" rel="noopener">capítulo 8 de Geometría</a> son ortogonales, y también cualquier matriz de permutación, como <span class="math">P_{12}</span>. La inversa de <span class="math">R_\theta</span> es <span class="math">R_\theta^{\mathsf T}=R_{-\theta}</span>: girar al revés. No lo son la cizalla (sus columnas no son perpendiculares) ni <span class="math">D_1(2)</span> (la primera columna mide 2). El nombre es engañoso: se pide que las columnas sean ortogonales <b>y</b> de longitud 1. Para resolver <span class="math">Q\mathbf x=\mathbf b</span> basta <span class="math">\mathbf x=Q^{\mathsf T}\mathbf b</span> (solo <span class="math">n^2</span> multiplicaciones, y sin amplificar errores), por eso los algoritmos numéricos buscan factorizaciones con factores ortogonales (la factorización <span class="math">QR</span>, <i>QR decomposition</i>, en la que <span class="math">A=QR</span> con <span class="math">Q</span> ortogonal y <span class="math">R</span> triangular superior, y la descomposición en valores singulares (SVD, <i>singular value decomposition</i>) están en <a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/temario.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a>). El caso complejo se llama <b>unitario</b> (<i>unitary</i>) y se estudia allá.</p></div><div class="ml"><b>En la práctica</b><p><b>LAPACK, la factorización detrás de todo.</b> Cuando en NumPy escribes <code>np.linalg.solve(A, b)</code>, la biblioteca llama a una rutina de LAPACK (<code>gesv</code>), que hace justo lo de esta sección: una factorización LU con intercambio de filas y dos sustituciones triangulares. LAPACK (<i>Linear Algebra PACKage</i>, paquete de álgebra lineal) es una biblioteca de álgebra lineal numérica publicada por primera vez en 1992 y escrita en Fortran, que viene optimizada en SciPy, MATLAB, R y Julia. Por eso la inversa explícita casi no se usa en programas serios: <code>solve</code> factoriza, no invierte. Y la factorización guardada permite resolver miles de sistemas con la misma matriz (una simulación que avanza en el tiempo, un ajuste repetido) pagando solo las sustituciones.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe la matriz elemental <span class="math">T_{31}(-2)</span> de <span class="math">3\times3</span> y calcula <span class="math">T_{31}(-2)A_0</span>. ¿Qué operación hizo?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">T_{31}(-2)</span> es la identidad con <span class="math">-2</span> en la posición <span class="math">(3,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T_{31}(-2)=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\-2&amp;0&amp;1\end{pmatrix}</span> y <span class="math">T_{31}(-2)A_0=\begin{pmatrix}1&amp;1&amp;1\\2&amp;-1&amp;1\\-1&amp;0&amp;-3\end{pmatrix}</span>: la operación <span class="math">F_3\to F_3-2F_1</span> (la fila 3 era <span class="math">(1,2,-1)</span> y pasó a <span class="math">(1,2,-1)-2(1,1,1)=(-1,0,-3)</span>).</p></details><div class="ejercicio" id="c03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla la inversa de <span class="math">A=\begin{pmatrix}2&amp;1\\5&amp;3\end{pmatrix}</span> con la fórmula de <span class="math">2\times2</span> y con el método <span class="math">[A\mid I]</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con la fórmula, <span class="math">ad-bc=6-5</span>. Con <span class="math">[A\mid I]</span>, empieza con <span class="math">F_1\to\tfrac12F_1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">ad-bc=1</span> y <span class="math">A^{-1}=\begin{pmatrix}3&amp;-1\\-5&amp;2\end{pmatrix}</span>. Con el método: <span class="math">F_1\to\tfrac12F_1</span>, <span class="math">F_2\to F_2-5F_1</span>, <span class="math">F_2\to2F_2</span>, <span class="math">F_1\to F_1-\tfrac12F_2</span> lleva <span class="math">[A\mid I]</span> a <span class="math">[I\mid A^{-1}]</span> con el mismo resultado. Se comprueba: <span class="math">AA^{-1}=\begin{pmatrix}6-5&amp;-2+2\\15-15&amp;-5+6\end{pmatrix}=I</span>.</p></details><div class="ejercicio" id="c03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Escribe <span class="math">A=\begin{pmatrix}1&amp;2\\3&amp;7\end{pmatrix}</span> como producto de dos matrices elementales.</p></div><details class="pista"><summary>Pista</summary><p>Lleva <span class="math">A</span> a <span class="math">I</span> con dos operaciones, escribe cada una como elemental y despeja <span class="math">A</span> con inversas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">F_2\to F_2-3F_1</span> y luego <span class="math">F_1\to F_1-2F_2</span> llevan <span class="math">A</span> a <span class="math">I</span>: <span class="math">T_{12}(-2)\,T_{21}(-3)\,A=I</span>. Entonces <span class="math">A=T_{21}(3)\,T_{12}(2)=\begin{pmatrix}1&amp;0\\3&amp;1\end{pmatrix}\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix}</span>, y el producto es <span class="math">\begin{pmatrix}1&amp;2\\3&amp;7\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Para <span class="math">A_k=\begin{pmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;3&amp;k\end{pmatrix}</span>, ¿para qué valores de <span class="math">k</span> es invertible? Para <span class="math">k=5</span>, da una solución no trivial de <span class="math">A_5\mathbf x=\mathbf 0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Reduce por filas y mira si aparece pivote en la tercera columna.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">F_2\to F_2-F_1</span> y <span class="math">F_3\to F_3-F_1</span> dan filas <span class="math">(0,1,2)</span> y <span class="math">(0,2,k-1)</span>; luego <span class="math">F_3\to F_3-2F_2</span> da <span class="math">(0,0,k-5)</span>. Hay tres pivotes si y solo si <span class="math">k\neq5</span>: <span class="math">A_k</span> es invertible para todo <span class="math">k\neq5</span>. Con <span class="math">k=5</span> la tercera columna es libre y <span class="math">\mathbf x=(1,-2,1)</span> cumple <span class="math">A_5\mathbf x=\mathbf 0</span> (columna 1 <span class="math">-\,2\cdot</span> columna 2 <span class="math">+</span> columna 3 <span class="math">=\mathbf 0</span>).</p></details><div class="ejercicio" id="c03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Comprueba que <span class="math">Q=\begin{pmatrix}\tfrac35&amp;\tfrac45\\-\tfrac45&amp;\tfrac35\end{pmatrix}</span> es ortogonal, da <span class="math">Q^{-1}</span> y resuelve <span class="math">Q\mathbf x=(1,2)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica <span class="math">Q^{\mathsf T}Q</span>, o mira si las columnas son unitarias y perpendiculares.</p></details><details class="solucion"><summary>Solución</summary><p>Columnas: <span class="math">\bigl(\tfrac35,-\tfrac45\bigr)</span> y <span class="math">\bigl(\tfrac45,\tfrac35\bigr)</span>; <span class="math">\tfrac9{25}+\tfrac{16}{25}=1</span> y el producto escalar es <span class="math">\tfrac{12}{25}-\tfrac{12}{25}=0</span>. Luego <span class="math">Q^{-1}=Q^{\mathsf T}=\begin{pmatrix}\tfrac35&amp;-\tfrac45\\\tfrac45&amp;\tfrac35\end{pmatrix}</span> y <span class="math">\mathbf x=Q^{\mathsf T}(1,2)=\bigl(\tfrac35-\tfrac85,\ \tfrac45+\tfrac65\bigr)=(-1,2)</span>.</p></details><div class="ejercicio" id="c03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Si <span class="math">A\in M_n(\mathbb K)</span> cumple <span class="math">A^2=O</span>, demuestra que <span class="math">I-A</span> es invertible y halla su inversa.</p></div><details class="pista"><summary>Pista</summary><p>Prueba con <span class="math">I+A</span> y multiplica.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(I-A)(I+A)=I-A^2=I</span>, y por el <a class="ref" href="#c03-unilateral">Corolario 3.7</a> <span class="math">I-A</span> es invertible con <span class="math">(I-A)^{-1}=I+A</span>. Ejemplo: <span class="math">A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span> cumple <span class="math">A^2=O</span> y <span class="math">\begin{pmatrix}1&amp;-1\\0&amp;1\end{pmatrix}^{-1}=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">A,B\in M_n(\mathbb K)</span> con <span class="math">AB</span> invertible. Demuestra que <span class="math">A</span> y <span class="math">B</span> son invertibles. ¿Es cierto sin la hipótesis de que sean cuadradas?</p></div><details class="pista"><summary>Pista</summary><p>Sea <span class="math">C=(AB)^{-1}</span>. Agrupa <span class="math">A(BC)=I</span> y <span class="math">(CA)B=I</span> y usa el <a class="ref" href="#c03-unilateral">Corolario 3.7</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A(BC)=I</span>, así que <span class="math">A</span> es invertible por el <a class="ref" href="#c03-unilateral">Corolario 3.7</a> (con <span class="math">B</span> allí reemplazada por <span class="math">BC</span>). Entonces <span class="math">B=A^{-1}(AB)</span> es producto de invertibles y es invertible. Sin cuadradas es falso: <span class="math">A=\begin{pmatrix}1&amp;0\end{pmatrix}</span> y <span class="math">B=\begin{pmatrix}1\\0\end{pmatrix}</span> dan <span class="math">AB=(1)</span>, invertible, pero <span class="math">B</span> y <span class="math">A</span> ni siquiera son cuadradas.</p></details><div class="ejercicio" id="c03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Factoriza <span class="math">B=\begin{pmatrix}2&amp;1&amp;1\\4&amp;3&amp;3\\8&amp;7&amp;9\end{pmatrix}</span> como <span class="math">LU</span> sin intercambios y resuelve <span class="math">B\mathbf x=(4,10,24)</span> con las dos sustituciones.</p></div><details class="pista"><summary>Pista</summary><p>Los multiplicadores son <span class="math">\ell_{21}=2</span>, <span class="math">\ell_{31}=4</span> y, tras el primer paso, <span class="math">\ell_{32}</span> es el cociente de las entradas <span class="math">(3,2)</span> y <span class="math">(2,2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">L=\begin{pmatrix}1&amp;0&amp;0\\2&amp;1&amp;0\\4&amp;3&amp;1\end{pmatrix}</span> y <span class="math">U=\begin{pmatrix}2&amp;1&amp;1\\0&amp;1&amp;1\\0&amp;0&amp;2\end{pmatrix}</span>. De <span class="math">L\mathbf y=(4,10,24)</span>: <span class="math">\mathbf y=(4,2,2)</span>. De <span class="math">U\mathbf x=\mathbf y</span>: <span class="math">x_3=1</span>, <span class="math">x_2=2-1=1</span>, <span class="math">2x_1=4-1-1</span>, así que <span class="math">x_1=1</span>. Solución: <span class="math">(1,1,1)</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi inversa</h3></div><div class="code-copia"><pre><code>Te paso una matriz de $3\times3$ y la inversa que obtuve con Gauss-Jordan. No me des la inversa: dime en qué paso, si lo hay, se rompió el método (por ejemplo, un intercambio de filas mal registrado en la mitad derecha), y comprueba mi resultado multiplicando $AA^{-1}$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Explícame el teorema de la matriz invertible</h3></div><div class="code-copia"><pre><code>Dame tres matrices de $3\times3$, una invertible y dos singulares (una con una fila de ceros y otra con una columna combinación de las otras). Para cada una, dime cuáles de las seis condiciones del teorema puedo comprobar a ojo, y qué sistema $A\mathbf x=\mathbf b$ no tiene solución cuando falla.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cada operación de fila es multiplicar por una matriz elemental, y eso convierte el método de Gauss en álgebra: la inversa es lo que acumulan las operaciones que llevan <span class="math">A</span> a <span class="math">I</span>, y por eso <span class="math">[A\mid I]\to[I\mid A^{-1}]</span>. Una matriz es invertible si y solo si Gauss-Jordan la lleva a la identidad, y entonces valen a la vez que tiene <span class="math">n</span> pivotes, que <span class="math">A\mathbf x=\mathbf 0</span> solo tiene la solución trivial y que <span class="math">A\mathbf x=\mathbf b</span> tiene solución única para todo <span class="math">\mathbf b</span>. En la práctica no se invierte, se factoriza: <span class="math">A=LU</span> guarda los multiplicadores de la eliminación.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué matriz multiplica a <span class="math">A</span> para hacer <span class="math">F_2\to F_2+5F_3</span>?</summary><p><span class="math">T_{23}(5)</span>, la identidad con un <span class="math">5</span> en la posición <span class="math">(2,3)</span>, multiplicada por la izquierda.</p></details><details><summary>Si <span class="math">A</span> y <span class="math">B</span> son invertibles, ¿cuál es <span class="math">(AB)^{-1}</span>?</summary><p><span class="math">B^{-1}A^{-1}</span>, con el orden invertido.</p></details><details><summary>Al reducir <span class="math">[A\mid I]</span> aparece una fila de ceros a la izquierda. ¿Qué se concluye?</summary><p>Falta un pivote: <span class="math">A</span> no es invertible.</p></details><details><summary>Una matriz de <span class="math">3\times3</span> tiene dos pivotes. ¿Qué pasa con <span class="math">A\mathbf x=\mathbf 0</span> y con <span class="math">A\mathbf x=\mathbf b</span>?</summary><p><span class="math">A\mathbf x=\mathbf 0</span> tiene soluciones no triviales (una variable libre), y algún <span class="math">\mathbf b</span> no tiene solución.</p></details><details><summary>¿Por qué casi nunca se calcula <span class="math">A^{-1}</span> para resolver <span class="math">A\mathbf x=\mathbf b</span>?</summary><p>Cuesta de tres a cuatro veces y media más que la eliminación, acumula más errores y casi siempre solo se necesita <span class="math">A^{-1}\mathbf b</span>.</p></details><details><summary>¿Qué guarda <span class="math">L</span> en <span class="math">A=LU</span>?</summary><p>Los multiplicadores de la eliminación, bajo la diagonal, y unos en la diagonal.</p></details><details><summary>¿Cuál es la inversa de una matriz ortogonal?</summary><p>Su transpuesta.</p></details><details><summary>¿Qué mide el número de condición de una matriz?</summary><p>Cuánto puede amplificar la solución un error en los datos: con una matriz casi singular es enorme y la inversa magnifica los errores.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la factorización <span class="math">QR</span> y por qué se prefiere a la <span class="math">LU</span> cuando importa la estabilidad numérica?<small>Pista: busca «QR decomposition least squares stability».</small></li><li>¿Qué es la factorización de Cholesky y por qué es la mitad de costosa que LU para ciertas matrices?<small>Pista: busca «Cholesky decomposition symmetric positive definite».</small></li><li>¿Qué es la pseudoinversa de Moore-Penrose y qué sustituye cuando la matriz no es invertible o ni siquiera cuadrada?<small>Pista: busca «Moore-Penrose pseudoinverse».</small></li><li>¿Cuándo existe la factorización <span class="math">PA=LU</span> y por qué la inversa de una matriz de permutación es su transpuesta?<small>Pista: busca «permutation matrix inverse transpose LU».</small></li><li>¿Se puede invertir una matriz en menos de <span class="math">n^3</span> operaciones?<small>Pista: busca «Strassen algorithm matrix inversion complexity».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Invertible_matrix" target="_blank" rel="noopener">Invertible matrix <small>el teorema de la matriz invertible y los métodos para calcular la inversa, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Elementary_matrix" target="_blank" rel="noopener">Elementary matrix <small>las matrices elementales y su relación con Gauss-Jordan, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/LU_decomposition" target="_blank" rel="noopener">LU decomposition <small>la factorización LU, el pivoteo y sus usos, en inglés</small></a><a class="vid" href="https://www.3blue1brown.com/lessons/inverse-matrices" target="_blank" rel="noopener">Inverse matrices, de 3Blue1Brown <small>la inversa como la transformación que deshace, con animaciones, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html" target="_blank" rel="noopener"><code>numpy.linalg.solve</code> <small>resolver un sistema sin invertir, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lu.html" target="_blank" rel="noopener"><code>scipy.linalg.lu</code> <small>la factorización con pivoteo que usa la práctica, en inglés</small></a><a class="vid" href="https://www.netlib.org/lapack/" target="_blank" rel="noopener">LAPACK <small>la biblioteca de álgebra lineal numérica que hay debajo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al3b-br"><table class="al3b-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const A0=matFr([[1,1,1],[2,-1,1],[1,2,-1]]);
+  let G=rejilla($('#al3b-A'),3,3,A0,dibujar,'1');
+  let sem=7;
+  function opActual(){
+    const t=$('#al3b-tipo').value,i=+$('#al3b-i').value,j=+$('#al3b-j').value,c=leerCoef($('#al3b-c').value);
+    if(t!=='sc'&&i===j)return {err:'La fila i y la fila j deben ser distintas.'};
+    if(t!=='sw'&&c===null)return {err:'Escribe un número c, como 2, −1/3 o 0,5.'};
+    if(t==='sc'&&c.zero())return {err:'En un escalamiento, c debe ser distinto de 0.'};
+    return {o:{t:t,i:i,j:j,c:c||F1}};
+  }
+  const contraria=o=>o.t==='sw'?o:(o.t==='sc'?{t:'sc',i:o.i,c:F1.div(o.c)}:{t:'ad',i:o.i,j:o.j,c:o.c.neg()});
+  function dibujar(){
+    const r=opActual(),out=$('#al3b-out'),fig=$('#al3b-fig');
+    if(r.err){out.innerHTML='<span class="warn">'+r.err+'</span>';return;}
+    const o=r.o,A=G.leer(),I3=ident(3),E=opSobre(I3,o),EA=mmul(E,A),D=opSobre(A,o);
+    const hl=o.t==='sw'?[o.i,o.j]:[o.i];
+    fig.innerHTML='<div><div class="hint">E (la operación hecha a I)</div>'+matHTML(E,hl)+'</div><span class="al3b-op">×</span><div><div class="hint">A</div>'+matHTML(A,[])+'</div><span class="al3b-op">=</span><div><div class="hint">E·A</div>'+matHTML(EA,hl)+'</div>';
+    const ok=mIgual(EA,D),Ei=opSobre(I3,contraria(o)),inv=mIgual(mmul(Ei,E),I3);
+    const L=['<span class="big">E = I con la operación '+textoOp(o)+'</span>'];
+    L.push('<span>Hecha directamente sobre A, la operación da '+D.map(r=>'('+r.map(v=>v.str()).join(' ')+')').join(' ; ')+'.</span>');
+    L.push(ok?'<span class="ok">E·A y la operación hecha a mano coinciden.</span>':'<span class="warn">No coinciden (no debería pasar).</span>');
+    L.push('<span>La inversa de E es la operación contraria, '+textoOp(contraria(o))+'; comprobación: E⁻¹·E '+(inv?'= I.':'≠ I.')+'</span>');
+    out.innerHTML=L.join('');
+  }
+  ['tipo','i','j','c'].forEach(k=>$('#al3b-'+k).addEventListener(k==='c'?'input':'change',()=>{
+    if(k==='tipo'){const sc=$('#al3b-tipo').value==='sc',sw=$('#al3b-tipo').value==='sw';$('#al3b-c').disabled=sw;if(sw)$('#al3b-c').value='1';else if($('#al3b-c').value==='1')$('#al3b-c').value=sc?'2':'-2';}
+    dibujar();}));
+  $('#al3b-r1').addEventListener('click',()=>{G.poner(A0);dibujar();});
+  $('#al3b-r2').addEventListener('click',()=>{const r=mulberry32(sem++);G.poner(Array.from({length:3},()=>Array.from({length:3},()=>fr(Math.floor(r()*9)-4))));dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al3a-br"><table class="al3a-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const PRE=[[[1,1,1],[2,-1,1],[1,2,-1]],[[1,2,3],[4,5,6],[7,8,9]],[[2,1],[1,1]],[[0,1,2,1],[1,0,1,2],[2,1,0,1],[1,2,1,0]],[[2,1,3],[0,1,4],[0,0,5]]];
+  let n=3,A0=matFr(PRE[0]),M=null,hist=[],cam=[],tm=null,msg='',listo=false;
+  function aplicar(o){
+    if(o.t==='sw'){const t=M[o.i];M[o.i]=M[o.j];M[o.j]=t;cam=[o.i,o.j];}
+    else if(o.t==='sc'){M[o.i]=M[o.i].map(v=>v.mul(o.c));cam=[o.i];}
+    else{M[o.i]=M[o.i].map((v,k)=>v.add(o.c.mul(M[o.j][k])));cam=[o.i];}
+    hist.push(textoOp(o));
+  }
+  const colLista=c=>{for(let i=0;i<n;i++){if(!M[i][c].eq(i===c?F1:F0))return false;}return true;};
+  function proxima(){ // la operación del algoritmo, o un aviso
+    for(let c=0;c<n;c++){
+      if(colLista(c))continue;
+      if(M[c][c].zero()){
+        for(let i=c+1;i<n;i++)if(!M[i][c].zero())return {o:{t:'sw',i:c,j:i},por:'la entrada ('+(c+1)+','+(c+1)+') es 0: se busca un pivote más abajo'};
+        return {sing:c};
+      }
+      if(!M[c][c].eq(F1))return {o:{t:'sc',i:c,c:F1.div(M[c][c])},por:'el pivote de la columna '+(c+1)+' pasa a valer 1'};
+      for(let i=0;i<n;i++)if(i!==c&&!M[i][c].zero())return {o:{t:'ad',i:i,j:c,c:M[i][c].neg()},por:'se anula la entrada ('+(i+1)+','+(c+1)+') con el pivote de la fila '+(c+1)};
+    }
+    return {fin:true};
+  }
+  function estado(){ // 'fin' | 'sing' | null
+    const p=proxima();if(p.fin)return 'fin';if(p.sing!==undefined)return 'sing';return null;
+  }
+  function dibujarTabla(){
+    const t=$('#al3a-aum');t.className='al3a-tabla';
+    let h='';
+    M.forEach((r,i)=>{h+='<tr'+(cam.includes(i)?' style="background:var(--accent-soft)"':'')+'>';
+      r.forEach((v,j)=>{h+='<td style="'+(j===n?'border-left:2px dashed var(--ink);':'')+(j>=n?'color:var(--accent)':'')+'">'+v.str()+'</td>';});h+='</tr>';});
+    t.innerHTML=h;t.style.fontSize=n===4?'.74rem':'';
+  }
+  function leer(extra){
+    const e=estado(),L=[];
+    if(extra)L.push('<span class="big">'+extra+'</span>');
+    else L.push('<span class="big">[A | I] con '+hist.length+' operaciones hechas</span>');
+    if(hist.length)L.push('<span>Últimas: '+hist.slice(-6).join(' ; ')+'</span>');
+    if(e==='fin'){
+      const B=M.map(r=>r.slice(n));const P=mmul(A0,B);
+      L.push('<span class="ok">La izquierda es la identidad: a la derecha quedó A⁻¹. Comprobación exacta: A · A⁻¹ '+(mIgual(P,ident(n))?'= I.':'≠ I (revisa).')+'</span>');
+      L.push('<span>A⁻¹ = '+B.map(r=>'('+r.map(v=>v.str()).join(' ')+')').join(' ; ')+'</span>');
+    }else if(e==='sing'){
+      const p=proxima();const z=M.findIndex(r=>r.slice(0,n).every(v=>v.zero()));
+      L.push('<span class="warn">En la columna '+(p.sing+1)+' no hay pivote (de la fila '+(p.sing+1)+' hacia abajo todo es 0): A no es invertible.</span>');
+      if(z>=0)L.push('<span>La fila '+(z+1)+' tiene ceros a la izquierda y '+M[z].slice(n).map(v=>v.str()).join(' ; ')+' a la derecha: esa es la combinación de filas de A que da cero.</span>');
+      else L.push('<span>Hay menos de '+n+' pivotes: lo que sigue sería una fila de ceros a la izquierda.</span>');
+    }else{
+      const p=proxima();L.push('<span>Próximo paso del algoritmo: '+textoOp(p.o)+' ('+p.por+').</span>');
+    }
+    $('#al3a-out').innerHTML=L.join('');
+    $('#al3a-sig').disabled=!!e;$('#al3a-fin').disabled=!!e;
+  }
+  function pintar(extra){dibujarTabla();leer(extra);clearTimeout(tm);if(cam.length)tm=setTimeout(()=>{cam=[];dibujarTabla();},1400);}
+  function reiniciar(){
+    A0=G.leer();M=A0.map((r,i)=>r.concat(ident(n)[i]));hist=[];cam=[];pintar();
+  }
+  let G=null;
+  function armar(vals){
+    n=vals.length;G=rejilla($('#al3a-A'),n,n,matFr(vals),reiniciar,'1');
+    ['i','j'].forEach(k=>{const s=$('#al3a-'+k);s.innerHTML='';for(let r=1;r<=n;r++)s.insertAdjacentHTML('beforeend','<option value="'+(r-1)+'">'+r+'</option>');});
+    $('#al3a-j').value='0';$('#al3a-i').value=String(Math.min(1,n-1));
+    reiniciar();
+  }
+  $('#al3a-pre').addEventListener('change',()=>armar(PRE[+$('#al3a-pre').value]));
+  $('#al3a-reset').addEventListener('click',()=>{G.poner(A0);reiniciar();});
+  $('#al3a-sig').addEventListener('click',()=>{const p=proxima();if(p.o){aplicar(p.o);pintar();}});
+  $('#al3a-fin').addEventListener('click',()=>{let g=0;while(g++<200){const p=proxima();if(!p.o)break;aplicar(p.o);}pintar();});
+  $('#al3a-ap').addEventListener('click',()=>{
+    const t=$('#al3a-tipo').value,i=+$('#al3a-i').value,j=+$('#al3a-j').value,c=leerCoef($('#al3a-c').value);
+    if(t!=='sc'&&i===j){dibujarTabla();leer('La fila i y la fila j deben ser distintas.');return;}
+    if(t!=='sw'&&(c===null||(t==='sc'&&c.zero()))){dibujarTabla();leer(t==='sc'?'El número c debe ser distinto de 0.':'Escribe un número c, como 2, −1/3 o 0,5.');return;}
+    aplicar({t:t,i:i,j:j,c:c});pintar();
+  });
+  armar(PRE[0]);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al3c-br"><table class="al3c-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const BASE=[[1,2,3],[4,5,6],[7,8,9]];
+  let F=null;
+  const sel=()=>$('#al3c-ent').value.split(',').map(Number);
+  const matriz=()=>{const [r,c]=sel(),x=+$('#al3c-x').value;return BASE.map((fila,i)=>fila.map((v,j)=>fr(i===r&&j===c?x:v)));};
+  const det3=M=>{const a=M;return a[0][0].mul(a[1][1].mul(a[2][2]).sub(a[1][2].mul(a[2][1]))).sub(a[0][1].mul(a[1][0].mul(a[2][2]).sub(a[1][2].mul(a[2][0])))).add(a[0][2].mul(a[1][0].mul(a[2][1]).sub(a[1][1].mul(a[2][0]))));};
+  const detDe=(r,c,x)=>det3(BASE.map((fila,i)=>fila.map((v,j)=>fr(i===r&&j===c?x:v))));
+  const dibujar=canvasWidget($('#al3c-cv'),w=>w<520?0.85:0.42,(ctx,w,h)=>{
+    const [r,c]=sel(),x=+$('#al3c-x').value;
+    const ys=[-10,14].map(v=>detDe(r,c,v).val());const ym=Math.max(10,Math.abs(ys[0]),Math.abs(ys[1]))*1.1;
+    F=frame(ctx,w,h,{x0:-10.5,x1:14.5,y0:-ym,y1:ym,sx:2,etiqueta:coma});
+    F.clip();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(F.X(-10),F.Y(ys[0]));ctx.lineTo(F.X(14),F.Y(ys[1]));ctx.stroke();ctx.restore();
+    // cruce por cero: el valor singular es la entrada original
+    dot(ctx,F.X(BASE[r][c]),F.Y(0),tok('--good'),7);
+    label(ctx,'det A = 0',F.X(BASE[r][c])+10,F.Y(0)-14,tok('--good'));
+    dot(ctx,F.X(x),F.Y(detDe(r,c,x).val()),tok('--warm'),7);
+    label(ctx,'entrada →',F.X(14.3),F.Y(0)+14,tok('--muted'),'right');
+  });
+  function leer(){
+    const [r,c]=sel(),x=+$('#al3c-x').value;$('#al3c-x-o').textContent=coma(x);
+    const M=matriz(),N=3,d=det3(M);
+    $('#al3c-M').innerHTML='<div class="hint">A (la entrada que mueves, en azul)</div><div class="al3c-br"><table class="al3c-tabla">'+M.map((fila,i)=>'<tr>'+fila.map((v,j)=>'<td'+(i===r&&j===c?' style="color:var(--accent);font-weight:800"':'')+'>'+v.str()+'</td>').join('')+'</tr>').join('')+'</table></div>';
+    const red=rref(M),n=red.piv.length,inv=n===3;
+    const b1=[fr(1),fr(1),fr(1)],b2=[fr(1),F0,F0];
+    const sol=b=>{const aug=M.map((fila,i)=>fila.concat([b[i]])),R=rref(aug,3);
+      const incons=R.R.some(f=>f.slice(0,3).every(v=>v.zero())&&!f[3].zero());
+      if(incons)return 'ninguna';if(R.piv.length===3)return 'única: ('+R.R.map(f=>f[3].str()).join(', ')+')';return 'infinitas';};
+    let nul='solo x = 0';
+    if(!inv){const libre=[0,1,2].find(j=>!red.piv.includes(j));const v=[F0,F0,F0];v[libre]=F1;red.piv.forEach((pc,k)=>{v[pc]=red.R[k][libre].neg();});nul='también x = ('+v.map(q=>q.str()).join(', ')+')';}
+    const fila=(t,ok,det)=>'<tr><td style="text-align:center;color:var(--'+(ok?'good':'warm')+')">'+(ok?'✔':'✘')+'</td><td style="font-family:var(--f-body);font-weight:500;text-align:left">'+t+'</td><td style="color:var(--muted);text-align:left">'+det+'</td></tr>';
+    $('#al3c-cond').innerHTML=
+      fila('Gauss-Jordan lleva A a la identidad',inv,'reducida: '+red.R.map(f=>'('+f.map(v=>v.str()).join(' ')+')').join(' ; '))+
+      fila('A tiene 3 pivotes',inv,n+' pivotes')+
+      fila('Ax = 0 solo tiene la solución x = 0',inv,nul)+
+      fila('Ax = b tiene solución única para todo b',inv,'b = (1,1,1): '+sol(b1)+' · b = (1,0,0): '+sol(b2))+
+      fila('A es un producto de matrices elementales',inv,inv?'sí, con '+red.ops+' operaciones de fila':'no: una elemental siempre es invertible')+
+      fila('det A ≠ 0 (capítulo 4)',inv,'det A = '+d.str())+
+      fila('rango 3 y columnas independientes (capítulo 8)',inv,'rango = '+n);
+    const L=[];
+    L.push('<span class="big">'+(inv?'A es invertible: las siete condiciones se cumplen.':'A es singular: las siete condiciones fallan a la vez.')+'</span>');
+    L.push('<span>Con la entrada en '+coma(x)+', det A = '+d.str()+' y el rango es '+n+'.'+(inv?'':' La entrada vale '+BASE[r][c]+' en la matriz singular original, y es el único valor que la deja singular.')+'</span>');
+    $('#al3c-out').innerHTML=L.join('');
+    dibujar();
+  }
+  $('#al3c-x').addEventListener('input',leer);
+  $('#al3c-ent').addEventListener('change',()=>{const [r,c]=sel();$('#al3c-x').value=BASE[r][c]+3;leer();});
+  $('#al3c-sing').addEventListener('click',()=>{const [r,c]=sel();$('#al3c-x').value=BASE[r][c];leer();});
+  $('#al3c-x').value=12;leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al3d-br"><table class="al3d-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const elim=n=>(n-1)*n*(2*n-1)/6+n*(n-1)+n*(n-1)/2+n;   // = n³/3 + n² − n/3
+  const inver=n=>1.5*n**3-0.5*n**2+n+n*n;                  // Gauss-Jordan de [A | I] y luego A⁻¹b
+  const miles=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  let sem=1,F=null,real=null;
+  const dibujar=canvasWidget($('#al3d-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const n=+$('#al3d-n').value,top=inver(100)*1.05;
+    F=frame(ctx,w,h,{x0:0,x1:105,y0:0,y1:top/1e6,sx:20,sy:0.5,etiqueta:coma});
+    label(ctx,'millones de operaciones',F.p.l+6,F.p.t+10,tok('--muted'));
+    F.clip();
+    [[elim,'--accent'],[inver,'--c-apl']].forEach(([f,c])=>{ctx.strokeStyle=tok(c);ctx.lineWidth=2.5;ctx.setLineDash([]);ctx.beginPath();for(let k=1;k<=105;k++){const px=F.X(k),py=F.Y(f(k)/1e6);k===1?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();});
+    ctx.restore();
+    dot(ctx,F.X(n),F.Y(elim(n)/1e6),tok('--warm'),6);dot(ctx,F.X(n),F.Y(inver(n)/1e6),tok('--warm'),6);
+    label(ctx,'n',F.X(104),F.Y(0)-12,tok('--muted'),'right');
+  });
+  // sistema real con cuentas de operaciones
+  function sistema(n,sem){
+    const r=mulberry32(sem);const A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?n*6+Math.floor(r()*5):Math.floor(r()*9)-4));
+    const b=Array.from({length:n},()=>Math.floor(r()*19)-9);return {A,b};
+  }
+  function eliminar(A0,b0){let c=0;const n=A0.length,a=A0.map(r=>r.slice()),b=b0.slice();
+    for(let k=0;k<n-1;k++)for(let i=k+1;i<n;i++){const m=a[i][k]/a[k][k];c++;for(let j=k+1;j<n;j++){a[i][j]-=m*a[k][j];c++;}b[i]-=m*b[k];c++;}
+    const x=new Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let j=i+1;j<n;j++){s-=a[i][j]*x[j];c++;}x[i]=s/a[i][i];c++;}
+    return {x,c};}
+  function invertir(A0,b){let c=0;const n=A0.length,a=A0.map((r,i)=>r.concat(Array.from({length:n},(_,j)=>i===j?1:0)));
+    for(let k=0;k<n;k++){const p=a[k][k];for(let j=k;j<2*n;j++){a[k][j]/=p;c++;}
+      for(let i=0;i<n;i++)if(i!==k){const m=a[i][k];for(let j=k+1;j<2*n;j++){a[i][j]-=m*a[k][j];c++;}a[i][k]=0;}}
+    const Ai=a.map(r=>r.slice(n));const x=Ai.map(r=>{let s=0;for(let j=0;j<n;j++){s+=r[j]*b[j];c++;}return s;});
+    return {x,c};}
+  function leer(){
+    const n=+$('#al3d-n').value;$('#al3d-n-o').textContent=n;
+    const e=elim(n),v=inver(n),L=[];
+    L.push('<span class="big">n = '+n+': eliminación '+miles(e)+' · invertir '+miles(v)+' operaciones</span>');
+    L.push('<span>Invertir cuesta <b>'+coma(Math.round(v/e*10)/10)+'</b> veces más que eliminar, aunque da la misma solución. Con una LU ya hecha, cada b nuevo cuesta '+miles(n*n)+'.</span>');
+    if(real){
+      L.push('<span class="ok">Sistema con semilla '+real.sem+' y n = '+real.n+': el mismo x por los dos caminos (diferencia máxima '+real.dif.toExponential(1).replace('.',',').replace('-','−')+'). Operaciones contadas: eliminación '+real.e+' (fórmula '+miles(elim(real.n))+'), invertir '+real.i+' (fórmula '+miles(inver(real.n))+').</span>');
+      L.push('<span>x = ('+real.x.map(t=>coma(Math.round(t*1e4)/1e4)).join('; ')+')</span>');
+    }
+    $('#al3d-out').innerHTML=L.join('');dibujar();
+  }
+  function correr(){
+    const n=Math.min(8,+$('#al3d-n').value),s=sem;const {A,b}=sistema(n,s),E=eliminar(A,b),I=invertir(A,b);
+    real={sem:s,n:n,e:E.c,i:I.c,x:E.x,dif:Math.max(...E.x.map((t,k)=>Math.abs(t-I.x[k])))};leer();
+  }
+  $('#al3d-n').addEventListener('input',()=>{real=null;leer();});
+  $('#al3d-corre').addEventListener('click',correr);
+  $('#al3d-otra').addEventListener('click',()=>{sem++;$('#al3d-sem').textContent=sem;if(real)correr();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{
+    constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    zero(){return this.n===0;}
+    eq(o){return this.n===o.n&&this.d===o.d;}
+    val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+  }
+  const fr=(n,d)=>new Fr(n,d);
+  const F0=fr(0),F1=fr(1);
+  // texto de una casilla (con coma o punto, hasta 3 decimales) -> Fr exacto o null
+  const leerFr=t=>{t=String(t).trim().replace(',','.').replace('−','-');if(!/^-?\d+(\.\d{1,3})?$/.test(t))return null;
+    const p=t.split('.');const dec=p[1]?p[1].length:0;const m=Math.pow(10,dec);return fr(Math.round(parseFloat(t)*m),m);};
+  const copiar=M=>M.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?F1:F0));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,a,k)=>s.add(a.mul(B[k][j])),F0)));
+  const mIgual=(A,B)=>A.every((r,i)=>r.every((a,j)=>a.eq(B[i][j])));
+  const matFr=(vals)=>vals.map(r=>r.map(v=>Array.isArray(v)?fr(v[0],v[1]):fr(v)));
+  // Una matriz editable de entradas enteras o decimales: devuelve {el, leer(), poner(M)}
+  function rejilla(cont,n,m,vals,cambio,paso){
+    cont.innerHTML='';cont.style.gridTemplateColumns='repeat('+m+',auto)';
+    const ins=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const e=document.createElement('input');e.type='number';e.step=paso||'1';e.min='-99';e.max='99';e.value=vals[i][j].str().replace('−','-');
+      e.setAttribute('aria-label','fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=leerFr(e.value);if(v!==null)cambio();});
+      cont.appendChild(e);ins.push(e);
+    }
+    return {leer(){const M=[];for(let i=0;i<n;i++){const r=[];for(let j=0;j<m;j++){const v=leerFr(ins[i*m+j].value);r.push(v===null?F0:v);}M.push(r);}return M;},
+      poner(M){M.forEach((r,i)=>r.forEach((v,j)=>{ins[i*m+j].value=v.str().replace('−','-');}));},ins};
+  }
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const sinMenos=s=>s.replace('-','−');
+  const sub=k=>'₀₁₂₃₄₅₆₇₈₉'[k];
+  const coef=c=>{const a=new Fr(Math.abs(c.n),c.d);return a.d===1?(a.n===1?'':String(a.n)):'('+a.str()+')';};
+  function textoOp(o){
+    if(o.t==='sw')return 'F'+sub(o.i+1)+' ↔ F'+sub(o.j+1);
+    if(o.t==='sc')return 'F'+sub(o.i+1)+' → '+(o.c.n<0?'−':'')+coef(o.c.n<0?o.c.neg():o.c)+'F'+sub(o.i+1);
+    return 'F'+sub(o.i+1)+' → F'+sub(o.i+1)+(o.c.n<0?' − ':' + ')+coef(o.c)+'F'+sub(o.j+1);
+  }
+  const leerCoef=t=>{t=t.trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+)$/);if(m){const a=leerFr(m[1]);return a&&+m[2]!==0?a.div(fr(+m[2])):null;}return leerFr(t);};
+  // aplica una operación de fila a una copia de M
+  function opSobre(M,o){const R=copiar(M);
+    if(o.t==='sw'){const t=R[o.i];R[o.i]=R[o.j];R[o.j]=t;}
+    else if(o.t==='sc')R[o.i]=R[o.i].map(v=>v.mul(o.c));
+    else R[o.i]=R[o.i].map((v,k)=>v.add(o.c.mul(R[o.j][k])));
+    return R;}
+  // forma escalonada reducida exacta de M (sobre las primeras `nc` columnas); devuelve {R,piv,ops}
+  function rref(M,nc){const R=copiar(M),m=R.length,w=R[0].length;nc=nc||w;let r=0,ops=0;const piv=[];
+    for(let c=0;c<nc&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}
+      if(p<0)continue;if(p!==r){const t=R[p];R[p]=R[r];R[r]=t;ops++;}
+      const d=R[r][c];if(!d.eq(F1)){R[r]=R[r].map(v=>v.div(d));ops++;}
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((v,k)=>v.sub(f.mul(R[r][k])));ops++;}
+      piv.push(c);r++;}
+    return {R,piv,ops};}
+  const matHTML=(M,hl,cls)=>'<div class="al3e-br"><table class="al3e-tabla'+(cls?' '+cls:'')+'">'+M.map((r,i)=>'<tr'+(hl&&hl.includes(i)?' style="background:var(--accent-soft)"':'')+'>'+r.map(v=>'<td>'+(v.str?v.str():v)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+
+  const PRE=[[[1,1,1],[2,-1,1],[1,2,-1]],[[2,1,1],[4,3,3],[8,7,9]],[[2,1,1,0],[4,3,3,1],[8,7,9,5],[6,7,9,8]],[[0,1,2],[1,2,3],[2,1,5]]];
+  let n=3,A0=null,W=null,k=0,i=1,esMult=null,fin=false,parar='',pasos=0,G=null,msg='';
+  const x=(a,b)=>a.str();
+  function reiniciar(){A0=G.leer();W=copiar(A0);k=0;i=1;fin=false;parar='';pasos=0;msg='';
+    esMult=Array.from({length:n},()=>Array(n).fill(false));pintar();}
+  function paso(){
+    if(fin||parar)return;
+    if(k>=n-1){fin=true;return;}
+    const p=W[k][k];
+    if(p.zero()){
+      let hay=false;for(let r=k+1;r<n;r++)if(!W[r][k].zero())hay=true;
+      parar=hay?'El pivote de la columna '+(k+1)+' es 0 y hay entradas no nulas debajo: sin intercambiar filas no se puede seguir, y entonces la factorización es PA = LU, con P una matriz de permutaciones.'
+        :'La columna '+(k+1)+' no tiene pivote (todo es 0 de la diagonal hacia abajo): A es singular.';
+      return;}
+    const l=W[i][k].div(p);
+    msg='ℓ'+sub(i+1)+sub(k+1)+' = '+W[i][k].str()+' / '+p.str()+' = '+l.str()+';  '+textoOp({t:'ad',i:i,j:k,c:l.neg()})+'. El '+l.str()+' se guarda en la posición ('+(i+1)+','+(k+1)+'), donde queda el cero.';
+    for(let j=k+1;j<n;j++)W[i][j]=W[i][j].sub(l.mul(W[k][j]));
+    W[i][k]=l;esMult[i][k]=true;pasos++;
+    i++;if(i>=n){k++;i=k+1;if(k>=n-1)fin=true;}
+  }
+  function pintar(){
+    const t=['<div class="al3e-br"><table class="al3e-tabla">'];
+    W.forEach((r,a)=>{t.push('<tr>');r.forEach((v,b)=>{
+      const piv=!fin&&!parar&&a===k&&b===k;
+      t.push('<td style="color:var(--'+(esMult[a][b]?'c-apl':'accent')+');'+(esMult[a][b]?'font-weight:800;':'')+(piv?'outline:2.5px solid var(--warm);border-radius:6px;':'')+'">'+v.str()+'</td>');});t.push('</tr>');});
+    t.push('</table></div>');$('#al3e-W').innerHTML=t.join('');
+    const L=[];
+    if(fin){
+      const Lm=W.map((r,a)=>r.map((v,b)=>a===b?F1:(a>b?v:F0))),U=W.map((r,a)=>r.map((v,b)=>a<=b?v:F0)),P=mmul(Lm,U),ok=mIgual(P,A0);
+      $('#al3e-LU').innerHTML='<div><div class="hint">L</div>'+matHTML(Lm,[])+'</div><span class="al3e-op">×</span><div><div class="hint">U</div>'+matHTML(U,[])+'</div><span class="al3e-op">=</span><div><div class="hint">L·U</div>'+matHTML(P,[])+'</div>';
+      L.push('<span class="big">Listo: A = L·U</span>');
+      L.push('<span class="ok">L tiene unos en la diagonal y los multiplicadores debajo; U es la escalonada. L·U '+(ok?'es exactamente A (con fracciones exactas).':'≠ A (revisa).')+'</span>');
+      const dU=U.reduce((s,r,a)=>s.mul(r[a]),F1);L.push('<span>El producto de la diagonal de U es '+dU.str()+': es el determinante de A (capítulo 4).</span>');
+    }else{
+      $('#al3e-LU').innerHTML='';
+      if(parar)L.push('<span class="warn">'+parar+'</span>');
+      else if(msg)L.push('<span>Paso '+pasos+': '+msg+'</span>');
+      else L.push('<span class="big">Matriz de trabajo: aún sin operaciones</span>');
+      if(!parar)L.push('<span>Pivote actual: la entrada ('+(k+1)+','+(k+1)+') = '+W[k][k].str()+'. '+(n*(n-1)/2-pasos===1?'Falta 1 entrada por anular.':'Faltan '+(n*(n-1)/2-pasos)+' entradas por anular.')+'</span>');
+    }
+    $('#al3e-out').innerHTML=L.join('');
+    $('#al3e-sig').disabled=fin||!!parar;$('#al3e-fin').disabled=fin||!!parar;
+  }
+  function armar(vals){n=vals.length;G=rejilla($('#al3e-A'),n,n,matFr(vals),reiniciar,'1');reiniciar();}
+  $('#al3e-pre').addEventListener('change',()=>armar(PRE[+$('#al3e-pre').value]));
+  $('#al3e-sig').addEventListener('click',()=>{paso();pintar();});
+  $('#al3e-fin').addEventListener('click',()=>{let g=0;while(!fin&&!parar&&g++<500)paso();pintar();});
+  $('#al3e-reset').addEventListener('click',reiniciar);
+  armar(PRE[0]);
+})();
+</script>
+</body>
+</html>

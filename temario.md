@@ -280,7 +280,7 @@ Cada transformación tiene una matriz en cada base; cambiar de base es multiplic
 - Matriz de cambio de coordenadas
 - Cambio de base de una transformación: P⁻¹AP
 - Matrices semejantes y matrices equivalentes
-- Forma normal de una matriz: PAQ con unos y ceros
+- Forma normal de una matriz: QAP con unos y ceros
 - El teorema fundamental del isomorfismo: V/núcleo ≅ imagen
 
 **Laboratorios**

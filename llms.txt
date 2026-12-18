@@ -9,3 +9,24 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-algebra-lineal/temario.md)
+
+## Parte 1 · Sistemas y matrices
+
+- [01. Sistemas lineales](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.md)
+- [02. Álgebra de matrices](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.md)
+- [03. La inversa](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.md)
+- [04. Determinantes](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.md)
+
+## Parte 2 · Espacios vectoriales
+
+- [05. Espacios vectoriales](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.md)
+- [06. Independencia lineal](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.md)
+- [07. Bases y dimensión](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.md)
+- [08. Rango](https://aaramirez.github.io/mate-algebra-lineal/08-rango.md)
+- [09. Espacio cociente](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.md)
+
+## Parte 3 · Transformaciones lineales
+
+- [10. Transformaciones lineales](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.md)
+- [11. Matriz y cambio de base](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.md)
+- [12. Autovectores en R² y R³](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.md)

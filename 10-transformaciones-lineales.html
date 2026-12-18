@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformaciones lineales · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="transformaciones-lineales">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Transformaciones lineales, núcleo e imagen</h1><p class="lede">Girar una foto, proyectar una sombra sobre el piso, derivar un polinomio: son acciones muy distintas, pero las tres respetan la suma y los múltiplos. Eso las hace transformaciones lineales, y la idea que ordena todo el curso: una función entre espacios vectoriales que respeta su estructura. De cada una interesa lo que aplasta en cero (el núcleo), lo que alcanza (la imagen) y la cuenta que las une: lo que se pierde más lo que se alcanza es todo el espacio de partida.</p><p class="descargas"><a href="10-transformaciones-lineales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Definición y ejemplos: rotar, proyectar, reflejar, derivar</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-geometria/08-transformaciones-del-plano.html" target="_blank" rel="noopener">Geometría</a> las transformaciones del plano que dejan el origen quieto se resumían en una matriz de <span class="math">2\times2</span>. Aquí se da el paso general: funciones entre espacios vectoriales cualesquiera, no solo <span class="math">\mathbb R^2</span>, definidas por la propiedad que las hace tratables.</p></div><div class="enunciado enunciado-definicion" id="c10-lineal"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(transformación lineal)</span></p><p>Sean <span class="math">V</span> y <span class="math">W</span> espacios vectoriales sobre <span class="math">\mathbb K</span>. Una función <span class="math">T\colon V\to W</span> es una <b>transformación lineal</b> (<i>linear map</i>, también <i>linear transformation</i>) si para todo <span class="math">\mathbf u,\mathbf v\in V</span> y todo <span class="math">a\in\mathbb K</span>:</p><div class="math-display">T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v),\qquad T(a\mathbf v)=a\,T(\mathbf v).</div><p>Si <span class="math">V=W</span>, se llama <b>operador</b> (<i>operator</i>).</p></div><div class="prose"><p>La primera condición dice que da igual sumar antes o después de transformar; la segunda, que da igual escalar antes o después. Las dos juntas equivalen a <span class="math">T(a\mathbf u+b\mathbf v)=aT(\mathbf u)+bT(\mathbf v)</span>, y de ahí, por inducción, <span class="math">T</span> respeta cualquier combinación lineal. De <span class="math">T(\mathbf 0)=T(0\cdot\mathbf 0)=0\,T(\mathbf 0)=\mathbf 0</span> sale una prueba rápida de que <span class="math">T</span> lineal manda el vector nulo al nulo.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="La linealidad pide dos cosas. A la izquierda, un cuadrado conmutativo: de u y v se pasa a u más v sumando, y de u y v a T de u y T de v transformando; sumar y luego transformar da lo mismo que transformar y luego sumar, T de u más v es T de u más T de v. A la derecha, otro cuadrado: de v se pasa a a por v escalando y de v a T de v transformando; escalar y luego transformar da lo mismo que transformar y luego escalar, T de a v es a por T de v.">
+<defs><marker id="m10-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA LINEALIDAD: SUMAR O ESCALAR ANTES O DESPUÉS DE T DA LO MISMO</text>
+<rect x="10" y="70" width="150" height="50" rx="8" class="caja"/>
+<text x="85" y="100" class="t t-mono t-s t-b" text-anchor="middle">u , v</text>
+<rect x="210" y="70" width="150" height="50" rx="8" class="caja"/>
+<text x="285" y="100" class="t t-mono t-s t-b" text-anchor="middle">u + v</text>
+<rect x="10" y="210" width="150" height="50" rx="8" class="caja"/>
+<text x="85" y="240" class="t t-mono t-s t-b" text-anchor="middle">T(u) , T(v)</text>
+<rect x="210" y="210" width="150" height="50" rx="8" class="caja"/>
+<text x="285" y="240" class="t t-mono t-s t-b" text-anchor="middle">T(u+v)</text>
+<path d="M164 95 L206 95" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d1-accent)"/>
+<text x="185" y="86" class="t t-s t-b" text-anchor="middle">sumar</text>
+<path d="M164 235 L206 235" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d1-accent)"/>
+<text x="185" y="226" class="t t-s t-b" text-anchor="middle">sumar</text>
+<path d="M85 124 L85 206" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m10-d1-warm)"/>
+<text x="95" y="168" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">T</text>
+<path d="M285 124 L285 206" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m10-d1-warm)"/>
+<text x="295" y="168" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">T</text>
+<text x="185" y="296" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">T(u + v) = T(u) + T(v)</text>
+<rect x="390" y="70" width="150" height="50" rx="8" class="caja"/>
+<text x="465" y="100" class="t t-mono t-s t-b" text-anchor="middle">v</text>
+<rect x="590" y="70" width="150" height="50" rx="8" class="caja"/>
+<text x="665" y="100" class="t t-mono t-s t-b" text-anchor="middle">a · v</text>
+<rect x="390" y="210" width="150" height="50" rx="8" class="caja"/>
+<text x="465" y="240" class="t t-mono t-s t-b" text-anchor="middle">T(v)</text>
+<rect x="590" y="210" width="150" height="50" rx="8" class="caja"/>
+<text x="665" y="240" class="t t-mono t-s t-b" text-anchor="middle">T(a·v)</text>
+<path d="M544 95 L586 95" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d1-accent)"/>
+<text x="565" y="86" class="t t-s t-b" text-anchor="middle">escalar</text>
+<path d="M544 235 L586 235" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d1-accent)"/>
+<text x="565" y="226" class="t t-s t-b" text-anchor="middle">escalar</text>
+<path d="M465 124 L465 206" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m10-d1-warm)"/>
+<text x="475" y="168" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">T</text>
+<path d="M665 124 L665 206" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m10-d1-warm)"/>
+<text x="675" y="168" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">T</text>
+<text x="565" y="296" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">T(a v) = a T(v)</text>
+</svg></div><figcaption><b>Lo que exige la linealidad.</b> Sumar y luego transformar da lo mismo que transformar y luego sumar (arriba); escalar y luego transformar da lo mismo que transformar y luego escalar (abajo). Es lo que se cumple al deformar la casita con una matriz.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-lineales"><p class="enunciado-t"><b>Ejemplo 10.2</b> <span class="nombre">(siete transformaciones lineales)</span></p><p>(1) Si <span class="math">A\in M_{m\times n}(\mathbb K)</span>, <span class="math">T_A\colon\mathbb K^n\to\mathbb K^m</span>, <span class="math">T_A(\mathbf x)=A\mathbf x</span>, es lineal por las propiedades del producto de matrices (<a href="02-algebra-de-matrices.html">capítulo 2</a>). (2) La rotación <span class="math">R_\theta</span> y (3) la reflexión en una recta por el origen son <span class="math">T_A</span> con <span class="math">A</span> de <span class="math">2\times2</span>; (4) la proyección sobre el plano <span class="math">xy</span>, <span class="math">T(x,y,z)=(x,y,0)</span>, es <span class="math">T_A</span> con <span class="math">A</span> de <span class="math">3\times3</span>. (5) La derivada <span class="math">D\colon\mathcal P_3\to\mathcal P_3</span>, porque <span class="math">(p+q)'=p'+q'</span> y <span class="math">(ap)'=ap'</span>. (6) La evaluación <span class="math">p\mapsto p(2)</span>, de <span class="math">\mathcal P_3</span> en <span class="math">\mathbb R</span>. (7) La traza <span class="math">\operatorname{tr}\colon M_n(\mathbb K)\to\mathbb K</span>.</p></div><div class="prose"><p>Tres de esos ejemplos viven fuera de <span class="math">\mathbb K^n</span> (la derivada, la evaluación y la traza), y por eso el concepto vale la pena: la derivada no es una matriz sino una regla sobre polinomios, y sin embargo se comporta como una.</p><p>Una forma de verlo: una transformación lineal es una máquina que no inventa nada. Si le entran dos vectores sumados, sale la suma de lo que saldría de cada uno; si le entra un vector al doble, sale el doble. Por eso se puede estudiar con un número finito de casos (una base) y por eso lleva el nombre de «lineal»: la imagen de una recta que pasa por el origen es una recta que pasa por el origen, o un punto, y nunca una curva. Las matrices son el ejemplo principal, pero el <a href="11-matriz-de-una-transformacion.html">capítulo 11</a> mostrará que, escogida una base, toda transformación entre espacios de dimensión finita es una matriz.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-no"><p class="enunciado-t"><b>Ejemplo 10.3</b> <span class="nombre">(tres que no lo son)</span></p><p>La traslación <span class="math">T(x,y)=(x+1,y)</span> no es lineal: <span class="math">T(\mathbf 0)=(1,0)\ne\mathbf 0</span>. La función <span class="math">T(x,y)=(x^2,y)</span> tampoco: <span class="math">T(2\cdot(1,0))=(4,0)</span> y <span class="math">2\,T(1,0)=(2,0)</span>. Y <span class="math">T(x,y)=(x+y,\,1)</span> falla de nuevo en el origen. Regla práctica: si <span class="math">T(\mathbf 0)\ne\mathbf 0</span>, no es lineal; si <span class="math">T(\mathbf 0)=\mathbf 0</span>, hay que probar las dos condiciones.</p></div><figure class="fig fig-comparacion" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Cuatro funciones puestas a prueba con u igual a uno, cero y v igual a uno, uno. La función de x, y a dos x menos y, x más y es lineal: T de u más v es tres, tres y T de u más T de v también. La rotación de noventa grados es lineal: menos uno, dos en los dos casos. La traslación x más uno, y no es lineal: tres, uno contra cuatro, uno, y además T de cero es uno, cero. La función x al cuadrado, y no es lineal: cuatro, uno contra dos, uno.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LINEAL O NO: SE COMPARAN T(u+v) Y T(u)+T(v), CON u = (1, 0) Y v = (1, 1)</text>
+<text x="20" y="62" class="t t-s t-b t-m" text-anchor="start">función</text>
+<text x="262" y="62" class="t t-s t-b t-m" text-anchor="start">T(u+v)</text>
+<text x="340" y="62" class="t t-s t-b t-m" text-anchor="start">T(u)+T(v)</text>
+<text x="545" y="62" class="t t-s t-b t-m" text-anchor="start">T(0)</text>
+<text x="620" y="62" class="t t-s t-b t-m" text-anchor="start">¿lineal?</text>
+<rect x="12" y="72" width="736" height="48" rx="8" class="caja" style="stroke:var(--good);stroke-width:1.8;"/>
+<text x="20" y="101" class="t t-s t-mono" text-anchor="start">T(x, y) = (2x − y, x + y)</text>
+<text x="262" y="101" class="t t-s t-mono t-b" text-anchor="start">(3, 3)</text>
+<text x="340" y="101" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--good)">(2,1)+(1,2) = (3, 3)</text>
+<text x="545" y="101" class="t t-s t-mono" text-anchor="start">(0, 0)</text>
+<text x="620" y="102" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí: iguales</text>
+<rect x="12" y="130" width="736" height="48" rx="8" class="caja" style="stroke:var(--good);stroke-width:1.8;"/>
+<text x="20" y="159" class="t t-s t-mono" text-anchor="start">rotación de 90°: (−y, x)</text>
+<text x="262" y="159" class="t t-s t-mono t-b" text-anchor="start">(−1, 2)</text>
+<text x="340" y="159" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--good)">(0,1)+(−1,1) = (−1, 2)</text>
+<text x="545" y="159" class="t t-s t-mono" text-anchor="start">(0, 0)</text>
+<text x="620" y="160" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí: iguales</text>
+<rect x="12" y="188" width="736" height="48" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.8;"/>
+<text x="20" y="217" class="t t-s t-mono" text-anchor="start">traslación: (x + 1, y)</text>
+<text x="262" y="217" class="t t-s t-mono t-b" text-anchor="start">(3, 1)</text>
+<text x="340" y="217" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--warm)">(2,0)+(2,1) = (4, 1)</text>
+<text x="545" y="217" class="t t-s t-mono" text-anchor="start">(1, 0)</text>
+<text x="620" y="218" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no: distintos</text>
+<rect x="12" y="246" width="736" height="48" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.8;"/>
+<text x="20" y="275" class="t t-s t-mono" text-anchor="start">T(x, y) = (x², y)</text>
+<text x="262" y="275" class="t t-s t-mono t-b" text-anchor="start">(4, 1)</text>
+<text x="340" y="275" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--warm)">(1,0)+(1,1) = (2, 1)</text>
+<text x="545" y="275" class="t t-s t-mono" text-anchor="start">(0, 0)</text>
+<text x="620" y="276" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no: distintos</text>
+<text x="20" y="312" class="t t-s" text-anchor="start">Una sola pareja que falle basta para decir que no es lineal; para decir que sí, hay que probarlo con todas.</text>
+</svg></div><figcaption><b>Lineal o no lineal, con números.</b> Se prueban cuatro funciones con <span class="math">\mathbf u=(1,0)</span> y <span class="math">\mathbf v=(1,1)</span>: se compara <span class="math">T(\mathbf u+\mathbf v)</span> con <span class="math">T(\mathbf u)+T(\mathbf v)</span>.</figcaption></figure><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Lineal o no? Prueba traslaciones, rotaciones y x ↦ x² sobre dos vectores y mira si T(u + v) = T(u) + T(v)</h3></div><p class="hint">Arrastra <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> y elige la función. Los puntos verde <span class="math">T(\mathbf u+\mathbf v)</span> y anillo <span class="math">T(\mathbf u)+T(\mathbf v)</span> coinciden si la función es lineal; el deslizador <span class="math">c</span> compara <span class="math">T(c\,\mathbf u)</span> con <span class="math">c\,T(\mathbf u)</span>.</p><style>
+[id="10-lab-3"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Función T
+    <select id="al10c-f">
+      <option value="lin" selected>T(x, y) = (2x − y, x + y)</option>
+      <option value="rot">rotación de 30°</option>
+      <option value="ref">reflexión en el eje x: (x, −y)</option>
+      <option value="tra">traslación: (x + 1, y)</option>
+      <option value="cua">T(x, y) = (x², y)</option>
+      <option value="abs">T(x, y) = (x, |y|)</option>
+    </select></label>
+  <label>Qué vector mueves <select id="al10c-sel"><option value="u" selected>u</option><option value="v">v</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">componente x <output id="al10c-x-o"></output><input id="al10c-x" type="range" min="-3" max="3" step="0.5" value="1"></label>
+  <label class="ctl">componente y <output id="al10c-y-o"></output><input id="al10c-y" type="range" min="-3" max="3" step="0.5" value="0.5"></label>
+  <label class="ctl">escalar c <output id="al10c-c-o"></output><input id="al10c-c" type="range" min="-2" max="2" step="0.5" value="2"></label>
+</div>
+<canvas id="al10c-cv" role="img" aria-label="Plano con los vectores u y v, naranjas, y su suma en gris; sus imágenes T de u, azul, y T de v, rosa; el punto T de u más v, verde, y un anillo verde en T de u más T de v. Si la función es lineal el punto y el anillo coinciden; si no, un segmento naranja los une."></canvas>
+<p class="hint">Arrastra u y v (puntos naranjas) o usa los deslizadores. Si el punto verde y el anillo no coinciden, T no es lineal.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>T(u)</span><span><i style="background:var(--c-apl)"></i>T(v)</span><span><i style="background:var(--good)"></i>T(u + v) (punto) y T(u) + T(v) (anillo)</span><span><i style="background:var(--warm)"></i>u y v</span></div>
+<div class="readout texto" id="al10c-out" aria-live="polite"></div></div><div class="prose"><p>Para derivar, el siguiente laboratorio aplica <span class="math">D</span> a polinomios de grado <span class="math">\le3</span> y comprueba las dos condiciones con los coeficientes.</p></div><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Derivar es lineal: aplica la derivada a polinomios de grado 3 y mira su matriz, su núcleo (las constantes) y su imagen</h3></div><p class="hint">Escribe los coeficientes de <span class="math">p</span> y de <span class="math">q</span>. La lectura calcula <span class="math">D(p)</span>, <span class="math">D(q)</span> y <span class="math">D(p+q)</span> y comprueba que <span class="math">D(p+q)=D(p)+D(q)</span>; la matriz de <span class="math">D</span> en la base <span class="math">\{1,x,x^2,x^3\}</span> multiplica el vector de coeficientes. La gráfica muestra <span class="math">p</span> y <span class="math">p'</span>.</p><style>
+[id="10-lab-4"] canvas{max-width:700px;margin:0 auto}
+[id="10-lab-4"] .al10d-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0}
+[id="10-lab-4"] .al10d-fila b{min-width:2.4em}
+[id="10-lab-4"] .al10d-fila input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-4"] .al10d-fila label{display:flex;align-items:center;gap:4px;font:600 .8rem var(--f-mono);color:var(--muted)}
+[id="10-lab-4"] .al10d-mat{display:inline-grid;grid-template-columns:repeat(4,2.2em);gap:2px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:8px;font:600 .9rem var(--f-mono);text-align:center}
+</style>
+<div class="al10d-fila" role="group" aria-label="Coeficientes de p"><b>p =</b>
+  <label>a₀<input id="al10d-p0" type="number" step="1" value="2"></label><label>a₁<input id="al10d-p1" type="number" step="1" value="-1"></label><label>a₂<input id="al10d-p2" type="number" step="1" value="0"></label><label>a₃<input id="al10d-p3" type="number" step="1" value="4"></label></div>
+<div class="al10d-fila" role="group" aria-label="Coeficientes de q"><b>q =</b>
+  <label>b₀<input id="al10d-q0" type="number" step="1" value="1"></label><label>b₁<input id="al10d-q1" type="number" step="1" value="3"></label><label>b₂<input id="al10d-q2" type="number" step="1" value="-2"></label><label>b₃<input id="al10d-q3" type="number" step="1" value="1"></label></div>
+<div class="btns"><button type="button" id="al10d-const">p = constante</button><button type="button" id="al10d-ej">Volver al ejemplo del capítulo</button></div>
+<canvas id="al10d-cv" role="img" aria-label="Gráfica del polinomio p en azul y de su derivada p prima en rosa, entre menos dos y dos."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(x)</span><span><i style="background:var(--c-apl)"></i>p′(x) = D(p)</span></div>
+<div class="readout texto" id="al10d-out" aria-live="polite"></div></div></section>
+<section><h2>Una transformación queda determinada por lo que hace en una base</h2><div class="prose"><p>Una transformación entre espacios de dimensión finita no necesita describirse punto por punto: basta decir qué hace con una base. Es la razón por la que un cuadro de números (la matriz) puede contener toda la transformación.</p></div><div class="enunciado enunciado-teorema" id="c10-extension"><p class="enunciado-t"><b>Teorema 10.4</b> <span class="nombre">(una transformación lineal queda determinada por una base)</span></p><p>Sean <span class="math">\{\mathbf v_1,\dots,\mathbf v_n\}</span> una base de <span class="math">V</span> y <span class="math">\mathbf w_1,\dots,\mathbf w_n</span> vectores cualesquiera de <span class="math">W</span>. Existe una única transformación lineal <span class="math">T\colon V\to W</span> con <span class="math">T(\mathbf v_i)=\mathbf w_i</span> para todo <span class="math">i</span>.</p></div><div class="prose"><p>Antes de demostrarlo, el plano. Si <span class="math">T(\mathbf e_1)=(2,1)</span> y <span class="math">T(\mathbf e_2)=(-1,1)</span>, el vector <span class="math">(3,4)=3\mathbf e_1+4\mathbf e_2</span> va a <span class="math">3(2,1)+4(-1,1)=(2,7)</span>, sin saber nada más de <span class="math">T</span>. La demostración es esa cuenta, y esa cuenta además define <span class="math">T</span> en general.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-extension">Teorema 10.4</a></summary><p>Unicidad. Si <span class="math">T</span> es lineal y <span class="math">T(\mathbf v_i)=\mathbf w_i</span>, todo <span class="math">\mathbf v=\sum a_i\mathbf v_i</span> cumple <span class="math">T(\mathbf v)=\sum a_i\mathbf w_i</span>: el valor está forzado. Existencia. Como cada <span class="math">\mathbf v</span> tiene coordenadas únicas <span class="math">a_i</span> (<a href="07-bases-y-dimension.html">capítulo 7</a>), la fórmula <span class="math">T(\mathbf v)=\sum a_i\mathbf w_i</span> define una función. Es lineal: las coordenadas de <span class="math">\mathbf u+\mathbf v</span> son las sumas de las de <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span>, y las de <span class="math">c\mathbf v</span> son <span class="math">c</span> veces las de <span class="math">\mathbf v</span>. Y <span class="math">T(\mathbf v_i)=\mathbf w_i</span> porque las coordenadas de <span class="math">\mathbf v_i</span> son <span class="math">(0,\dots,1,\dots,0)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Caso <span class="math">V=\mathbb K^n</span>, <span class="math">W=\mathbb K^m</span> con la base canónica: si <span class="math">\mathbf a_j=T(\mathbf e_j)</span>, entonces <span class="math">T(\mathbf x)=\sum x_j\mathbf a_j=A\mathbf x</span> con <span class="math">A=(\mathbf a_1\ \cdots\ \mathbf a_n)</span>, por el <a href="02-algebra-de-matrices.html">producto como combinación de columnas</a>. Toda transformación lineal de <span class="math">\mathbb K^n</span> en <span class="math">\mathbb K^m</span> es multiplicar por una matriz, y sus columnas son las imágenes de la base canónica. La matriz en otras bases es el tema del <a href="11-matriz-de-una-transformacion.html">capítulo 11</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-casita"><p class="enunciado-t"><b>Ejemplo 10.5</b> <span class="nombre">(la casita)</span></p><p>Con <span class="math">T(\mathbf e_1)=(2,1)</span> y <span class="math">T(\mathbf e_2)=(-1,1)</span>, <span class="math">A=\begin{pmatrix}2&amp;-1\\1&amp;1\end{pmatrix}</span>. Los vértices de la casita <span class="math">(0,0),(2,0),(2,2),(1,3),(0,2)</span> van a <span class="math">(0,0),(4,2),(2,4),(-1,4),(-2,2)</span>. El área pasa de <span class="math">5</span> a <span class="math">5\,\lvert\det A\rvert=15</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Una transformación queda determinada por las imágenes de la base. A la izquierda, la casita con los vectores e uno, uno cero, y e dos, cero uno. A la derecha, la casita transformada por la matriz de columnas dos, uno y menos uno, uno: T de e uno es dos, uno y T de e dos es menos uno, uno. La ventana de la casita queda del otro lado si el determinante es negativo; aquí el determinante es tres y la casita conserva su orientación y triplica su área, de cinco a quince.">
+<defs><marker id="m10-d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m10-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DOS IMÁGENES BASTAN: LA CASITA DEFORMADA POR T(e₁) Y T(e₂)</text>
+<rect x="-13.6" y="104.4" width="259.2" height="201.6" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M8 306 L8 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M44 306 L44 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M80 306 L80 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M116 306 L116 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M152 306 L152 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M188 306 L188 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M224 306 L224 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 306 L245.6 306" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 270 L245.6 270" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 234 L245.6 234" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 198 L245.6 198" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 162 L245.6 162" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 126 L245.6 126" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M-13.6 270 L245.6 270" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M80 306 L80 104.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M80 270 L152 270 L152 198 L116 162 L80 198z" style="stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:6 5;fill:none"/>
+<path d="M90.8 237.6 L112.4 237.6 L112.4 216 L90.8 216z" style="stroke:var(--warm);stroke-width:2;stroke-linejoin:round;fill:var(--warm);fill-opacity:0.25"/>
+<path d="M80 270 L116 270" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m10-d3-apl)"/>
+<path d="M80 270 L80 234" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m10-d3-good)"/>
+<text x="122" y="284" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">e₁</text>
+<text x="72" y="228" class="t t-s t-b" text-anchor="end" style="fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:3px;">e₂</text>
+<rect x="366.4" y="104.4" width="259.2" height="201.6" rx="4" class="caja" style="fill:var(--card);"/>
+<path d="M388 306 L388 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M424 306 L424 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M460 306 L460 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M496 306 L496 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M532 306 L532 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M568 306 L568 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M604 306 L604 104.4" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 306 L625.6 306" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 270 L625.6 270" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 234 L625.6 234" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 198 L625.6 198" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 162 L625.6 162" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 126 L625.6 126" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M366.4 270 L625.6 270" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M460 306 L460 104.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M460 270 L604 198 L532 126 L424 126 L388 198z" style="stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.16"/>
+<path d="M449.2 226.8 L492.4 205.2 L470.8 183.6 L427.6 205.2z" style="stroke:var(--warm);stroke-width:2;stroke-linejoin:round;fill:var(--warm);fill-opacity:0.25"/>
+<path d="M460 270 L532 234" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m10-d3-apl)"/>
+<path d="M460 270 L424 234" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m10-d3-good)"/>
+<text x="538" y="250" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl);paint-order:stroke;stroke:var(--card);stroke-width:3px;">T(e₁)</text>
+<text x="416" y="228" class="t t-s t-b" text-anchor="start" style="fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:3px;">T(e₂)</text>
+<text x="20" y="326" class="t t-s t-mono t-b" text-anchor="start">T(x, y) = x·T(e₁) + y·T(e₂)   con   T(e₁) = (2, 1), T(e₂) = (−1, 1);   det = 3,  área 5 → 15</text>
+</svg></div><figcaption><b>Dos imágenes bastan.</b> A la izquierda, la casita con los vectores <span class="math">\mathbf e_1</span> y <span class="math">\mathbf e_2</span>; a la derecha, la casita transformada con sus imágenes <span class="math">T(\mathbf e_1)</span> y <span class="math">T(\mathbf e_2)</span>. Todo vértice <span class="math">(x,y)</span> va a <span class="math">x\,T(\mathbf e_1)+y\,T(\mathbf e_2)</span>.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La figura transformada: elige la imagen de dos vectores básicos y mira cómo se deforma toda la figura del plano</h3></div><p class="hint">Arrastra los puntos que son <span class="math">T(\mathbf e_1)</span> y <span class="math">T(\mathbf e_2)</span>, o escribe los números. La casita, con su ventana, y la cuadrícula se deforman. Arrastra también el punto <span class="math">\mathbf p</span> y mira que <span class="math">T(\mathbf p)=x\,T(\mathbf e_1)+y\,T(\mathbf e_2)</span>.</p><style>
+[id="10-lab-1"] canvas{max-width:760px;margin:0 auto}
+[id="10-lab-1"] .al10a-mat{display:inline-grid;grid-template-columns:auto auto;gap:6px 8px;padding:8px 14px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;justify-self:start;align-self:center}
+[id="10-lab-1"] .al10a-mat input{width:4.6em;font:600 .95rem var(--f-mono);padding:5px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-1"] .al10a-fila{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+</style>
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al10a-pre">
+      <option value="1,0,0,1">Identidad (no cambia nada)</option>
+      <option value="2,-1,1,1" selected>La del capítulo: T(e₁) = (2, 1), T(e₂) = (−1, 1)</option>
+      <option value="2,0,0,1">Estiramiento (2 0 ; 0 1)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="r30">Rotación de 30°</option>
+      <option value="1,0,0,-1">Reflexión en el eje x</option>
+      <option value="1,0,0,0">Proyección sobre el eje x</option>
+    </select></label>
+</div>
+<div class="al10a-fila">
+  <div class="al10a-mat" role="group" aria-label="Entradas de la matriz de T">
+    <input id="al10a-a" type="number" step="0.5" min="-3" max="3" value="2" aria-label="fila 1 columna 1">
+    <input id="al10a-b" type="number" step="0.5" min="-3" max="3" value="-1" aria-label="fila 1 columna 2">
+    <input id="al10a-c" type="number" step="0.5" min="-3" max="3" value="1" aria-label="fila 2 columna 1">
+    <input id="al10a-d" type="number" step="0.5" min="-3" max="3" value="1" aria-label="fila 2 columna 2">
+  </div>
+  <div class="ctls">
+    <label class="ctl">p, componente x <output id="al10a-px-o"></output><input id="al10a-px" type="range" min="-3" max="3" step="0.5" value="1"></label>
+    <label class="ctl">p, componente y <output id="al10a-py-o"></output><input id="al10a-py" type="range" min="-3" max="3" step="0.5" value="2"></label>
+  </div>
+</div>
+<canvas id="al10a-cv" role="img" aria-label="Plano con la casita original y su ventana en guiones grises, la casita transformada en azul con su ventana naranja, la cuadrícula transformada y las imágenes de los vectores básicos T de e uno y T de e dos como flechas rosa y verde con un punto naranja en cada extremo. Un punto p y su imagen T de p, verde, se arrastran también."></canvas>
+<p class="hint">Arrastra los puntos naranjas de T(e₁) y T(e₂), o escribe los números; arrastra también p (anillo). Toda la figura se mueve con ellos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la casita transformada</span><span><i style="background:var(--muted)"></i>la casita original</span><span><i style="background:var(--c-apl)"></i>T(e₁)</span><span><i style="background:var(--good)"></i>T(e₂), y T(p)</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="al10a-out" aria-live="polite"></div></div><div class="prose"><p>La derivada es un caso de dimensión infinita en espíritu, pero con <span class="math">\mathcal P_3</span> se queda finita: <span class="math">D(1)=0</span>, <span class="math">D(x)=1</span>, <span class="math">D(x^2)=2x</span>, <span class="math">D(x^3)=3x^2</span> determinan toda la transformación.</p></div></section>
+<section><h2>Núcleo e imagen</h2><div class="enunciado enunciado-definicion" id="c10-nucleo-imagen"><p class="enunciado-t"><b>Definición 10.6</b> <span class="nombre">(núcleo e imagen)</span></p><p>Para <span class="math">T\colon V\to W</span> lineal, el <b>núcleo</b> (<i>kernel</i>, <i>null space</i>) es <span class="math">\ker T=\{\mathbf v\in V:T(\mathbf v)=\mathbf 0\}</span>, y la <b>imagen</b> (<i>image</i>, <i>range</i>) es <span class="math">\operatorname{Im}T=\{T(\mathbf v):\mathbf v\in V\}\subseteq W</span>. Sus dimensiones se llaman <b>nulidad</b> <span class="math">\operatorname{nul}T=\dim\ker T</span> y <b>rango</b> <span class="math">\operatorname{rg}T=\dim\operatorname{Im}T</span>.</p></div><div class="prose"><p>El núcleo es lo que <span class="math">T</span> aplasta en cero; la imagen es lo que <span class="math">T</span> alcanza.</p></div><div class="enunciado enunciado-proposicion" id="c10-subespacios"><p class="enunciado-t"><b>Proposición 10.7</b> <span class="nombre">(son subespacios)</span></p><p><span class="math">\ker T</span> es un subespacio de <span class="math">V</span> y <span class="math">\operatorname{Im}T</span> es un subespacio de <span class="math">W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-subespacios">Proposición 10.7</a></summary><p>Se usa el <a href="05-espacios-y-subespacios.html">criterio del subespacio</a>. <span class="math">\mathbf 0\in\ker T</span> y, si <span class="math">T(\mathbf u)=T(\mathbf v)=\mathbf 0</span>, entonces <span class="math">T(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0</span>. Para la imagen, <span class="math">\mathbf 0=T(\mathbf 0)</span> y <span class="math">aT(\mathbf u)+bT(\mathbf v)=T(a\mathbf u+b\mathbf v)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-nucleo"><p class="enunciado-t"><b>Ejemplo 10.8</b> <span class="nombre">(tres núcleos)</span></p><p>La proyección <span class="math">T(x,y,z)=(x,y,0)</span> tiene núcleo el eje <span class="math">z</span> (una recta) e imagen el plano <span class="math">xy</span>. La derivada <span class="math">D</span> tiene núcleo las constantes (un polinomio de derivada cero es constante) e imagen <span class="math">\mathcal P_2</span>: todo polinomio de grado <span class="math">\le2</span> es derivada de uno de grado <span class="math">\le3</span>. Para <span class="math">T_A</span>, <span class="math">\ker T_A=\operatorname{Nu}(A)</span> e <span class="math">\operatorname{Im}T_A=\operatorname{Col}(A)</span>: los espacios del <a href="08-rango.html">capítulo 8</a> son el núcleo y la imagen de la transformación que la matriz define.</p><p>Con la matriz de rango 2 del capítulo 8, <span class="math">M=\begin{pmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\3&amp;6&amp;1&amp;5\end{pmatrix}</span>, la transformación <span class="math">T_M\colon\mathbb R^4\to\mathbb R^3</span> tiene núcleo <span class="math">\operatorname{gen}\{(-2,1,0,0),(-1,0,-2,1)\}</span> e imagen <span class="math">\operatorname{gen}\{(1,2,3),(0,1,1)\}</span>, un plano de <span class="math">\mathbb R^3</span>. Los vectores del núcleo, combinaciones de <span class="math">(-2,1,0,0)</span> y <span class="math">(-1,0,-2,1)</span>, se mandan a <span class="math">\mathbf 0</span>; lo que se alcanza es el plano de las combinaciones de las columnas pivote.</p></div><figure class="fig fig-mapa" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="La proyección de R3 sobre el plano xy. Un plano horizontal sombreado en azul es la imagen. El eje z, una recta vertical en rosa, es el núcleo y va al origen. Un punto Q, de coordenadas uno, uno, tres, tiene una recta punteada vertical hasta su imagen T de Q, igual a uno, uno, cero, en el plano. A la derecha, un resumen: T de x, y, z es x, y, cero; núcleo igual al eje z; imagen igual al plano xy; nulidad uno, rango dos.">
+<defs><marker id="m10-d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m10-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA PROYECCIÓN: EL NÚCLEO SE APLASTA, LA IMAGEN ES EL PLANO</text>
+<path d="M158 333.4 L424 242.2 L284 137.2 L18 228.4z" style="stroke:var(--accent);stroke-width:2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.16"/>
+<path d="M210 250 L210 40" class="ln" style="stroke:var(--c-apl);stroke-width:3.5" marker-end="url(#m10-d4-apl)"/>
+<circle cx="210" cy="250" r="5" style="fill:var(--ink)"/>
+<path d="M240 46 L240 196" class="ln" style="stroke:var(--warm);stroke-width:1.8;stroke-dasharray:4 4" marker-end="url(#m10-d4-warm)"/>
+<circle cx="240" cy="46" r="5" style="fill:var(--warm)"/>
+<circle cx="240" cy="196" r="5" style="fill:var(--good)"/>
+<circle cx="210" cy="200" r="3.5" style="fill:var(--c-apl)"/>
+<path d="M210 200 L210 250" class="ln" style="stroke:var(--c-apl);stroke-width:0"/>
+<circle cx="210" cy="150" r="3.5" style="fill:var(--c-apl)"/>
+<path d="M210 150 L210 250" class="ln" style="stroke:var(--c-apl);stroke-width:0"/>
+<circle cx="210" cy="100" r="3.5" style="fill:var(--c-apl)"/>
+<path d="M210 100 L210 250" class="ln" style="stroke:var(--c-apl);stroke-width:0"/>
+<text x="200" y="44" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl)">núcleo: el eje z</text>
+<text x="216" y="266" class="t t-s t-b t-mono" text-anchor="start">0</text>
+<text x="250" y="50" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">Q = (1, 1, 3)</text>
+<text x="248" y="212" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--good)">T(Q) = (1, 1, 0)</text>
+<text x="152" y="349.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">imagen: el plano xy</text>
+<text x="450" y="80" class="t t-mono t-b k-red" text-anchor="start">T(x, y, z) = (x, y, 0)</text>
+<text x="450" y="122" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--c-apl)">ker T = el eje z: nulidad 1</text>
+<text x="450" y="152" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--accent)">Im T = el plano xy: rango 2</text>
+<text x="450" y="182" class="t t-mono t-s t-b" text-anchor="start" style="fill:var(--good)">1 + 2 = 3 = dim ℝ³</text>
+<text x="450" y="230" class="t t-s" text-anchor="start">Cada punto de una recta vertical</text>
+<text x="450" y="248" class="t t-s" text-anchor="start">va al mismo punto del plano.</text>
+<text x="450" y="274" class="t t-s t-b" text-anchor="start">Lo que se pierde es la altura.</text>
+</svg></div><figcaption><b>Qué aplasta y qué alcanza.</b> La proyección de <span class="math">\mathbb R^3</span> sobre el plano <span class="math">xy</span>: el eje <span class="math">z</span> (el núcleo) cae en el origen, y el plano <span class="math">xy</span> (la imagen) es todo lo que se alcanza. Cada punto de una recta vertical va al mismo punto del plano.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El núcleo aplastado: una proyección de R³ en un plano y la recta que manda al origen</h3></div><p class="hint">Elige el plano y la dirección de proyección y mueve <span class="math">\mathbf p</span> con los deslizadores. La recta de <span class="math">\mathbf p</span> en la dirección de proyección va toda al mismo punto del plano; la que pasa por el origen es el núcleo.</p><style>
+[id="10-lab-2"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Plano de llegada (por su normal n)
+    <select id="al10b-n">
+      <option value="0,0,1" selected>z = 0: n = (0, 0, 1)</option>
+      <option value="1,1,1">x + y + z = 0: n = (1, 1, 1)</option>
+      <option value="1,0,-1">x − z = 0: n = (1, 0, −1)</option>
+    </select></label>
+  <label>Dirección de proyección (el núcleo)
+    <select id="al10b-d">
+      <option value="n" selected>perpendicular al plano</option>
+      <option value="1,0,0">a lo largo del eje x</option>
+      <option value="0,1,0">a lo largo del eje y</option>
+      <option value="0,0,1">a lo largo del eje z</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">p, componente x <output id="al10b-x-o"></output><input id="al10b-x" type="range" min="-3" max="3" step="0.5" value="1"></label>
+  <label class="ctl">p, componente y <output id="al10b-y-o"></output><input id="al10b-y" type="range" min="-3" max="3" step="0.5" value="2"></label>
+  <label class="ctl">p, componente z <output id="al10b-z-o"></output><input id="al10b-z" type="range" min="-3" max="3" step="0.5" value="2.5"></label>
+  <label class="ctl">Girar la vista <output id="al10b-az-o"></output><input id="al10b-az" type="range" min="0" max="6.28" step="0.02" value="0.6"></label>
+</div>
+<canvas id="al10b-cv" role="img" aria-label="Espacio con el plano de llegada en azul, la recta del núcleo por el origen en rosa, el vector p en naranja, su imagen T de p en verde sobre el plano y la recta punteada que pasa por p en la dirección de proyección y que va toda al mismo punto."></canvas>
+<p class="hint">Mueve p con los deslizadores. Arrastrar en un lugar vacío gira la vista. Mira que todos los puntos de la recta punteada por p tienen la misma imagen.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la imagen (el plano)</span><span><i style="background:var(--c-apl)"></i>el núcleo (recta por el origen)</span><span><i style="background:var(--warm)"></i>p</span><span><i style="background:var(--good)"></i>T(p)</span></div>
+<div class="readout texto" id="al10b-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de la dimensión (rango-nulidad), con demostración</h2><div class="prose"><p>Una tabla de ejemplos sugiere la cuenta. La proyección de <span class="math">\mathbb R^3</span>: <span class="math">\operatorname{nul}=1</span>, <span class="math">\operatorname{rg}=2</span>, suma <span class="math">3</span>. La derivada en <span class="math">\mathcal P_3</span>: <span class="math">1+3=4</span>. La matriz <span class="math">M\in M_{3\times4}</span> del <a href="08-rango.html">capítulo 8</a>, de rango 2: núcleo de dimensión 2, <span class="math">2+2=4</span>. Siempre da la dimensión del espacio de partida: es el teorema de la dimensión, o de rango-nulidad (<i>rank–nullity theorem</i>).</p></div><div class="enunciado enunciado-teorema" id="c10-dimension"><p class="enunciado-t"><b>Teorema 10.9</b> <span class="nombre">(teorema de la dimensión (rango-nulidad))</span></p><p>Si <span class="math">V</span> tiene dimensión finita y <span class="math">T\colon V\to W</span> es lineal, entonces <span class="math">\dim V=\dim\ker T+\dim\operatorname{Im}T</span>, es decir, <span class="math">\operatorname{nul}T+\operatorname{rg}T=\dim V</span>.</p></div><div class="prose"><p>La idea es la del cociente: se toma una base del núcleo y se completa a una de <span class="math">V</span>. Los vectores añadidos se transforman en una base de la imagen, y los del núcleo se pierden. Es la misma demostración que la de <span class="math">\dim(V/W)</span> del <a href="09-espacio-cociente.html">capítulo 9</a>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-dimension">Teorema 10.9</a></summary><p>Sea <span class="math">\{\mathbf w_1,\dots,\mathbf w_k\}</span> una base de <span class="math">\ker T</span>, completada a una base <span class="math">\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}</span> de <span class="math">V</span>. Basta ver que <span class="math">\{T(\mathbf v_{k+1}),\dots,T(\mathbf v_n)\}</span> es una base de <span class="math">\operatorname{Im}T</span>, porque entonces <span class="math">\operatorname{rg}T=n-k</span>. <i>Generan.</i> Todo <span class="math">\mathbf v\in V</span> es <span class="math">\sum a_i\mathbf w_i+\sum b_j\mathbf v_j</span>. Como <span class="math">T(\mathbf w_i)=\mathbf 0</span>, <span class="math">T(\mathbf v)=\sum b_jT(\mathbf v_j)</span>. <i>Son independientes.</i> Si <span class="math">\sum b_jT(\mathbf v_j)=\mathbf 0</span>, entonces <span class="math">T(\sum b_j\mathbf v_j)=\mathbf 0</span>: <span class="math">\sum b_j\mathbf v_j\in\ker T</span> y es <span class="math">\sum a_i\mathbf w_i</span>. De <span class="math">\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0</span> y la independencia de la base de <span class="math">V</span> salen <span class="math">a_i=b_j=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Pasos de la demostración del teorema de la dimensión. Uno: tomar una base de ker T, w uno a w k. Dos: completarla a una base de V con v k más uno a v n. Tres: aplicar T, los w se van a cero y los v quedan. Cuatro: T de v k más uno a T de v n es una base de Im T; generan porque T de w es cero e independientes porque una combinación nula estaría en ker T. Cinco: la dimensión de V, n, es k más n menos k.">
+<defs><marker id="m10-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DEMOSTRACIÓN DEL TEOREMA DE LA DIMENSIÓN, PASO A PASO</text>
+<rect x="14" y="60" width="132" height="118" rx="10" class="caja" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="26" y="84" class="t t-b" text-anchor="start" style="font-size:16px">1</text>
+<text x="80" y="106" class="t t-s t-b" text-anchor="middle">Base de ker T</text>
+<text x="80" y="132" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">w₁, …, wₖ</text>
+<path d="M148 119 L160 119" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m10-d5-muted)"/>
+<rect x="162" y="60" width="132" height="118" rx="10" class="caja" style="stroke:var(--c-apl);stroke-width:2;"/>
+<text x="174" y="84" class="t t-b" text-anchor="start" style="font-size:16px">2</text>
+<text x="228" y="106" class="t t-s t-b" text-anchor="middle">Completar a base de V</text>
+<text x="228" y="132" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">w₁…wₖ, vₖ₊₁…vₙ</text>
+<path d="M296 119 L308 119" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m10-d5-muted)"/>
+<rect x="310" y="60" width="132" height="118" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2;"/>
+<text x="322" y="84" class="t t-b" text-anchor="start" style="font-size:16px">3</text>
+<text x="376" y="106" class="t t-s t-b" text-anchor="middle">Aplicar T</text>
+<text x="376" y="132" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">T(wᵢ) = 0 se van</text>
+<text x="376" y="150" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">T(vⱼ) quedan</text>
+<path d="M444 119 L456 119" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m10-d5-muted)"/>
+<rect x="458" y="60" width="132" height="118" rx="10" class="caja" style="stroke:var(--good);stroke-width:2;"/>
+<text x="470" y="84" class="t t-b" text-anchor="start" style="font-size:16px">4</text>
+<text x="524" y="106" class="t t-s t-b" text-anchor="middle">Base de Im T</text>
+<text x="524" y="132" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">T(vₖ₊₁), …, T(vₙ)</text>
+<path d="M592 119 L604 119" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m10-d5-muted)"/>
+<rect x="606" y="60" width="132" height="118" rx="10" class="caja" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="618" y="84" class="t t-b" text-anchor="start" style="font-size:16px">5</text>
+<text x="672" y="106" class="t t-s t-b" text-anchor="middle">Contar</text>
+<text x="672" y="132" class="t t-s t-mono" text-anchor="middle" style="font-size:10px">n = k + (n − k)</text>
+<rect x="14" y="200" width="356" height="100" rx="10" class="caja"/>
+<text x="26" y="224" class="t t-b" text-anchor="start" style="fill:var(--good)">Generan</text>
+<text x="26" y="248" class="t t-s t-mono" text-anchor="start">T(v) = Σ bⱼ T(vⱼ), porque T(wᵢ) = 0.</text>
+<text x="26" y="270" class="t t-s" text-anchor="start">Toda imagen es combinación de las T(vⱼ).</text>
+<rect x="390" y="200" width="356" height="100" rx="10" class="caja"/>
+<text x="402" y="224" class="t t-b" text-anchor="start" style="fill:var(--good)">Son independientes</text>
+<text x="402" y="248" class="t t-s t-mono" text-anchor="start">Σ bⱼ T(vⱼ) = 0  ⇒  Σ bⱼ vⱼ ∈ ker T.</text>
+<text x="402" y="270" class="t t-s" text-anchor="start">Pero la base de V no lo permite, salvo b = 0.</text>
+</svg></div><figcaption><b>Los pasos de la demostración.</b> Una base de <span class="math">\ker T</span>, completada a una de <span class="math">V</span>; los vectores añadidos pasan por <span class="math">T</span> y forman una base de la imagen; las dimensiones suman <span class="math">n</span>.</figcaption></figure><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Lo que se pierde y lo que se alcanza. Tres barras horizontales, cada una dividida en nulidad, en color naranja, y rango, en color azul. Proyección de R3: nulidad uno, rango dos, total tres. Derivada de P3: nulidad uno, rango tres, total cuatro. Matriz M de rango dos, de tres por cuatro: nulidad dos, rango dos, total cuatro.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">NULIDAD + RANGO = DIMENSIÓN DEL ESPACIO DE PARTIDA</text>
+<text x="20" y="70" class="t t-s t-b" text-anchor="start">Proyección de ℝ³ en el plano xy</text>
+<rect x="20" y="80" width="64" height="34" rx="4" style="fill:var(--warm);fill-opacity:.35;stroke:var(--warm);stroke-width:2"/>
+<rect x="84" y="80" width="128" height="34" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2"/>
+<text x="52" y="102" class="t t-s t-b" text-anchor="middle">nul = 1</text>
+<text x="148" y="102" class="t t-s t-b" text-anchor="middle">rg = 2</text>
+<text x="228" y="103" class="t t-mono t-b" text-anchor="start" style="fill:var(--good)">1 + 2 = 3 = dim V</text>
+<text x="20" y="146" class="t t-s t-b" text-anchor="start">Derivada D de 𝒫₃</text>
+<rect x="20" y="156" width="64" height="34" rx="4" style="fill:var(--warm);fill-opacity:.35;stroke:var(--warm);stroke-width:2"/>
+<rect x="84" y="156" width="192" height="34" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2"/>
+<text x="52" y="178" class="t t-s t-b" text-anchor="middle">nul = 1</text>
+<text x="180" y="178" class="t t-s t-b" text-anchor="middle">rg = 3</text>
+<text x="292" y="179" class="t t-mono t-b" text-anchor="start" style="fill:var(--good)">1 + 3 = 4 = dim V</text>
+<text x="20" y="222" class="t t-s t-b" text-anchor="start">Matriz M de 3×4, de rango 2</text>
+<rect x="20" y="232" width="128" height="34" rx="4" style="fill:var(--warm);fill-opacity:.35;stroke:var(--warm);stroke-width:2"/>
+<rect x="148" y="232" width="128" height="34" rx="4" style="fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:2"/>
+<text x="84" y="254" class="t t-s t-b" text-anchor="middle">nul = 2</text>
+<text x="212" y="254" class="t t-s t-b" text-anchor="middle">rg = 2</text>
+<text x="292" y="255" class="t t-mono t-b" text-anchor="start" style="fill:var(--good)">2 + 2 = 4 = dim V</text>
+<text x="20" y="286" class="t t-s" text-anchor="start">naranja: lo que se pierde (el núcleo)      azul: lo que se alcanza (la imagen)</text>
+</svg></div><figcaption><b>Lo que se pierde y lo que se alcanza.</b> Cada barra mide <span class="math">\dim V</span> y se parte en nulidad (lo que se pierde) y rango (lo que se alcanza), para la proyección de <span class="math">\mathbb R^3</span>, la derivada de <span class="math">\mathcal P_3</span> y la matriz <span class="math">M</span> de rango 2.</figcaption></figure><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rango-nulidad en barras: elige una matriz 3×4 y mira las dimensiones del núcleo y de la imagen sumar siempre 4</h3></div><p class="hint">Edita la matriz <span class="math">A</span> de <span class="math">3\times4</span> (o elige una de las predefinidas). Las dos barras miden <span class="math">\operatorname{nul}</span> y <span class="math">\operatorname{rg}</span> y siempre llenan la barra de longitud 4. Debajo, una base del núcleo y una de la imagen.</p><style>
+[id="10-lab-5"] .al10e-mat{display:inline-grid;width:max-content;grid-template-columns:repeat(4,auto);gap:6px;padding:8px 14px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px}
+[id="10-lab-5"] .al10e-mat input{width:3.2em;font:600 .95rem var(--f-mono);padding:5px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-5"] .al10e-barra{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);max-width:460px;margin:6px 0}
+[id="10-lab-5"] .al10e-barra i{display:flex;align-items:center;justify-content:center;font:700 .8rem var(--f-body);font-style:normal;color:var(--ink)}
+[id="10-lab-5"] .al10e-rref{display:block;font:600 .9rem var(--f-mono);white-space:pre}
+</style>
+<div class="opciones">
+  <label>Matriz de partida
+    <select id="al10e-pre">
+      <option value="1,2,0,1;2,4,1,4;3,6,1,5" selected>La M del capítulo 8 (rango 2)</option>
+      <option value="1,0,0,1;0,1,0,2;0,0,1,3">Rango 3</option>
+      <option value="1,2,3,4;2,4,6,8;3,6,9,12">Rango 1</option>
+      <option value="0,0,0,0;0,0,0,0;0,0,0,0">La matriz nula (rango 0)</option>
+      <option value="1,2,3,0;4,5,6,0;7,8,9,0">La 3×3 singular con una columna de ceros</option>
+    </select></label>
+  <label>Semilla <output id="al10e-sem-o"></output></label>
+</div>
+<div class="btns"><button type="button" id="al10e-azar">Otra matriz al azar</button></div>
+<div class="al10e-mat" id="al10e-mat" role="group" aria-label="Entradas de la matriz A, de 3 por 4"></div>
+<div id="al10e-vis" role="img" aria-label="Una barra de longitud 4 dividida en la nulidad, color naranja, y el rango, color azul, que siempre suman 4."></div>
+<div class="readout texto" id="al10e-out" aria-live="polite"></div></div><div class="prose"><p>Si la transformación es <span class="math">T_A</span>, el teorema es el <span class="math">n=\text{pivotes}+\text{variables libres}</span> del <a href="08-rango.html">capítulo 8</a>, ahora para cualquier espacio de dimensión finita. Si <span class="math">\dim W&lt;\dim V</span>, el teorema obliga a que <span class="math">\ker T</span> tenga algo más que el cero: con <span class="math">\operatorname{rg}T\le\dim W</span> queda <span class="math">\operatorname{nul}T\ge\dim V-\dim W&gt;0</span>, es la versión general de «más incógnitas que ecuaciones» del <a href="01-sistemas-lineales.html">capítulo 1</a>.</p><p>Otras dos consecuencias se leen igual. Si <span class="math">T\colon V\to W</span> es inyectiva (<i>injective</i>: vectores distintos van a vectores distintos), <span class="math">\operatorname{rg}T=\dim V\le\dim W</span>: no se puede meter un espacio grande en uno pequeño sin perder algo. Y si <span class="math">T</span> es sobreyectiva (<i>surjective</i>: alcanza todo <span class="math">W</span>), <span class="math">\dim W=\operatorname{rg}T\le\dim V</span>: no se llena un espacio grande con uno pequeño. Los casos del límite, <span class="math">\dim V=\dim W</span>, son los de la sección siguiente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La matriz de la derivada con SymPy: núcleo, rango y rango más nulidad</h3></div><p>Vas a construir la matriz de la derivada en los polinomios de grado <span class="math">\le3</span> (base <span class="math">\{1,x,x^2,x^3\}</span>), a calcular su núcleo y su rango, y a comprobar el teorema de la dimensión. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>derivada.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La derivada como transformación lineal de P_3, con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python derivada.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Matrix, symbols, diff, Poly</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">base = [1, x, x**2, x**3]</span>
+<span class="ln"></span>
+<span class="ln"># Columna j = coordenadas de D(base[j]) en la misma base</span>
+<span class="ln">columnas = []</span>
+<span class="ln">for b in base:</span>
+<span class="ln">    d = Poly(diff(b, x), x, domain="QQ")</span>
+<span class="ln">    coef = [d.coeff_monomial(m) for m in base]</span>
+<span class="ln">    columnas.append(coef)</span>
+<span class="ln">D = Matrix(columnas).T</span>
+<span class="ln">print("Matriz de D:")</span>
+<span class="ln">print(D)</span>
+<span class="ln"></span>
+<span class="ln">print("Núcleo:", [list(v) for v in D.nullspace()])</span>
+<span class="ln">print("Rango:", D.rank(), " Nulidad:", len(D.nullspace()))</span>
+<span class="ln">print("rango + nulidad =", D.rank() + len(D.nullspace()))</span>
+<span class="ln"></span>
+<span class="ln"># D de p = 2 - x + 4x^3, calculado con la matriz y directamente</span>
+<span class="ln">p = Matrix([2, -1, 0, 4])</span>
+<span class="ln">print("D*p =", list(D * p), "  derivada directa:", diff(2 - x + 4 * x**3, x))</span>
+<span class="ln"></span>
+<span class="ln"># Linealidad: D(p + q) = D(p) + D(q)</span>
+<span class="ln">q = Matrix([1, 3, -2, 5])</span>
+<span class="ln">print("D(p+q) = D p + D q:", D * (p + q) == D * p + D * q)</span>
+<span class="ln"></span>
+<span class="ln"># La imagen: columnas independientes de D</span>
+<span class="ln">print("Imagen (base):", [list(c) for c in D.columnspace()])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python derivada.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 derivada.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Matriz de D:</span>
+<span class="ln">Matrix([[0, 1, 0, 0], [0, 0, 2, 0], [0, 0, 0, 3], [0, 0, 0, 0]])</span>
+<span class="ln">Núcleo: [[1, 0, 0, 0]]</span>
+<span class="ln">Rango: 3  Nulidad: 1</span>
+<span class="ln">rango + nulidad = 4</span>
+<span class="ln">D*p = [-1, 0, 12, 0]   derivada directa: 12*x**2 - 1</span>
+<span class="ln">D(p+q) = D p + D q: True</span>
+<span class="ln">Imagen (base): [[1, 0, 0, 0], [0, 2, 0, 0], [0, 0, 3, 0]]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el núcleo es <span class="math">\operatorname{gen}\{(1,0,0,0)\}</span>, es decir, el polinomio <span class="math">1</span>: las constantes. El rango es 3 y la nulidad 1, y <span class="math">3+1=4=\dim\mathcal P_3</span>. Multiplicar <span class="math">D</span> por las coordenadas de <span class="math">p=2-x+4x^3</span> da <span class="math">(-1,0,12,0)</span>, o sea <span class="math">-1+12x^2</span>, lo mismo que derivar directamente. La imagen está generada por <span class="math">1</span>, <span class="math">2x</span> y <span class="math">3x^2</span>: es <span class="math">\mathcal P_2</span>, y por eso la derivada no es sobreyectiva en <span class="math">\mathcal P_3</span>.</p></div></section>
+<section><h2>Inyectiva, sobreyectiva e isomorfismo</h2><div class="prose"><p>Una transformación puede perder información (aplastar vectores distintos en uno) o no llegar a todo el espacio de llegada. Las palabras son las de <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/07-funciones-como-conjuntos.html" target="_blank" rel="noopener">Lógica y conjuntos</a>: inyectiva, sobreyectiva, biyectiva (<i>bijective</i>: las dos cosas a la vez). En una transformación lineal se leen en el núcleo y en la imagen.</p></div><div class="enunciado enunciado-proposicion" id="c10-inyectiva"><p class="enunciado-t"><b>Proposición 10.10</b> <span class="nombre">(inyectiva y núcleo trivial)</span></p><p><span class="math">T\colon V\to W</span> lineal es inyectiva si y solo si <span class="math">\ker T=\{\mathbf 0\}</span>. Y es sobreyectiva si y solo si <span class="math">\operatorname{Im}T=W</span>; si <span class="math">\dim W</span> es finita, equivale a <span class="math">\operatorname{rg}T=\dim W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-inyectiva">Proposición 10.10</a></summary><p>Si <span class="math">T</span> es inyectiva y <span class="math">T(\mathbf v)=\mathbf 0=T(\mathbf 0)</span>, entonces <span class="math">\mathbf v=\mathbf 0</span>. Recíprocamente, si <span class="math">\ker T=\{\mathbf 0\}</span> y <span class="math">T(\mathbf u)=T(\mathbf v)</span>, entonces <span class="math">T(\mathbf u-\mathbf v)=\mathbf 0</span>, luego <span class="math">\mathbf u=\mathbf v</span>. La sobreyectividad es la definición de imagen; con dimensión finita, un subespacio de <span class="math">W</span> con su misma dimensión es <span class="math">W</span> (<a href="07-bases-y-dimension.html">capítulo 7</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para saber si una transformación pierde información basta mirar un solo vector: el cero. Si el núcleo tiene algo más, todo vector de <span class="math">\mathbf v+\ker T</span> va al mismo punto, y esas son justo las clases del <a href="09-espacio-cociente.html">capítulo 9</a>.</p><p>Para <span class="math">T=T_A</span> esto es el resultado conocido: <span class="math">A\mathbf x=\mathbf b</span> tiene a lo sumo una solución si y solo si <span class="math">\operatorname{Nu}(A)=\{\mathbf 0\}</span>, y dos soluciones difieren siempre en un vector del núcleo. Pasa lo mismo con cualquier ecuación lineal <span class="math">T(\mathbf x)=\mathbf y</span>, sea de matrices, de polinomios o de funciones: la solución general es una particular más el núcleo.</p></div><div class="enunciado enunciado-definicion" id="c10-isomorfismo"><p class="enunciado-t"><b>Definición 10.11</b> <span class="nombre">(isomorfismo)</span></p><p>Una transformación lineal biyectiva <span class="math">T\colon V\to W</span> es un <b>isomorfismo</b> (<i>isomorphism</i>). Si existe, <span class="math">V</span> y <span class="math">W</span> son <b>isomorfos</b>, y se escribe <span class="math">V\cong W</span>. Un isomorfismo dice que <span class="math">V</span> y <span class="math">W</span> son el mismo espacio con otros nombres.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-iso"><p class="enunciado-t"><b>Ejemplo 10.12</b> <span class="nombre">(tres casos)</span></p><p>La rotación <span class="math">R_\theta\colon\mathbb R^2\to\mathbb R^2</span> es un isomorfismo (núcleo trivial, rango 2). La proyección <span class="math">(x,y,z)\mapsto(x,y,0)</span> no es inyectiva (el eje <span class="math">z</span> se aplasta) y, como transformación de <span class="math">\mathbb R^3</span> en <span class="math">\mathbb R^3</span>, tampoco sobreyectiva. La derivada de <span class="math">\mathcal P_3</span> en <span class="math">\mathcal P_3</span> no es ninguna de las dos: el núcleo son las constantes y la imagen es <span class="math">\mathcal P_2\ne\mathcal P_3</span>.</p></div><div class="enunciado enunciado-teorema" id="c10-mismo-tamano"><p class="enunciado-t"><b>Teorema 10.13</b> <span class="nombre">(entre espacios de la misma dimensión)</span></p><p>Si <span class="math">\dim V=\dim W</span> es finita y <span class="math">T\colon V\to W</span> es lineal, son equivalentes: <span class="math">T</span> es inyectiva, <span class="math">T</span> es sobreyectiva, <span class="math">T</span> es un isomorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-mismo-tamano">Teorema 10.13</a></summary><p>Por el teorema de la dimensión, <span class="math">\operatorname{nul}T+\operatorname{rg}T=\dim V=\dim W</span>. <span class="math">T</span> es inyectiva <span class="math">\iff\operatorname{nul}T=0\iff\operatorname{rg}T=\dim W\iff T</span> es sobreyectiva. Cualquiera de las dos da la otra, y juntas, biyectiva. Que la inversa de una biyección lineal es lineal se ve en la sección siguiente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">T_A</span> con <span class="math">A</span> cuadrada, esto dice que <span class="math">T_A</span> es un isomorfismo si y solo si <span class="math">A</span> es invertible: es otra de las equivalencias del <a href="03-inversa-y-matrices-elementales.html">teorema de la matriz invertible</a>. Esa equivalencia falla en dimensión infinita: <span class="math">(a_1,a_2,\dots)\mapsto(0,a_1,a_2,\dots)</span> en <span class="math">\mathbb R^{\mathbb N}</span> es inyectiva y no sobreyectiva (<a class="ref" href="#c10-ejr-8">Ejercicio 10.8</a>).</p></div><figure class="fig fig-comparacion" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Cuatro casos de una transformación lineal de dimensión finita según el núcleo y el rango. Núcleo distinto de cero y rango menor que la dimensión de W: ni inyectiva ni sobreyectiva, como la derivada de P3. Núcleo trivial y rango menor que dim W: inyectiva y no sobreyectiva, como x, y a x, y, cero. Núcleo distinto de cero y rango igual a dim W: sobreyectiva y no inyectiva, como x, y, z a x, y. Núcleo trivial y rango igual a dim W: isomorfismo, como una rotación.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">NÚCLEO Y RANGO DICEN QUÉ TIPO DE TRANSFORMACIÓN ES</text>
+<text x="310" y="58" class="t t-s t-b t-m" text-anchor="middle">rg T &lt; dim W</text>
+<text x="590" y="58" class="t t-s t-b t-m" text-anchor="middle">rg T = dim W</text>
+<text x="14" y="128" class="t t-s t-b t-m" text-anchor="start">ker T ≠ {0}</text>
+<text x="14" y="252" class="t t-s t-b t-m" text-anchor="start">ker T = {0}</text>
+<rect x="150" y="66" width="270" height="116" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2;"/>
+<text x="285" y="96" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Ni inyectiva ni sobreyectiva</text>
+<text x="285" y="128" class="t t-mono t-s" text-anchor="middle">D : 𝒫₃ → 𝒫₃</text>
+<text x="285" y="154" class="t t-mono t-s t-b" text-anchor="middle">nul 1, rg 3 &lt; 4</text>
+<rect x="430" y="66" width="270" height="116" rx="10" class="caja" style="stroke:var(--c-apl);stroke-width:2;"/>
+<text x="565" y="96" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">Sobreyectiva, no inyectiva</text>
+<text x="565" y="128" class="t t-mono t-s" text-anchor="middle">(x, y, z) ↦ (x, y)</text>
+<text x="565" y="154" class="t t-mono t-s t-b" text-anchor="middle">nul 1, rg 2 = dim ℝ²</text>
+<rect x="150" y="196" width="270" height="116" rx="10" class="caja" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="285" y="226" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Inyectiva, no sobreyectiva</text>
+<text x="285" y="258" class="t t-mono t-s" text-anchor="middle">(x, y) ↦ (x, y, 0)</text>
+<text x="285" y="284" class="t t-mono t-s t-b" text-anchor="middle">nul 0, rg 2 &lt; 3</text>
+<rect x="430" y="196" width="270" height="116" rx="10" class="caja" style="stroke:var(--good);stroke-width:2;"/>
+<text x="565" y="226" class="t t-b" text-anchor="middle" style="fill:var(--good)">Isomorfismo</text>
+<text x="565" y="258" class="t t-mono t-s" text-anchor="middle">rotación Rθ en ℝ²</text>
+<text x="565" y="284" class="t t-mono t-s t-b" text-anchor="middle">nul 0, rg 2 = dim ℝ²</text>
+<text x="14" y="330" class="t t-s t-b" text-anchor="start">Si dim V = dim W, solo existen las casillas de la diagonal: inyectiva ⇔ sobreyectiva.</text>
+</svg></div><figcaption><b>Cuatro casos de una transformación <span class="math">T\colon V\to W</span> de dimensión finita.</b> Qué dicen el núcleo y el rango en cada uno: ni inyectiva ni sobreyectiva, solo inyectiva, solo sobreyectiva, isomorfismo.</figcaption></figure></section>
+<section><h2>Composición e inversa de transformaciones</h2><div class="enunciado enunciado-proposicion" id="c10-composicion"><p class="enunciado-t"><b>Proposición 10.14</b> <span class="nombre">(composición e inversa)</span></p><p>Si <span class="math">T\colon V\to W</span> y <span class="math">S\colon W\to U</span> son lineales, <span class="math">S\circ T\colon V\to U</span> es lineal. Si <span class="math">T</span> es un isomorfismo, <span class="math">T^{-1}\colon W\to V</span> es lineal, y por tanto un isomorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-composicion">Proposición 10.14</a></summary><p><span class="math">(S\circ T)(a\mathbf u+b\mathbf v)=S(aT(\mathbf u)+bT(\mathbf v))=aS(T(\mathbf u))+bS(T(\mathbf v))</span>. Para la inversa, sean <span class="math">\mathbf y_1,\mathbf y_2\in W</span> y <span class="math">\mathbf x_i=T^{-1}(\mathbf y_i)</span>. Entonces <span class="math">T(a\mathbf x_1+b\mathbf x_2)=a\mathbf y_1+b\mathbf y_2</span>, y aplicando <span class="math">T^{-1}</span>: <span class="math">T^{-1}(a\mathbf y_1+b\mathbf y_2)=a\mathbf x_1+b\mathbf x_2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos. Rotar <span class="math">30^\circ</span> y luego <span class="math">60^\circ</span> es rotar <span class="math">90^\circ</span>: <span class="math">R_{60^\circ}\circ R_{30^\circ}=R_{90^\circ}</span>, y la inversa de <span class="math">R_\theta</span> es <span class="math">R_{-\theta}</span>. Derivar dos veces es <span class="math">D\circ D</span>, de núcleo los polinomios de grado <span class="math">\le1</span> y rango <span class="math">2</span>: <span class="math">2+2=4</span>. En general, <span class="math">\operatorname{Im}(S\circ T)=S(\operatorname{Im}T)\subseteq\operatorname{Im}S</span> y <span class="math">S</span> no puede subir la dimensión de <span class="math">\operatorname{Im}T</span>, así que <span class="math">\operatorname{rg}(S\circ T)\le\min\{\operatorname{rg}S,\operatorname{rg}T\}</span>. Es el <a href="08-rango.html">rango del producto</a> sin matrices. Y la composición, con las bases elegidas, será el producto de matrices (<a href="11-matriz-de-una-transformacion.html">capítulo 11</a>).</p></div><figure class="fig fig-esquema" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Componer y deshacer. Tres espacios V, W y U en fila, con una flecha T de V a W y una flecha S de W a U. Una flecha curva por debajo, S compuesta con T, va de V a U. Una flecha punteada por encima, T inversa, vuelve de W a V cuando T es un isomorfismo. Abajo, un ejemplo: el vector e uno, rotado treinta grados y luego sesenta grados más, queda a noventa grados; R sesenta compuesta con R treinta es R noventa.">
+<defs><marker id="m10-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d8-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m10-d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m10-d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m10-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">COMPONER Y DESHACER TRANSFORMACIONES</text>
+<rect x="50" y="86" width="160" height="50" rx="10" class="caja"/>
+<text x="130" y="118" class="t t-b" text-anchor="middle" style="font-size:16px">V</text>
+<rect x="300" y="86" width="160" height="50" rx="10" class="caja"/>
+<text x="380" y="118" class="t t-b" text-anchor="middle" style="font-size:16px">W</text>
+<rect x="550" y="86" width="160" height="50" rx="10" class="caja"/>
+<text x="630" y="118" class="t t-b" text-anchor="middle" style="font-size:16px">U</text>
+<path d="M212 111 L298 111" class="ln" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#m10-d8-accent)"/>
+<text x="255" y="102" class="t t-b" text-anchor="middle" style="fill:var(--accent)">T</text>
+<path d="M462 111 L548 111" class="ln" style="stroke:var(--c-apl);stroke-width:2.5" marker-end="url(#m10-d8-apl)"/>
+<text x="505" y="102" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">S</text>
+<path d="M130 140 C130 192 630 192 630 140" style="stroke:var(--good);stroke-width:2.6;stroke-linejoin:round;fill:none" marker-end="url(#m10-d8-good)"/>
+<text x="380" y="196" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">S ∘ T  (primero T, luego S)</text>
+<path d="M300 84 C260 54 150 54 130 84" style="stroke:var(--warm);stroke-width:2;stroke-linejoin:round;stroke-dasharray:5 4;fill:none" marker-end="url(#m10-d8-warm)"/>
+<text x="215" y="52" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">T⁻¹ (si T es un isomorfismo)</text>
+<text x="20" y="240" class="t t-b" text-anchor="start">Ejemplo en el plano</text>
+<path d="M150 334 L212 334" class="ln" style="stroke:var(--muted);stroke-width:2.6" marker-end="url(#m10-d8-muted)"/>
+<text x="220" y="338" class="t t-s t-b" text-anchor="start" style="fill:var(--muted)">e₁</text>
+<path d="M150 334 L203.7 303" class="ln" style="stroke:var(--c-apl);stroke-width:2.6" marker-end="url(#m10-d8-apl)"/>
+<text x="211.7" y="307" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">R₃₀(e₁)</text>
+<path d="M150 334 L150 272" class="ln" style="stroke:var(--good);stroke-width:2.6" marker-end="url(#m10-d8-good)"/>
+<text x="158" y="274" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">R₆₀R₃₀(e₁)</text>
+<circle cx="150" cy="334" r="3.5" style="fill:var(--ink)"/>
+<path d="M184 334 A34 34 0 0 0 179.4 317.0" style="stroke:var(--c-apl);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="380" y="286" class="t t-s t-mono t-b" text-anchor="start">R₆₀ ∘ R₃₀ = R₉₀:  los giros se suman</text>
+<text x="380" y="310" class="t t-s t-mono" text-anchor="start">(Rθ)⁻¹ = R₋θ</text>
+<text x="380" y="334" class="t t-s t-mono" text-anchor="start">D ∘ D : 𝒫₃ → 𝒫₃ tiene nul 2 y rg 2.</text>
+</svg></div><figcaption><b>Componer y deshacer.</b> Tres espacios y dos transformaciones: <span class="math">S\circ T</span> salta directo de <span class="math">V</span> a <span class="math">U</span>; la inversa de un isomorfismo vuelve de <span class="math">W</span> a <span class="math">V</span>. En el ejemplo, <span class="math">R_{30^\circ}</span> seguida de <span class="math">R_{60^\circ}</span> da <span class="math">R_{90^\circ}</span>.</figcaption></figure></section>
+<section><h2>Todo espacio de dimensión n es isomorfo a Rⁿ</h2><div class="enunciado enunciado-teorema" id="c10-coordenadas"><p class="enunciado-t"><b>Teorema 10.15</b> <span class="nombre">(todo espacio de dimensión <span class="math">n</span> es <span class="math">\mathbb K^n</span>)</span></p><p>Si <span class="math">V</span> tiene dimensión <span class="math">n</span> sobre <span class="math">\mathbb K</span>, entonces <span class="math">V\cong\mathbb K^n</span>. Más precisamente, si <span class="math">\mathcal B</span> es una base de <span class="math">V</span>, la función <span class="math">\mathbf v\mapsto[\mathbf v]_{\mathcal B}</span> es un isomorfismo <span class="math">V\to\mathbb K^n</span>.</p></div><div class="prose"><p>La idea: las coordenadas ya son una función <span class="math">V\to\mathbb K^n</span>; basta ver que es lineal y biyectiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-coordenadas">Teorema 10.15</a></summary><p>Sea <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span>. Las coordenadas de <span class="math">\mathbf u+\mathbf v</span> son las sumas de las de <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span>, y las de <span class="math">a\mathbf v</span> son <span class="math">a</span> por las de <span class="math">\mathbf v</span>: la función es lineal. Es inyectiva porque las coordenadas de un vector son únicas, y sobreyectiva porque <span class="math">(a_1,\dots,a_n)</span> es la imagen de <span class="math">\sum a_i\mathbf v_i</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos espacios de la misma dimensión finita son entonces isomorfos entre sí, y el recíproco también vale (un isomorfismo manda bases a bases), de modo que <b>la dimensión es el único invariante</b> de un espacio vectorial de dimensión finita. <span class="math">\mathcal P_3</span>, <span class="math">M_2(\mathbb R)</span> y <span class="math">\mathbb R^4</span> son «el mismo» espacio: <span class="math">2-x+4x^3\leftrightarrow(2,-1,0,4)</span> en <span class="math">\mathcal P_3</span> con la base <span class="math">\{1,x,x^2,x^3\}</span>, y <span class="math">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\leftrightarrow(a,b,c,d)</span> en <span class="math">M_2(\mathbb R)</span>. Calcular en un espacio abstracto es calcular en <span class="math">\mathbb K^n</span>, y por eso el resto del curso se hace con matrices. Pero ojo: el isomorfismo depende de la base elegida. Cambiar de base cambia las coordenadas, y es el tema del capítulo siguiente.</p></div><figure class="fig fig-esquema" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Un espacio abstracto con nombre de columnas. Tres filas. En la primera, el polinomio dos menos x más cuatro x al cubo de P3 se convierte, por las coordenadas en la base uno, x, x al cuadrado, x al cubo, en el vector dos, menos uno, cero, cuatro de R4. En la segunda, la matriz de dos por dos con filas dos, menos uno y cero, cuatro se convierte, por las coordenadas en la base de matrices elementales, en el mismo vector de R4. En la tercera, el vector ya es de R4 y la transformación es la identidad. Los tres espacios son el mismo con otros nombres.">
+<defs><marker id="m10-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS COORDENADAS CONVIERTEN CUALQUIER ESPACIO DE DIMENSIÓN 4 EN ℝ⁴</text>
+<rect x="14" y="62" width="240" height="54" rx="10" class="caja"/>
+<text x="26" y="84" class="t t-b" text-anchor="start" style="fill:var(--accent)">𝒫₃</text>
+<text x="26" y="105" class="t t-mono t-s t-b" text-anchor="start">2 − x + 4x³</text>
+<path d="M258 89 L420 89" class="ln" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#m10-d9-muted)"/>
+<text x="339" y="78" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">[ · ]ℬ</text>
+<text x="339" y="108" class="t t-s" text-anchor="middle">base {1, x, x², x³}</text>
+<rect x="424" y="62" width="200" height="54" rx="10" class="caja" style="stroke:var(--good);stroke-width:2;"/>
+<text x="524" y="85" class="t t-b" text-anchor="middle" style="fill:var(--good)">ℝ⁴</text>
+<text x="524" y="105" class="t t-mono t-s t-b" text-anchor="middle">(2, −1, 0, 4)</text>
+<rect x="14" y="142" width="240" height="54" rx="10" class="caja"/>
+<text x="26" y="164" class="t t-b" text-anchor="start" style="fill:var(--accent)">M₂(ℝ)</text>
+<text x="26" y="185" class="t t-mono t-s t-b" text-anchor="start">(2  −1 ; 0  4)</text>
+<path d="M258 169 L420 169" class="ln" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#m10-d9-muted)"/>
+<text x="339" y="158" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">[ · ]ℬ</text>
+<text x="339" y="188" class="t t-s" text-anchor="middle">base E₁₁, E₁₂, E₂₁, E₂₂</text>
+<rect x="424" y="142" width="200" height="54" rx="10" class="caja" style="stroke:var(--good);stroke-width:2;"/>
+<text x="524" y="165" class="t t-b" text-anchor="middle" style="fill:var(--good)">ℝ⁴</text>
+<text x="524" y="185" class="t t-mono t-s t-b" text-anchor="middle">(2, −1, 0, 4)</text>
+<rect x="14" y="222" width="240" height="54" rx="10" class="caja"/>
+<text x="26" y="244" class="t t-b" text-anchor="start" style="fill:var(--accent)">ℝ⁴</text>
+<text x="26" y="265" class="t t-mono t-s t-b" text-anchor="start">(2, −1, 0, 4)</text>
+<path d="M258 249 L420 249" class="ln" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#m10-d9-muted)"/>
+<text x="339" y="238" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">[ · ]ℬ</text>
+<text x="339" y="268" class="t t-s" text-anchor="middle">base canónica</text>
+<rect x="424" y="222" width="200" height="54" rx="10" class="caja" style="stroke:var(--good);stroke-width:2;"/>
+<text x="524" y="245" class="t t-b" text-anchor="middle" style="fill:var(--good)">ℝ⁴</text>
+<text x="524" y="265" class="t t-mono t-s t-b" text-anchor="middle">(2, −1, 0, 4)</text>
+<text x="640" y="92" class="t t-b" text-anchor="start" style="font-size:22px">≅</text>
+<text x="640" y="172" class="t t-b" text-anchor="start" style="font-size:22px">≅</text>
+<text x="640" y="252" class="t t-b" text-anchor="start" style="font-size:22px">=</text>
+<text x="14" y="320" class="t t-s t-b" text-anchor="start">Con una base fija, calcular en un espacio de dimensión n es calcular en 𝕂ⁿ.</text>
+</svg></div><figcaption><b>Un espacio abstracto con nombre de columnas.</b> Los polinomios de <span class="math">\mathcal P_3</span>, las matrices de <span class="math">2\times2</span> y <span class="math">\mathbb R^4</span> quedan unidos por las coordenadas: cada uno se convierte en una columna de cuatro números.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Filtros lineales de imagen y de audio.</b> Desenfocar una foto, resaltar bordes o ecualizar una canción son transformaciones lineales: cada valor de salida es una combinación lineal de valores vecinos de la entrada (una <b>convolución</b>, <i>convolution</i>). Por ser lineales, filtrar la suma de dos señales es sumar los filtrados, y por eso se puede filtrar cada canal de color por separado, o mezclar pistas antes o después del filtro, con el mismo resultado. La matriz de un filtro es enorme y casi toda ceros, y nadie la escribe: se aplica el <i>kernel</i> (una cuadrícula pequeña de pesos) a cada punto. El filtro también tiene núcleo en el sentido de este capítulo: el kernel de convolución del laplaciano (<i>Laplacian</i>, un detector de bordes) suma cero, así que la imagen de una región constante está en el núcleo del filtro (es la derivada de una constante), y solo pasa lo que cambia.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide cuáles son lineales: (a) <span class="math">T(x,y,z)=(x-z,\,2y)</span>; (b) <span class="math">T(x,y)=(xy,\,x)</span>; (c) <span class="math">T(x,y)=(x+y,\,3)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Prueba primero <span class="math">T(\mathbf 0)</span>. Si es <span class="math">\mathbf 0</span>, comprueba la suma y el producto por escalar.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: <span class="math">T_A</span> con <span class="math">A=\begin{pmatrix}1&amp;0&amp;-1\\0&amp;2&amp;0\end{pmatrix}</span>. (b) No: <span class="math">T(2,2)=(4,2)</span> pero <span class="math">2T(1,1)=(2,2)</span>. (c) No: <span class="math">T(0,0)=(0,3)\ne\mathbf 0</span>.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para <span class="math">T(x,y,z)=(x+2y,\ y-z)</span>, halla la matriz <span class="math">A</span> con <span class="math">T=T_A</span>, una base de <span class="math">\ker T</span> y <span class="math">\operatorname{rg}T</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las columnas de <span class="math">A</span> son <span class="math">T(\mathbf e_1)</span>, <span class="math">T(\mathbf e_2)</span>, <span class="math">T(\mathbf e_3)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A=\begin{pmatrix}1&amp;2&amp;0\\0&amp;1&amp;-1\end{pmatrix}</span>. El núcleo cumple <span class="math">y=z</span> y <span class="math">x=-2y</span>: es <span class="math">\operatorname{gen}\{(-2,1,1)\}</span>, de dimensión 1. Por el teorema, <span class="math">\operatorname{rg}T=3-1=2</span>.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Hay una única <span class="math">T\colon\mathbb R^2\to\mathbb R^2</span> lineal con <span class="math">T(1,1)=(2,3)</span> y <span class="math">T(1,-1)=(0,1)</span>. Halla <span class="math">T(x,y)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">(x,y)=a(1,1)+b(1,-1)</span> y despeja <span class="math">a</span> y <span class="math">b</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a=\tfrac{x+y}2</span>, <span class="math">b=\tfrac{x-y}2</span>. Entonces <span class="math">T(x,y)=a(2,3)+b(0,1)=(x+y,\ 2x+y)</span>. Comprobación: <span class="math">T(1,1)=(2,3)</span> y <span class="math">T(1,-1)=(0,1)</span>.</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">M=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{pmatrix}</span>. Halla <span class="math">\ker T_M</span> e <span class="math">\operatorname{Im}T_M</span> y decide si <span class="math">T_M</span> es inyectiva, sobreyectiva o ninguna.</p></div><details class="pista"><summary>Pista</summary><p>Ya sabes que la columna 3 es <span class="math">2\cdot</span>(columna 2) <span class="math">-</span> (columna 1) y que el rango es 2.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\ker T_M=\operatorname{gen}\{(1,-2,1)\}</span> e <span class="math">\operatorname{Im}T_M=\operatorname{Col}(M)=\operatorname{gen}\{(1,4,7),(2,5,8)\}</span>, de dimensión 2. No es inyectiva (núcleo no trivial) ni sobreyectiva (<span class="math">2&lt;3</span>).</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">S\colon\mathcal P_2\to\mathbb R^3</span>, <span class="math">S(p)=(p(0),p(1),p(2))</span>. Demuestra que es un isomorfismo.</p></div><details class="pista"><summary>Pista</summary><p>Un polinomio no nulo de grado <span class="math">\le2</span> tiene a lo sumo dos raíces. Después compara las dimensiones.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S</span> es lineal porque evaluar lo es. Si <span class="math">S(p)=\mathbf 0</span>, <span class="math">p</span> tiene tres raíces <span class="math">0,1,2</span>, y siendo de grado <span class="math">\le2</span> es el polinomio cero: <span class="math">\ker S=\{0\}</span>. Como <span class="math">\dim\mathcal P_2=3=\dim\mathbb R^3</span>, <span class="math">S</span> es un isomorfismo por el teorema de la misma dimensión.</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Para <span class="math">D\circ D\colon\mathcal P_3\to\mathcal P_3</span> (segunda derivada) halla núcleo, imagen, rango y nulidad y verifica el teorema de la dimensión.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(D\circ D)(a+bx+cx^2+dx^3)=2c+6dx</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La segunda derivada de <span class="math">p</span> es cero si y solo si <span class="math">c=d=0</span>: <span class="math">\ker=\mathcal P_1=\operatorname{gen}\{1,x\}</span>, nulidad 2. La imagen son los <span class="math">2c+6dx</span>, es decir, <span class="math">\mathcal P_1</span>: rango 2. Y <span class="math">2+2=4=\dim\mathcal P_3</span>.</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Si <span class="math">T\colon V\to W</span> es lineal e inyectiva y <span class="math">\mathbf v_1,\dots,\mathbf v_k</span> son linealmente independientes, demuestra que <span class="math">T(\mathbf v_1),\dots,T(\mathbf v_k)</span> también lo son. ¿Qué falla si <span class="math">T</span> no es inyectiva?</p></div><details class="pista"><summary>Pista</summary><p>Parte de <span class="math">\sum c_iT(\mathbf v_i)=\mathbf 0</span> y usa la linealidad.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">\sum c_iT(\mathbf v_i)=\mathbf 0</span>, entonces <span class="math">T(\sum c_i\mathbf v_i)=\mathbf 0</span>, así que <span class="math">\sum c_i\mathbf v_i\in\ker T=\{\mathbf 0\}</span>, y por la independencia, todos los <span class="math">c_i</span> son <span class="math">0</span>. Si <span class="math">T</span> no es inyectiva, hay <span class="math">\mathbf v\ne\mathbf 0</span> con <span class="math">T(\mathbf v)=\mathbf 0</span>: <span class="math">\{\mathbf v\}</span> es independiente pero <span class="math">\{T(\mathbf v)\}=\{\mathbf 0\}</span> no.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">V</span> de dimensión finita y <span class="math">T\colon V\to V</span> lineal. Demuestra que <span class="math">T</span> es inyectiva si y solo si es sobreyectiva, y da un ejemplo en <span class="math">\mathbb R^{\mathbb N}</span> donde falle.</p></div><details class="pista"><summary>Pista</summary><p>Usa el teorema de la dimensión con <span class="math">W=V</span>. Para el ejemplo, desplaza una sucesión hacia la derecha.</p></details><details class="solucion"><summary>Solución</summary><p>Es el teorema de la misma dimensión con <span class="math">W=V</span>: <span class="math">\operatorname{nul}T=0\iff\operatorname{rg}T=\dim V</span>. En <span class="math">\mathbb R^{\mathbb N}</span>, <span class="math">T(a_1,a_2,\dots)=(0,a_1,a_2,\dots)</span> es lineal e inyectiva (núcleo trivial), pero <span class="math">(1,0,0,\dots)</span> no está en la imagen, porque todo elemento de la imagen empieza por <span class="math">0</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Es lineal?</h3></div><div class="code-copia"><pre><code>Te doy cinco funciones entre espacios vectoriales (de $\mathbb R^n$, de polinomios y de matrices). Para cada una, dime qué dos condiciones hay que comprobar y pídeme que las compruebe yo; no me des la respuesta hasta que yo la intente. Incluye una que parezca lineal y no lo sea.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Núcleo e imagen de una matriz</h3></div><div class="code-copia"><pre><code>Te paso una matriz de $3\times4$. Sin darme el resultado, guíame para hallar una base del núcleo y otra de la imagen de $T_A$, y al final pídeme que verifique que $\operatorname{nul}+\operatorname{rg}=4$. Si me equivoco, dime en qué paso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p><span class="math">\dim V=\dim(\ker T)+\dim(\operatorname{Im}T)</span>: lo que se pierde más lo que se alcanza es todo. Una transformación lineal queda determinada por lo que hace en una base, es inyectiva si y solo si su núcleo es <span class="math">\{\mathbf 0\}</span>, y todo espacio de dimensión <span class="math">n</span> es isomorfo a <span class="math">\mathbb K^n</span> por las coordenadas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos condiciones definen una transformación lineal?</summary><p><span class="math">T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)</span> y <span class="math">T(a\mathbf v)=aT(\mathbf v)</span>.</p></details><details><summary>¿Por qué la traslación <span class="math">(x,y)\mapsto(x+1,y)</span> no es lineal?</summary><p>Porque <span class="math">T(\mathbf 0)=(1,0)\ne\mathbf 0</span>.</p></details><details><summary>Si <span class="math">T(\mathbf e_1)=(1,2)</span> y <span class="math">T(\mathbf e_2)=(3,-1)</span>, ¿cuánto vale <span class="math">T(2,5)</span>?</summary><p><span class="math">2(1,2)+5(3,-1)=(17,-1)</span>.</p></details><details><summary>Si <span class="math">\dim V=7</span> y <span class="math">\operatorname{nul}T=3</span>, ¿cuánto vale el rango?</summary><p><span class="math">4</span>.</p></details><details><summary>¿Cómo se sabe que <span class="math">T</span> es inyectiva mirando solo un vector?</summary><p>Se comprueba que <span class="math">\ker T=\{\mathbf 0\}</span>.</p></details><details><summary>¿Con qué se identifica <span class="math">\mathcal P_3</span> vía las coordenadas en <span class="math">\{1,x,x^2,x^3\}</span>?</summary><p>Con <span class="math">\mathbb R^4</span>: <span class="math">a_0+a_1x+a_2x^2+a_3x^3\mapsto(a_0,a_1,a_2,a_3)</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un operador lineal en un espacio de funciones, y por qué la derivada y la integral lo son?<small>Pista: busca «differentiation integration linear operators».</small></li><li>¿Qué es la convolución y por qué un filtro lineal e invariante en el tiempo se describe con ella?<small>Pista: busca «convolution linear time-invariant system».</small></li><li>¿Qué es el espacio dual <span class="math">V^*</span> y por qué las evaluaciones <span class="math">p\mapsto p(a)</span> son elementos suyos?<small>Pista: busca «dual space linear functionals».</small></li><li>¿Qué dice el teorema de la dimensión con dimensiones infinitas y por qué ya no permite decidir si una transformación es inyectiva o sobreyectiva?<small>Pista: busca «rank nullity infinite dimensional».</small></li><li>¿Qué relación hay entre el núcleo de una transformación y una ecuación homogénea como <span class="math">y''+y=0</span>?<small>Pista: busca «linear differential equation kernel of operator».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Linear_map" target="_blank" rel="noopener">Linear map <small>la definición, los ejemplos y las propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kernel_%28linear_algebra%29" target="_blank" rel="noopener">Kernel (linear algebra) <small>el núcleo de una transformación y de una matriz, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rank%E2%80%93nullity_theorem" target="_blank" rel="noopener">Rank–nullity theorem <small>el teorema de la dimensión con varias demostraciones, en inglés</small></a><a class="vid" href="https://www.3blue1brown.com/lessons/linear-transformations" target="_blank" rel="noopener">Linear transformations and matrices, de 3Blue1Brown <small>la transformación lineal como deformación del plano, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kernel_%28image_processing%29" target="_blank" rel="noopener">Kernel (image processing) <small>los núcleos de desenfoque y de bordes, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/matrices/matrices.html" target="_blank" rel="noopener">Matrices en SymPy <small><code>nullspace</code>, <code>columnspace</code>, <code>rank</code> y las demás funciones de la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  const FN={lin:q=>[2*q[0]-q[1],q[0]+q[1]],rot:q=>{const c=Math.cos(Math.PI/6),s=Math.sin(Math.PI/6);return [c*q[0]-s*q[1],s*q[0]+c*q[1]];},
+    ref:q=>[q[0],-q[1]],tra:q=>[q[0]+1,q[1]],cua:q=>[q[0]*q[0],q[1]],abs:q=>[q[0],Math.abs(q[1])]};
+  const S={u:[1,0.5],v:[-0.5,1.5]};let fk='lin',cc=2,F=null,quien=null;
+  const T=q=>FN[fk](q),sum=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  const par=q=>'('+n2(q[0])+'; '+n2(q[1])+')';
+  const flecha=(ctx,q,color,lw)=>arrow(ctx,F.X(0),F.Y(0),F.X(q[0]),F.Y(q[1]),color,lw);
+  const dibujar=canvasWidget($('#al10c-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    const u=S.u,v=S.v,us=sum(u,v),Tu=T(u),Tv=T(v),Ts=T(us),sT=sum(Tu,Tv);
+    ctx.setLineDash([4,4]);ctx.strokeStyle=rgba('--muted',.7);ctx.lineWidth=1.2;
+    [[u,us],[v,us]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(F.X(a[0]),F.Y(a[1]));ctx.lineTo(F.X(b[0]),F.Y(b[1]));ctx.stroke();});
+    [[Tu,sT],[Tv,sT]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(F.X(a[0]),F.Y(a[1]));ctx.lineTo(F.X(b[0]),F.Y(b[1]));ctx.stroke();});ctx.setLineDash([]);
+    flecha(ctx,us,rgba('--muted',.8),2);flecha(ctx,Tu,tok('--accent'),2.5);flecha(ctx,Tv,tok('--c-apl'),2.5);
+    if(Math.hypot(Ts[0]-sT[0],Ts[1]-sT[1])>1e-9){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(F.X(Ts[0]),F.Y(Ts[1]));ctx.lineTo(F.X(sT[0]),F.Y(sT[1]));ctx.stroke();}
+    ctx.beginPath();ctx.arc(F.X(sT[0]),F.Y(sT[1]),9,0,7);ctx.lineWidth=2.5;ctx.strokeStyle=tok('--good');ctx.stroke();
+    dot(ctx,F.X(Ts[0]),F.Y(Ts[1]),5.5,tok('--good'));
+    dot(ctx,F.X(u[0]),F.Y(u[1]),7,tok('--warm'));label(ctx,'u',F.X(u[0])+10,F.Y(u[1])-10,tok('--warm'));
+    dot(ctx,F.X(v[0]),F.Y(v[1]),7,tok('--warm'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-10,tok('--warm'));
+    label(ctx,'T(u)',F.X(Tu[0])+8,F.Y(Tu[1])+14,tok('--accent'));label(ctx,'T(v)',F.X(Tv[0])+8,F.Y(Tv[1])+14,tok('--c-apl'));
+    dot(ctx,F.X(0),F.Y(0),3.5,tok('--ink'));
+  });
+  const sinc=()=>{const q=S[$('#al10c-sel').value];$('#al10c-x').value=q[0];$('#al10c-y').value=q[1];$('#al10c-x-o').textContent=n2(q[0]);$('#al10c-y-o').textContent=n2(q[1]);};
+  function leer(){
+    const u=S.u,v=S.v,us=sum(u,v),Tu=T(u),Tv=T(v),Ts=T(us),sT=sum(Tu,Tv),Tcu=T([cc*u[0],cc*u[1]]),cTu=[cc*Tu[0],cc*Tu[1]];
+    $('#al10c-c-o').textContent=n2(cc);
+    const ig=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9,a1=ig(Ts,sT),a2=ig(Tcu,cTu);
+    const L=['<span class="big">T(u + v) = '+par(Ts)+'   y   T(u) + T(v) = '+par(sT)+(a1?'   (iguales)':'   (distintos)')+'</span>'];
+    L.push('<span>T('+n2(cc)+'·u) = '+par(Tcu)+'   y   '+n2(cc)+'·T(u) = '+par(cTu)+(a2?'   (iguales)':'   (distintos)')+'</span>');
+    const z=T([0,0]);
+    if(a1&&a2)L.push('<span class="ok">Con estos u, v y c se cumplen las dos condiciones. Eso no demuestra que T sea lineal: prueba con otros vectores.'+(fk==='lin'||fk==='rot'||fk==='ref'?' Esta T sí es lineal: se cumplen para todos.':'')+'</span>');
+    else L.push('<span class="warn">Falla al menos una condición: T no es lineal.'+(z[0]!==0||z[1]!==0?' Además T(0) = '+par(z)+' ≠ 0.':'')+'</span>');
+    $('#al10c-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al10c-f').addEventListener('change',e=>{fk=e.target.value;leer();});
+  $('#al10c-sel').addEventListener('change',sinc);
+  ['x','y'].forEach((k,i)=>$('#al10c-'+k).addEventListener('input',e=>{S[$('#al10c-sel').value][i]=parseFloat(e.target.value);sinc();leer();}));
+  $('#al10c-c').addEventListener('input',e=>{cc=parseFloat(e.target.value);leer();});
+  const cv=$('#al10c-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const [x,y]=pos(ev);let b=null,bd=24;
+    ['u','v'].forEach(k=>{const dd=Math.hypot(F.X(S[k][0])-x,F.Y(S[k][1])-y);if(dd<bd){bd=dd;b=k;}});
+    if(b){quien=b;$('#al10c-sel').value=b;cv.setPointerCapture(ev.pointerId);sinc();}});
+  cv.addEventListener('pointermove',ev=>{if(!quien)return;const [x,y]=pos(ev),l=v=>Math.max(-3,Math.min(3,Math.round(v*2)/2));S[quien]=[l(F.IX(x)),l(F.IY(y))];sinc();leer();});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  sinc();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  const P=[2,-1,0,4],Q=[1,3,-2,1];
+  const DM=[[0,1,0,0],[0,0,2,0],[0,0,0,3],[0,0,0,0]];
+  const D=a=>DM.map(r=>r.reduce((s,x,j)=>s+x*a[j],0));
+  const pol=a=>{let o='';a.forEach((c,i)=>{if(!c)return;const m=i===0?'':(i===1?'x':'x'+'²³'[i-2]);const k=Math.abs(c)===1&&i>0?'':String(Math.abs(c));o+=(o?(c<0?' − ':' + '):(c<0?'−':''))+k+m;});return o||'0';};
+  const ev=(a,x)=>a.reduce((s,c,i)=>s+c*Math.pow(x,i),0);
+  const dibujar=canvasWidget($('#al10d-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    let m=1;for(let x=-2;x<=2;x+=0.1)m=Math.max(m,Math.abs(ev(P,x)),Math.abs(ev(D(P),x)));
+    m=Math.ceil(m*1.1);
+    const F=frame(ctx,w,h,{x0:-2,x1:2,y0:-m,y1:m,etiqueta:coma});
+    curve(ctx,F,x=>ev(P,x),tok('--accent'),2.5);curve(ctx,F,x=>ev(D(P),x),tok('--c-apl'),2.5);
+  });
+  const col=a=>'('+a.map(n2).join(', ')+')';
+  function leer(){
+    ['0','1','2','3'].forEach(i=>{const e=$('#al10d-p'+i),g=$('#al10d-q'+i);if(document.activeElement!==e)e.value=P[i];if(document.activeElement!==g)g.value=Q[i];});
+    const Dp=D(P),Dq=D(Q),S=P.map((x,i)=>x+Q[i]),DS=D(S),SD=Dp.map((x,i)=>x+Dq[i]);
+    const L=['<span class="big">p = '+pol(P)+'  ⇒  D(p) = '+pol(Dp)+'</span>'];
+    let mt='<span>Matriz de D en la base {1, x, x², x³} por las coordenadas de p: <span class="al10d-mat">'+DM.map(r=>r.map(n2).map(x=>'<span>'+x+'</span>').join('')).join('')+'</span> · '+col(P)+' = <b>'+col(Dp)+'</b>.</span>';
+    L.push(mt);
+    L.push('<span class="ok">Linealidad: D(p + q) = D('+pol(S)+') = '+pol(DS)+' y D(p) + D(q) = '+pol(SD)+(DS.every((x,i)=>x===SD[i])?': son iguales.':': distintos (no debería pasar).')+'</span>');
+    L.push('<span>Núcleo: los p con D(p) = 0, es decir, las constantes (a₁ = a₂ = a₃ = 0): nulidad 1.'+(P[1]===0&&P[2]===0&&P[3]===0?' <b>Este p está en el núcleo.</b>':'')+' Imagen: los polinomios de grado ≤ 2 (el coeficiente de x³ de D(p) es siempre 0): rango 3. 1 + 3 = 4 = dim 𝒫₃.</span>');
+    $('#al10d-out').innerHTML=L.join('');dibujar();
+  }
+  ['0','1','2','3'].forEach(i=>{$('#al10d-p'+i).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){P[i]=v;leer();}});
+    $('#al10d-q'+i).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){Q[i]=v;leer();}});});
+  $('#al10d-const').addEventListener('click',()=>{P[1]=0;P[2]=0;P[3]=0;leer();});
+  $('#al10d-ej').addEventListener('click',()=>{[2,-1,0,4].forEach((v,i)=>P[i]=v);[1,3,-2,1].forEach((v,i)=>Q[i]=v);leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  const A={a:2,b:-1,c:1,d:1},p=[1,2];
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]],VEN=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const T=q=>[A.a*q[0]+A.b*q[1],A.c*q[0]+A.d*q[1]];
+  let F=null,quien=null;
+  const trazo=(ctx,pts)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));ctx.closePath();};
+  const dibujar=canvasWidget($('#al10a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    F.clip();ctx.lineWidth=1;
+    for(let k=-9;k<=9;k++){ctx.strokeStyle=rgba('--accent',k===0?.5:.25);
+      ctx.beginPath();let a=T([k,-9]),b=T([k,9]);ctx.moveTo(F.X(a[0]),F.Y(a[1]));ctx.lineTo(F.X(b[0]),F.Y(b[1]));ctx.stroke();
+      ctx.beginPath();a=T([-9,k]);b=T([9,k]);ctx.moveTo(F.X(a[0]),F.Y(a[1]));ctx.lineTo(F.X(b[0]),F.Y(b[1]));ctx.stroke();}
+    ctx.restore();
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.setLineDash([6,5]);trazo(ctx,CASA);ctx.stroke();trazo(ctx,VEN);ctx.stroke();ctx.setLineDash([]);
+    const ci=CASA.map(T),vi=VEN.map(T);
+    ctx.fillStyle=rgba('--accent',.16);trazo(ctx,ci);ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.lineJoin='round';trazo(ctx,ci);ctx.stroke();
+    ctx.fillStyle=rgba('--warm',.3);trazo(ctx,vi);ctx.fill();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;trazo(ctx,vi);ctx.stroke();
+    const o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(A.a),F.Y(A.c),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(A.b),F.Y(A.d),tok('--good'),3);
+    dot(ctx,F.X(A.a),F.Y(A.c),7,tok('--warm'));dot(ctx,F.X(A.b),F.Y(A.d),7,tok('--warm'));
+    label(ctx,'T(e₁)',F.X(A.a)+10,F.Y(A.c)-12,tok('--c-apl'));label(ctx,'T(e₂)',F.X(A.b)+10,F.Y(A.d)-12,tok('--good'));
+    const tp=T(p);
+    ctx.beginPath();ctx.arc(F.X(p[0]),F.Y(p[1]),7,0,7);ctx.lineWidth=2.5;ctx.strokeStyle=tok('--warm');ctx.stroke();label(ctx,'p',F.X(p[0])+10,F.Y(p[1])-10,tok('--warm'));
+    dot(ctx,F.X(tp[0]),F.Y(tp[1]),6,tok('--good'));label(ctx,'T(p)',F.X(tp[0])+10,F.Y(tp[1])-10,tok('--good'));
+    dot(ctx,o[0],o[1],3.5,tok('--ink'));
+  });
+  function leer(){
+    const D=A.a*A.d-A.b*A.c,tp=T(p);
+    ['a','b','c','d'].forEach(k=>{const el=$('#al10a-'+k);if(document.activeElement!==el)el.value=Math.round(A[k]*1000)/1000;});
+    $('#al10a-px').value=p[0];$('#al10a-py').value=p[1];$('#al10a-px-o').textContent=n2(p[0]);$('#al10a-py-o').textContent=n2(p[1]);
+    const L=[];
+    L.push('<span class="big">T(x, y) = x·T(e₁) + y·T(e₂), con T(e₁) = ('+n2(A.a)+'; '+n2(A.c)+') y T(e₂) = ('+n2(A.b)+'; '+n2(A.d)+')</span>');
+    L.push('<span>Para p = ('+n2(p[0])+'; '+n2(p[1])+'): '+n2(p[0])+'·('+n2(A.a)+'; '+n2(A.c)+') + '+n2(p[1])+'·('+n2(A.b)+'; '+n2(A.d)+') = <b>('+n2(tp[0])+'; '+n2(tp[1])+')</b>.</span>');
+    L.push('<span>det = '+n2(D)+': la casita, de área 5, pasa a área 5·|'+n2(D)+'| = <b>'+n2(5*Math.abs(D))+'</b>.</span>');
+    if(Math.abs(D)<0.005)L.push('<span class="warn">det = 0: T aplasta el plano sobre una recta o un punto. La imagen ya no es el plano entero.</span>');
+    else if(D<0)L.push('<span class="warn">det < 0: la ventana queda del otro lado: la figura salió reflejada.</span>');
+    else L.push('<span class="ok">det > 0: se conserva la orientación: la ventana queda del mismo lado que en la casita original.</span>');
+    $('#al10a-out').innerHTML=L.join('');dibujar();
+  }
+  const lim=v=>Math.max(-3,Math.min(3,v));
+  ['a','b','c','d'].forEach(k=>$('#al10a-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){A[k]=lim(v);leer();}}));
+  ['px','py'].forEach((k,i)=>$('#al10a-'+k).addEventListener('input',e=>{p[i]=parseFloat(e.target.value);leer();}));
+  $('#al10a-pre').addEventListener('change',e=>{const v=e.target.value;if(v==='r30'){const c=Math.cos(Math.PI/6),s=Math.sin(Math.PI/6);A.a=c;A.b=-s;A.c=s;A.d=c;}else{const q=v.split(',').map(Number);A.a=q[0];A.b=q[1];A.c=q[2];A.d=q[3];}leer();});
+  const cv=$('#al10a-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const [x,y]=pos(ev);
+    const c=[['t1',F.X(A.a),F.Y(A.c)],['t2',F.X(A.b),F.Y(A.d)],['p',F.X(p[0]),F.Y(p[1])]].map(q=>[q[0],Math.hypot(q[1]-x,q[2]-y)]).sort((m,n)=>m[1]-n[1])[0];
+    if(c[1]<=24){quien=c[0];cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!quien)return;const [x,y]=pos(ev),X=Math.round(lim(F.IX(x))*2)/2,Y=Math.round(lim(F.IY(y))*2)/2;
+    if(quien==='t1'){A.a=X;A.c=Y;}else if(quien==='t2'){A.b=X;A.d=Y;}else{p[0]=X;p[1]=Y;}leer();});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  function sincronizarGiro(cam,idSlider,idOut,redibujar){
+    const s=$(idSlider),o=$(idOut);
+    const poner=()=>{const a=((cam.az%(2*Math.PI))+2*Math.PI)%(2*Math.PI);s.value=a;o.textContent=Math.round(a*180/Math.PI)+'°';};
+    s.addEventListener('input',()=>{cam.az=+s.value;poner();redibujar();});
+    poner();return poner;
+  }
+  const punto3d=(ctx,V,p,c,r)=>{const q=V.P(p);dot(ctx,q[0],q[1],r,c);};
+  const etiq3d=(ctx,V,p,t,c)=>{const q=V.P(p);label(ctx,t,q[0]+9,q[1]-10,c);};
+  const cr3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const nm3=a=>Math.hypot(a[0],a[1],a[2]);
+  const ad3=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]];
+  const ml3=(k,a)=>[k*a[0],k*a[1],k*a[2]];
+  // plano n·x = c como paralelogramo de lado 2R, centrado en el pie de la perpendicular
+  function plano3(n,c,R){const nn=dt3(n,n),ctr=ml3(c/nn,n);let e=Math.abs(n[0])<0.9*nm3(n)?[1,0,0]:[0,1,0];
+    const a=cr3(n,e),a1=ml3(1/nm3(a),a),b=cr3(n,a1),b1=ml3(1/nm3(b),b);
+    return [ad3(ad3(ctr,a1,R),b1,R),ad3(ad3(ctr,a1,-R),b1,R),ad3(ad3(ctr,a1,-R),b1,-R),ad3(ad3(ctr,a1,R),b1,-R)];}
+
+  const cam={az:0.6,el:0.35};
+  let n=[0,0,1],dsel='n',p=[1,2,2.5],V=null;
+  const dir=()=>{let d=dsel==='n'?n.slice():dsel.split(',').map(Number);if(Math.abs(dt3(n,d))<1e-9)d=n.slice();return d;};
+  const T=q=>{const d=dir();return ad3(q,d,-dt3(n,q)/dt3(n,d));};
+  const vt=q=>'('+q.map(n2).join('; ')+')';
+  const dibujar=canvasWidget($('#al10b-cv'),w=>w<520?1.0:.8,(ctx,w,h)=>{
+    V=vista3d(w,h,cam,5);const d=dir(),nd=nm3(d),dn=ml3(1/nd,d),tp=T(p);
+    ejes3d(ctx,V,4,coma);
+    poli3d(ctx,V,plano3(n,0,3.6),rgba('--accent',.2),tok('--accent'),2);
+    linea3d(ctx,V,ml3(-5,dn),ml3(5,dn),tok('--c-apl'),3.5);
+    linea3d(ctx,V,ad3(p,dn,-5),ad3(p,dn,5),tok('--muted'),1.5,[4,4]);
+    linea3d(ctx,V,p,tp,tok('--warm'),2.5);
+    punto3d(ctx,V,[0,0,0],tok('--ink'),3.5);
+    punto3d(ctx,V,tp,tok('--good'),7);etiq3d(ctx,V,tp,'T(p)',tok('--good'));
+    punto3d(ctx,V,p,tok('--warm'),7);etiq3d(ctx,V,p,'p',tok('--warm'));
+  });
+  const reponer=sincronizarGiro(cam,'#al10b-az','#al10b-az-o',()=>dibujar());
+  function leer(){
+    const tp=T(p),d=dir();
+    ['x','y','z'].forEach((k,i)=>{$('#al10b-'+k+'-o').textContent=n2(p[i]);});
+    const L=['<span class="big">T(p) = '+vt(tp.map(x=>Math.round(x*1e6)/1e6))+',  p = '+vt(p)+'</span>'];
+    if(dsel!=='n'&&Math.abs(dt3(n,dsel.split(',').map(Number)))<1e-9)L.push('<span class="warn">Esa dirección está dentro del plano y no se puede proyectar a lo largo de ella: se usó la perpendicular.</span>');
+    L.push('<span>Núcleo = la recta gen{'+vt(d)+'}: nulidad 1. Imagen = el plano: rango 2. <b>1 + 2 = 3 = dim ℝ³</b>.</span>');
+    L.push('<span class="ok">Todo punto de la recta p + ker T (la punteada) va al mismo T(p): lo que se pierde es lo que se mueve a lo largo del núcleo.</span>');
+    $('#al10b-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al10b-n').addEventListener('change',e=>{n=e.target.value.split(',').map(Number);leer();});
+  $('#al10b-d').addEventListener('change',e=>{dsel=e.target.value;leer();});
+  ['x','y','z'].forEach((k,i)=>$('#al10b-'+k).addEventListener('input',e=>{p[i]=+e.target.value;leer();}));
+  girar3d($('#al10b-cv'),cam,()=>{reponer();dibujar();},()=>false);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  class Frac{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d);this.n=n/g;this.d=d/g;}
+    add(o){return new Frac(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Frac(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Frac(this.n*o.n,this.d*o.d);}div(o){return new Frac(this.n*o.d,this.d*o.n);}
+    zero(){return this.n===0;}neg(){return new Frac(-this.n,this.d);}
+    txt(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}
+    val(){return this.n/this.d;}}
+  const F0=new Frac(0),F1=new Frac(1);
+
+  let A=[[1,2,0,1],[2,4,1,4],[3,6,1,5]],semilla=1;
+  const cont=$('#al10e-mat');
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){const e=document.createElement('input');e.type='number';e.step=1;e.id='al10e-'+i+j;e.setAttribute('aria-label','fila '+(i+1)+' columna '+(j+1));
+    e.addEventListener('input',()=>{const v=parseInt(e.value,10);if(Number.isFinite(v)){A[i][j]=v;leer(false);}});cont.appendChild(e);}
+  function rref(M){ // devuelve {R, piv}
+    const R=M.map(r=>r.map(x=>new Frac(x)));const piv=[];let f=0;
+    for(let c=0;c<4&&f<3;c++){let p=f;while(p<3&&R[p][c].zero())p++;if(p===3)continue;[R[f],R[p]]=[R[p],R[f]];
+      const pv=R[f][c];R[f]=R[f].map(x=>x.div(pv));
+      for(let r=0;r<3;r++)if(r!==f&&!R[r][c].zero()){const k=R[r][c];R[r]=R[r].map((x,j)=>x.sub(k.mul(R[f][j])));}
+      piv.push(c);f++;}
+    return {R,piv};}
+  const vt=a=>'('+a.map(x=>x.txt?x.txt():n2(x)).join(', ')+')';
+  function leer(escribir=true){
+    if(escribir)for(let i=0;i<3;i++)for(let j=0;j<4;j++)$('#al10e-'+i+j).value=A[i][j];
+    $('#al10e-sem-o').textContent=semilla;
+    const {R,piv}=rref(A),rg=piv.length,nu=4-rg,libres=[0,1,2,3].filter(c=>!piv.includes(c));
+    const base=libres.map(l=>{const v=[F0,F0,F0,F0].map(x=>x);v[l]=F1;piv.forEach((p,i)=>{v[p]=R[i][l].neg();});return v;});
+    const col=piv.map(c=>A.map(r=>new Frac(r[c])));
+    $('#al10e-vis').innerHTML='<div class="al10e-barra"><i style="width:'+nu*25+'%;background:'+rgba('--warm',.45)+'">'+(nu?'nul = '+nu:'')+'</i><i style="width:'+rg*25+'%;background:'+rgba('--accent',.35)+'">'+(rg?'rg = '+rg:'')+'</i></div>';
+    const L=['<span class="big">nul(A) + rg(A) = '+nu+' + '+rg+' = 4 = número de columnas</span>'];
+    L.push('<span>Forma escalonada reducida (pivotes en las columnas '+(piv.length?piv.map(c=>c+1).join(' y '):'ninguna')+'): <span class="al10e-rref">'+R.map(r=>r.map(x=>x.txt().padStart(4,' ')).join(' ')).join('\n')+'</span></span>');
+    L.push('<span>Núcleo (dimensión '+nu+'): '+(nu?base.map(vt).join(', '):'solo el vector nulo')+'.</span>');
+    L.push('<span>Imagen = espacio columna (dimensión '+rg+'): '+(rg?col.map(vt).join(', ')+' (las columnas pivote de A)':'solo el vector nulo')+'.</span>');
+    L.push('<span class="ok">'+(nu===0?'Núcleo trivial: T es inyectiva.':'Núcleo no trivial: T aplasta '+(nu===1?'una recta':'un subespacio de dimensión '+nu)+' en 0, y no es inyectiva.')+' '+(rg===3?'El rango es 3 = dim ℝ³: T es sobreyectiva.':'El rango es '+rg+' < 3: T no es sobreyectiva.')+'</span>');
+    $('#al10e-out').innerHTML=L.join('');
+  }
+  $('#al10e-pre').addEventListener('change',e=>{A=e.target.value.split(';').map(r=>r.split(',').map(Number));leer();});
+  $('#al10e-azar').addEventListener('click',()=>{const rn=mulberry32(semilla++);
+    const rk=Math.floor(rn()*4);const B=[];for(let i=0;i<3;i++){B.push([0,0,0,0].map(()=>Math.floor(rn()*5)-2));}
+    if(rk<3){ // fuerza dependencia: la fila 3 es combinación de las dos primeras, etc.
+      if(rk<=2)B[2]=B[0].map((x,j)=>x+B[1][j]);if(rk<=1)B[1]=B[0].map(x=>2*x);if(rk===0)B[0]=[0,0,0,0],B[1]=[0,0,0,0],B[2]=[0,0,0,0];}
+    A=B;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

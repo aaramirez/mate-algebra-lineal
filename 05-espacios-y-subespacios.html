@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espacios vectoriales · Álgebra lineal · Álgebra lineal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sistemas de ecuaciones, matrices y determinantes, espacios vectoriales, bases y dimensión, rango, espacio cociente y transformaciones lineales con sus matrices y el cambio de base, con un primer vistazo a los autovectores en el plano y el espacio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="espacios-y-subespacios">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>lineal</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>Espacios y subespacios vectoriales</h1><p class="lede">Sumar flechas y estirarlas es lo único que se hace con los vectores del plano. Si un conjunto de objetos, sean polinomios, matrices o funciones, admite esas dos operaciones con las mismas reglas, todo lo que se sabe de flechas vale para ellos. Ese conjunto es un espacio vectorial, y sus partes que no se salen de él al sumar y estirar, los subespacios, son lo que el resto del curso va a medir, generar y comparar.</p><p class="descargas"><a href="05-espacios-y-subespacios.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Del plano y el espacio a Rⁿ</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-geometria/03-vectores-en-el-plano.html" target="_blank" rel="noopener">Geometría</a> un vector del plano es una flecha, y con las flechas se hacen solo dos cosas: sumarlas, poniendo una a continuación de la otra, y estirarlas o encogerlas por un número. En el <a href="https://aaramirez.github.io/mate-geometria/06-vectores-en-el-espacio.html" target="_blank" rel="noopener">espacio</a> es igual, con tres coordenadas. Geometría escribe <span class="math">\vec u</span> para una flecha; este curso escribe <span class="math">\mathbf u</span> en negrita, y lo usa también para objetos que no son flechas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en mezclar pinturas. Da igual de qué esté hecha cada una: lo que importa es que puedes mezclar dos y obtener otra, y que puedes diluir o concentrar cualquiera. Un espacio vectorial es cualquier colección de objetos con esas dos operaciones y con las reglas que cabe esperar de ellas, y por eso todo lo que se demuestre con solo esas reglas vale para todos a la vez.</p></div><div class="prose"><p>El primer paso es quedarse con las coordenadas. Un vector del plano es un par <span class="math">(x,y)</span>, uno del espacio una terna, y nada impide usar cinco, cien o un millón de números.</p></div><div class="enunciado enunciado-definicion" id="c05-kn"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(el espacio Kⁿ)</span></p><p>Sea <span class="math">\mathbb K</span> el cuerpo (<i>field</i>: un conjunto de números donde se suma, se resta, se multiplica y se divide con las reglas de siempre) de los escalares, que en este curso es <span class="math">\mathbb R</span> o <span class="math">\mathbb C</span> (la definición general de cuerpo está en <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra abstracta</a>). <span class="math">\mathbb K^n</span> es el conjunto de las listas <span class="math">\mathbf x=(x_1,\dots,x_n)</span> de <span class="math">n</span> escalares, con la suma y el producto por escalares hechos coordenada a coordenada:</p><div class="math-display">(x_1,\dots,x_n)+(y_1,\dots,y_n)=(x_1+y_1,\dots,x_n+y_n),\qquad a(x_1,\dots,x_n)=(ax_1,\dots,ax_n).</div><p>Se escriben en fila en el texto, pero cuando se multiplican por una matriz son <b>columnas</b>. El vector nulo es <span class="math">\mathbf 0=(0,\dots,0)</span> y la base canónica (<i>standard basis</i>) es <span class="math">\mathbf e_1,\dots,\mathbf e_n</span>, donde <span class="math">\mathbf e_i</span> tiene un <span class="math">1</span> en la posición <span class="math">i</span> y ceros en las demás.</p></div><div class="prose"><p>Con <span class="math">n=2</span> y <span class="math">n=3</span> vuelven las flechas. Con <span class="math">n</span> grande aparecen los datos. En la tabla de cinco personas, con las horas de estudio, de sueño y la nota, cada <b>columna</b> es un vector de <span class="math">\mathbb R^5</span>: las horas de estudio son <span class="math">(10,4,8,2,6)</span> y las de sueño <span class="math">(7,8,6,9,5)</span>. Sumarlas o multiplicarlas por 2 tiene sentido (el total de horas, las horas dobles), y no hay ninguna flecha que dibujar.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-kn"><p class="enunciado-t"><b>Ejemplo 5.2</b> <span class="nombre">(operar con los datos)</span></p><p>Con <span class="math">\mathbf e=(10,4,8,2,6)</span> (estudio) y <span class="math">\mathbf s=(7,8,6,9,5)</span> (sueño), <span class="math">\mathbf e+\mathbf s=(17,12,14,11,11)</span> y <span class="math">2\mathbf e=(20,8,16,4,12)</span>. También hay espacios sobre <span class="math">\mathbb C</span>: en <span class="math">\mathbb C^2</span>, <span class="math">i\,(1,i)=(i,-1)</span>. Y <span class="math">\mathbb C^n</span> puede mirarse como espacio sobre <span class="math">\mathbb R</span> (solo se permiten escalares reales), con el doble de «direcciones»: el cuerpo de los escalares es parte de la definición, y cambiarlo cambia el espacio.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 280" role="img" aria-label="De la flecha al espacio abstracto en cuatro escalones. Primero la flecha del plano, con coordenadas (x, y); segundo la terna del espacio, (x, y, z); tercero una lista de n números, el espacio K elevado a n, por ejemplo las horas de estudio de cinco personas, 10, 4, 8, 2 y 6; cuarto un conjunto V cualquiera, como polinomios, matrices o funciones, con una suma y un producto por escalares. Debajo, una franja dice que lo que se conserva en cada escalón es sumar y estirar con las mismas reglas.">
+<defs><marker id="m05-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m05-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">DE LA FLECHA AL ESPACIO ABSTRACTO</text>
+<rect x="20.0" y="44.0" width="134.0" height="180.0" rx="8" class="caja"/>
+<text x="87.0" y="68.0" class="t t-b" text-anchor="middle">Flecha del plano</text>
+<text x="87.0" y="212.0" class="t t-mono t-s" text-anchor="middle">(x, y)</text>
+<rect x="162.0" y="44.0" width="134.0" height="180.0" rx="8" class="caja"/>
+<text x="229.0" y="68.0" class="t t-b" text-anchor="middle">Terna del espacio</text>
+<text x="229.0" y="212.0" class="t t-mono t-s" text-anchor="middle">(x, y, z)</text>
+<rect x="304.0" y="44.0" width="134.0" height="180.0" rx="8" class="caja"/>
+<text x="371.0" y="68.0" class="t t-b" text-anchor="middle">Lista en Kⁿ</text>
+<text x="371.0" y="212.0" class="t t-mono t-s" text-anchor="middle">(x₁, …, xₙ)</text>
+<rect x="446.0" y="44.0" width="134.0" height="180.0" rx="8" class="caja"/>
+<text x="513.0" y="68.0" class="t t-b" text-anchor="middle">Un conjunto V</text>
+<text x="513.0" y="212.0" class="t t-mono t-s" text-anchor="middle">con + y ·</text>
+<path d="M154.0 134.0 L162.0 134.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d1-muted)"/>
+<path d="M296.0 134.0 L304.0 134.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d1-muted)"/>
+<path d="M438.0 134.0 L446.0 134.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d1-muted)"/>
+<path d="M33.0 150.0 L141.0 150.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M87.0 204.0 L87.0 96.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M87.0 150.0 L126.6 117.6" style="fill:none;stroke:var(--accent);stroke-width:2.8" marker-end="url(#m05-d1-accent)"/>
+<path d="M219.0 168.5 L193.2 188.5" style="fill:none;stroke:var(--muted);stroke-width:1.2" marker-end="url(#m05-d1-muted)"/>
+<text x="191.1" y="194.2" class="t t-b t-s" text-anchor="middle" style="fill:var(--muted)">x</text>
+<path d="M212.6 170.0 L269.8 170.0" style="fill:none;stroke:var(--muted);stroke-width:1.2" marker-end="url(#m05-d1-muted)"/>
+<text x="274.6" y="174.0" class="t t-b t-s" text-anchor="middle" style="fill:var(--muted)">y</text>
+<path d="M217.0 174.4 L217.0 117.2" style="fill:none;stroke:var(--muted);stroke-width:1.2" marker-end="url(#m05-d1-muted)"/>
+<text x="217.0" y="116.4" class="t t-b t-s" text-anchor="middle" style="fill:var(--muted)">z</text>
+<path d="M217.0 170.0 L238.3 145.6" style="fill:none;stroke:var(--accent);stroke-width:2.8" marker-end="url(#m05-d1-accent)"/>
+<path d="M357.0 88.0 L350.0 88.0 L350.0 190.0 L357.0 190.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<path d="M385.0 88.0 L392.0 88.0 L392.0 190.0 L385.0 190.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="371.0" y="104.0" class="t t-mono" text-anchor="middle">10</text>
+<text x="371.0" y="124.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="371.0" y="144.0" class="t t-mono" text-anchor="middle">8</text>
+<text x="371.0" y="164.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="371.0" y="184.0" class="t t-mono" text-anchor="middle">6</text>
+<text x="371.0" y="212.0" class="t" text-anchor="start"></text>
+<rect x="456.0" y="84.0" width="114.0" height="112.0" rx="30" style="fill:var(--c-apl);fill-opacity:0.1;stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="513.0" y="114.0" class="t t-s" text-anchor="middle">polinomios</text>
+<text x="513.0" y="136.0" class="t t-s" text-anchor="middle">matrices</text>
+<text x="513.0" y="158.0" class="t t-s" text-anchor="middle">funciones</text>
+<text x="513.0" y="180.0" class="t t-s" text-anchor="middle">sucesiones</text>
+<rect x="20.0" y="238.0" width="560.0" height="30.0" rx="8" style="fill:var(--accent);fill-opacity:0.1;stroke:var(--accent);stroke-width:1.4"/>
+<text x="300.0" y="258.0" class="t t-b" text-anchor="middle">Se conserva lo esencial: sumar y estirar, con las mismas reglas</text>
+</svg></div><figcaption><b>De la flecha al espacio abstracto.</b> Cuatro escalones: la flecha del plano, la terna del espacio, la lista de <span class="math">n</span> números y, al final, cualquier conjunto con una suma y un producto por escalares que cumplan las mismas reglas. Cada escalón conserva solo lo que el siguiente necesita.</figcaption></figure></section>
+<section><h2>Los axiomas de espacio vectorial sobre un cuerpo</h2><div class="prose"><p>La lista de reglas que cumplen la suma y el producto por escalares en <span class="math">\mathbb K^n</span> es corta, y es la que se exige a cualquier otro conjunto.</p></div><div class="enunciado enunciado-definicion" id="c05-espacio"><p class="enunciado-t"><b>Definición 5.3</b> <span class="nombre">(espacio vectorial)</span></p><p>Un <b>espacio vectorial</b> (<i>vector space</i>) sobre <span class="math">\mathbb K</span> es un conjunto <span class="math">V</span> con una <b>suma</b> <span class="math">V\times V\to V</span> y un <b>producto por escalares</b> <span class="math">\mathbb K\times V\to V</span> tales que, para todos <span class="math">\mathbf u,\mathbf v,\mathbf w\in V</span> y <span class="math">a,b\in\mathbb K</span>:</p><ol class="steps"><li><span><span class="math">\mathbf u+\mathbf v=\mathbf v+\mathbf u</span> (conmutativa);</span></li><li><span><span class="math">(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)</span> (asociativa);</span></li><li><span>existe <span class="math">\mathbf 0\in V</span> con <span class="math">\mathbf v+\mathbf 0=\mathbf v</span> (vector nulo);</span></li><li><span>para cada <span class="math">\mathbf v</span> existe <span class="math">-\mathbf v</span> con <span class="math">\mathbf v+(-\mathbf v)=\mathbf 0</span> (opuesto);</span></li><li><span><span class="math">a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v</span>;</span></li><li><span><span class="math">(a+b)\mathbf v=a\mathbf v+b\mathbf v</span>;</span></li><li><span><span class="math">a(b\mathbf v)=(ab)\mathbf v</span>;</span></li><li><span><span class="math">1\mathbf v=\mathbf v</span>.</span></li></ol><p>Los elementos de <span class="math">V</span> se llaman <b>vectores</b> y los de <span class="math">\mathbb K</span>, <b>escalares</b>.</p></div><div class="prose"><p>Los cuatro primeros hablan solo de la suma; los otros cuatro ligan la suma con el producto. <span class="math">\mathbb K^n</span> los cumple todos porque cada uno se reduce, coordenada a coordenada, a una propiedad de los números. Que los ocho hacen falta lo muestran los contraejemplos. En <span class="math">\mathbb R^2</span> con la suma de siempre y el producto <span class="math">a(x,y)=(ax,0)</span> valen los siete primeros, pero <span class="math">1(x,y)=(x,0)\ne(x,y)</span>: falla el octavo, que parecía inofensivo. Y en <span class="math">\mathbb R^2</span> con el producto de siempre y la suma inventada <span class="math">(a,b)\oplus(c,d)=(a+c,\,0)</span> fallan dos. El 3: no hay vector nulo, porque <span class="math">(a,b)\oplus(e,f)=(a+e,0)</span> nunca vale <span class="math">(a,b)</span> si <span class="math">b\ne0</span>; con él, el 4 pierde sentido, pues sin nulo no hay a qué igualar <span class="math">\mathbf v\oplus(-\mathbf v)</span>. Y el 6: <span class="math">(s+t)(a,b)</span> conserva la segunda coordenada, <span class="math">(s+t)b</span>, mientras que <span class="math">s\mathbf v\oplus t\mathbf v</span> la anula. Los demás (1, 2, 5, 7 y 8) sí valen. El laboratorio 2 busca por ti los axiomas que se rompen.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una suma inventada: con (a, b) ⊕ (c, d) = (a + c, 0) en R², el laboratorio busca los axiomas de espacio vectorial que fallan</h3></div><p class="hint">Elige vectores y escalares (o pide otros al azar) y mira, axioma por axioma, los dos lados de cada igualdad. El botón «Buscar un contraejemplo» recorre vectores pequeños hasta dar con uno que rompe el axioma. Compara con la suma de siempre.</p><style>
+[id="05-lab-2"] canvas{max-width:560px;margin:0 auto}
+[id="05-lab-2"] .al5b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px 14px}
+[id="05-lab-2"] .al5b-g label{display:grid;gap:3px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-2"] .al5b-par{display:flex;gap:4px;align-items:center}
+[id="05-lab-2"] .al5b-par input{width:3.4em;text-align:center}
+[id="05-lab-2"] table.al5b-t{border-collapse:collapse;width:100%;font-size:.86rem}
+[id="05-lab-2"] .al5b-t th,[id="05-lab-2"] .al5b-t td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+[id="05-lab-2"] .al5b-t td.m{font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
+[id="05-lab-2"] .al5b-t .si{color:var(--good);font-weight:700}
+[id="05-lab-2"] .al5b-t .no{color:var(--warm);font-weight:700}
+[id="05-lab-2"] .al5b-t .av{color:var(--warm);font-weight:700}
+[id="05-lab-2"] .al5b-t small{display:block;font-weight:400;color:var(--muted)}
+[id="05-lab-2"] .al5b-tw{overflow-x:auto}
+</style>
+<div class="opciones">
+  <label>Suma que se prueba
+    <select id="al5b-op"><option value="inv" selected>La inventada: (a, b) ⊕ (c, d) = (a + c, 0)</option><option value="std">La de siempre: (a, b) + (c, d) = (a + c, b + d)</option></select></label>
+</div>
+<div class="al5b-g">
+  <label>u = (a, b)<span class="al5b-par"><input id="al5b-ua" type="number" step="1" value="2"><input id="al5b-ub" type="number" step="1" value="3"></span></label>
+  <label>v = (c, d)<span class="al5b-par"><input id="al5b-va" type="number" step="1" value="1"><input id="al5b-vb" type="number" step="1" value="-2"></span></label>
+  <label>w = (e, f)<span class="al5b-par"><input id="al5b-wa" type="number" step="1" value="-1"><input id="al5b-wb" type="number" step="1" value="1"></span></label>
+  <label>escalares s y t<span class="al5b-par"><input id="al5b-s" type="number" step="1" value="2"><input id="al5b-t" type="number" step="1" value="3"></span></label>
+</div>
+<div class="btns"><button type="button" id="al5b-buscar" class="primary">Buscar un contraejemplo</button><button type="button" id="al5b-azar">Otros al azar</button><span class="hint">semilla <output id="al5b-sem">1</output></span></div>
+<div class="al5b-tw"><table class="al5b-t" id="al5b-tabla"></table></div>
+<canvas id="al5b-cv" role="img" aria-label="Plano con los vectores u en azul y v en rosa, su suma inventada u ⊕ v en verde, que siempre cae sobre el eje x, y la suma usual u + v en guiones grises para comparar."></canvas>
+<p class="hint">La tabla compara, para tus vectores y escalares, los dos lados de cada axioma. «Buscar un contraejemplo» recorre vectores pequeños hasta encontrar uno que rompe el primer axioma que aún no falló. El axioma 3 se prueba con el candidato (0, 0); ningún otro sirve, porque el resultado de ⊕ siempre tiene segunda coordenada 0. El axioma 4 se marca con ⚠: su igualdad sale, pero sin nulo no tiene sentido. Con la suma inventada fallan el 3 y el 6.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>u</span><span><i style="background:var(--c-apl)"></i>v</span><span><i style="background:var(--good)"></i>u ⊕ v (la suma que se prueba)</span><span><i style="background:var(--muted)"></i>u + v usual</span></div>
+<div class="readout texto" id="al5b-out" aria-live="polite"></div></div><div class="prose"><p>Con solo los axiomas se demuestran las propiedades que uno daría por obvias.</p></div><div class="enunciado enunciado-proposicion" id="c05-basicas"><p class="enunciado-t"><b>Proposición 5.4</b> <span class="nombre">(consecuencias de los axiomas)</span></p><p>En todo espacio vectorial <span class="math">V</span>: (a) el vector nulo y el opuesto de cada vector son únicos; (b) <span class="math">0\mathbf v=\mathbf 0</span> y <span class="math">a\mathbf 0=\mathbf 0</span>; (c) <span class="math">(-1)\mathbf v=-\mathbf v</span>; (d) si <span class="math">a\mathbf v=\mathbf 0</span>, entonces <span class="math">a=0</span> o <span class="math">\mathbf v=\mathbf 0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-basicas">Proposición 5.4</a></summary><p>(b) Por el axioma 6, <span class="math">0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v</span>; al sumar <span class="math">-(0\mathbf v)</span> a los dos lados queda <span class="math">\mathbf 0=0\mathbf v</span>. Igual, por el 5, <span class="math">a\mathbf 0=a(\mathbf 0+\mathbf 0)=a\mathbf 0+a\mathbf 0</span>, y se cancela. (a) Si <span class="math">\mathbf w</span> cumple <span class="math">\mathbf v+\mathbf w=\mathbf 0</span>, entonces <span class="math">\mathbf w=\mathbf w+\mathbf 0=\mathbf w+(\mathbf v+(-\mathbf v))=(\mathbf w+\mathbf v)+(-\mathbf v)=\mathbf 0+(-\mathbf v)=-\mathbf v</span>, donde el axioma 1 da <span class="math">\mathbf w+\mathbf v=\mathbf v+\mathbf w=\mathbf 0</span> y también <span class="math">\mathbf 0+(-\mathbf v)=(-\mathbf v)+\mathbf 0=-\mathbf v</span>: el opuesto es único, y el mismo argumento con dos vectores nulos da que solo hay uno. (c) <span class="math">\mathbf v+(-1)\mathbf v=1\mathbf v+(-1)\mathbf v=(1-1)\mathbf v=0\mathbf v=\mathbf 0</span>, y por (a) <span class="math">(-1)\mathbf v=-\mathbf v</span>. (d) Si <span class="math">a\ne0</span>, <span class="math">\mathbf v=1\mathbf v=(a^{-1}a)\mathbf v=a^{-1}(a\mathbf v)=a^{-1}\mathbf 0=\mathbf 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 340" role="img" aria-label="Los ocho axiomas de espacio vectorial en dos grupos, con un ejemplo numérico en R dos. A la izquierda, los de la suma: uno, conmutativa, (1,2)+(3,0) igual a (3,0)+(1,2); dos, asociativa; tres, vector nulo, (1,2)+(0,0) igual a (1,2); cuatro, opuesto, (1,2)+(−1,−2) igual a (0,0). A la derecha, los que ligan escalares y suma: cinco, 2 por la suma (1,2)+(3,0) es (2,4)+(6,0); seis, (2+3)(1,2) es (2,4)+(3,6); siete, 2(3(1,2)) es 6(1,2); ocho, 1(1,2) es (1,2).">
+<defs></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LOS OCHO AXIOMAS, EN DOS GRUPOS</text>
+<rect x="20.0" y="44.0" width="280.0" height="280.0" rx="10" style="fill:var(--accent);fill-opacity:0.06;stroke:var(--accent);stroke-width:1.4"/>
+<text x="160.0" y="66.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">SUMA</text>
+<circle cx="42.0" cy="91.0" r="11" style="fill:var(--accent)"/>
+<text x="42.0" y="95.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="62.0" y="92.0" class="t t-b" text-anchor="start">Conmutativa</text>
+<text x="62.0" y="108.0" class="t t-mono t-s" text-anchor="start">u+v = v+u</text>
+<text x="62.0" y="122.0" class="t t-mono t-s t-m" text-anchor="start">(1,2)+(3,0) = (3,0)+(1,2)</text>
+<circle cx="42.0" cy="147.0" r="11" style="fill:var(--accent)"/>
+<text x="42.0" y="151.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="62.0" y="148.0" class="t t-b" text-anchor="start">Asociativa</text>
+<text x="62.0" y="164.0" class="t t-mono t-s" text-anchor="start">(u+v)+w = u+(v+w)</text>
+<text x="62.0" y="178.0" class="t t-mono t-s t-m" text-anchor="start">(4,2)+(0,1) = (1,2)+(3,1)</text>
+<circle cx="42.0" cy="203.0" r="11" style="fill:var(--accent)"/>
+<text x="42.0" y="207.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="62.0" y="204.0" class="t t-b" text-anchor="start">Vector nulo</text>
+<text x="62.0" y="220.0" class="t t-mono t-s" text-anchor="start">v+0 = v</text>
+<text x="62.0" y="234.0" class="t t-mono t-s t-m" text-anchor="start">(1,2)+(0,0) = (1,2)</text>
+<circle cx="42.0" cy="259.0" r="11" style="fill:var(--accent)"/>
+<text x="42.0" y="263.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="62.0" y="260.0" class="t t-b" text-anchor="start">Opuesto</text>
+<text x="62.0" y="276.0" class="t t-mono t-s" text-anchor="start">v+(−v) = 0</text>
+<text x="62.0" y="290.0" class="t t-mono t-s t-m" text-anchor="start">(1,2)+(−1,−2) = (0,0)</text>
+<rect x="320.0" y="44.0" width="280.0" height="280.0" rx="10" style="fill:var(--c-apl);fill-opacity:0.06;stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="460.0" y="66.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--c-apl)">ESCALARES Y SUMA</text>
+<circle cx="342.0" cy="91.0" r="11" style="fill:var(--c-apl)"/>
+<text x="342.0" y="95.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="362.0" y="92.0" class="t t-b" text-anchor="start">Distribuye en vectores</text>
+<text x="362.0" y="108.0" class="t t-mono t-s" text-anchor="start">a(u+v) = au+av</text>
+<text x="362.0" y="122.0" class="t t-mono t-s t-m" text-anchor="start">2((1,2)+(3,0)) = (2,4)+(6,0)</text>
+<circle cx="342.0" cy="147.0" r="11" style="fill:var(--c-apl)"/>
+<text x="342.0" y="151.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="362.0" y="148.0" class="t t-b" text-anchor="start">Distribuye en escalares</text>
+<text x="362.0" y="164.0" class="t t-mono t-s" text-anchor="start">(a+b)v = av+bv</text>
+<text x="362.0" y="178.0" class="t t-mono t-s t-m" text-anchor="start">(2+3)(1,2) = (2,4)+(3,6)</text>
+<circle cx="342.0" cy="203.0" r="11" style="fill:var(--c-apl)"/>
+<text x="342.0" y="207.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="362.0" y="204.0" class="t t-b" text-anchor="start">Asociativa mixta</text>
+<text x="362.0" y="220.0" class="t t-mono t-s" text-anchor="start">a(bv) = (ab)v</text>
+<text x="362.0" y="234.0" class="t t-mono t-s t-m" text-anchor="start">2(3(1,2)) = 6(1,2)</text>
+<circle cx="342.0" cy="259.0" r="11" style="fill:var(--c-apl)"/>
+<text x="342.0" y="263.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="362.0" y="260.0" class="t t-b" text-anchor="start">Unidad</text>
+<text x="362.0" y="276.0" class="t t-mono t-s" text-anchor="start">1v = v</text>
+<text x="362.0" y="290.0" class="t t-mono t-s t-m" text-anchor="start">1(1,2) = (1,2)</text>
+</svg></div><figcaption><b>Los ocho axiomas, en dos grupos.</b> A la izquierda, los cuatro de la suma (conmutativa, asociativa, nulo, opuesto), cada uno con su ejemplo numérico en <span class="math">\mathbb R^2</span>. A la derecha, los cuatro que ligan escalares y suma (dos distributivas, asociativa mixta y <span class="math">1\mathbf v=\mathbf v</span>).</figcaption></figure></section>
+<section><h2>Ejemplos: polinomios, matrices, funciones y sucesiones</h2><div class="prose"><p>La palabra «vector» deja de significar «flecha». Los ejemplos que acompañan al curso:</p><ul><li><b>Polinomios.</b> <span class="math">\mathcal P_n</span> es el conjunto de los polinomios de grado a lo sumo <span class="math">n</span>, con coeficientes en <span class="math">\mathbb K</span>, con la suma de polinomios y el producto por un número. El nulo es el polinomio <span class="math">0</span>. Ojo: los polinomios de grado <i>exactamente</i> <span class="math">n</span> no forman un espacio, porque <span class="math">x^3+x</span> y <span class="math">-x^3</span> tienen grado 3 y su suma, <span class="math">x</span>, no.</li><li><b>Matrices.</b> <span class="math">M_{m\times n}(\mathbb K)</span>, con la suma entrada a entrada y el producto de una matriz por un escalar; el nulo es la matriz <span class="math">O</span>.</li><li><b>Funciones.</b> <span class="math">C[a,b]</span>, las funciones continuas de <span class="math">[a,b]</span> en <span class="math">\mathbb R</span>, con <span class="math">(f+g)(x)=f(x)+g(x)</span> y <span class="math">(af)(x)=a\,f(x)</span>; el nulo es la función constante <span class="math">0</span> y el opuesto de <span class="math">f</span> es <span class="math">-f</span>. Que la suma de continuas sea continua es un teorema de Funciones, y es lo que hace falta para que la suma «caiga» en el conjunto.</li><li><b>Sucesiones.</b> <span class="math">\mathbb R^{\mathbb N}</span>, las sucesiones <span class="math">(s_1,s_2,s_3,\dots)</span> de reales, sumadas y multiplicadas término a término.</li></ul><p>En los cuatro casos los ocho axiomas se heredan de las propiedades de los números, igual que en <span class="math">\mathbb K^n</span>, y por eso nadie los comprueba uno a uno: basta ver que las operaciones están bien definidas, es decir, que el resultado vive en el mismo conjunto. En los dos primeros, además, hay un número finito de «coordenadas»: <span class="math">\mathcal P_n</span> se parece a <span class="math">\mathbb K^{n+1}</span> (los coeficientes) y <span class="math">M_{m\times n}(\mathbb K)</span> a <span class="math">\mathbb K^{mn}</span>. Ese «se parece» se precisa en el <a href="10-transformaciones-lineales.html">capítulo 10</a>.</p></div><div class="enunciado enunciado-observacion" id="c05-funciones"><p class="enunciado-t"><b>Observación 5.5</b> <span class="nombre">(todos son funciones)</span></p><p>Los cuatro ejemplos son casos de una sola idea. Una lista <span class="math">(x_1,\dots,x_n)</span> es una función de <span class="math">\{1,\dots,n\}</span> en <span class="math">\mathbb K</span>; una sucesión, una función de <span class="math">\mathbb N</span> en <span class="math">\mathbb K</span>; una matriz de <span class="math">m\times n</span>, una función de <span class="math">\{1,\dots,m\}\times\{1,\dots,n\}</span> en <span class="math">\mathbb K</span>. Para cualquier conjunto <span class="math">X</span>, las funciones <span class="math">X\to\mathbb K</span>, sumadas y multiplicadas por escalares punto a punto, forman un espacio vectorial, y los ocho axiomas se verifican de una vez, porque en cada punto son los axiomas de los números. Las funciones continuas y los polinomios son partes de ese espacio grande.</p></div><div class="prose"><p>En cambio, <span class="math">C[a,b]</span> y <span class="math">\mathbb R^{\mathbb N}</span> no se parecen a ningún <span class="math">\mathbb K^n</span>: tienen infinitas direcciones independientes.</p></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 380" role="img" aria-label="Cuatro espacios vectoriales cuyos vectores no son flechas, con la suma de dos de ellos. Polinomios: 1+2x más 3−x+x al cuadrado da 4+x+x al cuadrado, con coeficientes (1,2,0)+(3,−1,1)=(4,1,1). Matrices de dos por dos: la suma se hace entrada a entrada, y el resultado tiene filas (1,3) y (3,2). Funciones: la gráfica de f más la de g, punto a punto, da la gráfica de f+g. Sucesiones: (1,1,1,…) más (1,2,3,…) da (2,3,4,…). Cada tarjeta menciona su vector nulo.">
+<defs></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">CUATRO ESPACIOS, LA MISMA SUMA</text>
+<rect x="20.0" y="40.0" width="280.0" height="160.0" rx="8" class="caja"/>
+<rect x="320.0" y="40.0" width="280.0" height="160.0" rx="8" class="caja"/>
+<rect x="20.0" y="210.0" width="280.0" height="160.0" rx="8" class="caja"/>
+<rect x="320.0" y="210.0" width="280.0" height="160.0" rx="8" class="caja"/>
+<text x="34.0" y="64.0" class="t t-b" text-anchor="start">Polinomios 𝒫₂</text>
+<text x="34.0" y="92.0" class="t t-mono t-s" text-anchor="start">u = 1 + 2x</text>
+<text x="34.0" y="112.0" class="t t-mono t-s" text-anchor="start">v = 3 − x + x²</text>
+<path d="M34.0 122.0 L190.0 122.0" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<text x="34.0" y="140.0" class="t t-mono t-s" text-anchor="start" style="fill:var(--accent)">u+v = 4 + x + x²</text>
+<text x="34.0" y="164.0" class="t t-mono t-s t-m" text-anchor="start">(1,2,0)+(3,−1,1)=(4,1,1)</text>
+<text x="34.0" y="186.0" class="t t-s t-m" text-anchor="start">nulo: el polinomio 0</text>
+<text x="334.0" y="64.0" class="t t-b" text-anchor="start">Matrices M₂ₓ₂</text>
+<path d="M343.0 94.0 L336.0 94.0 L336.0 140.0 L343.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<path d="M389.0 94.0 L396.0 94.0 L396.0 140.0 L389.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="354.0" y="110.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="378.0" y="110.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="354.0" y="132.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="378.0" y="132.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="420.0" y="118.0" class="t t-b" text-anchor="middle">+</text>
+<path d="M443.0 94.0 L436.0 94.0 L436.0 140.0 L443.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<path d="M489.0 94.0 L496.0 94.0 L496.0 140.0 L489.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="454.0" y="110.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="478.0" y="110.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="454.0" y="132.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="478.0" y="132.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="520.0" y="118.0" class="t t-b" text-anchor="middle">=</text>
+<path d="M539.0 94.0 L532.0 94.0 L532.0 140.0 L539.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<path d="M585.0 94.0 L592.0 94.0 L592.0 140.0 L585.0 140.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="550.0" y="110.0" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="574.0" y="110.0" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">3</text>
+<text x="550.0" y="132.0" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">3</text>
+<text x="574.0" y="132.0" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">2</text>
+<text x="334.0" y="164.0" class="t t-s t-m" text-anchor="start">entrada a entrada</text>
+<text x="334.0" y="186.0" class="t t-s t-m" text-anchor="start">nulo: la matriz O</text>
+<text x="34.0" y="234.0" class="t t-b" text-anchor="start">Funciones C[a,b]</text>
+<path d="M34.0 348.0 L164.0 348.0" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<path d="M34.0 256.0 L34.0 356.0" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<path d="M34.0 306.0 L38.0 304.7 L42.0 303.4 L46.0 302.0 L50.0 300.7 L54.0 299.4 L58.0 298.1 L62.0 296.8 L66.0 295.4 L70.0 294.1 L74.0 292.8 L78.0 291.5 L82.0 290.2 L86.0 288.8 L90.0 287.5 L94.0 286.2 L98.0 284.9 L102.0 283.6 L106.0 282.2 L110.0 280.9 L114.0 279.6 L118.0 278.3 L122.0 277.0 L126.0 275.6 L130.0 274.3 L134.0 273.0 L138.0 271.7 L142.0 270.4 L146.0 269.0 L150.0 267.7 L154.0 266.4 L158.0 265.1 L162.0 263.8" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;stroke-linejoin:round;fill:none"/>
+<path d="M34.0 306.0 L38.0 301.6 L42.0 297.4 L46.0 293.6 L50.0 290.2 L54.0 287.5 L58.0 285.5 L62.0 284.3 L66.0 284.0 L70.0 284.6 L74.0 286.0 L78.0 288.2 L82.0 291.1 L86.0 294.7 L90.0 298.6 L94.0 302.9 L98.0 307.3 L102.0 311.6 L106.0 315.7 L110.0 319.5 L114.0 322.6 L118.0 325.2 L122.0 326.9 L126.0 327.9 L130.0 327.9 L134.0 327.1 L138.0 325.4 L142.0 323.0 L146.0 319.9 L150.0 316.2 L154.0 312.1 L158.0 307.8 L162.0 303.4" style="stroke:var(--c-apl);stroke-width:1.8;stroke-linejoin:round;fill:none"/>
+<path d="M34.0 306.0 L38.0 300.3 L42.0 294.8 L46.0 289.6 L50.0 284.9 L54.0 280.9 L58.0 277.6 L62.0 275.1 L66.0 273.4 L70.0 272.7 L74.0 272.8 L78.0 273.7 L82.0 275.3 L86.0 277.5 L90.0 280.2 L94.0 283.1 L98.0 286.2 L102.0 289.2 L106.0 292.0 L110.0 294.4 L114.0 296.2 L118.0 297.5 L122.0 297.9 L126.0 297.5 L130.0 296.2 L134.0 294.1 L138.0 291.1 L142.0 287.4 L146.0 282.9 L150.0 277.9 L154.0 272.5 L158.0 266.9 L162.0 261.2" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:none"/>
+<text x="188.0" y="272.0" class="t t-b t-s" text-anchor="start" style="fill:var(--muted)">f</text>
+<text x="188.0" y="292.0" class="t t-b t-s" text-anchor="start" style="fill:var(--c-apl)">g</text>
+<text x="188.0" y="312.0" class="t t-b t-s" text-anchor="start" style="fill:var(--accent)">f + g</text>
+<text x="188.0" y="338.0" class="t t-s t-m" text-anchor="start">punto a punto</text>
+<text x="188.0" y="356.0" class="t t-s t-m" text-anchor="start">nulo: f = 0</text>
+<text x="334.0" y="234.0" class="t t-b" text-anchor="start">Sucesiones ℝᴺ</text>
+<text x="334.0" y="262.0" class="t t-mono t-s" text-anchor="start">u = (1, 1, 1, 1, …)</text>
+<text x="334.0" y="282.0" class="t t-mono t-s" text-anchor="start">v = (1, 2, 3, 4, …)</text>
+<path d="M334.0 292.0 L510.0 292.0" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<text x="334.0" y="310.0" class="t t-mono t-s" text-anchor="start" style="fill:var(--accent)">u+v = (2, 3, 4, 5, …)</text>
+<text x="334.0" y="334.0" class="t t-s t-m" text-anchor="start">término a término</text>
+<text x="334.0" y="356.0" class="t t-s t-m" text-anchor="start">nulo: (0, 0, 0, …)</text>
+</svg></div><figcaption><b>Cuatro vectores que no son flechas.</b> El mismo par de operaciones en cuatro espacios: la suma de dos polinomios (coeficiente a coeficiente), de dos matrices (entrada a entrada), de dos funciones (punto a punto) y de dos sucesiones (término a término), cada una con su vector nulo.</figcaption></figure><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Vectores que no son flechas: suma dos polinomios, dos matrices o dos funciones y mira la operación en su propia representación</h3></div><p class="hint">Elige el tipo de vector, escribe los coeficientes de <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> y un escalar <span class="math">k</span>. Verás <span class="math">\mathbf u+\mathbf v</span> y <span class="math">k\mathbf u</span> en la forma propia de cada tipo (gráficas de polinomios y de funciones, entradas de las matrices) junto con la lista de coeficientes en <span class="math">\mathbb K^n</span> que los representa.</p><style>
+[id="05-lab-3"] canvas{max-width:660px;margin:0 auto}
+[id="05-lab-3"] .al5c-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 18px}
+[id="05-lab-3"] .al5c-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-3"] .al5c-f input{width:3.6em;text-align:center}
+[id="05-lab-3"] .al5c-f .rot{min-width:4.8em;color:var(--ink)}
+</style>
+<div class="opciones">
+  <label>Tipo de vector
+    <select id="al5c-tipo"><option value="pol" selected>Polinomios: a + bx + cx²</option><option value="mat">Matrices de 2×2</option><option value="fun">Funciones: a·sen x + b·cos x + c·x</option></select></label>
+</div>
+<div class="al5c-g">
+  <div class="al5c-f" id="al5c-uin"></div>
+  <div class="al5c-f" id="al5c-vin"></div>
+  <div class="al5c-f"><span class="rot">escalar k</span><input id="al5c-k" type="number" step="0.5" value="2"></div>
+</div>
+<div class="ctls" id="al5c-x0w"><label class="ctl">Un punto x₀ para mirar la suma punto a punto <output id="al5c-x0-o"></output>
+  <input id="al5c-x0" type="range" min="-3" max="3" step="0.25" value="1"></label></div>
+<div class="btns"><button type="button" id="al5c-ej" class="primary">Un ejemplo del capítulo</button><button type="button" id="al5c-cero">Poner v = vector nulo</button></div>
+<canvas id="al5c-cv" role="img" aria-label="Gráfica de las dos funciones u y v, de su suma u + v y del múltiplo k por u, para polinomios y funciones; para matrices, barras con las cuatro entradas de u, v, u + v y k por u."></canvas>
+<p class="hint">Cambia los coeficientes de u y de v y el escalar k. La suma y el múltiplo se hacen coeficiente a coeficiente, y las gráficas muestran la operación punto a punto: en cada x₀, el valor de u + v es el valor de u más el de v.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>u</span><span><i style="background:var(--warm)"></i>v</span><span><i style="background:var(--accent)"></i>u + v</span><span><i style="background:var(--good)"></i>k·u</span></div>
+<div class="readout texto" id="al5c-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Señales y funciones como vectores.</b> Un archivo de audio de calidad de CD guarda 44 100 muestras por segundo: un segundo de sonido es un vector de <span class="math">\mathbb R^{44100}</span> (por canal). Mezclar dos pistas es sumar sus vectores y subir el volumen es multiplicar por un escalar; un efecto como el eco es una combinación de la señal con copias retrasadas de sí misma. El formato JPEG (<i>Joint Photographic Experts Group</i>, el de las fotos comprimidas) trabaja con bloques de <span class="math">8\times8</span> píxeles, cada uno una matriz de <span class="math">M_8(\mathbb R)</span>, es decir, un vector de <span class="math">\mathbb R^{64}</span>. Y las <a href="https://en.wikipedia.org/wiki/Fourier_series" target="_blank" rel="noopener">series de Fourier</a> tratan una señal periódica como un vector del espacio de funciones, escrita como suma de senos y cosenos: ese paso, de una lista de números a una función, es el que da sentido a los espacios abstractos de este capítulo.</p></div></section>
+<section><h2>Subespacios y el criterio para reconocerlos</h2><div class="prose"><p>Muchos conjuntos interesantes viven <i>dentro</i> de un espacio más grande: las soluciones de un sistema homogéneo dentro de <span class="math">\mathbb K^n</span>, las matrices simétricas (<i>symmetric</i>, las que cumplen <span class="math">A^{\mathsf T}=A</span>) dentro de las matrices. Cuando un subconjunto es por sí mismo un espacio, con las mismas operaciones, se llama subespacio.</p></div><div class="enunciado enunciado-definicion" id="c05-subespacio"><p class="enunciado-t"><b>Definición 5.6</b> <span class="nombre">(subespacio)</span></p><p>Un subconjunto <span class="math">W</span> de un espacio vectorial <span class="math">V</span> sobre <span class="math">\mathbb K</span> es un <b>subespacio</b> (<i>subspace</i>) de <span class="math">V</span> si, con la suma y el producto por escalares de <span class="math">V</span>, es un espacio vectorial sobre <span class="math">\mathbb K</span>. Se escribe <span class="math">W\le V</span>.</p></div><div class="prose"><p>Comprobar los ocho axiomas en cada caso sería un desperdicio, porque siete se heredan de <span class="math">V</span> sin esfuerzo. Basta una lista corta.</p></div><div class="enunciado enunciado-teorema" id="c05-criterio"><p class="enunciado-t"><b>Teorema 5.7</b> <span class="nombre">(criterio del subespacio)</span></p><p>Un subconjunto <span class="math">W</span> de <span class="math">V</span> es un subespacio si y solo si (i) <span class="math">\mathbf 0\in W</span>; (ii) si <span class="math">\mathbf u,\mathbf v\in W</span>, entonces <span class="math">\mathbf u+\mathbf v\in W</span>; (iii) si <span class="math">a\in\mathbb K</span> y <span class="math">\mathbf v\in W</span>, entonces <span class="math">a\mathbf v\in W</span>. Equivale a pedir que <span class="math">W</span> no sea vacío y que <span class="math">a\mathbf u+b\mathbf v\in W</span> para <span class="math">\mathbf u,\mathbf v\in W</span> y <span class="math">a,b\in\mathbb K</span>.</p></div><div class="prose"><p>Antes de demostrarlo, el plano. Los subespacios de <span class="math">\mathbb R^2</span> que se ven a simple vista son el origen, las rectas que pasan por el origen y todo el plano. La recta <span class="math">y=2x</span> lo es: la suma de dos de sus puntos y cualquier múltiplo caen en ella. La recta <span class="math">y=2x+1</span> no, porque no contiene a <span class="math">(0,0)</span>. El primer cuadrante, <span class="math">x\ge0</span>, <span class="math">y\ge0</span>, contiene el origen y es cerrado bajo la suma (<i>closed under addition</i>: sumar dos de sus elementos da otro elemento del conjunto), pero <span class="math">(-1)(1,1)=(-1,-1)</span> se sale. Los dos ejes juntos son cerrados bajo múltiplos, pero <span class="math">(1,0)+(0,1)=(1,1)</span> no está en ninguno. En el <a href="07-bases-y-dimension.html">capítulo 7</a> se demuestra, como corolario de la dimensión, que no hay más subespacios de <span class="math">\mathbb R^2</span> que esos tres tipos. En <span class="math">\mathbb R^3</span> son el origen, las rectas y los planos por el origen, y todo el espacio.</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 440" role="img" aria-label="Subespacios de R dos y conjuntos que no lo son. Arriba, tres que sí: el origen solo, una recta que pasa por el origen y todo el plano. Abajo, tres que no: la recta y igual 2x más 1, que no pasa por el origen; el primer cuadrante, donde el opuesto de (1,1) se sale; y la unión de los dos ejes, donde la suma de (1,0) y (0,1) se sale.">
+<defs><marker id="m05-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m05-d4-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">SUBESPACIOS DE ℝ² Y LO QUE NO LO ES</text>
+<text x="20.0" y="52.0" class="t t-xs t-b k-red" text-anchor="start" style="fill:var(--good)">SÍ LO SON</text>
+<text x="20.0" y="250.0" class="t t-xs t-b k-red" text-anchor="start" style="fill:var(--warm)">NO LO SON</text>
+<rect x="20.0" y="62.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M24.0 127.0 L206.0 127.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M115.0 189.4 L115.0 64.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="115.0" y="210.0" class="t t-s t-b" text-anchor="middle">{0}</text>
+<text x="115.0" y="224.0" class="t t-s t-m" text-anchor="middle">solo el origen</text>
+<circle cx="115.0" cy="127.0" r="5" style="fill:var(--accent)"/>
+<rect x="220.0" y="62.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M224.0 127.0 L406.0 127.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M315.0 189.4 L315.0 64.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="315.0" y="210.0" class="t t-s t-b" text-anchor="middle">recta por el origen</text>
+<text x="315.0" y="224.0" class="t t-s t-m" text-anchor="middle">y = 2x</text>
+<path d="M283.8 189.4 L346.2 64.6" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<rect x="420.0" y="62.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M424.0 127.0 L606.0 127.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M515.0 189.4 L515.0 64.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.0" y="210.0" class="t t-s t-b" text-anchor="middle">todo el plano</text>
+<text x="515.0" y="224.0" class="t t-s t-m" text-anchor="middle">ℝ²</text>
+<rect x="424.0" y="64.6" width="182.0" height="124.8" rx="0" style="fill:var(--accent);fill-opacity:0.15;stroke:var(--accent);stroke-width:0.1"/>
+<rect x="20.0" y="260.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M24.0 325.0 L206.0 325.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M115.0 387.4 L115.0 262.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="115.0" y="408.0" class="t t-s t-b" text-anchor="middle">y = 2x + 1: no contiene el 0</text>
+<text x="115.0" y="422.0" class="t t-s t-m" text-anchor="middle">falta el origen</text>
+<path d="M70.8 387.4 L133.2 262.6" style="fill:none;stroke:var(--warm);stroke-width:2.6"/>
+<circle cx="115.0" cy="325.0" r="5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<rect x="220.0" y="260.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M224.0 325.0 L406.0 325.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M315.0 387.4 L315.0 262.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="315.0" y="408.0" class="t t-s t-b" text-anchor="middle">x ≥ 0, y ≥ 0</text>
+<text x="315.0" y="422.0" class="t t-s t-m" text-anchor="middle">(−1)(1,1) se sale</text>
+<rect x="315.0" y="262.6" width="91.0" height="62.4" rx="0" style="fill:var(--warm);fill-opacity:0.15;stroke:var(--warm);stroke-width:0.1"/>
+<path d="M315.0 325.0 L341.0 299.0" style="fill:none;stroke:var(--accent);stroke-width:2.4" marker-end="url(#m05-d4-accent)"/>
+<path d="M315.0 325.0 L289.0 351.0" style="fill:none;stroke:var(--warm);stroke-width:2.2;stroke-dasharray:4 3" marker-end="url(#m05-d4-warm)"/>
+<rect x="420.0" y="260.0" width="190.0" height="130.0" rx="8" class="caja"/>
+<path d="M424.0 325.0 L606.0 325.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M515.0 387.4 L515.0 262.6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.0" y="408.0" class="t t-s t-b" text-anchor="middle">los dos ejes</text>
+<text x="515.0" y="422.0" class="t t-s t-m" text-anchor="middle">(1,0)+(0,1) se sale</text>
+<path d="M431.8 325.0 L598.2 325.0" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M515.0 384.8 L515.0 265.2" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M515.0 325.0 L541.0 325.0" style="fill:none;stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#m05-d4-c-apl)"/>
+<path d="M515.0 325.0 L515.0 299.0" style="fill:none;stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#m05-d4-c-apl)"/>
+<circle cx="541.0" cy="299.0" r="5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+</svg></div><figcaption><b>Los subespacios de <span class="math">\mathbb R^2</span> y lo que no lo es.</b> Tres que sí (el origen, una recta por el origen, todo el plano) y tres que no, cada uno con la propiedad que falla: la recta que no pasa por el origen, el primer cuadrante y la unión de los ejes.</figcaption></figure><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-criterio">Teorema 5.7</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">W</span> es un espacio con las operaciones de <span class="math">V</span>, la suma y el producto por escalares de <span class="math">V</span> aterrizan en <span class="math">W</span> (es parte de ser operaciones de <span class="math">W</span>), lo que da (ii) y (iii); y como <span class="math">W</span> tiene algún elemento <span class="math">\mathbf v</span>, (iii) da <span class="math">0\mathbf v=\mathbf 0\in W</span> por el <a class="ref" href="#c05-basicas">Proposición 5.4</a>. (<span class="math">\Leftarrow</span>) Por (ii) y (iii) las operaciones de <span class="math">V</span> son operaciones de <span class="math">W</span>. Los axiomas 1, 2, 5, 6, 7 y 8 son igualdades entre vectores de <span class="math">W</span> que ya valen en <span class="math">V</span>. El 3 vale por (i), y el 4 porque <span class="math">-\mathbf v=(-1)\mathbf v\in W</span> por (iii) y el <a class="ref" href="#c05-basicas">Proposición 5.4</a>. La versión con <span class="math">a\mathbf u+b\mathbf v</span> sale de (ii) y (iii) y, a la inversa, <span class="math">\mathbf u+\mathbf v</span> es el caso <span class="math">a=b=1</span> y <span class="math">a\mathbf v</span> el caso <span class="math">b=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Es subespacio? Elige un conjunto en R² o R³ y el laboratorio prueba sumas y múltiplos hasta encontrar uno que se sale</h3></div><p class="hint">Elige un conjunto. El laboratorio prueba primero el origen, luego sumas de pares de sus puntos y luego múltiplos, y se detiene en el primer fallo, que dibuja con los vectores usados. Si no encuentra ninguno, el conjunto es un subespacio y la lectura da la razón.</p><style>
+[id="05-lab-1"] canvas{max-width:660px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Espacio
+    <select id="al5a-dim"><option value="2" selected>ℝ² (el plano)</option><option value="3">ℝ³ (el espacio)</option></select></label>
+  <label>Conjunto
+    <select id="al5a-set"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl" id="al5a-girar-l">Girar la vista
+    <input id="al5a-az" type="range" min="0" max="6.28" step="0.02" value="0.6"></label>
+</div>
+<div class="btns"><button type="button" id="al5a-otro" class="primary">Mostrar otro fallo</button></div>
+<canvas id="al5a-cv" role="img" aria-label="El conjunto elegido, dibujado en el plano o en el espacio, con la prueba que lo descarta como subespacio: dos vectores del conjunto en azul y su suma, o un vector y uno de sus múltiplos, en rosa, que cae fuera del conjunto. Si el conjunto es un subespacio no hay ninguna prueba que dibujar."></canvas>
+<p class="hint">Elige un conjunto: el laboratorio prueba el origen, luego sumas de pares de vectores del conjunto y luego múltiplos, y muestra el primer fallo. «Mostrar otro fallo» pasa al siguiente. En el espacio, arrastra en un lugar vacío para girar la vista.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el conjunto y los vectores que están en él</span><span><i style="background:var(--c-apl)"></i>el resultado de la suma o del múltiplo</span><span><i style="background:var(--warm)"></i>el origen, si falta</span></div>
+<div class="readout texto" id="al5a-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 430" role="img" aria-label="Árbol de decisión del criterio del subespacio. Se parte de un subconjunto W de V. Primera pregunta: ¿contiene a W el vector cero? Si no, no es subespacio por falta del origen. Segunda: ¿la suma de dos vectores de W está en W? Si no, no es subespacio y el contraejemplo es un par de vectores. Tercera: ¿cada múltiplo de un vector de W está en W? Si no, no es subespacio y el contraejemplo es un escalar y un vector. Si las tres respuestas son sí, W es un subespacio.">
+<defs><marker id="m05-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m05-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m05-d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL CRITERIO DEL SUBESPACIO, PASO A PASO</text>
+<rect x="60.0" y="46.0" width="280.0" height="36.0" rx="8" style="fill:var(--accent);fill-opacity:0.12;stroke:var(--accent);stroke-width:1.6"/>
+<text x="200.0" y="69.0" class="t t-b" text-anchor="middle">W ⊆ V: ¿es subespacio?</text>
+<rect x="60.0" y="118.0" width="280.0" height="40.0" rx="8" class="caja"/>
+<text x="200.0" y="143.0" class="t t-b" text-anchor="middle">¿0 ∈ W?</text>
+<rect x="420.0" y="116.0" width="160.0" height="44.0" rx="8" style="fill:var(--warm);fill-opacity:0.1;stroke:var(--warm);stroke-width:1.6"/>
+<text x="500.0" y="143.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">No lo es</text>
+<text x="500.0" y="158.0" class="t t-s" text-anchor="middle">Falta el origen</text>
+<path d="M340.0 138.0 L420.0 138.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#m05-d5-warm)"/>
+<text x="350.0" y="132.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="60.0" y="198.0" width="280.0" height="40.0" rx="8" class="caja"/>
+<text x="200.0" y="223.0" class="t t-b" text-anchor="middle">¿u, v ∈ W ⇒ u+v ∈ W?</text>
+<rect x="420.0" y="196.0" width="160.0" height="44.0" rx="8" style="fill:var(--warm);fill-opacity:0.1;stroke:var(--warm);stroke-width:1.6"/>
+<text x="500.0" y="212.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">No lo es</text>
+<text x="500.0" y="226.0" class="t t-s" text-anchor="middle">Hay u, v ∈ W</text>
+<text x="500.0" y="238.0" class="t t-s" text-anchor="middle">con u+v ∉ W</text>
+<path d="M340.0 218.0 L420.0 218.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#m05-d5-warm)"/>
+<text x="350.0" y="212.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="60.0" y="278.0" width="280.0" height="40.0" rx="8" class="caja"/>
+<text x="200.0" y="303.0" class="t t-b" text-anchor="middle">¿a ∈ 𝕂, v ∈ W ⇒ a·v ∈ W?</text>
+<rect x="420.0" y="276.0" width="160.0" height="44.0" rx="8" style="fill:var(--warm);fill-opacity:0.1;stroke:var(--warm);stroke-width:1.6"/>
+<text x="500.0" y="292.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">No lo es</text>
+<text x="500.0" y="306.0" class="t t-s" text-anchor="middle">Hay a y v ∈ W</text>
+<text x="500.0" y="318.0" class="t t-s" text-anchor="middle">con a·v ∉ W</text>
+<path d="M340.0 298.0 L420.0 298.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#m05-d5-warm)"/>
+<text x="350.0" y="292.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M200.0 82.0 L200.0 118.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d5-muted)"/>
+<path d="M200.0 158.0 L200.0 198.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d5-muted)"/>
+<text x="208.0" y="182.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<path d="M200.0 238.0 L200.0 278.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#m05-d5-muted)"/>
+<text x="208.0" y="262.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<path d="M200.0 318.0 L200.0 352.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#m05-d5-good)"/>
+<text x="208.0" y="340.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="60.0" y="354.0" width="280.0" height="44.0" rx="8" style="fill:var(--good);fill-opacity:0.14;stroke:var(--good);stroke-width:2"/>
+<text x="200.0" y="381.0" class="t t-b" text-anchor="middle">Sí es un subespacio</text>
+</svg></div><figcaption><b>¿Es subespacio? El criterio como árbol de decisión.</b> Se prueban en orden el origen, la suma y los múltiplos: si falla alguno, no lo es, y el contraejemplo es el par de vectores o el escalar que lo rompe; si pasan los tres, lo es.</figcaption></figure><div class="prose"><p>Los subespacios se apilan: <span class="math">\mathcal P_0\le\mathcal P_1\le\mathcal P_2\le\cdots\le C[a,b]\le F([a,b],\mathbb R)</span>, donde <span class="math">F([a,b],\mathbb R)</span> es el espacio de <i>todas</i> las funciones de <span class="math">[a,b]</span> en <span class="math">\mathbb R</span> (el de la <a class="ref" href="#c05-funciones">Observación 5.5</a>, con <span class="math">X=[a,b]</span>), cada uno dentro del siguiente, y un subespacio de un subespacio de <span class="math">V</span> es un subespacio de <span class="math">V</span>. Los ejemplos que importan:</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-sub"><p class="enunciado-t"><b>Ejemplo 5.8</b> <span class="nombre">(subespacios y no subespacios)</span></p><p>(a) <span class="math">W=\{(x,y,z)\in\mathbb R^3: x+y+z=0\}</span> es un subespacio: contiene <span class="math">(0,0,0)</span>, y si <span class="math">x+y+z=0</span> y <span class="math">x'+y'+z'=0</span>, la suma cumple <span class="math">(x+x')+(y+y')+(z+z')=0</span> y el múltiplo <span class="math">a(x+y+z)=0</span>. Con <span class="math">=1</span> en lugar de <span class="math">=0</span> no lo es, porque falta el origen. (b) El conjunto de las soluciones de un sistema homogéneo <span class="math">A\mathbf x=\mathbf 0</span> es un subespacio de <span class="math">\mathbb K^n</span>, porque <span class="math">A(\mathbf u+\mathbf v)=A\mathbf u+A\mathbf v=\mathbf 0</span> y <span class="math">A(a\mathbf u)=a\,A\mathbf u=\mathbf 0</span>. Es el espacio nulo <span class="math">\operatorname{Nu}(A)</span>, que el <a href="08-rango.html">capítulo 8</a> estudia entero. En cambio, las soluciones de <span class="math">A\mathbf x=\mathbf b</span> con <span class="math">\mathbf b\ne\mathbf 0</span> no lo son: no incluyen el origen. (c) En <span class="math">\mathcal P_3</span>, los polinomios con <span class="math">p(1)=0</span> forman un subespacio, y los que cumplen <span class="math">p(0)=1</span> no. En <span class="math">M_n(\mathbb K)</span>, las matrices simétricas (<span class="math">A^{\mathsf T}=A</span>) forman un subespacio, y las invertibles no: <span class="math">I</span> y <span class="math">-I</span> son invertibles y su suma es <span class="math">O</span>. (d) En la tabla de datos, las <b>columnas centradas</b> viven en <span class="math">W=\{\mathbf v\in\mathbb R^5: v_1+\dots+v_5=0\}</span>, un subespacio por el mismo argumento de (a): la columna centrada de horas de estudio, <span class="math">(4,-2,2,-4,0)</span>, suma 0, y las columnas originales (que suman 30, 35 y 60) no están en <span class="math">W</span>. Centrar los datos es llevar cada columna a <span class="math">W</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 600 416" role="img" aria-label="Subespacios de R tres y sus inclusiones, de abajo hacia arriba. Abajo el origen. Encima tres rectas por el origen: la recta generada por (1,−1,0), la generada por (1,1,−2) y la generada por (1,1,0). Encima dos planos: U, de ecuación x+y+z=0, y W, de ecuación x=y. La recta de (1,−1,0) está contenida en U; la de (1,1,−2) está en U y en W, y es su intersección; la de (1,1,0) está en W. Arriba, todo R tres.">
+<defs></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LOS SUBESPACIOS DE ℝ³ Y SUS INCLUSIONES</text>
+<rect x="220.0" y="36.0" width="160.0" height="40.0" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:1.8"/>
+<text x="300.0" y="61.0" class="t t-b" text-anchor="middle">todo ℝ³</text>
+<rect x="105.0" y="140.0" width="170.0" height="40.0" rx="8" style="fill:var(--c-apl);fill-opacity:0.14;stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="190.0" y="157.0" class="t t-b" text-anchor="middle">plano U</text>
+<text x="190.0" y="173.0" class="t t-s t-m" text-anchor="middle">x + y + z = 0</text>
+<rect x="325.0" y="140.0" width="170.0" height="40.0" rx="8" style="fill:var(--c-apl);fill-opacity:0.14;stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="410.0" y="157.0" class="t t-b" text-anchor="middle">plano W</text>
+<text x="410.0" y="173.0" class="t t-s t-m" text-anchor="middle">x = y</text>
+<rect x="25.0" y="250.0" width="150.0" height="40.0" rx="8" style="fill:var(--good);fill-opacity:0.14;stroke:var(--good);stroke-width:1.8"/>
+<text x="100.0" y="267.0" class="t t-b" text-anchor="middle">recta</text>
+<text x="100.0" y="283.0" class="t t-s t-m" text-anchor="middle">t(1, −1, 0)</text>
+<rect x="225.0" y="250.0" width="150.0" height="40.0" rx="8" style="fill:var(--good);fill-opacity:0.14;stroke:var(--good);stroke-width:1.8"/>
+<text x="300.0" y="267.0" class="t t-b" text-anchor="middle">recta U ∩ W</text>
+<text x="300.0" y="283.0" class="t t-s t-m" text-anchor="middle">t(1, 1, −2)</text>
+<rect x="425.0" y="250.0" width="150.0" height="40.0" rx="8" style="fill:var(--good);fill-opacity:0.14;stroke:var(--good);stroke-width:1.8"/>
+<text x="500.0" y="267.0" class="t t-b" text-anchor="middle">recta</text>
+<text x="500.0" y="283.0" class="t t-s t-m" text-anchor="middle">t(1, 1, 0)</text>
+<rect x="235.0" y="340.0" width="130.0" height="40.0" rx="8" style="fill:var(--muted);fill-opacity:0.14;stroke:var(--muted);stroke-width:1.8"/>
+<text x="300.0" y="357.0" class="t t-b" text-anchor="middle">{0}</text>
+<text x="300.0" y="373.0" class="t t-s t-m" text-anchor="middle">el origen</text>
+<path d="M190.0 140.0 L300.0 76.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M410.0 140.0 L300.0 76.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M100.0 250.0 L190.0 180.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M300.0 250.0 L190.0 180.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M300.0 250.0 L410.0 180.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M500.0 250.0 L410.0 180.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M100.0 290.0 L300.0 340.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M300.0 290.0 L300.0 340.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<path d="M500.0 290.0 L300.0 340.0" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
+<text x="20.0" y="408.0" class="t t-s t-m" text-anchor="start">cada línea es una inclusión: lo de abajo está contenido en lo de arriba</text>
+</svg></div><figcaption><b>Los subespacios de <span class="math">\mathbb R^3</span> y sus inclusiones.</b> De abajo arriba: el origen, las rectas por el origen, los planos por el origen y todo el espacio. Cada nivel está contenido en el siguiente; la intersección de dos planos distintos es una recta.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un subespacio dentro de la tabla de datos</h3></div><p>Vas a comprobar con NumPy que las columnas centradas de la tabla de cinco personas suman cero y que cualquier combinación de ellas también, y que las columnas originales no están en ese subespacio. Necesitas Python 3.10 o más reciente. Las prácticas de Python del curso usan una misma carpeta, <code>algebra-lineal</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve a esa práctica y créala antes.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>subespacio.py</code> dentro de <code>algebra-lineal</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las columnas centradas viven en el subespacio de suma cero.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python subespacio.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"># Filas: Ana, Bruno, Carla, Darío, Eva. Columnas: estudio, sueño, nota</span>
+<span class="ln">X = np.array([[10, 7, 16],</span>
+<span class="ln">              [4, 8, 11],</span>
+<span class="ln">              [8, 6, 14],</span>
+<span class="ln">              [2, 9, 9],</span>
+<span class="ln">              [6, 5, 10]], dtype=float)</span>
+<span class="ln">Xc = X - X.mean(axis=0)          # resta a cada columna su media</span>
+<span class="ln"></span>
+<span class="ln">print("sumas de las columnas de X :", X.sum(axis=0))</span>
+<span class="ln">print("sumas de las columnas de Xc:", np.round(Xc.sum(axis=0), 12) + 0.0)</span>
+<span class="ln"></span>
+<span class="ln"># Una combinación lineal cualquiera de las columnas centradas</span>
+<span class="ln">rng = np.random.default_rng(1)</span>
+<span class="ln">a, b, c = rng.normal(size=3)</span>
+<span class="ln">v = a * Xc[:, 0] + b * Xc[:, 1] + c * Xc[:, 2]</span>
+<span class="ln">print("suma de una combinación de las columnas centradas:", round(v.sum(), 12) + 0.0)</span>
+<span class="ln"></span>
+<span class="ln"># Una combinación de las columnas SIN centrar no cae en el subespacio</span>
+<span class="ln">w = X[:, 0] + X[:, 1]</span>
+<span class="ln">print("suma de estudio + sueño:", w.sum())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo con <code>python subespacio.py</code>.</span></li></ol><p><b>Qué observar:</b> las columnas de <span class="math">X</span> suman 30, 35 y 60, así que ninguna está en <span class="math">W</span>, y las de <span class="math">X_c</span> suman 0. La combinación al azar de columnas centradas también suma 0 (puedes cambiar la semilla): <span class="math">W</span> es cerrado bajo sumas y múltiplos. En cambio estudio más sueño suma 65, no 0: fuera del subespacio no hay nada que lo garantice.</p></div></section>
+<section><h2>Intersección y suma de subespacios</h2><div class="prose"><p>Dos subespacios de un mismo espacio se pueden combinar de dos maneras naturales, y solo una de ellas funciona.</p></div><div class="enunciado enunciado-definicion" id="c05-suma"><p class="enunciado-t"><b>Definición 5.9</b> <span class="nombre">(intersección y suma)</span></p><p>Si <span class="math">U</span> y <span class="math">W</span> son subespacios de <span class="math">V</span>, su <b>intersección</b> es <span class="math">U\cap W=\{\mathbf v:\mathbf v\in U\text{ y }\mathbf v\in W\}</span> y su <b>suma</b> (<i>sum</i>) es <span class="math">U+W=\{\mathbf u+\mathbf w:\ \mathbf u\in U,\ \mathbf w\in W\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c05-suma-sub"><p class="enunciado-t"><b>Proposición 5.10</b> <span class="nombre">(intersección y suma son subespacios)</span></p><p><span class="math">U\cap W</span> y <span class="math">U+W</span> son subespacios de <span class="math">V</span>; <span class="math">U+W</span> es el menor subespacio que contiene a <span class="math">U</span> y a <span class="math">W</span>. En cambio, <span class="math">U\cup W</span> es un subespacio solo si <span class="math">U\subseteq W</span> o <span class="math">W\subseteq U</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-suma-sub">Proposición 5.10</a></summary><p>Para <span class="math">U\cap W</span> se usa el criterio: <span class="math">\mathbf 0</span> está en los dos, y si <span class="math">\mathbf u,\mathbf v\in U\cap W</span>, la suma y los múltiplos están en <span class="math">U</span> y en <span class="math">W</span>. Para <span class="math">U+W</span>: <span class="math">\mathbf 0=\mathbf 0+\mathbf 0</span>; <span class="math">(\mathbf u+\mathbf w)+(\mathbf u'+\mathbf w')=(\mathbf u+\mathbf u')+(\mathbf w+\mathbf w')</span> y <span class="math">a(\mathbf u+\mathbf w)=a\mathbf u+a\mathbf w</span>, con <span class="math">\mathbf u+\mathbf u',\,a\mathbf u\in U</span> y <span class="math">\mathbf w+\mathbf w',\,a\mathbf w\in W</span>. Contiene a <span class="math">U</span> (con <span class="math">\mathbf w=\mathbf 0</span>) y a <span class="math">W</span>. Y todo subespacio que contenga a <span class="math">U</span> y a <span class="math">W</span> contiene las sumas <span class="math">\mathbf u+\mathbf w</span>, o sea a <span class="math">U+W</span>. Para la unión: si <span class="math">U\not\subseteq W</span> y <span class="math">W\not\subseteq U</span>, hay <span class="math">\mathbf u\in U\setminus W</span> y <span class="math">\mathbf w\in W\setminus U</span>. Si <span class="math">\mathbf u+\mathbf w</span> estuviera en <span class="math">U</span>, entonces <span class="math">\mathbf w=(\mathbf u+\mathbf w)-\mathbf u</span> estaría en <span class="math">U</span>, y si estuviera en <span class="math">W</span>, lo estaría <span class="math">\mathbf u</span>. Así que <span class="math">\mathbf u+\mathbf w\notin U\cup W</span> y la unión no es cerrada. El recíproco es inmediato: si <span class="math">U\subseteq W</span>, la unión es <span class="math">W</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbb R^2</span>, con <span class="math">U</span> el eje <span class="math">x</span> y <span class="math">W</span> el eje <span class="math">y</span>: <span class="math">U\cap W=\{\mathbf 0\}</span>, y <span class="math">U+W=\mathbb R^2</span>, porque todo <span class="math">(x,y)=(x,0)+(0,y)</span>; la unión es solo la cruz, y <span class="math">(1,1)</span> no está en ella. En <span class="math">\mathbb R^3</span>, dos planos distintos por el origen se cortan en una recta y suman todo el espacio. Con ecuaciones, la intersección es un sistema homogéneo: si <span class="math">U=\{x+y+z=0\}</span> y <span class="math">W=\{x-y=0\}</span>, un punto está en <span class="math">U\cap W</span> si cumple las dos ecuaciones, o sea si es solución de <span class="math">\begin{pmatrix}1&amp;1&amp;1\\1&amp;-1&amp;0\end{pmatrix}\mathbf x=\mathbf 0</span>, y la eliminación del <a href="01-sistemas-lineales.html">capítulo 1</a> da <span class="math">\mathbf x=t(1,1,-2)</span>: una recta, como corresponde a dos planos distintos. Como hay más incógnitas que ecuaciones, el sistema siempre tiene una solución no trivial: dos planos por el origen de <span class="math">\mathbb R^3</span> siempre comparten al menos una recta. Cuánto vale la dimensión de la suma en términos de las otras tres es la fórmula de Grassmann del <a href="07-bases-y-dimension.html">capítulo 7</a>.</p></div><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 620 360" role="img" aria-label="Unión no, suma sí. Dos rectas por el origen en el plano: r, de ecuación y igual x medios, y s, de ecuación y igual menos 2x. Un vector u=(3;1,5) está en r y un vector v=(−1,2) está en s; su suma u+v=(2;3,5) cae fuera de las dos rectas, que se ve completando el paralelogramo. Por eso la unión de r y s no es subespacio, pero la suma r+s es todo el plano, porque cada punto del plano se escribe como suma de un vector de r y uno de s.">
+<defs><marker id="m05-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d7-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m05-d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UNIÓN NO, SUMA SÍ</text>
+<path d="M27.0 190.0 L333.0 190.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M180.0 343.0 L180.0 37.0" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M30.4 264.8 L329.6 115.2" style="fill:none;stroke:var(--accent);stroke-width:2.0"/>
+<path d="M105.2 40.4 L254.8 339.6" style="fill:none;stroke:var(--c-apl);stroke-width:2.0"/>
+<text x="322.8" y="112.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">r</text>
+<text x="95.0" y="52.6" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">s</text>
+<path d="M282.0 139.0 L248.0 71.0" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4"/>
+<path d="M146.0 122.0 L248.0 71.0" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4"/>
+<path d="M180.0 190.0 L282.0 139.0" style="fill:none;stroke:var(--accent);stroke-width:2.8" marker-end="url(#m05-d7-accent)"/>
+<path d="M180.0 190.0 L146.0 122.0" style="fill:none;stroke:var(--c-apl);stroke-width:2.8" marker-end="url(#m05-d7-c-apl)"/>
+<path d="M180.0 190.0 L248.0 71.0" style="fill:none;stroke:var(--good);stroke-width:2.8" marker-end="url(#m05-d7-good)"/>
+<text x="290.0" y="155.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">u</text>
+<text x="138.0" y="116.0" class="t t-b" text-anchor="end" style="fill:var(--c-apl)">v</text>
+<text x="258.0" y="67.0" class="t t-b" text-anchor="start" style="fill:var(--good)">u + v</text>
+<rect x="380.0" y="70.0" width="220.0" height="100.0" rx="8" style="fill:var(--warm);fill-opacity:0.08;stroke:var(--warm);stroke-width:1.6"/>
+<text x="390.0" y="92.0" class="t t-b" text-anchor="start" style="fill:var(--warm)">r ∪ s no es subespacio</text>
+<text x="390.0" y="114.0" class="t t-s" text-anchor="start">u + v no está en r</text>
+<text x="390.0" y="130.0" class="t t-s" text-anchor="start">ni en s: la unión no</text>
+<text x="390.0" y="146.0" class="t t-s" text-anchor="start">es cerrada bajo la suma.</text>
+<rect x="380.0" y="190.0" width="220.0" height="120.0" rx="8" style="fill:var(--good);fill-opacity:0.08;stroke:var(--good);stroke-width:1.6"/>
+<text x="390.0" y="212.0" class="t t-b" text-anchor="start" style="fill:var(--good)">r + s = ℝ²</text>
+<text x="390.0" y="234.0" class="t t-s" text-anchor="start">Todo punto P del plano</text>
+<text x="390.0" y="250.0" class="t t-s" text-anchor="start">es P = u + v con u en r</text>
+<text x="390.0" y="266.0" class="t t-s" text-anchor="start">y v en s: se resuelve un</text>
+<text x="390.0" y="282.0" class="t t-s" text-anchor="start">sistema de 2×2.</text>
+</svg></div><figcaption><b>Unión no, suma sí.</b> Dos rectas <span class="math">r</span> y <span class="math">s</span> por el origen en <span class="math">\mathbb R^2</span>. Un vector <span class="math">\mathbf u</span> de <span class="math">r</span> y uno <span class="math">\mathbf v</span> de <span class="math">s</span> se suman por la regla del paralelogramo, y <span class="math">\mathbf u+\mathbf v</span> no está en ninguna de las dos: la unión no es cerrada. Pero todo punto del plano se obtiene así, de modo que <span class="math">r+s=\mathbb R^2</span>.</figcaption></figure><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Unión no, suma sí: toma dos rectas por el origen en R² y mira que su unión no es subespacio y su suma es todo el plano</h3></div><p class="hint">Gira las dos rectas por el origen. Arrastra el punto naranja <span class="math">P</span> y el laboratorio lo escribe como <span class="math">\mathbf u+\mathbf v</span> con <span class="math">\mathbf u</span> en <span class="math">r</span> y <span class="math">\mathbf v</span> en <span class="math">s</span>; con las rectas distintas siempre se puede. Mira también qué pasa cuando las dos coinciden.</p><style>
+[id="05-lab-4"] canvas{max-width:660px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Ángulo α de la recta r con el eje x <output id="al5d-a-o"></output>
+    <input id="al5d-a" type="range" min="0" max="179" step="1" value="25"></label>
+  <label class="ctl">Ángulo β de la recta s con el eje x <output id="al5d-b-o"></output>
+    <input id="al5d-b" type="range" min="0" max="179" step="1" value="110"></label>
+  <label class="ctl">P, coordenada x <output id="al5d-px-o"></output>
+    <input id="al5d-px" type="range" min="-6" max="6" step="0.25" value="3"></label>
+  <label class="ctl">P, coordenada y <output id="al5d-py-o"></output>
+    <input id="al5d-py" type="range" min="-6" max="6" step="0.25" value="-2"></label>
+</div>
+<div class="btns"><button type="button" id="al5d-perp" class="primary">Rectas perpendiculares</button><button type="button" id="al5d-casi">Casi iguales (β = α + 5°)</button><button type="button" id="al5d-igual">Rectas iguales</button></div>
+<canvas id="al5d-cv" role="img" aria-label="Plano con dos rectas por el origen, r en azul y s en rosa. Un vector u de r y uno v de s, con su suma en verde, que cae fuera de las dos rectas. Un punto naranja P, que se arrastra, escrito como suma de un vector de r y uno de s con un paralelogramo punteado."></canvas>
+<p class="hint">Arrastra el punto naranja P (o usa los deslizadores) y mira cómo se escribe como suma de un vector de r y uno de s. Gira las rectas arrastrando los puntos de sus extremos. Los dos vectores de prueba (azul y rosa de longitud 3) tienen suma verde, que no está en ninguna de las rectas.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la recta r y su vector</span><span><i style="background:var(--c-apl)"></i>la recta s y su vector</span><span><i style="background:var(--warm)"></i>P, lo que arrastras</span><span><i style="background:var(--good)"></i>la suma de los vectores de prueba</span></div>
+<div class="readout texto" id="al5d-out" aria-live="polite"></div></div></section>
+<section><h2>Suma directa</h2><div class="prose"><p>En <span class="math">U+W</span> un vector puede escribirse de varias maneras como <span class="math">\mathbf u+\mathbf w</span>. Cuando nunca hay más que una, la suma tiene un nombre.</p></div><div class="enunciado enunciado-definicion" id="c05-directa"><p class="enunciado-t"><b>Definición 5.11</b> <span class="nombre">(suma directa)</span></p><p><span class="math">V</span> es <b>suma directa</b> (<i>direct sum</i>) de <span class="math">U</span> y <span class="math">W</span>, y se escribe <span class="math">V=U\oplus W</span>, si <span class="math">V=U+W</span> y <span class="math">U\cap W=\{\mathbf 0\}</span>. En ese caso <span class="math">W</span> es un <b>complemento</b> (<i>complement</i>) de <span class="math">U</span> en <span class="math">V</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-directa-unica"><p class="enunciado-t"><b>Teorema 5.12</b> <span class="nombre">(descomposición única)</span></p><p><span class="math">V=U\oplus W</span> si y solo si cada <span class="math">\mathbf v\in V</span> se escribe de <b>una sola</b> manera como <span class="math">\mathbf v=\mathbf u+\mathbf w</span> con <span class="math">\mathbf u\in U</span> y <span class="math">\mathbf w\in W</span>.</p></div><div class="prose"><p>La idea: dos escrituras distintas de un mismo vector dan, al restarlas, un vector no nulo que está en los dos subespacios, y recíprocamente. En <span class="math">\mathbb R^3</span>, el plano <span class="math">z=0</span> y el eje <span class="math">z</span> suman todo el espacio, y <span class="math">(2,3,5)=(2,3,0)+(0,0,5)</span> de una sola manera. Con dos planos distintos por el origen se puede escribir de muchas: la intersección es una recta, y a <span class="math">\mathbf u</span> se le puede sumar un vector <span class="math">\mathbf z</span> de esa recta si se le resta a <span class="math">\mathbf w</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-directa-unica">Teorema 5.12</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">\mathbf u+\mathbf w=\mathbf u'+\mathbf w'</span>, entonces <span class="math">\mathbf u-\mathbf u'=\mathbf w'-\mathbf w</span> está en <span class="math">U</span> (resta de elementos de <span class="math">U</span>) y en <span class="math">W</span>, o sea en <span class="math">U\cap W=\{\mathbf 0\}</span>: <span class="math">\mathbf u=\mathbf u'</span> y <span class="math">\mathbf w=\mathbf w'</span>. (<span class="math">\Leftarrow</span>) La existencia de la escritura da <span class="math">V=U+W</span>. Si <span class="math">\mathbf z\in U\cap W</span>, entonces <span class="math">\mathbf z=\mathbf z+\mathbf 0=\mathbf 0+\mathbf z</span> son dos escrituras de <span class="math">\mathbf z</span> como (elemento de <span class="math">U</span>) + (elemento de <span class="math">W</span>); por unicidad <span class="math">\mathbf z=\mathbf 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 620 400" role="img" aria-label="Suma directa y suma que no lo es en el espacio. A la izquierda, el plano z=0 y el eje z suman todo R tres con intersección solo el origen: el vector (2,3,5) se escribe de una sola manera, (2,3,0) más (0,0,5). A la derecha, el plano z=0 y el plano x=0 también suman R tres, pero se cortan en el eje y: el mismo vector se escribe como (2,3,0)+(0,0,5) y también como (2,0,0)+(0,3,5), y de infinitas maneras más.">
+<defs><marker id="m05-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d8-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m05-d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">SUMA DIRECTA Y SUMA QUE NO LO ES</text>
+<rect x="20.0" y="40.0" width="290.0" height="300.0" rx="8" class="caja"/>
+<path d="M98.7 250.4 L266.7 250.4 L215.7 290.1 L47.7 290.1z" style="stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.13"/>
+<path d="M160.0 276.4 L160.0 167.2" style="fill:none;stroke:var(--c-apl);stroke-width:3.0"/>
+<text x="51.7" y="304.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">z = 0</text>
+<text x="166.0" y="169.2" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">eje z</text>
+<path d="M160.0 268.0 L204.1 282.7" style="fill:none;stroke:var(--accent);stroke-width:2.4" marker-end="url(#m05-d8-accent)"/>
+<path d="M204.1 282.7 L204.1 190.3" style="fill:none;stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m05-d8-c-apl)"/>
+<path d="M160.0 268.0 L204.1 190.3" style="fill:none;stroke:var(--warm);stroke-width:2.4" marker-end="url(#m05-d8-warm)"/>
+<circle cx="204.1" cy="190.3" r="5" style="fill:var(--warm)"/>
+<text x="165.0" y="62.0" class="t t-b" text-anchor="middle">Suma directa: plano + recta</text>
+<text x="30.0" y="330.0" class="t t-s t-m" text-anchor="start">z = 0 y eje z: solo comparten el 0</text>
+<text x="212.1" y="186.3" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">(2,3,5)</text>
+<text x="165.0" y="358.0" class="t t-s" text-anchor="middle">(2,3,5) = (2,3,0)+(0,0,5), y solo así</text>
+<rect x="310.0" y="40.0" width="290.0" height="300.0" rx="8" class="caja"/>
+<path d="M388.7 250.4 L556.7 250.4 L505.6 290.1 L337.6 290.1z" style="stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.13"/>
+<path d="M366.0 276.4 L534.0 276.4 L534.0 167.2 L366.0 167.2z" style="stroke:var(--c-apl);stroke-width:1.6;stroke-linejoin:round;fill:var(--c-apl);fill-opacity:0.13"/>
+<path d="M366.0 268.0 L534.0 268.0" style="fill:none;stroke:var(--good);stroke-width:3.2"/>
+<text x="341.6" y="304.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">z = 0</text>
+<text x="530.0" y="161.2" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl)">x = 0</text>
+<path d="M450.0 268.0 L494.1 282.7" style="fill:none;stroke:var(--accent);stroke-width:2.4" marker-end="url(#m05-d8-accent)"/>
+<path d="M494.1 282.7 L494.1 190.3" style="fill:none;stroke:var(--c-apl);stroke-width:2.4" marker-end="url(#m05-d8-c-apl)"/>
+<path d="M450.0 268.0 L494.1 190.3" style="fill:none;stroke:var(--warm);stroke-width:2.4" marker-end="url(#m05-d8-warm)"/>
+<circle cx="494.1" cy="190.3" r="5" style="fill:var(--warm)"/>
+<path d="M450.0 268.0 L431.1 282.7" style="fill:none;stroke:var(--accent);stroke-width:2.0;stroke-dasharray:5 4" marker-end="url(#m05-d8-accent)"/>
+<path d="M431.1 282.7 L494.1 190.3" style="fill:none;stroke:var(--c-apl);stroke-width:2.0;stroke-dasharray:5 4" marker-end="url(#m05-d8-c-apl)"/>
+<text x="455.0" y="62.0" class="t t-b" text-anchor="middle">No directa: plano + plano</text>
+<text x="320.0" y="330.0" class="t t-s t-m" text-anchor="start">z = 0 y x = 0: comparten el eje y</text>
+<text x="502.1" y="186.3" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">(2,3,5)</text>
+<text x="455.0" y="358.0" class="t t-s" text-anchor="middle">(2,3,0)+(0,0,5) = (2,0,0)+(0,3,5) = …</text>
+<text x="455.0" y="376.0" class="t t-s t-m" text-anchor="middle">(línea continua y línea de guiones)</text>
+</svg></div><figcaption><b>Suma directa y suma que no lo es.</b> A la izquierda, un plano y una recta que lo atraviesa suman <span class="math">\mathbb R^3</span> con intersección <span class="math">\{\mathbf 0\}</span>: el vector <span class="math">(2,3,5)</span> tiene una sola descomposición. A la derecha, dos planos suman <span class="math">\mathbb R^3</span> pero comparten una recta: el mismo vector se descompone de muchas maneras.</figcaption></figure><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Suma directa? Arrastra dos subespacios de R³ y mira si cada vector se escribe de una sola manera como suma</h3></div><p class="hint">Elige qué dos subespacios sumar (plano y recta, dos planos, dos rectas) y arrastra las puntas de los vectores que los generan. La lectura dice si la suma es directa; si no lo es, muestra un vector de la intersección y dos escrituras distintas de un mismo vector.</p><style>
+[id="05-lab-5"] canvas{max-width:660px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Qué dos subespacios sumas
+    <select id="al5e-modo"><option value="pr" selected>Plano U + recta W</option><option value="pp">Plano U + plano W</option><option value="rr">Recta U + recta W</option></select></label>
+  <label>Vector que mueves con los deslizadores
+    <select id="al5e-sel"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">x <output id="al5e-x-o"></output><input id="al5e-x" type="range" min="-3" max="3" step="0.5" value="0"></label>
+  <label class="ctl">y <output id="al5e-y-o"></output><input id="al5e-y" type="range" min="-3" max="3" step="0.5" value="0"></label>
+  <label class="ctl">z <output id="al5e-z-o"></output><input id="al5e-z" type="range" min="-3" max="3" step="0.5" value="0"></label>
+  <label class="ctl">Girar la vista <output id="al5e-az-o"></output><input id="al5e-az" type="range" min="0" max="6.28" step="0.02" value="0.6"></label>
+</div>
+<div class="btns"><button type="button" id="al5e-dir" class="primary">Un caso directo</button><button type="button" id="al5e-nodir">Un caso que no lo es</button><button type="button" id="al5e-dentro">La recta W dentro del plano U</button></div>
+<canvas id="al5e-cv" role="img" aria-label="Espacio con ejes x, y, z. El subespacio U en azul, un plano o una recta, el subespacio W en rosa, y los vectores que los generan con puntas naranjas que se arrastran. Si los dos subespacios comparten una recta, esa intersección se dibuja en verde."></canvas>
+<p class="hint">Arrastra las puntas naranjas (se mueven en el plano de la pantalla, con pasos de 0,5) o usa el selector y los deslizadores; arrastrar en un lugar vacío gira la vista. La suma es directa cuando U y W solo comparten el origen: entonces cada vector de U + W se descompone de una sola manera.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>U y sus generadores</span><span><i style="background:var(--c-apl)"></i>W y sus generadores</span><span><i style="background:var(--good)"></i>la intersección U ∩ W</span><span><i style="background:var(--warm)"></i>puntas que se arrastran</span></div>
+<div class="readout texto" id="al5e-out" aria-live="polite"></div></div><div class="prose"><p>Dos ejemplos muy usados. Toda matriz cuadrada se parte en una parte simétrica y otra antisimétrica (<i>antisymmetric</i> o <i>skew-symmetric</i>, con <span class="math">A^{\mathsf T}=-A</span>), <span class="math">A=\tfrac12(A+A^{\mathsf T})+\tfrac12(A-A^{\mathsf T})</span>, y solo así: <span class="math">M_n(\mathbb R)=\operatorname{Sim}_n\oplus\operatorname{Antisim}_n</span>, porque una matriz que cumple <span class="math">A=A^{\mathsf T}</span> y <span class="math">A=-A^{\mathsf T}</span> es <span class="math">O</span>. Y toda función <span class="math">f\colon\mathbb R\to\mathbb R</span> es suma de una función par y una impar, <span class="math">f(x)=\tfrac12\bigl(f(x)+f(-x)\bigr)+\tfrac12\bigl(f(x)-f(-x)\bigr)</span>, de modo que el espacio de las funciones es suma directa de pares e impares: <span class="math">e^x=\cosh x+\operatorname{senh}x</span>. Con tres subespacios no basta pedir que se corten de a dos solo en el origen. En <span class="math">\mathbb R^2</span>, el eje <span class="math">x</span>, el eje <span class="math">y</span> y la recta <span class="math">y=x</span> cumplen <span class="math">U_i\cap U_j=\{\mathbf 0\}</span> para <span class="math">i\ne j</span>, pero <span class="math">(1,1)=(1,0)+(0,1)+\mathbf 0=\mathbf 0+\mathbf 0+(1,1)</span> se escribe de dos maneras: la suma de tres no es directa. La condición correcta es la unicidad de la escritura, o que cada <span class="math">U_i</span> corte a la suma de los otros solo en <span class="math">\mathbf 0</span>. El complemento no es único: en <span class="math">\mathbb R^2</span>, el eje <span class="math">x</span> tiene como complemento al eje <span class="math">y</span> y a cualquier otra recta por el origen distinta de él. El <a href="09-espacio-cociente.html">capítulo 9</a> da la manera de hablar del «complemento» sin elegir uno.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si <span class="math">W=\{(x,y,z)\in\mathbb R^3:\ x-2y+z=0\}</span> y <span class="math">W'=\{(x,y,z)\in\mathbb R^3:\ x-2y+z=1\}</span> son subespacios de <span class="math">\mathbb R^3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Mira primero si contienen a <span class="math">(0,0,0)</span> y, si lo contienen, comprueba la suma y los múltiplos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">W</span> lo es: contiene al origen, y si <span class="math">\mathbf u,\mathbf v\in W</span>, <span class="math">(u_1+v_1)-2(u_2+v_2)+(u_3+v_3)=0+0=0</span> y <span class="math">a(u_1-2u_2+u_3)=0</span>. <span class="math">W'</span> no, porque <span class="math">0-0+0=0\ne1</span>.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Muestra que <span class="math">S=\{(x,y)\in\mathbb R^2:\ xy\ge0\}</span> no es un subespacio de <span class="math">\mathbb R^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Contiene el origen y es cerrado bajo múltiplos positivos; busca dos puntos de <span class="math">S</span> cuya suma no lo sea.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(2,0)</span> y <span class="math">(0,-1)</span> están en <span class="math">S</span> (los productos valen <span class="math">0</span>), pero su suma <span class="math">(2,-1)</span> tiene <span class="math">xy=-2&lt;0</span>.</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathcal P_3</span>, decide cuáles son subespacios: (a) <span class="math">\{p:\ p(1)=0\}</span>; (b) <span class="math">\{p:\ p(0)=1\}</span>; (c) <span class="math">\{p:\ p(-x)=p(x)\}</span>; (d) los de grado exactamente <span class="math">3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para (c) piensa qué coeficientes quedan: <span class="math">p(x)=a+bx+cx^2+dx^3</span> y <span class="math">p(-x)=a-bx+cx^2-dx^3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: <span class="math">0</span> cumple <span class="math">p(1)=0</span> y <span class="math">(p+q)(1)=p(1)+q(1)=0</span>, <span class="math">(ap)(1)=ap(1)=0</span>. (b) No: el polinomio cero no cumple <span class="math">p(0)=1</span>. (c) Sí: son los de la forma <span class="math">a+cx^2</span> (se anulan <span class="math">b</span> y <span class="math">d</span>), cerrados bajo suma y múltiplos. (d) No: <span class="math">x^3</span> y <span class="math">-x^3+x</span> tienen grado 3 y su suma, <span class="math">x</span>, no.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbb R_{&gt;0}</span> (los reales positivos) se define <span class="math">x\oplus y=xy</span> y <span class="math">a\odot x=x^a</span> para <span class="math">a\in\mathbb R</span>. Comprueba que es un espacio vectorial real: ¿quién es el vector nulo y quién el opuesto de <span class="math">x</span>?</p></div><details class="pista"><summary>Pista</summary><p>El vector nulo es el neutro de <span class="math">\oplus</span>: busca <span class="math">e</span> con <span class="math">x\oplus e=x</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El nulo es <span class="math">1</span> (<span class="math">x\oplus1=x\cdot1=x</span>) y el opuesto de <span class="math">x</span> es <span class="math">1/x</span>. Distributivas: <span class="math">a\odot(x\oplus y)=(xy)^a=x^ay^a=(a\odot x)\oplus(a\odot y)</span> y <span class="math">(a+b)\odot x=x^{a+b}=x^ax^b</span>. Mixta: <span class="math">a\odot(b\odot x)=(x^b)^a=x^{ab}=(ab)\odot x</span>. Y <span class="math">1\odot x=x</span>. La conmutatividad y la asociatividad de <span class="math">\oplus</span> vienen del producto de reales.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">U=\{(x,y,z):\ x+y+z=0\}</span> y <span class="math">W=\{(x,y,z):\ x=y\}</span>. Halla <span class="math">U\cap W</span> y demuestra que <span class="math">U+W=\mathbb R^3</span>. ¿Es la suma directa?</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">U+W</span>, dado <span class="math">(x,y,z)</span>, busca un <span class="math">\mathbf w=(0,0,r)\in W</span> tal que <span class="math">(x,y,z)-\mathbf w</span> esté en <span class="math">U</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">U\cap W</span>: con <span class="math">x=y</span>, <span class="math">2x+z=0</span>, o sea los vectores <span class="math">t(1,1,-2)</span>, una recta. Dado <span class="math">(x,y,z)</span>, sea <span class="math">\mathbf w=(0,0,x+y+z)\in W</span> y <span class="math">\mathbf u=(x,y,-x-y)</span>, que cumple <span class="math">x+y+(-x-y)=0</span>, o sea <span class="math">\mathbf u\in U</span>; y <span class="math">\mathbf u+\mathbf w=(x,y,z)</span>. Así <span class="math">U+W=\mathbb R^3</span>. No es directa, porque <span class="math">U\cap W\ne\{\mathbf 0\}</span>.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Descompón <span class="math">A=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{pmatrix}</span> como suma de una matriz simétrica y una antisimétrica.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\tfrac12(A+A^{\mathsf T})</span> y <span class="math">\tfrac12(A-A^{\mathsf T})</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La simétrica es <span class="math">\begin{pmatrix}1&amp;3&amp;5\\3&amp;5&amp;7\\5&amp;7&amp;9\end{pmatrix}</span> y la antisimétrica <span class="math">\begin{pmatrix}0&amp;-1&amp;-2\\1&amp;0&amp;-1\\2&amp;1&amp;0\end{pmatrix}</span>; sumadas dan <span class="math">A</span>.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">W=\bigl\{f\in C[0,1]:\ \int_0^1 f(x)\,dx=0\bigr\}</span> es un subespacio de <span class="math">C[0,1]</span>, y que el conjunto <span class="math">\{f:\ f(0)\,f(1)=0\}</span> no lo es.</p></div><details class="pista"><summary>Pista</summary><p>Para el primero usa la linealidad de la integral; para el segundo busca dos funciones, una nula en <span class="math">0</span> y otra en <span class="math">1</span>, cuya suma no se anule en ningún extremo.</p></details><details class="solucion"><summary>Solución</summary><p>La función <span class="math">0</span> tiene integral <span class="math">0</span>, y <span class="math">\int(f+g)=\int f+\int g=0</span>, <span class="math">\int af=a\int f=0</span>. Para el segundo, <span class="math">f(x)=x</span> cumple <span class="math">f(0)=0</span> y <span class="math">g(x)=1-x</span> cumple <span class="math">g(1)=0</span>, pero <span class="math">(f+g)(x)=1</span> tiene producto <span class="math">1\ne0</span>.</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">V=U\oplus W</span> y <span class="math">\mathbf v=\mathbf u+\mathbf w</span>, entonces <span class="math">\mathbf v\in U</span> si y solo si <span class="math">\mathbf w=\mathbf 0</span>. Aplícalo a <span class="math">e^x=\cosh x+\operatorname{senh}x</span> para decidir cuándo una función es par.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\mathbf v\in U</span>, ya tienes otra escritura <span class="math">\mathbf v=\mathbf v+\mathbf 0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">\mathbf v\in U</span>, <span class="math">\mathbf v=\mathbf v+\mathbf 0</span> es una escritura con <span class="math">\mathbf v\in U</span> y <span class="math">\mathbf 0\in W</span>; por unicidad (<span class="math">\mathbf u=\mathbf v</span>, <span class="math">\mathbf w=\mathbf 0</span>). Recíprocamente, si <span class="math">\mathbf w=\mathbf 0</span>, <span class="math">\mathbf v=\mathbf u\in U</span>. Con pares e impares: una función es par si y solo si su parte impar es la función <span class="math">0</span>. Para <span class="math">e^x</span> la parte impar es <span class="math">\operatorname{senh}x\ne0</span>, así que no es par.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Subespacio o no?</h3></div><div class="code-copia"><pre><code>Te paso cinco conjuntos de vectores (en $\mathbb R^3$, en $\mathcal P_3$ y en las matrices de $2\times2$) y yo decido cuáles son subespacios. No me des la respuesta: dime solo cuál de las tres condiciones (origen, suma, múltiplos) debo probar primero y, cuando me equivoque, dame un contraejemplo concreto con números.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Un axioma menos</h3></div><div class="code-copia"><pre><code>Dame tres operaciones inventadas sobre $\mathbb R^2$ para las que falle exactamente uno de los ocho axiomas de espacio vectorial, cada una con un axioma distinto. Yo digo cuál es el que falla, tú me muestras con números un par de vectores y escalares que lo rompe.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un subespacio es un subconjunto cerrado bajo sumas y múltiplos: siempre pasa por el origen. Con eso solo se reconoce uno en segundos, y las dos maneras de combinar dos subespacios se separan limpiamente: la unión casi nunca lo es, la suma siempre, y es directa cuando la descomposición es única, o sea, cuando solo comparten el origen.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos operaciones definen un espacio vectorial y cuántos axiomas deben cumplir?</summary><p>La suma de vectores y el producto por escalares, con ocho axiomas.</p></details><details><summary>¿Por qué la recta <span class="math">y=x+1</span> no es un subespacio de <span class="math">\mathbb R^2</span>?</summary><p>No contiene al origen; todo subespacio contiene a <span class="math">\mathbf 0</span>.</p></details><details><summary>¿Qué tres comprobaciones bastan para que <span class="math">W\subseteq V</span> sea un subespacio?</summary><p><span class="math">\mathbf 0\in W</span>, cerrado bajo la suma y cerrado bajo el producto por escalares.</p></details><details><summary>¿Por qué la unión de dos rectas distintas por el origen no es un subespacio, pero su suma sí?</summary><p>La suma de un vector de cada una cae fuera de ambas, mientras que <span class="math">U+W</span> incluye por definición todas esas sumas.</p></details><details><summary>¿Qué condición hace que <span class="math">U+W</span> sea suma directa?</summary><p>Que <span class="math">U\cap W=\{\mathbf 0\}</span>, equivalentemente, que cada vector se escriba de una sola manera como <span class="math">\mathbf u+\mathbf w</span>.</p></details><details><summary>¿Forman un espacio los polinomios de grado exactamente 3?</summary><p>No: no tienen el polinomio <span class="math">0</span> y la suma de dos puede bajar de grado.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Existen espacios vectoriales sobre cuerpos finitos, como <span class="math">\mathbb F_2=\{0,1\}</span>, y para qué sirven?<small>Pista: busca «vector space over a finite field» y «linear code».</small></li><li>¿Es <span class="math">\mathbb R</span> un espacio vectorial sobre <span class="math">\mathbb Q</span> y qué tamaño tiene una base de él?<small>Pista: busca «Hamel basis».</small></li><li>¿Qué es un espacio normado, y qué le agrega un espacio de Banach o de Hilbert a un espacio vectorial?<small>Pista: busca «normed vector space» y «Hilbert space».</small></li><li>¿Qué es un módulo sobre un anillo y en qué se parece y se diferencia de un espacio vectorial?<small>Pista: busca «module over a ring».</small></li><li>¿Por qué las series de Fourier escriben una señal como suma de senos y cosenos, y qué significa que esas funciones sean «ortogonales»?<small>Pista: busca «Fourier series orthogonality».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Vector_space" target="_blank" rel="noopener">Vector space <small>la definición, los ejemplos y la historia del concepto, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Linear_subspace" target="_blank" rel="noopener">Linear subspace <small>el criterio del subespacio, la suma y la intersección, en inglés</small></a><a class="vid" href="https://www.3blue1brown.com/lessons/abstract-vector-spaces" target="_blank" rel="noopener">Abstract vector spaces, de 3Blue1Brown <small>funciones y polinomios como vectores, con animaciones, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">Curso 18.06 de álgebra lineal del MIT <small>las clases de Gilbert Strang sobre espacios y subespacios, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const vtxt=p=>'('+p.map(n2).join('; ')+')';
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  let op='inv',semilla=1,F=null,ultimo=0;
+  const get=id=>{const v=parseFloat($('#al5b-'+id).value);return isFinite(v)?v:0;};
+  const suma=(p,q)=>op==='inv'?[p[0]+q[0],0]:[p[0]+q[0],p[1]+q[1]];
+  const esc=(k,p)=>[k*p[0],k*p[1]];
+  const ig=(p,q)=>p[0]===q[0]&&p[1]===q[1];
+  const AX=[
+    {n:'1. u ⊕ v = v ⊕ u',f:(u,v,w,s,t)=>[suma(u,v),suma(v,u)]},
+    {n:'2. (u ⊕ v) ⊕ w = u ⊕ (v ⊕ w)',f:(u,v,w,s,t)=>[suma(suma(u,v),w),suma(u,suma(v,w))]},
+    {n:'3. u ⊕ 0 = u (con 0 = (0, 0))',f:(u,v,w,s,t)=>[suma(u,[0,0]),u]},
+    {n:'4. u ⊕ (−u) = 0',f:(u,v,w,s,t)=>[suma(u,esc(-1,u)),[0,0]],nota:'la igualdad sale, pero sin vector nulo (axioma 3) el axioma 4 pierde sentido'},
+    {n:'5. s(u ⊕ v) = su ⊕ sv',f:(u,v,w,s,t)=>[esc(s,suma(u,v)),suma(esc(s,u),esc(s,v))]},
+    {n:'6. (s + t)u = su ⊕ tu',f:(u,v,w,s,t)=>[esc(s+t,u),suma(esc(s,u),esc(t,u))]},
+    {n:'7. s(tu) = (st)u',f:(u,v,w,s,t)=>[esc(s,esc(t,u)),esc(s*t,u)]},
+    {n:'8. 1u = u',f:(u,v,w,s,t)=>[esc(1,u),u]}
+  ];
+  const txt=p=>'('+p.map(n2).join('; ')+')';
+  const vals=()=>[[get('ua'),get('ub')],[get('va'),get('vb')],[get('wa'),get('wb')],get('s'),get('t')];
+  function tabla(){
+    const [u,v,w,s,t]=vals();let fallan=[];
+    let h='<tr><th>Axioma</th><th>Lado izquierdo</th><th>Lado derecho</th><th></th></tr>';
+    AX.forEach((a,i)=>{const [L,R]=a.f(u,v,w,s,t);const ok=ig(L,R);if(!ok)fallan.push(i+1);
+      const aviso=ok&&op==='inv'&&a.nota;
+      h+='<tr><td>'+a.n+(aviso?'<small>'+a.nota+'</small>':'')+'</td><td class="m">'+txt(L)+'</td><td class="m">'+txt(R)+'</td><td class="'+(ok?(aviso?'av':'si'):'no')+'">'+(ok?(aviso?'⚠':'✓'):'✗')+'</td></tr>';});
+    $('#al5b-tabla').innerHTML=h;
+    const o=[];
+    if(!fallan.length)o.push('<span class="big">Con estos valores se cumplen los ocho axiomas.</span>'+(op==='inv'?'<span>Eso no prueba que valgan siempre: prueba con «Buscar un contraejemplo» o con otro vector, por ejemplo con segunda coordenada distinta de 0.</span>':'<span class="ok">Con la suma de siempre se cumplen los ocho, para cualquier elección.</span>'));
+    else o.push('<span class="big">Fallan los axiomas '+fallan.join(' y ')+' con estos valores.</span>');
+    if(op==='inv'&&fallan.includes(3))o.push('<span>Axioma 3: u ⊕ (0, 0) = ('+n2(u[0])+'; 0), que solo es u si b = 0. Ningún otro vector sirve como nulo, porque u ⊕ e siempre tiene segunda coordenada 0.</span>');
+    if(op==='inv'&&fallan.includes(3))o.push('<span>Axioma 4: la igualdad u ⊕ (−u) = (0; 0) sale, pero «0» ya no es un vector nulo, así que el axioma pierde sentido: cuenta como roto junto con el 3.</span>');
+    if(op==='inv'&&fallan.includes(6))o.push('<span>Axioma 6: (s + t)u conserva la segunda coordenada, (s + t)b = '+n2((s+t)*u[1])+', pero su ⊕ tu la pone en 0.</span>');
+    $('#al5b-out').innerHTML=o.join('');
+    dibujar();
+  }
+  const dibujar=canvasWidget($('#al5b-cv'),w=>w<520?0.9:0.7,(ctx,w,h)=>{
+    const [u,v]=vals();
+    F=frame(ctx,w,h,{x0:-8,x1:8,equal:true,etiqueta:coma});
+    const P=p=>[F.X(p[0]),F.Y(p[1])];
+    F.clip();ctx.restore();
+    const o=P([0,0]);
+    const nrm=P(u.map((x,i)=>x+v[i])),inv=P(suma(u,v));
+    const draw=(p,col,lw,dash)=>{const q=P(p);ctx.setLineDash(dash||[]);arrow(ctx,o[0],o[1],q[0],q[1],col,lw);ctx.setLineDash([]);};
+    if(op==='inv')draw([u[0]+v[0],u[1]+v[1]],tok('--muted'),1.5,[5,4]);
+    draw(u,tok('--accent'),2.5);draw(v,tok('--c-apl'),2.5);
+    const r=suma(u,v);draw(r,tok('--good'),3);
+    dot(ctx,P(r)[0],P(r)[1],tok('--good'),5);
+    label(ctx,'u',P(u)[0]+8,P(u)[1]-8,tok('--accent'));label(ctx,'v',P(v)[0]+8,P(v)[1]-8,tok('--c-apl'));
+    label(ctx,op==='inv'?'u ⊕ v':'u + v',P(r)[0]+10,P(r)[1]+(r[1]>=0?-12:14),tok('--good'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function buscar(){
+    const rango=[1,2,-1,-2,3,0];let hallado=null;
+    for(let k=0;k<AX.length&&!hallado;k++){
+      const i=(ultimo+k)%AX.length;if(op==='std')break;
+      for(const a of rango)for(const b of rango)for(const c of rango)for(const d of rango){
+        const u=[a,b],v=[c,d],w=[b,a];const s=2,t=3;
+        if((a===0&&b===0)||(c===0&&d===0)||ig(u,v))continue;
+        const [L,R]=AX[i].f(u,v,w,s,t);if(!ig(L,R)&&!hallado&&!(i===3)){hallado={i,u,v,w,s,t};}
+      }
+    }
+    if(!hallado){$('#al5b-out').innerHTML='<span class="ok">No encontré ningún contraejemplo entre vectores con coordenadas de −2 a 3'+(op==='std'?': con la suma de siempre los ocho axiomas valen.':'.')+'</span>';return;}
+    ultimo=hallado.i+1;
+    $('#al5b-ua').value=hallado.u[0];$('#al5b-ub').value=hallado.u[1];$('#al5b-va').value=hallado.v[0];$('#al5b-vb').value=hallado.v[1];
+    $('#al5b-wa').value=hallado.w[0];$('#al5b-wb').value=hallado.w[1];$('#al5b-s').value=hallado.s;$('#al5b-t').value=hallado.t;
+    tabla();
+  }
+  function azar(){
+    const r=mulberry32(semilla++);const e=()=>Math.round(r()*8)-4;
+    ['ua','ub','va','vb','wa','wb'].forEach(k=>$('#al5b-'+k).value=e());$('#al5b-s').value=e();$('#al5b-t').value=e();
+    $('#al5b-sem').textContent=semilla-1;tabla();
+  }
+  $('#al5b-op').addEventListener('change',e=>{op=e.target.value;tabla();});
+  ['ua','ub','va','vb','wa','wb','s','t'].forEach(k=>$('#al5b-'+k).addEventListener('input',tabla));
+  $('#al5b-buscar').addEventListener('click',buscar);
+  $('#al5b-azar').addEventListener('click',azar);
+  tabla();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,label,hexRgb}=window.Lab;
+
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const vtxt=p=>'('+p.map(n2).join('; ')+')';
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  let tipo='pol',U=[1,2,0],Vv=[3,-1,1];
+  const NC={pol:3,mat:4,fun:3};
+  const EJ={pol:[[1,2,0],[3,-1,1]],mat:[[1,2,0,1],[0,1,3,1]],fun:[[1,0,0],[0,1,0.5]]};
+  const val=(id)=>{const v=parseFloat($(id).value);return isFinite(v)?v:0;};
+  function evalF(c,x){return tipo==='pol'?c[0]+c[1]*x+c[2]*x*x:c[0]*Math.sin(x)+c[1]*Math.cos(x)+c[2]*x;}
+  function termino(c,nombres){
+    let s='';
+    c.forEach((a,i)=>{if(a===0)return;const m=Math.abs(a);const nm=nombres[i];
+      let t=(m===1&&nm)?nm:n2(m)+(nm?(tipo==='fun'?'·':'')+nm:'');
+      s+=(s===''?(a<0?'−':''):(a<0?' − ':' + '))+t;});
+    return s===''?'0':s;
+  }
+  const NOM={pol:['','x','x²'],fun:['sen x','cos x','x']};
+  const mstr=c=>'('+n2(c[0])+' '+n2(c[1])+' ; '+n2(c[2])+' '+n2(c[3])+')';
+  const str=c=>tipo==='mat'?mstr(c):termino(c,NOM[tipo]);
+  function campos(id,vec,letra,col){
+    const nom=tipo==='mat'?['a₁₁','a₁₂','a₂₁','a₂₂']:tipo==='pol'?['a','b','c']:['a','b','c'];
+    $(id).innerHTML='<span class="rot" style="color:'+col+'">'+letra+' =</span>'+vec.map((x,i)=>'<label>'+nom[i]+' <input type="number" step="0.5" data-i="'+i+'" value="'+x+'"></label>').join('');
+    $(id).querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{vec[+inp.dataset.i]=parseFloat(inp.value)||0;leer();}));
+  }
+  function montar(){
+    const n=NC[tipo];U=EJ[tipo][0].slice();Vv=EJ[tipo][1].slice();
+    campos('#al5c-uin',U,'u',tok('--c-apl'));campos('#al5c-vin',Vv,'v',tok('--warm'));
+    $('#al5c-x0w').style.display=tipo==='mat'?'none':'';
+    leer();
+  }
+  function leer(){
+    const k=val('#al5c-k'),S=U.map((x,i)=>x+Vv[i]),M=U.map(x=>k*x);
+    const x0=val('#al5c-x0');$('#al5c-x0-o').textContent=n2(x0);
+    const L=[];
+    L.push('<span class="big">'+({pol:'Polinomios de grado a lo sumo 2',mat:'Matrices de 2×2',fun:'Funciones del espacio generado por sen x, cos x y x'})[tipo]+'</span>');
+    L.push('<span><b>u</b> = '+str(U)+'</span><span><b>v</b> = '+str(Vv)+'</span>');
+    L.push('<span><b>u + v</b> = '+str(S)+'</span><span><b>'+n2(k)+'·u</b> = '+str(M)+'</span>');
+    const cc=c=>'('+c.map(n2).join('; ')+')';
+    L.push('<span>En ℝ'+({pol:'³',mat:'⁴',fun:'³'})[tipo]+', los coeficientes: '+cc(U)+' + '+cc(Vv)+' = '+cc(S)+'; '+n2(k)+'·'+cc(U)+' = '+cc(M)+'.</span>');
+    if(tipo!=='mat'){const a=evalF(U,x0),b=evalF(Vv,x0),c=evalF(S,x0);
+      L.push('<span class="ok">En x₀ = '+n2(x0)+': u(x₀) + v(x₀) = '+n2(a)+' + '+n2(b)+' = '+n2(a+b)+' = (u + v)(x₀) = '+n2(c)+'.</span>');}
+    else L.push('<span class="ok">Cada entrada de u + v es la suma de las entradas: la suma de matrices es la suma de listas de cuatro números.</span>');
+    $('#al5c-out').innerHTML=L.join('');
+    dibujar();
+  }
+  const dibujar=canvasWidget($('#al5c-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    const k=val('#al5c-k'),S=U.map((x,i)=>x+Vv[i]),M=U.map(x=>k*x);
+    const cu=tok('--c-apl'),cv=tok('--warm'),cs=tok('--accent'),cm=tok('--good');
+    if(tipo==='mat'){
+      const all=[...U,...Vv,...S,...M];const mx=Math.max(2,Math.ceil(Math.max(...all.map(Math.abs))));
+      const F=frame(ctx,w,h,{x0:0,x1:4,y0:-mx,y1:mx,sx:1,sy:Math.max(1,Math.round(mx/4)),etiqueta:coma});
+      const cols=[cu,cv,cs,cm],data=[U,Vv,S,M];
+      for(let j=0;j<4;j++){const gx=j+0.1,bw=0.8/4;
+        data.forEach((d,i)=>{const x0=F.X(gx+i*bw),x1=F.X(gx+(i+1)*bw-0.03),y0=F.Y(0),y1=F.Y(d[j]);ctx.fillStyle=cols[i];ctx.fillRect(x0,Math.min(y0,y1),x1-x0,Math.abs(y1-y0)||1);});
+        label(ctx,['a₁₁','a₁₂','a₂₁','a₂₂'][j],F.X(j+0.5),F.Y(0)+14,tok('--muted'),'center');}
+      return;
+    }
+    const xs=[];for(let i=0;i<=120;i++)xs.push(-4+8*i/120);
+    const todos=[U,Vv,S,M];let mx=2;todos.forEach(c=>xs.forEach(x=>{mx=Math.max(mx,Math.abs(evalF(c,x)));}));
+    mx=Math.min(12,Math.ceil(mx));
+    const F=frame(ctx,w,h,{x0:-4,x1:4,y0:-mx,y1:mx,sx:1,sy:Math.max(1,Math.round(mx/4)),etiqueta:coma});
+    const trazo=(c,col,lw,dash)=>{F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();xs.forEach((x,i)=>{const px=F.X(x),py=F.Y(evalF(c,x));i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();ctx.restore();ctx.setLineDash([]);};
+    trazo(M,cm,2,[6,5]);trazo(U,cu,2);trazo(Vv,cv,2);trazo(S,cs,3);
+    const x0=val('#al5c-x0');
+    ctx.save();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(x0),F.p.t);ctx.lineTo(F.X(x0),F.p.t+F.ph);ctx.stroke();ctx.restore();
+    [[U,cu],[Vv,cv],[S,cs]].forEach(([c,col])=>{const y=evalF(c,x0);if(Math.abs(y)<=mx)dot(ctx,F.X(x0),F.Y(y),col,5);});
+  });
+  $('#al5c-tipo').addEventListener('change',e=>{tipo=e.target.value;montar();});
+  $('#al5c-k').addEventListener('input',leer);$('#al5c-x0').addEventListener('input',leer);
+  $('#al5c-ej').addEventListener('click',montar);
+  $('#al5c-cero').addEventListener('click',()=>{Vv.fill(0);campos('#al5c-vin',Vv,'v',tok('--warm'));leer();});
+  montar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,ring,arrow,label,hexRgb}=window.Lab;
+
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const vtxt=p=>'('+p.map(n2).join('; ')+')';
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const seg2=(ctx,F,a,b,col,lw)=>{F.clip();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(F.X(a[0]),F.Y(a[1]));ctx.lineTo(F.X(b[0]),F.Y(b[1]));ctx.stroke();ctx.restore();};
+  const reg2=(ctx,F,pred,col)=>{F.clip();ctx.fillStyle=col;for(let px=F.p.l;px<F.p.l+F.pw;px+=5)for(let py=F.p.t;py<F.p.t+F.ph;py+=5)if(pred(F.IX(px+2),F.IY(py+2)))ctx.fillRect(px,py,5,5);ctx.restore();};
+  const plano3=(ctx,V,b1,b2,L,fill,stroke)=>{const c=(a,b)=>[0,1,2].map(i=>a*L*b1[i]+b*L*b2[i]);poli3d(ctx,V,[c(-1,-1),c(1,-1),c(1,1),c(-1,1)],fill,stroke,1.5);};
+  const rec3=(ctx,V,a,b,col)=>linea3d(ctx,V,a,b,col,2.6);
+  // Conjuntos de ℝ²: in = pertenencia (exacta con múltiplos de 1/4), dib = dibujo, pts = vectores de prueba opcionales
+  const S2=[
+    {n:'La recta y = 2x',in:p=>p[1]===2*p[0],dib:(c,F,k)=>seg2(c,F,[-3,-6],[3,6],tok('--accent'),3),why:'Si y = 2x y y′ = 2x′, entonces y + y′ = 2(x + x′), y c·y = 2(c·x): pasa por el origen y es cerrado bajo sumas y múltiplos.'},
+    {n:'La recta y = 2x + 1',in:p=>p[1]===2*p[0]+1,dib:(c,F)=>seg2(c,F,[-3,-5],[3,7],tok('--accent'),3),why:''},
+    {n:'El primer cuadrante (x ≥ 0, y ≥ 0)',in:p=>p[0]>=0&&p[1]>=0,dib:(c,F,k)=>reg2(c,F,(x,y)=>x>=0&&y>=0,k),why:''},
+    {n:'Los dos ejes (xy = 0)',in:p=>p[0]*p[1]===0,dib:(c,F)=>{seg2(c,F,[-5,0],[5,0],tok('--accent'),3);seg2(c,F,[0,-5],[0,5],tok('--accent'),3);},why:''},
+    {n:'El disco x² + y² ≤ 4',in:p=>p[0]*p[0]+p[1]*p[1]<=4,dib:(c,F,k)=>reg2(c,F,(x,y)=>x*x+y*y<=4,k),why:''},
+    {n:'La parábola y = x²',in:p=>p[1]===p[0]*p[0],dib:(c,F)=>{c.save();c.strokeStyle=tok('--accent');c.lineWidth=3;c.beginPath();for(let i=0;i<=120;i++){const x=-2.2+4.4*i/120;const px=F.X(x),py=F.Y(x*x);i?c.lineTo(px,py):c.moveTo(px,py);}c.stroke();c.restore();},pts:[[1,1],[-1,1],[2,4],[0.5,0.25],[-2,4]],why:''},
+    {n:'Los puntos de coordenadas enteras',in:p=>Number.isInteger(p[0])&&Number.isInteger(p[1]),dib:(c,F)=>{for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++)dot(c,F.X(x),F.Y(y),tok('--accent'),3);},why:''},
+    {n:'La banda |y| ≤ 1',in:p=>Math.abs(p[1])<=1,dib:(c,F,k)=>reg2(c,F,(x,y)=>Math.abs(y)<=1,k),why:''},
+    {n:'Todo el plano',in:p=>true,dib:(c,F,k)=>reg2(c,F,()=>true,k),why:'Es el espacio entero: cualquier suma y cualquier múltiplo siguen en él.'},
+    {n:'Solo el origen',in:p=>p[0]===0&&p[1]===0,dib:(c,F)=>dot(c,F.X(0),F.Y(0),tok('--accent'),6),pts:[],why:'Con 0 + 0 = 0 y c·0 = 0 no hay nada más que probar: {0} es el subespacio más chico.'}
+  ];
+  const S3=[
+    {n:'El plano x + y + z = 0',in:p=>p[0]+p[1]+p[2]===0,dib:(c,V,k)=>plano3(c,V,[1,-1,0],[1,0,-1],1.7,rgba('--accent',.18),tok('--accent')),why:'Si x + y + z = 0 y x′ + y′ + z′ = 0, la suma y los múltiplos también cumplen la ecuación: es un plano por el origen.'},
+    {n:'El plano x + y + z = 1',in:p=>p[0]+p[1]+p[2]===1,dib:(c,V,k)=>{const o=[1/3,1/3,1/3];const b1=[1,-1,0],b2=[1,0,-1];const q=(a,b)=>[0,1,2].map(i=>o[i]+a*1.7*b1[i]+b*1.7*b2[i]);poli3d(c,V,[q(-1,-1),q(1,-1),q(1,1),q(-1,1)],rgba('--accent',.18),tok('--accent'),1.5);},why:''},
+    {n:'La recta (t, 2t, −t)',in:p=>p[1]===2*p[0]&&p[2]===-p[0],dib:(c,V)=>rec3(c,V,[-2,-4,2],[2,4,-2],tok('--accent')),why:'Es el conjunto de los múltiplos de (1, 2, −1): sumar o estirar múltiplos de un vector da otro múltiplo.'},
+    {n:'El octante positivo (x, y, z ≥ 0)',in:p=>p[0]>=0&&p[1]>=0&&p[2]>=0,dib:(c,V)=>{const L=3,f=rgba('--accent',.15),s=tok('--accent');poli3d(c,V,[[0,0,0],[L,0,0],[L,L,0],[0,L,0]],f,s);poli3d(c,V,[[0,0,0],[L,0,0],[L,0,L],[0,0,L]],f,s);poli3d(c,V,[[0,0,0],[0,L,0],[0,L,L],[0,0,L]],f,s);},why:''},
+    {n:'El cono z² = x² + y²',in:p=>p[2]*p[2]===p[0]*p[0]+p[1]*p[1],dib:(c,V)=>{[1,-1].forEach(sg=>malla3d(c,V,(r,t)=>[r*Math.cos(t),r*Math.sin(t),sg*r],[0,2.6],[0,6.283],4,16,tok('--accent'),1.3));},why:''},
+    {n:'El plano z = 0 junto con el eje z',in:p=>p[2]===0||(p[0]===0&&p[1]===0),dib:(c,V)=>{plano3(c,V,[1,0,0],[0,1,0],2.5,rgba('--accent',.18),tok('--accent'));rec3(c,V,[0,0,-3],[0,0,3],tok('--accent'));},why:''},
+    {n:'El plano x = y',in:p=>p[0]===p[1],dib:(c,V)=>plano3(c,V,[1,1,0],[0,0,1],1.8,rgba('--accent',.18),tok('--accent')),why:'La condición x = y se conserva al sumar y al estirar, y el origen la cumple: es un plano por el origen.'}
+  ];
+  S2[1].why='No contiene al origen: 0 ≠ 2·0 + 1.';
+  let dim=2,sel=2,fallos=[],idx=0,nm=0;
+  const lista=()=>dim===2?S2:S3;
+  function miembros(S){
+    let m=[];
+    if(S.pts)m=S.pts.map(p=>p.slice());
+    else{const r=dim===2?6:4;const g=[];for(let i=-r;i<=r;i++)g.push(i/2);
+      if(dim===2){for(const x of g)for(const y of g)m.push([x,y]);}else{for(const x of g)for(const y of g)for(const z of g)m.push([x,y,z]);}
+      m=m.filter(p=>S.in(p));}
+    const nr=p=>Math.hypot(...p);
+    m=m.filter(p=>nr(p)>0);
+    const buenos=m.filter(p=>nr(p)>=1&&nr(p)<=3.2);
+    m=(buenos.length?buenos:m).sort((a,b)=>nr(a)-nr(b));
+    return m.slice(0,26);
+  }
+  function probar(){
+    const S=lista()[sel];fallos=[];idx=0;
+    const cero=new Array(dim).fill(0);
+    if(!S.in(cero))fallos.push({k:'cero'});
+    const m=miembros(S);nm=m.length;
+    const pares=[];for(let i=0;i<m.length;i++)for(let j=i;j<m.length;j++)pares.push([m[i],m[j]]);
+    pares.sort((a,b)=>Math.hypot(...a[0])+Math.hypot(...a[1])-Math.hypot(...b[0])-Math.hypot(...b[1]));
+    pares.forEach(([u,v])=>{const s=u.map((x,i)=>x+v[i]);if(!S.in(s)&&fallos.length<14)fallos.push({k:'suma',u,v,r:s});});
+    [-1,0.5,2].forEach(c=>m.forEach(u=>{const r=u.map(x=>c*x);if(!S.in(r)&&fallos.length<24)fallos.push({k:'mult',u,c,r});}));
+  }
+  function leer(){
+    const S=lista()[sel];
+    const f=fallos[idx];
+    const L=[];
+    L.push('<span class="big">'+S.n+(fallos.length?': NO es un subespacio.':': sí es un subespacio.')+'</span>');
+    if(!fallos.length){
+      L.push('<span class="ok">Probé el origen, '+((nm*(nm+1))/2)+' sumas de pares de vectores del conjunto y varios múltiplos (−1, 0,5 y 2): ninguno se sale.</span>');
+      L.push('<span>'+(S.why||'')+'</span>');
+    }else{
+      if(f.k==='cero')L.push('<span class="warn">El origen '+vtxt(new Array(dim).fill(0))+' no está en el conjunto. Todo subespacio contiene al vector nulo.</span>');
+      if(f.k==='suma')L.push('<span><b>u = '+vtxt(f.u)+'</b> y <b>v = '+vtxt(f.v)+'</b> están en el conjunto, pero <b>u + v = '+vtxt(f.r)+'</b> no: no es cerrado bajo la suma.</span>');
+      if(f.k==='mult')L.push('<span><b>u = '+vtxt(f.u)+'</b> está en el conjunto, pero <b>'+n2(f.c)+'·u = '+vtxt(f.r)+'</b> no: no es cerrado bajo múltiplos.</span>');
+      L.push('<span>Fallo '+(idx+1)+' de '+fallos.length+' encontrados.</span>');
+    }
+    $('#al5a-out').innerHTML=L.join('');
+    $('#al5a-otro').disabled=fallos.length<2;
+    dibujar();
+  }
+  const dibujar=canvasWidget($('#al5a-cv'),w=>dim===2?(w<520?1.0:0.8):(w<520?0.95:0.75),(ctx,w,h)=>{
+    if(!lista()[sel])return;
+    const S=lista()[sel],f=fallos[idx];
+    if(dim===2){
+      const F=frame(ctx,w,h,{x0:-4,x1:4,equal:true,etiqueta:coma});
+      S.dib(ctx,F,rgba('--accent',.2));
+      const P=p=>[F.X(p[0]),F.Y(p[1])];
+      if(f&&f.k==='cero'){ctx.beginPath();ctx.arc(F.X(0),F.Y(0),8,0,7);ctx.lineWidth=3;ctx.strokeStyle=tok('--warm');ctx.stroke();}
+      if(f&&f.k==='suma'){
+        [f.u,f.v].forEach(p=>{const q=P(p);arrow(ctx,F.X(0),F.Y(0),q[0],q[1],tok('--accent'),2.5);dot(ctx,q[0],q[1],tok('--accent'),5);});
+        const q=P(f.r);ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;[f.u,f.v].forEach((p,i)=>{ctx.beginPath();ctx.moveTo(P(p)[0],P(p)[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();});ctx.setLineDash([]);
+        arrow(ctx,F.X(0),F.Y(0),q[0],q[1],tok('--c-apl'),2.5);ring(ctx,q[0],q[1],tok('--c-apl'),tok('--card'));label(ctx,'u + v',q[0]+10,q[1]-10,tok('--c-apl'));
+      }
+      if(f&&f.k==='mult'){
+        const a=P(f.u),q=P(f.r);dot(ctx,a[0],a[1],tok('--accent'),5);arrow(ctx,F.X(0),F.Y(0),a[0],a[1],tok('--accent'),2.5);
+        arrow(ctx,F.X(0),F.Y(0),q[0],q[1],tok('--c-apl'),2.5);ring(ctx,q[0],q[1],tok('--c-apl'),tok('--card'));label(ctx,n2(f.c)+'·u',q[0]+10,q[1]-10,tok('--c-apl'));
+      }
+      dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+    }else{
+      const V=vista3d(w,h,cam,4.2);
+      ejes3d(ctx,V,3,coma);
+      S.dib(ctx,V);
+      const dr=(p,col,tip)=>{linea3d(ctx,V,[0,0,0],p,col,2.6);const q=V.P(p);if(tip==='ring')ring(ctx,q[0],q[1],col,tok('--card'));else dot(ctx,q[0],q[1],col,5);};
+      if(f&&f.k==='cero'){const q=V.P([0,0,0]);ctx.beginPath();ctx.arc(q[0],q[1],8,0,7);ctx.lineWidth=3;ctx.strokeStyle=tok('--warm');ctx.stroke();}
+      if(f&&f.k==='suma'){dr(f.u,tok('--accent'));dr(f.v,tok('--accent'));dr(f.r,tok('--c-apl'),'ring');const q=V.P(f.r);label(ctx,'u + v',q[0]+10,q[1]-10,tok('--c-apl'));}
+      if(f&&f.k==='mult'){dr(f.u,tok('--accent'));dr(f.r,tok('--c-apl'),'ring');const q=V.P(f.r);label(ctx,n2(f.c)+'·u',q[0]+10,q[1]-10,tok('--c-apl'));}
+      const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+    }
+  });
+  function llenar(){const s=$('#al5a-set');s.innerHTML=lista().map((S,i)=>'<option value="'+i+'">'+S.n+'</option>').join('');s.value=String(sel);}
+  function cambiar(){probar();leer();}
+  $('#al5a-dim').addEventListener('change',e=>{dim=+e.target.value;sel=0;llenar();$('#al5a-girar-l').style.display=dim===3?'':'none';cambiar();});
+  $('#al5a-set').addEventListener('change',e=>{sel=+e.target.value;cambiar();});
+  $('#al5a-otro').addEventListener('click',()=>{if(fallos.length){idx=(idx+1)%fallos.length;leer();}});
+  $('#al5a-az').addEventListener('input',e=>{cam.az=+e.target.value;dibujar();});
+  girar3d($('#al5a-cv'),cam,()=>{$('#al5a-az').value=((cam.az%6.28)+6.28)%6.28;dibujar();},()=>dim===2);
+  $('#al5a-girar-l').style.display='none';
+  llenar();cambiar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,ring,arrow,label,hexRgb}=window.Lab;
+
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const vtxt=p=>'('+p.map(n2).join('; ')+')';
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const RAD=Math.PI/180;
+  let al=25,be=110,P=[3,-2],F=null,quien=null;
+  const dir=d=>[Math.cos(d*RAD),Math.sin(d*RAD)];
+  // los ángulos son enteros: las rectas coinciden exactamente cuando difieren en un múltiplo de 180°
+  const coinciden=()=>(((be-al)%180)+180)%180===0;
+  const dibujar=canvasWidget($('#al5d-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-7,x1:7,equal:true,etiqueta:coma});
+    const X=p=>F.X(p[0]),Y=p=>F.Y(p[1]);
+    const dr=dir(al),ds=dir(be);
+    [[dr,'--accent'],[ds,'--c-apl']].forEach(([d,c])=>{F.clip();ctx.strokeStyle=tok(c);ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(F.X(-14*d[0]),F.Y(-14*d[1]));ctx.lineTo(F.X(14*d[0]),F.Y(14*d[1]));ctx.stroke();ctx.restore();});
+    // vectores de prueba y su suma
+    const u=[3*dr[0],3*dr[1]],v=[3*ds[0],3*ds[1]],s=[u[0]+v[0],u[1]+v[1]];
+    ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.moveTo(X(u),Y(u));ctx.lineTo(X(s),Y(s));ctx.lineTo(X(v),Y(v));ctx.stroke();ctx.setLineDash([]);
+    arrow(ctx,F.X(0),F.Y(0),X(u),Y(u),tok('--accent'),2.5);arrow(ctx,F.X(0),F.Y(0),X(v),Y(v),tok('--c-apl'),2.5);
+    arrow(ctx,F.X(0),F.Y(0),X(s),Y(s),tok('--good'),2.5);ring(ctx,X(s),Y(s),tok('--good'),tok('--card'));
+    // P = a*dr + b*ds
+    const det=dr[0]*ds[1]-dr[1]*ds[0];
+    if(!coinciden()){
+      const a=(P[0]*ds[1]-P[1]*ds[0])/det,b=(dr[0]*P[1]-dr[1]*P[0])/det;
+      const pu=[a*dr[0],a*dr[1]],pv=[b*ds[0],b*ds[1]];
+      ctx.setLineDash([2,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(X(pu),Y(pu));ctx.lineTo(X(P),Y(P));ctx.lineTo(X(pv),Y(pv));ctx.stroke();ctx.setLineDash([]);
+      arrow(ctx,F.X(0),F.Y(0),X(pu),Y(pu),tok('--accent'),2);arrow(ctx,F.X(0),F.Y(0),X(pv),Y(pv),tok('--c-apl'),2);
+    }
+    dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+    dot(ctx,X(P),Y(P),tok('--warm'),7);label(ctx,'P',X(P)+11,Y(P)-10,tok('--ink'));
+    [[al,'r','--accent'],[be,'s','--c-apl']].forEach(([d,t,c])=>{const q=dir(d);dot(ctx,F.X(6.2*q[0]),F.Y(6.2*q[1]),tok('--warm'),6);label(ctx,t,F.X(6.2*q[0])+(q[0]>=0?12:-12),F.Y(6.2*q[1])-10,tok(c),q[0]>=0?'left':'right');});
+  });
+  function leer(){
+    $('#al5d-a').value=al;$('#al5d-b').value=be;$('#al5d-px').value=P[0];$('#al5d-py').value=P[1];
+    $('#al5d-a-o').textContent=al+'°';$('#al5d-b-o').textContent=be+'°';$('#al5d-px-o').textContent=n2(P[0]);$('#al5d-py-o').textContent=n2(P[1]);
+    const dr=dir(al),ds=dir(be),det=dr[0]*ds[1]-dr[1]*ds[0];
+    const L=[];
+    if(!coinciden()){
+      const a=(P[0]*ds[1]-P[1]*ds[0])/det,b=(dr[0]*P[1]-dr[1]*P[0])/det;
+      L.push('<span class="big">P = ('+n2(P[0])+'; '+n2(P[1])+') = u + v, con u en r y v en s.</span>');
+      L.push('<span>u = '+n2(a)+'·(cos α; sen α) = ('+n2(a*dr[0])+'; '+n2(a*dr[1])+') y v = '+n2(b)+'·(cos β; sen β) = ('+n2(b*ds[0])+'; '+n2(b*ds[1])+').</span>');
+      L.push('<span class="ok">Las rectas son distintas (β ≠ α), así que todo punto del plano se escribe así: r + s = ℝ².</span>');
+      L.push('<span>Los vectores de prueba de longitud 3 suman un punto fuera de r y de s: la unión r ∪ s no es cerrada bajo la suma.</span>');
+    }else{
+      const enR=Math.abs(P[0]*dr[1]-P[1]*dr[0])<0.02;
+      L.push('<span class="big">Las rectas coinciden (β = α): r + s es solo esa recta.</span>');
+      L.push('<span class="'+(enR?'ok':'warn')+'">'+(enR?'P está sobre la recta, y se escribe como suma de un vector de r y otro de s (de muchas maneras).':'P no está sobre la recta: no se puede escribir como u + v. Aquí la unión r ∪ s es la propia recta, que sí es un subespacio.')+'</span>');
+    }
+    $('#al5d-out').innerHTML=L.join('');dibujar();
+  }
+  $('#al5d-a').addEventListener('input',e=>{al=+e.target.value;leer();});
+  $('#al5d-b').addEventListener('input',e=>{be=+e.target.value;leer();});
+  $('#al5d-px').addEventListener('input',e=>{P[0]=+e.target.value;leer();});
+  $('#al5d-py').addEventListener('input',e=>{P[1]=+e.target.value;leer();});
+  $('#al5d-perp').addEventListener('click',()=>{be=(al+90)%180;leer();});
+  $('#al5d-casi').addEventListener('click',()=>{be=(al+5)%180;leer();});
+  $('#al5d-igual').addEventListener('click',()=>{be=al;leer();});
+  const cv=$('#al5d-cv');cv.style.touchAction='none';
+  const pt=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  const cerca=ev=>{const [px,py]=pt(ev);const d=(x,y)=>Math.hypot(F.X(x)-px,F.Y(y)-py);
+    const qa=dir(al),qb=dir(be);const c=[['P',d(P[0],P[1])],['r',d(6.2*qa[0],6.2*qa[1])],['s',d(6.2*qb[0],6.2*qb[1])]].sort((p,q)=>p[1]-q[1])[0];return c[1]<=24?c[0]:null;};
+  const mover=ev=>{const [px,py]=pt(ev);const x=F.IX(px),y=F.IY(py);
+    if(quien==='P'){P=[Math.max(-6,Math.min(6,Math.round(x*4)/4)),Math.max(-6,Math.min(6,Math.round(y*4)/4))];}
+    else{let g=Math.round(Math.atan2(y,x)/RAD);g=((g%180)+180)%180;if(quien==='r')al=g;else be=g;}
+    leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,label,hexRgb}=window.Lab;
+
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const vtxt=p=>'('+p.map(n2).join('; ')+')';
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d=1){if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}zero(){return this.n===0;}val(){return this.n/this.d;}
+    str(){const s=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+s;}}
+  const F0=new Fr(0),F1=new Fr(1);
+  const fr=x=>new Fr(Math.round(x*2),2);
+  function rref(M){const R=M.map(r=>r.slice());const m=R.length,n=m?R[0].length:0;const piv=[];let r=0;
+    for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!R[i][c].zero()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<m;i++)if(i!==r&&!R[i][c].zero()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};}
+  const colsToMat=vs=>vs[0].map((_,i)=>vs.map(v=>v[i]));
+  const rango=vs=>vs.length?rref(colsToMat(vs)).piv.length:0;
+  function resolver(vs,t){const M=colsToMat(vs);M.forEach((row,i)=>row.push(t[i]));const {R,piv}=rref(M);const k=vs.length;
+    if(piv.includes(k))return null;const c=new Array(k).fill(F0);piv.forEach((pc,i)=>{c[pc]=R[i][k];});return c;}
+  function nucleo(vs){const M=colsToMat(vs);const {R,piv}=rref(M);const k=vs.length,libres=[];for(let j=0;j<k;j++)if(!piv.includes(j))libres.push(j);
+    return libres.map(j=>{const c=new Array(k).fill(F0);c[j]=F1;piv.forEach((pc,i)=>{c[pc]=R[i][j].neg();});return c;});}
+
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+
+  function arrastrar3d(cv,getV,puntas,mover){
+    let sel=-1;
+    const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const [px,py]=pos(ev);let best=-1,bd=24;
+      puntas().forEach((t,i)=>{if(!t)return;const q=V.P(t);const d=Math.hypot(q[0]-px,q[1]-py);if(d<bd){bd=d;best=i;}});
+      if(best>=0){sel=best;cv.setPointerCapture(ev.pointerId);}});
+    cv.addEventListener('pointermove',ev=>{if(sel<0)return;const V=getV();const [px,py]=pos(ev);const t=puntas()[sel];
+      const k=V.d[0]*t[0]+V.d[1]*t[1]+V.d[2]*t[2];const p=V.IP(px,py,V.d,k);if(!p)return;
+      mover(sel,p.map(c=>Math.max(-3,Math.min(3,Math.round(c*2)/2))));});
+    const fin=()=>{sel=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>sel>=0;
+  }
+
+  const cam={az:0.6,el:0.35};
+  let modo='pr',pts=[[2,0,0],[0,2,0],[0,0,2],[1,1,0]],cur=0,VV=null;
+  const NOM=['u₁','u₂','w₁','w₂'];
+  const activos=()=>modo==='pr'?[0,1,2]:modo==='pp'?[0,1,2,3]:[0,2];
+  const Ug=()=>modo==='rr'?[pts[0]]:[pts[0],pts[1]],Wg=()=>modo==='pp'?[pts[2],pts[3]]:[pts[2]];
+  function indep(vs){const out=[];vs.forEach(v=>{const f=v.map(fr);if(rango(out.concat([f]))>out.length)out.push(f);});return out;}
+  const num=f=>f.map(x=>x.val());
+  const CAM=()=>pts;
+  function calc(){
+    const bU=indep(Ug()),bW=indep(Wg());
+    const todos=bU.concat(bW);
+    const N=todos.length?nucleo(todos):[];
+    const r={bU,bW,dimU:bU.length,dimW:bW.length,dimInt:N.length,dimSuma:todos.length?rango(todos):0,z:null};
+    if(N.length){const c=N[0];const z=[F0,F0,F0];bU.forEach((b,i)=>{for(let k=0;k<3;k++)z[k]=z[k].add(c[i].mul(b[k]));});r.z=z;}
+    return r;
+  }
+  const nombreSub=d=>d===0?'el origen':d===1?'una recta':d===2?'un plano':'todo ℝ³';
+  const fv=v=>'('+v.map(x=>x.str()).join('; ')+')';
+  function leer(){
+    const r=calc();
+    const L=[];
+    const dir=r.dimInt===0;
+    L.push('<span class="big">'+(dir?'La suma es directa: U ∩ W = {0}.':'La suma NO es directa: U ∩ W es '+nombreSub(r.dimInt)+'.')+'</span>');
+    L.push('<span>U es '+nombreSub(r.dimU)+' y W es '+nombreSub(r.dimW)+'; U + W es '+nombreSub(r.dimSuma)+'.</span>');
+    const u1=pts[0].map(fr),w1=pts[2].map(fr);
+    const p=u1.map((x,i)=>x.add(w1[i]));
+    if(dir){
+      L.push('<span class="ok">El vector p = u₁ + w₁ = '+fv(p)+' se escribe de una sola manera como (algo de U) + (algo de W): u₁ + w₁.</span>');
+      if(r.dimSuma<3)L.push('<span>Como U + W no es todo ℝ³, no todo vector del espacio se descompone; los de U + W sí, y de una sola manera.</span>');
+      else L.push('<span>Y como U + W = ℝ³, todo vector de ℝ³ se descompone así, y de una sola manera: ℝ³ = U ⊕ W.</span>');
+    }else{
+      const z=r.z,zn=fv(z);
+      const a=u1.map((x,i)=>x.add(z[i])),b=w1.map((x,i)=>x.sub(z[i]));
+      L.push('<span class="warn">Un vector de la intersección: z = '+zn+', que está en U y en W.</span>');
+      L.push('<span>p = '+fv(p)+' = u₁ + w₁ = '+fv(a)+' + '+fv(b)+': dos escrituras distintas, la segunda con u₁ + z en U y w₁ − z en W.</span>');
+    }
+    $('#al5e-out').innerHTML=L.join('');
+    ['x','y','z'].forEach((k,i)=>{$('#al5e-'+k).value=pts[cur][i];$('#al5e-'+k+'-o').textContent=n2(pts[cur][i]);});
+    dibujar();
+  }
+  const dibujar=canvasWidget($('#al5e-cv'),w=>w<520?0.95:0.75,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,3.8);VV=V;
+    ejes3d(ctx,V,3,coma);
+    const r=calc();
+    const sub=(b,col,L)=>{
+      const v=b.map(num);
+      if(v.length===2){const f=(x,y)=>[0,1,2].map(i=>x*v[0][i]/Math.hypot(...v[0])*L+y*v[1][i]/Math.hypot(...v[1])*L);
+        poli3d(ctx,V,[f(-1,-1),f(1,-1),f(1,1),f(-1,1)],rgba(col,.17),tok(col),1.5);}
+      if(v.length===1){const d=v[0].map(x=>x/Math.hypot(...v[0])*L*1.3);linea3d(ctx,V,d.map(x=>-x),d,tok(col),2.6);}
+    };
+    sub(r.bU,'--accent',2.4);sub(r.bW,'--c-apl',2.4);
+    if(r.z&&r.dimInt===1){const z=num(r.z),n=Math.hypot(...z),d=z.map(x=>x/n*3.4);linea3d(ctx,V,d.map(x=>-x),d,tok('--good'),4);}
+    const nom=activos();
+    nom.forEach(i=>{const col=i<2?'--accent':'--c-apl';linea3d(ctx,V,[0,0,0],pts[i],tok(col),2.6);});
+    nom.forEach(i=>{const q=V.P(pts[i]);dot(ctx,q[0],q[1],tok('--warm'),7);label(ctx,NOM[i],q[0]+10,q[1]-10,tok('--ink'));});
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function llenarSel(){const s=$('#al5e-sel');s.innerHTML=activos().map(i=>'<option value="'+i+'">'+NOM[i]+'</option>').join('');if(!activos().includes(cur))cur=activos()[0];s.value=String(cur);}
+  function poner(m,p){modo=m;$('#al5e-modo').value=m;pts=p.map(x=>x.slice());llenarSel();leer();}
+  $('#al5e-modo').addEventListener('change',e=>{modo=e.target.value;llenarSel();leer();});
+  $('#al5e-sel').addEventListener('change',e=>{cur=+e.target.value;leer();});
+  ['x','y','z'].forEach((k,i)=>$('#al5e-'+k).addEventListener('input',e=>{pts[cur][i]=+e.target.value;leer();}));
+  $('#al5e-az').addEventListener('input',e=>{cam.az=+e.target.value;$('#al5e-az-o').textContent=n2(cam.az);dibujar();});
+  $('#al5e-dir').addEventListener('click',()=>poner('pr',[[2,0,0],[0,2,0],[0,0,2],[1,1,0]]));
+  $('#al5e-nodir').addEventListener('click',()=>poner('pp',[[2,0,0],[0,2,0],[0,0,2],[0,1,1]]));
+  $('#al5e-dentro').addEventListener('click',()=>poner('pr',[[2,0,0],[0,2,0],[1,1,0],[1,1,0]]));
+  const ocupado=arrastrar3d($('#al5e-cv'),()=>VV,()=>pts.map((p,i)=>activos().includes(i)?p:null),(i,p)=>{cur=i;pts[i]=p;$('#al5e-sel').value=String(i);leer();});
+  girar3d($('#al5e-cv'),cam,()=>{$('#al5e-az').value=((cam.az%6.28)+6.28)%6.28;dibujar();},ocupado);
+  llenarSel();leer();
+})();
+</script>
+</body>
+</html>
