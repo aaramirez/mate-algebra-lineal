@@ -45,7 +45,7 @@ Una propiedad que se usará a cada paso: los autovectores de autovalores distint
 
 La idea: si hubiera una relación de dependencia, se aplica $A$ para acortarla hasta llegar a una contradicción.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-independientes).** Si fueran dependientes, hay una relación $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$ con el menor número posible de coeficientes no nulos; se pueden numerar de modo que sean los de $\mathbf v_1,\dots,\mathbf v_s$, con $s\ge2$ (un solo término $c\mathbf v=\mathbf 0$ obligaría a $c=0$). Aplicando $A$ queda $\sum c_i\lambda_i\mathbf v_i=\mathbf 0$, y restando $\lambda_s$ veces la relación original, $\sum_{i<s}c_i(\lambda_i-\lambda_s)\mathbf v_i=\mathbf 0$: una relación con menos términos y coeficientes $c_i(\lambda_i-\lambda_s)\neq0$, contra la minimalidad. Para la última afirmación, $n$ vectores independientes en $\mathbb K^n$ son una base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)). $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-independientes).** Si fueran dependientes, hay una relación $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$ con el menor número posible de coeficientes no nulos; se pueden numerar de modo que sean los de $\mathbf v_1,\dots,\mathbf v_s$, con $s\ge2$ (un solo término $c\mathbf v=\mathbf 0$ obligaría a $c=0$). Aplicando $A$ queda $\sum c_i\lambda_i\mathbf v_i=\mathbf 0$, y restando $\lambda_s$ veces la relación original, $\sum_{i<s}c_i(\lambda_i-\lambda_s)\mathbf v_i=\mathbf 0$: una relación con menos términos y coeficientes $c_i(\lambda_i-\lambda_s)\neq0$, contra la minimalidad. Para la última afirmación, $n$ vectores independientes en $\mathbb K^n$ son una base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)).
 
 ∎
 
@@ -55,7 +55,7 @@ Probar vectores uno por uno no es un método. Hay una manera de encontrar los au
 
 **Teorema 12.4** (los autovalores son las raíces del determinante). Un escalar $\lambda$ es autovalor de $A\in M_n(\mathbb K)$ si y solo si $\det(A-\lambda I)=0$.
 
-**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-det-cero).** $\lambda$ es autovalor $\iff$ el sistema $(A-\lambda I)\mathbf v=\mathbf 0$ tiene una solución no trivial $\iff$ $A-\lambda I$ no es invertible (teorema de la matriz invertible, [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) $\iff$ $\det(A-\lambda I)=0$ ([capítulo 4](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html)). $\blacksquare$
+**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-det-cero).** $\lambda$ es autovalor $\iff$ el sistema $(A-\lambda I)\mathbf v=\mathbf 0$ tiene una solución no trivial $\iff$ $A-\lambda I$ no es invertible (teorema de la matriz invertible, [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) $\iff$ $\det(A-\lambda I)=0$ ([capítulo 4](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html)).
 
 ∎
 
@@ -91,7 +91,7 @@ Aquí el capítulo anterior da su fruto. Si se elige una base formada por autove
 
 La idea: la columna $j$ de la matriz son las coordenadas de $T(\mathbf v_j)$; si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, esas coordenadas son $\lambda_j\mathbf e_j$.
 
-**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-base-propia).** La columna $j$ de $[T]_{\mathcal B}$ es $[T(\mathbf v_j)]_{\mathcal B}$ ([capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). Si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, es $\lambda_j[\mathbf v_j]_{\mathcal B}=\lambda_j\mathbf e_j$, y las columnas forman la matriz diagonal. Recíprocamente, si $[T]_{\mathcal B}$ es diagonal, su columna $j$ es $\lambda_j\mathbf e_j$, o sea $T(\mathbf v_j)=\lambda_j\mathbf v_j$. La versión matricial es el [teorema de cambio de base](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) con $\mathcal B'$ de vectores las columnas de $P$. $\blacksquare$
+**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-base-propia).** La columna $j$ de $[T]_{\mathcal B}$ es $[T(\mathbf v_j)]_{\mathcal B}$ ([capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). Si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, es $\lambda_j[\mathbf v_j]_{\mathcal B}=\lambda_j\mathbf e_j$, y las columnas forman la matriz diagonal. Recíprocamente, si $[T]_{\mathcal B}$ es diagonal, su columna $j$ es $\lambda_j\mathbf e_j$, o sea $T(\mathbf v_j)=\lambda_j\mathbf v_j$. La versión matricial es el [teorema de cambio de base](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) con $\mathcal B'$ de vectores las columnas de $P$.
 
 ∎
 
@@ -133,7 +133,7 @@ $$
 A^k=PD^kP^{-1},\qquad D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k).
 $$
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-potencias).** Por inducción: $A^{k+1}=A^kA=PD^kP^{-1}\,PDP^{-1}=PD^{k+1}P^{-1}$, porque $P^{-1}P=I$ en el medio (es el [ejercicio 7 del capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). La potencia de una diagonal eleva cada entrada, pues el producto de diagonales multiplica entrada por entrada. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-potencias).** Por inducción: $A^{k+1}=A^kA=PD^kP^{-1}\,PDP^{-1}=PD^{k+1}P^{-1}$, porque $P^{-1}P=I$ en el medio (es el [ejercicio 7 del capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). La potencia de una diagonal eleva cada entrada, pues el producto de diagonales multiplica entrada por entrada.
 
 ∎
 

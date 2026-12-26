@@ -69,13 +69,13 @@ Si $\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}=V$, se dice que los vect
 
 La idea: el criterio del [capítulo 5](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html) se cumple porque sumar combinaciones y estirarlas da combinaciones, y cualquier subespacio, por ser cerrado, debe incluirlas todas.
 
-**Demostración · [Teorema 6.3](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gen-sub).** Sea $G$ el generado. $\mathbf 0=0\mathbf v_1+\dots+0\mathbf v_k\in G$. Si $\mathbf x=\sum a_i\mathbf v_i$ y $\mathbf y=\sum b_i\mathbf v_i$, entonces $\mathbf x+\mathbf y=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf x=\sum(ca_i)\mathbf v_i$ están en $G$. Cada $\mathbf v_j\in G$ (coeficiente 1 en $j$ y 0 en los demás). Por último, si un subespacio $W$ contiene a todos los $\mathbf v_i$, es cerrado bajo múltiplos y sumas, así que contiene a todas las combinaciones: $G\subseteq W$. $\blacksquare$
+**Demostración · [Teorema 6.3](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gen-sub).** Sea $G$ el generado. $\mathbf 0=0\mathbf v_1+\dots+0\mathbf v_k\in G$. Si $\mathbf x=\sum a_i\mathbf v_i$ y $\mathbf y=\sum b_i\mathbf v_i$, entonces $\mathbf x+\mathbf y=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf x=\sum(ca_i)\mathbf v_i$ están en $G$. Cada $\mathbf v_j\in G$ (coeficiente 1 en $j$ y 0 en los demás). Por último, si un subespacio $W$ contiene a todos los $\mathbf v_i$, es cerrado bajo múltiplos y sumas, así que contiene a todas las combinaciones: $G\subseteq W$.
 
 ∎
 
 **Proposición 6.4** (lo que sobra no cambia el generado). Si $\mathbf v_k$ es combinación lineal de $\mathbf v_1,\dots,\mathbf v_{k-1}$, entonces $\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}=\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_{k-1}\}$.
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mismo-gen).** Una inclusión es evidente. Para la otra, si $\mathbf v_k=\sum_{i<k}c_i\mathbf v_i$, en cualquier combinación $\sum_{i\le k}a_i\mathbf v_i$ se sustituye $\mathbf v_k$ y queda $\sum_{i<k}(a_i+a_kc_i)\mathbf v_i$, una combinación de los primeros. $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mismo-gen).** Una inclusión es evidente. Para la otra, si $\mathbf v_k=\sum_{i<k}c_i\mathbf v_i$, en cualquier combinación $\sum_{i\le k}a_i\mathbf v_i$ se sustituye $\mathbf v_k$ y queda $\sum_{i<k}(a_i+a_kc_i)\mathbf v_i$, una combinación de los primeros.
 
 ∎
 
@@ -109,7 +109,7 @@ La definición habla de una *lista*: si un vector aparece dos veces, la lista es
 
 **Teorema 6.6** (dependiente es que uno sobra). Si $k\ge2$, los vectores $\mathbf v_1,\dots,\mathbf v_k$ son linealmente dependientes si y solo si alguno de ellos es combinación lineal de los demás.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-dependiente).** ($\Rightarrow$) Si $\sum a_i\mathbf v_i=\mathbf 0$ con $a_j\ne0$, se despeja $\mathbf v_j=-\sum_{i\ne j}(a_i/a_j)\mathbf v_i$. ($\Leftarrow$) Si $\mathbf v_j=\sum_{i\ne j}c_i\mathbf v_i$, entonces $\sum_{i\ne j}c_i\mathbf v_i-1\cdot\mathbf v_j=\mathbf 0$, una combinación con coeficiente $-1\ne0$. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-dependiente).** ($\Rightarrow$) Si $\sum a_i\mathbf v_i=\mathbf 0$ con $a_j\ne0$, se despeja $\mathbf v_j=-\sum_{i\ne j}(a_i/a_j)\mathbf v_i$. ($\Leftarrow$) Si $\mathbf v_j=\sum_{i\ne j}c_i\mathbf v_i$, entonces $\sum_{i\ne j}c_i\mathbf v_i-1\cdot\mathbf v_j=\mathbf 0$, una combinación con coeficiente $-1\ne0$.
 
 ∎
 
@@ -119,13 +119,13 @@ De la definición salen enseguida varias propiedades. Una lista con el vector $\
 
 **Lema 6.7** (agregar un vector fuera del generado). Si $\mathbf v_1,\dots,\mathbf v_k$ son independientes y $\mathbf v\notin\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}$, entonces $\mathbf v_1,\dots,\mathbf v_k,\mathbf v$ son independientes.
 
-**Demostración · [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar).** Si $a_1\mathbf v_1+\dots+a_k\mathbf v_k+b\mathbf v=\mathbf 0$ y $b\ne0$, se despeja $\mathbf v=-\sum(a_i/b)\mathbf v_i$, y $\mathbf v$ estaría en el generado, contra la hipótesis. Así $b=0$, y queda $\sum a_i\mathbf v_i=\mathbf 0$, que por independencia da todos los $a_i=0$. $\blacksquare$
+**Demostración · [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar).** Si $a_1\mathbf v_1+\dots+a_k\mathbf v_k+b\mathbf v=\mathbf 0$ y $b\ne0$, se despeja $\mathbf v=-\sum(a_i/b)\mathbf v_i$, y $\mathbf v$ estaría en el generado, contra la hipótesis. Así $b=0$, y queda $\sum a_i\mathbf v_i=\mathbf 0$, que por independencia da todos los $a_i=0$.
 
 ∎
 
 **Proposición 6.8** (los coeficientes son únicos). Los vectores $\mathbf v_1,\dots,\mathbf v_k$ son independientes si y solo si cada vector de su generado se escribe como combinación de ellos **de una sola manera**.
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad).** Si $\sum a_i\mathbf v_i=\sum b_i\mathbf v_i$, restando, $\sum(a_i-b_i)\mathbf v_i=\mathbf 0$; con independencia, $a_i=b_i$. Recíprocamente, $\mathbf 0=\sum 0\,\mathbf v_i$ es una escritura de $\mathbf 0$; si es la única, la lista es independiente. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad).** Si $\sum a_i\mathbf v_i=\sum b_i\mathbf v_i$, restando, $\sum(a_i-b_i)\mathbf v_i=\mathbf 0$; con independencia, $a_i=b_i$. Recíprocamente, $\mathbf 0=\sum 0\,\mathbf v_i$ es una escritura de $\mathbf 0$; si es la única, la lista es independiente.
 
 ∎
 
@@ -147,7 +147,7 @@ En $\mathbb K^n$ hay un método. Se ponen los vectores como las columnas de una 
 
 La idea: $A\mathbf x=x_1\mathbf a_1+\dots+x_k\mathbf a_k$, así que una relación de dependencia es una solución no trivial de $A\mathbf x=\mathbf 0$, y el [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html) dice cuándo la hay: cuando hay variables libres, es decir, columnas sin pivote. Además, las operaciones de fila no cambian las soluciones de $A\mathbf x=\mathbf 0$, y por tanto no cambian las relaciones entre las columnas.
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gauss).** (a)$\Leftrightarrow$(b) es la definición, porque $A\mathbf x=\sum x_j\mathbf a_j$ por el [capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html). (b)$\Leftrightarrow$(c): $A\mathbf x=\mathbf 0$ tiene una solución no trivial si y solo si, al resolverlo, hay una variable libre (un sistema homogéneo siempre tiene la solución trivial, y las soluciones se parametrizan con las libres), o sea una columna sin pivote. Para el último punto, sea $R$ la forma reducida: sus columnas pivote son $\mathbf e_1,\dots,\mathbf e_p$ y una columna $j$ sin pivote es $(r_1,\dots,r_p,0,\dots,0)=r_1\mathbf e_1+\dots+r_p\mathbf e_p$. Esa relación entre columnas de $R$ la cumplen también las de $A$, porque $A\mathbf x=\mathbf 0$ y $R\mathbf x=\mathbf 0$ tienen las mismas soluciones. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gauss).** (a)$\Leftrightarrow$(b) es la definición, porque $A\mathbf x=\sum x_j\mathbf a_j$ por el [capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html). (b)$\Leftrightarrow$(c): $A\mathbf x=\mathbf 0$ tiene una solución no trivial si y solo si, al resolverlo, hay una variable libre (un sistema homogéneo siempre tiene la solución trivial, y las soluciones se parametrizan con las libres), o sea una columna sin pivote. Para el último punto, sea $R$ la forma reducida: sus columnas pivote son $\mathbf e_1,\dots,\mathbf e_p$ y una columna $j$ sin pivote es $(r_1,\dots,r_p,0,\dots,0)=r_1\mathbf e_1+\dots+r_p\mathbf e_p$. Esa relación entre columnas de $R$ la cumplen también las de $A$, porque $A\mathbf x=\mathbf 0$ y $R\mathbf x=\mathbf 0$ tienen las mismas soluciones.
 
 ∎
 
@@ -234,7 +234,7 @@ Con $n=2$ y $n=3$ el criterio se ve. En el plano, dos vectores son dependientes 
 
 **Teorema 6.10** (coplanares y producto mixto). Tres vectores $\mathbf u,\mathbf v,\mathbf w$ de $\mathbb R^3$ son linealmente dependientes si y solo si $\mathbf u\cdot(\mathbf v\times\mathbf w)=0$, es decir, si y solo si son coplanares.
 
-**Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mixto).** Si $\mathbf v$ y $\mathbf w$ son dependientes (paralelos), $\mathbf v\times\mathbf w=\mathbf 0$, el producto mixto es 0 y la lista es dependiente. Si no, $\mathbf n=\mathbf v\times\mathbf w\ne\mathbf 0$ es perpendicular a ambos, y $\operatorname{gen}\{\mathbf v,\mathbf w\}$ es el plano por el origen de normal $\mathbf n$. Entonces $\mathbf u\cdot\mathbf n=0$ equivale a que $\mathbf u$ esté en ese plano, o sea a que $\mathbf u$ sea combinación de $\mathbf v$ y $\mathbf w$. Y eso equivale a que la lista sea dependiente: si $\mathbf u=b\mathbf v+c\mathbf w$ hay una relación con coeficiente $-1$ en $\mathbf u$; y si $a\mathbf u+b\mathbf v+c\mathbf w=\mathbf 0$ no trivial, $a\ne0$ (si no, $\mathbf v,\mathbf w$ serían dependientes), y se despeja $\mathbf u$. $\blacksquare$
+**Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mixto).** Si $\mathbf v$ y $\mathbf w$ son dependientes (paralelos), $\mathbf v\times\mathbf w=\mathbf 0$, el producto mixto es 0 y la lista es dependiente. Si no, $\mathbf n=\mathbf v\times\mathbf w\ne\mathbf 0$ es perpendicular a ambos, y $\operatorname{gen}\{\mathbf v,\mathbf w\}$ es el plano por el origen de normal $\mathbf n$. Entonces $\mathbf u\cdot\mathbf n=0$ equivale a que $\mathbf u$ esté en ese plano, o sea a que $\mathbf u$ sea combinación de $\mathbf v$ y $\mathbf w$. Y eso equivale a que la lista sea dependiente: si $\mathbf u=b\mathbf v+c\mathbf w$ hay una relación con coeficiente $-1$ en $\mathbf u$; y si $a\mathbf u+b\mathbf v+c\mathbf w=\mathbf 0$ no trivial, $a\ne0$ (si no, $\mathbf v,\mathbf w$ serían dependientes), y se despeja $\mathbf u$.
 
 ∎
 

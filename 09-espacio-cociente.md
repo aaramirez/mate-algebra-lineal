@@ -33,7 +33,7 @@ Esta relación es de equivalencia, y por eso reparte $V$ en clases sin dejar nad
 
 La idea es traducir cada propiedad a una pertenencia a $W$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-equivalencia).** Reflexiva: $\mathbf u-\mathbf u=\mathbf 0\in W$. Simétrica: si $\mathbf u-\mathbf v\in W$, entonces $\mathbf v-\mathbf u=(-1)(\mathbf u-\mathbf v)\in W$, porque $W$ es cerrado por escalares. Transitiva: si $\mathbf u-\mathbf v\in W$ y $\mathbf v-\mathbf z\in W$, entonces $\mathbf u-\mathbf z=(\mathbf u-\mathbf v)+(\mathbf v-\mathbf z)\in W$, porque $W$ es cerrado por sumas. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-equivalencia).** Reflexiva: $\mathbf u-\mathbf u=\mathbf 0\in W$. Simétrica: si $\mathbf u-\mathbf v\in W$, entonces $\mathbf v-\mathbf u=(-1)(\mathbf u-\mathbf v)\in W$, porque $W$ es cerrado por escalares. Transitiva: si $\mathbf u-\mathbf v\in W$ y $\mathbf v-\mathbf z\in W$, entonces $\mathbf u-\mathbf z=(\mathbf u-\mathbf v)+(\mathbf v-\mathbf z)\in W$, porque $W$ es cerrado por sumas.
 
 ∎
 
@@ -83,7 +83,7 @@ están bien definidas, y con ellas $V/W$ es un espacio vectorial, el **espacio c
 
 Antes de demostrar, un caso concreto. Con $W=\operatorname{gen}\{(1,1)\}$: los representantes $(2,0)$ y $(5,3)$ son de la misma clase (difieren en $(-3,-3)$), y $(0,3)$ y $(1,4)$ también. Sus sumas, $(2,3)$ y $(6,7)$, difieren en $(-4,-4)\in W$: dan la misma clase. La demostración es esa cuenta en general.
 
-**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-cociente).** Buena definición. Sean $\mathbf u'=\mathbf u+\mathbf w_1$ y $\mathbf v'=\mathbf v+\mathbf w_2$ otros representantes, con $\mathbf w_1,\mathbf w_2\in W$. Entonces $(\mathbf u'+\mathbf v')-(\mathbf u+\mathbf v)=\mathbf w_1+\mathbf w_2\in W$, así que $(\mathbf u'+\mathbf v')+W=(\mathbf u+\mathbf v)+W$. Y $a\mathbf u'-a\mathbf u=a\mathbf w_1\in W$, así que $a\mathbf u'+W=a\mathbf u+W$. Axiomas. Cada uno se hereda de $V$ operando con representantes: por ejemplo, $(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W=(\mathbf v+\mathbf u)+W=(\mathbf v+W)+(\mathbf u+W)$. El neutro es $\mathbf 0+W=W$, y el opuesto de $\mathbf v+W$ es $(-\mathbf v)+W$. $\blacksquare$
+**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-cociente).** Buena definición. Sean $\mathbf u'=\mathbf u+\mathbf w_1$ y $\mathbf v'=\mathbf v+\mathbf w_2$ otros representantes, con $\mathbf w_1,\mathbf w_2\in W$. Entonces $(\mathbf u'+\mathbf v')-(\mathbf u+\mathbf v)=\mathbf w_1+\mathbf w_2\in W$, así que $(\mathbf u'+\mathbf v')+W=(\mathbf u+\mathbf v)+W$. Y $a\mathbf u'-a\mathbf u=a\mathbf w_1\in W$, así que $a\mathbf u'+W=a\mathbf u+W$. Axiomas. Cada uno se hereda de $V$ operando con representantes: por ejemplo, $(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W=(\mathbf v+\mathbf u)+W=(\mathbf v+W)+(\mathbf u+W)$. El neutro es $\mathbf 0+W=W$, y el opuesto de $\mathbf v+W$ es $(-\mathbf v)+W$.
 
 ∎
 
@@ -101,7 +101,7 @@ La función que lleva cada vector a su clase tiene nombre propio: la **proyecci�
 
 **Proposición 9.7** (la proyección canónica). La función $\pi\colon V\to V/W$, $\pi(\mathbf v)=\mathbf v+W$, es lineal y sobreyectiva, y su núcleo es $W$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-proyeccion).** Es lineal porque $\pi(\mathbf u+\mathbf v)=(\mathbf u+\mathbf v)+W=\pi(\mathbf u)+\pi(\mathbf v)$ y $\pi(a\mathbf v)=a\pi(\mathbf v)$, por la definición de las operaciones. Es sobreyectiva porque toda clase es $\pi$ de un representante. Y $\pi(\mathbf v)=\mathbf 0+W$ si y solo si $\mathbf v-\mathbf 0\in W$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-proyeccion).** Es lineal porque $\pi(\mathbf u+\mathbf v)=(\mathbf u+\mathbf v)+W=\pi(\mathbf u)+\pi(\mathbf v)$ y $\pi(a\mathbf v)=a\pi(\mathbf v)$, por la definición de las operaciones. Es sobreyectiva porque toda clase es $\pi$ de un representante. Y $\pi(\mathbf v)=\mathbf 0+W$ si y solo si $\mathbf v-\mathbf 0\in W$.
 
 ∎
 
@@ -113,7 +113,7 @@ Antes de la demostración, el plano. Con $W$ una recta en $\mathbb R^2$, cada cl
 
 La idea: se toma una base de $W$, se completa a una base de $V$ y se ve que los vectores añadidos, vistos como clases, son una base del cociente. Los de $W$ desaparecen porque su clase es la nula.
 
-**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-dim).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $W$. Por el teorema de completar a base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)) se extiende a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que las $n-k$ clases $[\mathbf v_{k+1}],\dots,[\mathbf v_n]$ son una base de $V/W$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $[\mathbf w_i]=\mathbf 0$, la linealidad de $\pi$ da $[\mathbf v]=\sum b_j[\mathbf v_j]$. *Son independientes.* Si $\sum b_j[\mathbf v_j]=\mathbf 0$, entonces $\sum b_j\mathbf v_j\in W$, así que es $\sum a_i\mathbf w_i$ para ciertos $a_i$. La igualdad $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ es una combinación de la base de $V$, y todos los coeficientes son $0$. $\blacksquare$
+**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-dim).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $W$. Por el teorema de completar a base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)) se extiende a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que las $n-k$ clases $[\mathbf v_{k+1}],\dots,[\mathbf v_n]$ son una base de $V/W$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $[\mathbf w_i]=\mathbf 0$, la linealidad de $\pi$ da $[\mathbf v]=\sum b_j[\mathbf v_j]$. *Son independientes.* Si $\sum b_j[\mathbf v_j]=\mathbf 0$, entonces $\sum b_j\mathbf v_j\in W$, así que es $\sum a_i\mathbf w_i$ para ciertos $a_i$. La igualdad $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ es una combinación de la base de $V$, y todos los coeficientes son $0$.
 
 ∎
 
@@ -231,7 +231,7 @@ Lo que el [capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases
 
 **Proposición 9.11** (cada clase corta al complemento en un punto). Si $U$ es un complemento de $W$, entonces cada clase $\mathbf v+W$ corta a $U$ en exactamente un vector, y la restricción de $\pi$ a $U$ es una biyección lineal $U\to V/W$. En particular $\dim U=\dim(V/W)$.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-prop-complemento).** Dado $\mathbf v\in V$, se escribe $\mathbf v=\mathbf w+\mathbf u$ de una sola manera, y $\mathbf u=\mathbf v-\mathbf w\in(\mathbf v+W)\cap U$: la clase corta a $U$. Si $\mathbf u'\in(\mathbf v+W)\cap U$ también, entonces $\mathbf u-\mathbf u'\in W\cap U=\{\mathbf 0\}$ (la suma es directa), así que $\mathbf u'=\mathbf u$. Por tanto $\pi|_U$ es biyectiva, y lineal porque $\pi$ lo es. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-prop-complemento).** Dado $\mathbf v\in V$, se escribe $\mathbf v=\mathbf w+\mathbf u$ de una sola manera, y $\mathbf u=\mathbf v-\mathbf w\in(\mathbf v+W)\cap U$: la clase corta a $U$. Si $\mathbf u'\in(\mathbf v+W)\cap U$ también, entonces $\mathbf u-\mathbf u'\in W\cap U=\{\mathbf 0\}$ (la suma es directa), así que $\mathbf u'=\mathbf u$. Por tanto $\pi|_U$ es biyectiva, y lineal porque $\pi$ lo es.
 
 ∎
 

@@ -65,7 +65,7 @@ Una transformación entre espacios de dimensión finita no necesita describirse 
 
 Antes de demostrarlo, el plano. Si $T(\mathbf e_1)=(2,1)$ y $T(\mathbf e_2)=(-1,1)$, el vector $(3,4)=3\mathbf e_1+4\mathbf e_2$ va a $3(2,1)+4(-1,1)=(2,7)$, sin saber nada más de $T$. La demostración es esa cuenta, y esa cuenta además define $T$ en general.
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-extension).** Unicidad. Si $T$ es lineal y $T(\mathbf v_i)=\mathbf w_i$, todo $\mathbf v=\sum a_i\mathbf v_i$ cumple $T(\mathbf v)=\sum a_i\mathbf w_i$: el valor está forzado. Existencia. Como cada $\mathbf v$ tiene coordenadas únicas $a_i$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)), la fórmula $T(\mathbf v)=\sum a_i\mathbf w_i$ define una función. Es lineal: las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $c\mathbf v$ son $c$ veces las de $\mathbf v$. Y $T(\mathbf v_i)=\mathbf w_i$ porque las coordenadas de $\mathbf v_i$ son $(0,\dots,1,\dots,0)$. $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-extension).** Unicidad. Si $T$ es lineal y $T(\mathbf v_i)=\mathbf w_i$, todo $\mathbf v=\sum a_i\mathbf v_i$ cumple $T(\mathbf v)=\sum a_i\mathbf w_i$: el valor está forzado. Existencia. Como cada $\mathbf v$ tiene coordenadas únicas $a_i$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)), la fórmula $T(\mathbf v)=\sum a_i\mathbf w_i$ define una función. Es lineal: las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $c\mathbf v$ son $c$ veces las de $\mathbf v$. Y $T(\mathbf v_i)=\mathbf w_i$ porque las coordenadas de $\mathbf v_i$ son $(0,\dots,1,\dots,0)$.
 
 ∎
 
@@ -93,7 +93,7 @@ El núcleo es lo que $T$ aplasta en cero; la imagen es lo que $T$ alcanza.
 
 **Proposición 10.7** (son subespacios). $\ker T$ es un subespacio de $V$ y $\operatorname{Im}T$ es un subespacio de $W$.
 
-**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-subespacios).** Se usa el [criterio del subespacio](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html). $\mathbf 0\in\ker T$ y, si $T(\mathbf u)=T(\mathbf v)=\mathbf 0$, entonces $T(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0$. Para la imagen, $\mathbf 0=T(\mathbf 0)$ y $aT(\mathbf u)+bT(\mathbf v)=T(a\mathbf u+b\mathbf v)$. $\blacksquare$
+**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-subespacios).** Se usa el [criterio del subespacio](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html). $\mathbf 0\in\ker T$ y, si $T(\mathbf u)=T(\mathbf v)=\mathbf 0$, entonces $T(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0$. Para la imagen, $\mathbf 0=T(\mathbf 0)$ y $aT(\mathbf u)+bT(\mathbf v)=T(a\mathbf u+b\mathbf v)$.
 
 ∎
 
@@ -119,7 +119,7 @@ Una tabla de ejemplos sugiere la cuenta. La proyección de $\mathbb R^3$: $\oper
 
 La idea es la del cociente: se toma una base del núcleo y se completa a una de $V$. Los vectores añadidos se transforman en una base de la imagen, y los del núcleo se pierden. Es la misma demostración que la de $\dim(V/W)$ del [capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html).
 
-**Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-dimension).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $\ker T$, completada a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que $\{T(\mathbf v_{k+1}),\dots,T(\mathbf v_n)\}$ es una base de $\operatorname{Im}T$, porque entonces $\operatorname{rg}T=n-k$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $T(\mathbf w_i)=\mathbf 0$, $T(\mathbf v)=\sum b_jT(\mathbf v_j)$. *Son independientes.* Si $\sum b_jT(\mathbf v_j)=\mathbf 0$, entonces $T(\sum b_j\mathbf v_j)=\mathbf 0$: $\sum b_j\mathbf v_j\in\ker T$ y es $\sum a_i\mathbf w_i$. De $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ y la independencia de la base de $V$ salen $a_i=b_j=0$. $\blacksquare$
+**Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-dimension).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $\ker T$, completada a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que $\{T(\mathbf v_{k+1}),\dots,T(\mathbf v_n)\}$ es una base de $\operatorname{Im}T$, porque entonces $\operatorname{rg}T=n-k$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $T(\mathbf w_i)=\mathbf 0$, $T(\mathbf v)=\sum b_jT(\mathbf v_j)$. *Son independientes.* Si $\sum b_jT(\mathbf v_j)=\mathbf 0$, entonces $T(\sum b_j\mathbf v_j)=\mathbf 0$: $\sum b_j\mathbf v_j\in\ker T$ y es $\sum a_i\mathbf w_i$. De $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ y la independencia de la base de $V$ salen $a_i=b_j=0$.
 
 ∎
 
@@ -220,7 +220,7 @@ Una transformación puede perder información (aplastar vectores distintos en un
 
 **Proposición 10.10** (inyectiva y núcleo trivial). $T\colon V\to W$ lineal es inyectiva si y solo si $\ker T=\{\mathbf 0\}$. Y es sobreyectiva si y solo si $\operatorname{Im}T=W$; si $\dim W$ es finita, equivale a $\operatorname{rg}T=\dim W$.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-inyectiva).** Si $T$ es inyectiva y $T(\mathbf v)=\mathbf 0=T(\mathbf 0)$, entonces $\mathbf v=\mathbf 0$. Recíprocamente, si $\ker T=\{\mathbf 0\}$ y $T(\mathbf u)=T(\mathbf v)$, entonces $T(\mathbf u-\mathbf v)=\mathbf 0$, luego $\mathbf u=\mathbf v$. La sobreyectividad es la definición de imagen; con dimensión finita, un subespacio de $W$ con su misma dimensión es $W$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)). $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-inyectiva).** Si $T$ es inyectiva y $T(\mathbf v)=\mathbf 0=T(\mathbf 0)$, entonces $\mathbf v=\mathbf 0$. Recíprocamente, si $\ker T=\{\mathbf 0\}$ y $T(\mathbf u)=T(\mathbf v)$, entonces $T(\mathbf u-\mathbf v)=\mathbf 0$, luego $\mathbf u=\mathbf v$. La sobreyectividad es la definición de imagen; con dimensión finita, un subespacio de $W$ con su misma dimensión es $W$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)).
 
 ∎
 
@@ -234,7 +234,7 @@ Para $T=T_A$ esto es el resultado conocido: $A\mathbf x=\mathbf b$ tiene a lo su
 
 **Teorema 10.13** (entre espacios de la misma dimensión). Si $\dim V=\dim W$ es finita y $T\colon V\to W$ es lineal, son equivalentes: $T$ es inyectiva, $T$ es sobreyectiva, $T$ es un isomorfismo.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-mismo-tamano).** Por el teorema de la dimensión, $\operatorname{nul}T+\operatorname{rg}T=\dim V=\dim W$. $T$ es inyectiva $\iff\operatorname{nul}T=0\iff\operatorname{rg}T=\dim W\iff T$ es sobreyectiva. Cualquiera de las dos da la otra, y juntas, biyectiva. Que la inversa de una biyección lineal es lineal se ve en la sección siguiente. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-mismo-tamano).** Por el teorema de la dimensión, $\operatorname{nul}T+\operatorname{rg}T=\dim V=\dim W$. $T$ es inyectiva $\iff\operatorname{nul}T=0\iff\operatorname{rg}T=\dim W\iff T$ es sobreyectiva. Cualquiera de las dos da la otra, y juntas, biyectiva. Que la inversa de una biyección lineal es lineal se ve en la sección siguiente.
 
 ∎
 
@@ -246,7 +246,7 @@ Para $T_A$ con $A$ cuadrada, esto dice que $T_A$ es un isomorfismo si y solo si 
 
 **Proposición 10.14** (composición e inversa). Si $T\colon V\to W$ y $S\colon W\to U$ son lineales, $S\circ T\colon V\to U$ es lineal. Si $T$ es un isomorfismo, $T^{-1}\colon W\to V$ es lineal, y por tanto un isomorfismo.
 
-**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-composicion).** $(S\circ T)(a\mathbf u+b\mathbf v)=S(aT(\mathbf u)+bT(\mathbf v))=aS(T(\mathbf u))+bS(T(\mathbf v))$. Para la inversa, sean $\mathbf y_1,\mathbf y_2\in W$ y $\mathbf x_i=T^{-1}(\mathbf y_i)$. Entonces $T(a\mathbf x_1+b\mathbf x_2)=a\mathbf y_1+b\mathbf y_2$, y aplicando $T^{-1}$: $T^{-1}(a\mathbf y_1+b\mathbf y_2)=a\mathbf x_1+b\mathbf x_2$. $\blacksquare$
+**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-composicion).** $(S\circ T)(a\mathbf u+b\mathbf v)=S(aT(\mathbf u)+bT(\mathbf v))=aS(T(\mathbf u))+bS(T(\mathbf v))$. Para la inversa, sean $\mathbf y_1,\mathbf y_2\in W$ y $\mathbf x_i=T^{-1}(\mathbf y_i)$. Entonces $T(a\mathbf x_1+b\mathbf x_2)=a\mathbf y_1+b\mathbf y_2$, y aplicando $T^{-1}$: $T^{-1}(a\mathbf y_1+b\mathbf y_2)=a\mathbf x_1+b\mathbf x_2$.
 
 ∎
 
@@ -260,7 +260,7 @@ Ejemplos. Rotar $30^\circ$ y luego $60^\circ$ es rotar $90^\circ$: $R_{60^\circ}
 
 La idea: las coordenadas ya son una función $V\to\mathbb K^n$; basta ver que es lineal y biyectiva.
 
-**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-coordenadas).** Sea $\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}$. Las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $a\mathbf v$ son $a$ por las de $\mathbf v$: la función es lineal. Es inyectiva porque las coordenadas de un vector son únicas, y sobreyectiva porque $(a_1,\dots,a_n)$ es la imagen de $\sum a_i\mathbf v_i$. $\blacksquare$
+**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-coordenadas).** Sea $\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}$. Las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $a\mathbf v$ son $a$ por las de $\mathbf v$: la función es lineal. Es inyectiva porque las coordenadas de un vector son únicas, y sobreyectiva porque $(a_1,\dots,a_n)$ es la imagen de $\sum a_i\mathbf v_i$.
 
 ∎
 

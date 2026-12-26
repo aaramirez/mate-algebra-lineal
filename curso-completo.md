@@ -364,7 +364,7 @@ Nunca hay un caso intermedio, como «exactamente dos soluciones», y eso se pued
 
 La idea: si hay dos soluciones distintas, toda la recta que pasa por ellas es solución.
 
-**Demostración · [Teorema 1.2](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-tres-casos).** Supón que $\mathbf s\neq\mathbf t$ son soluciones y sea $\lambda$ un número cualquiera. Para el punto $\mathbf p=\mathbf s+\lambda(\mathbf t-\mathbf s)=(1-\lambda)\mathbf s+\lambda\mathbf t$ y cada ecuación $a_{i1}x_1+\cdots+a_{in}x_n=b_i$, el lado izquierdo en $\mathbf p$ vale $(1-\lambda)\,b_i+\lambda\,b_i=b_i$, porque es combinación del valor en $\mathbf s$ y del valor en $\mathbf t$. Entonces $\mathbf p$ es solución para todo $\lambda$, y valores distintos de $\lambda$ dan puntos distintos porque $\mathbf t-\mathbf s\neq\mathbf 0$. Hay infinitas. $\blacksquare$
+**Demostración · [Teorema 1.2](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-tres-casos).** Supón que $\mathbf s\neq\mathbf t$ son soluciones y sea $\lambda$ un número cualquiera. Para el punto $\mathbf p=\mathbf s+\lambda(\mathbf t-\mathbf s)=(1-\lambda)\mathbf s+\lambda\mathbf t$ y cada ecuación $a_{i1}x_1+\cdots+a_{in}x_n=b_i$, el lado izquierdo en $\mathbf p$ vale $(1-\lambda)\,b_i+\lambda\,b_i=b_i$, porque es combinación del valor en $\mathbf s$ y del valor en $\mathbf t$. Entonces $\mathbf p$ es solución para todo $\lambda$, y valores distintos de $\lambda$ dan puntos distintos porque $\mathbf t-\mathbf s\neq\mathbf 0$. Hay infinitas.
 
 ∎
 
@@ -410,7 +410,7 @@ La idea: cada operación se puede deshacer con otra del mismo tipo, y lo que cum
 
 **Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op).** Basta con una operación. Sea $\mathbf s$ una solución del sistema original. El intercambio solo reordena las ecuaciones. En el escalamiento, la ecuación $i$ nueva es $c$ por la vieja, y $c\cdot(\text{lado izquierdo})=c\cdot b_i$ se cumple en $\mathbf s$. En la suma, la ecuación $i$ nueva es la vieja más $c$ veces la $j$; en $\mathbf s$ ambas se cumplen, así que se cumple su combinación. Entonces toda solución del original lo es del nuevo.
 
-Falta la vuelta, y aquí aparece la condición $c\neq0$: el intercambio se deshace con el mismo intercambio, el escalamiento por $c$ con el escalamiento por $\tfrac1c$ y la suma de $cF_j$ con la suma de $-cF_j$. Como el original se obtiene del nuevo con operaciones del mismo tipo, por lo ya demostrado toda solución del nuevo lo es del original. $\blacksquare$
+Falta la vuelta, y aquí aparece la condición $c\neq0$: el intercambio se deshace con el mismo intercambio, el escalamiento por $c$ con el escalamiento por $\tfrac1c$ y la suma de $cF_j$ con la suma de $-cF_j$. Como el original se obtiene del nuevo con operaciones del mismo tipo, por lo ya demostrado toda solución del nuevo lo es del original.
 
 ∎
 
@@ -448,7 +448,7 @@ Ahora se lee de abajo hacia arriba, por sustitución hacia atrás (*back substit
 
 **Teorema 1.6** (Gauss). Toda matriz se puede llevar a una forma escalonada con operaciones elementales de fila.
 
-**Demostración · [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss).** Por inducción sobre el número de columnas. Si la matriz es nula o no tiene columnas ya está escalonada. Si no, sea $c$ la primera columna con una entrada no nula; con un intercambio se lleva esa entrada a la primera fila, y con sumas $F_i\to F_i-\tfrac{a_{ic}}{a_{1c}}F_1$ se anulan las de abajo en esa columna. Las columnas anteriores a $c$ son nulas y siguen así. Queda un pivote en la primera fila y ceros debajo; se repite el argumento con la matriz que resulta de borrar la primera fila y las primeras $c$ columnas, que tiene menos columnas. Ningún pivote de la parte de abajo queda a la izquierda del de arriba. $\blacksquare$
+**Demostración · [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss).** Por inducción sobre el número de columnas. Si la matriz es nula o no tiene columnas ya está escalonada. Si no, sea $c$ la primera columna con una entrada no nula; con un intercambio se lleva esa entrada a la primera fila, y con sumas $F_i\to F_i-\tfrac{a_{ic}}{a_{1c}}F_1$ se anulan las de abajo en esa columna. Las columnas anteriores a $c$ son nulas y siguen así. Queda un pivote en la primera fila y ceros debajo; se repite el argumento con la matriz que resulta de borrar la primera fila y las primeras $c$ columnas, que tiene menos columnas. Ningún pivote de la parte de abajo queda a la izquierda del de arriba.
 
 ∎
 
@@ -484,7 +484,7 @@ Esa variante se llama eliminación de Gauss-Jordan. La solución $(1,2,3)$ apare
 
 **Teorema 1.8** (existencia de la forma reducida). Toda matriz se puede llevar a una forma escalonada reducida con operaciones elementales de fila.
 
-**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gj).** Por el [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss) se llega a una forma escalonada. Se recorren sus pivotes: en cada uno se escala la fila por el inverso del pivote, que es posible porque no es cero, y se restan múltiplos de esa fila a las de arriba para anular el resto de su columna. Esas sumas solo cambian las columnas a la derecha de un pivote ya normalizado, así que no deshacen lo anterior. $\blacksquare$
+**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gj).** Por el [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss) se llega a una forma escalonada. Se recorren sus pivotes: en cada uno se escala la fila por el inverso del pivote, que es posible porque no es cero, y se restan múltiplos de esa fila a las de arriba para anular el resto de su columna. Esas sumas solo cambian las columnas a la derecha de un pivote ya normalizado, así que no deshacen lo anterior.
 
 ∎
 
@@ -529,7 +529,7 @@ El caso general se resume leyendo los pivotes.
 2. Si no, y cada una de las $n$ columnas de $A$ es pivote, hay exactamente una solución.
 3. Si no, y alguna columna de $A$ no es pivote, hay infinitas soluciones, con tantos parámetros como columnas sin pivote.
 
-**Demostración · [Teorema 1.11](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-clasificacion).** Por el [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op), $R$ tiene las mismas soluciones que el sistema original. Un pivote en la última columna es una fila $\left(0\cdots0\mid1\right)$, la ecuación $0=1$: no hay solución. Si no lo hay, cada fila no nula dice $x_k=\text{(término independiente)}-\text{(combinación de libres)}$, con $x_k$ la básica de esa fila. Sin libres cada incógnita queda fijada: una sola solución. Con $r$ libres, cada una puede valer cualquier número y las básicas se despejan: infinitas, con $r$ parámetros. $\blacksquare$
+**Demostración · [Teorema 1.11](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-clasificacion).** Por el [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op), $R$ tiene las mismas soluciones que el sistema original. Un pivote en la última columna es una fila $\left(0\cdots0\mid1\right)$, la ecuación $0=1$: no hay solución. Si no lo hay, cada fila no nula dice $x_k=\text{(término independiente)}-\text{(combinación de libres)}$, con $x_k$ la básica de esa fila. Sin libres cada incógnita queda fijada: una sola solución. Con $r$ libres, cada una puede valer cualquier número y las básicas se despejan: infinitas, con $r$ parámetros.
 
 ∎
 
@@ -651,7 +651,7 @@ Hay un caso en que la respuesta está garantizada.
 
 **Teorema 1.13** (más incógnitas que ecuaciones). Un sistema homogéneo con más incógnitas que ecuaciones ($n>m$) tiene una solución distinta de la trivial, y por tanto infinitas.
 
-**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-mas-incognitas).** La forma reducida tiene a lo sumo un pivote por fila, es decir, a lo sumo $m<n$ pivotes, así que alguna de las $n$ columnas no es pivote y hay una variable libre. Dándole el valor $1$ y despejando las básicas sale una solución con esa coordenada distinta de cero. $\blacksquare$
+**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-mas-incognitas).** La forma reducida tiene a lo sumo un pivote por fila, es decir, a lo sumo $m<n$ pivotes, así que alguna de las $n$ columnas no es pivote y hay una variable libre. Dándole el valor $1$ y despejando las básicas sale una solución con esa coordenada distinta de cero.
 
 ∎
 
@@ -837,7 +837,7 @@ Por ejemplo, $\begin{pmatrix}1&2\\3&4\end{pmatrix}+\begin{pmatrix}0&-1\\5&2\end{
 
 **Teorema 2.4** (propiedades de la suma y del escalar). Para $A,B,C\in M_{m\times n}(\mathbb K)$ y $a,b\in\mathbb K$: $A+B=B+A$; $(A+B)+C=A+(B+C)$; $A+O=A$; $A+(-A)=O$ con $-A=(-1)A$; $a(A+B)=aA+aB$; $(a+b)A=aA+bA$; $(ab)A=a(bA)$; $1A=A$.
 
-**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-espacio).** Cada igualdad se cumple entrada por entrada, porque en la posición $(i,j)$ dice lo mismo que la propiedad correspondiente de los números $a_{ij},b_{ij},c_{ij}$ y los escalares. Por ejemplo, la entrada $(i,j)$ de $a(A+B)$ es $a(a_{ij}+b_{ij})=a\,a_{ij}+a\,b_{ij}$, la de $aA+aB$. $\blacksquare$
+**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-espacio).** Cada igualdad se cumple entrada por entrada, porque en la posición $(i,j)$ dice lo mismo que la propiedad correspondiente de los números $a_{ij},b_{ij},c_{ij}$ y los escalares. Por ejemplo, la entrada $(i,j)$ de $a(A+B)$ es $a(a_{ij}+b_{ij})=a\,a_{ij}+a\,b_{ij}$, la de $aA+aB$.
 
 ∎
 
@@ -883,7 +883,7 @@ Más generalmente, si $B\in M_{n\times p}$ tiene columnas $\mathbf b_1,\dots,\ma
 
 La idea es sumar en el otro orden: en lugar de recorrer una fila de $A$, se recorren sus columnas.
 
-**Demostración · [Teorema 2.6](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-columnas).** La entrada $i$ de $A\mathbf x$ es $\sum_k a_{ik}x_k$, que es la entrada $i$ de $\sum_k x_k\mathbf a_k$, porque la entrada $i$ de $\mathbf a_k$ es $a_{ik}$. Para el producto, la columna $j$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es el caso anterior con $\mathbf x=\mathbf b_j$. La afirmación sobre las filas es simétrica: la fila $i$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es $\sum_k a_{ik}(\text{fila }k\text{ de }B)$. $\blacksquare$
+**Demostración · [Teorema 2.6](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-columnas).** La entrada $i$ de $A\mathbf x$ es $\sum_k a_{ik}x_k$, que es la entrada $i$ de $\sum_k x_k\mathbf a_k$, porque la entrada $i$ de $\mathbf a_k$ es $a_{ik}$. Para el producto, la columna $j$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es el caso anterior con $\mathbf x=\mathbf b_j$. La afirmación sobre las filas es simétrica: la fila $i$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es $\sum_k a_{ik}(\text{fila }k\text{ de }B)$.
 
 ∎
 
@@ -903,7 +903,7 @@ El producto tiene las propiedades que se esperan de él, salvo una que se ve en 
 
 **Teorema 2.7** (asociatividad y distributividad). Si los tamaños permiten los productos, $(AB)C=A(BC)$, $A(B+C)=AB+AC$, $(A+B)C=AC+BC$, $c(AB)=(cA)B=A(cB)$ y $IA=A=AI$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-asociativa).** La entrada $(i,l)$ de $(AB)C$ es $\sum_j\bigl(\sum_k a_{ik}b_{kj}\bigr)c_{jl}$ y la de $A(BC)$ es $\sum_k a_{ik}\bigl(\sum_j b_{kj}c_{jl}\bigr)$. Ambas son la suma finita de $a_{ik}b_{kj}c_{jl}$ sobre todos los pares $(k,j)$, solo que sumada en otro orden, así que coinciden. Las demás son igual de directas: por ejemplo, $(A(B+C))_{ij}=\sum_k a_{ik}(b_{kj}+c_{kj})=(AB)_{ij}+(AC)_{ij}$. Para la identidad, $(IA)_{ij}=\sum_k\delta_{ik}a_{kj}=a_{ij}$, con $\delta_{ik}=1$ si $i=k$ y $0$ si no. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-asociativa).** La entrada $(i,l)$ de $(AB)C$ es $\sum_j\bigl(\sum_k a_{ik}b_{kj}\bigr)c_{jl}$ y la de $A(BC)$ es $\sum_k a_{ik}\bigl(\sum_j b_{kj}c_{jl}\bigr)$. Ambas son la suma finita de $a_{ik}b_{kj}c_{jl}$ sobre todos los pares $(k,j)$, solo que sumada en otro orden, así que coinciden. Las demás son igual de directas: por ejemplo, $(A(B+C))_{ij}=\sum_k a_{ik}(b_{kj}+c_{kj})=(AB)_{ij}+(AC)_{ij}$. Para la identidad, $(IA)_{ij}=\sum_k\delta_{ik}a_{kj}=a_{ij}$, con $\delta_{ik}=1$ si $i=k$ y $0$ si no.
 
 ∎
 
@@ -954,7 +954,7 @@ La transpuesta de la tabla de datos $X$ es de $3\times5$: una fila por variable 
 
 La idea es mirar una entrada de cada lado. El orden se invierte como al quitarse zapatos y calcetines: se sale en el orden contrario al que se entró.
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).** Las tres primeras son directas desde $(A^{\mathsf T})_{ij}=a_{ji}$. Para la última, $\bigl((AB)^{\mathsf T}\bigr)_{ij}=(AB)_{ji}=\sum_k a_{jk}b_{ki}$, y $(B^{\mathsf T}A^{\mathsf T})_{ij}=\sum_k(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=\sum_k b_{ki}a_{jk}$. Son la misma suma. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).** Las tres primeras son directas desde $(A^{\mathsf T})_{ij}=a_{ji}$. Para la última, $\bigl((AB)^{\mathsf T}\bigr)_{ij}=(AB)_{ji}=\sum_k a_{jk}b_{ki}$, y $(B^{\mathsf T}A^{\mathsf T})_{ij}=\sum_k(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=\sum_k b_{ki}a_{jk}$. Son la misma suma.
 
 ∎
 
@@ -968,7 +968,7 @@ La traza es lineal, $\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}
 
 **Teorema 2.12** ($\operatorname{tr}(AB)=\operatorname{tr}(BA)$). Si $A\in M_{m\times n}$ y $B\in M_{n\times m}$, entonces $\operatorname{tr}(AB)=\operatorname{tr}(BA)$, aunque $AB$ y $BA$ tengan tamaños distintos.
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-traza-ciclica).** $\operatorname{tr}(AB)=\sum_{i=1}^m(AB)_{ii}=\sum_{i=1}^m\sum_{k=1}^n a_{ik}b_{ki}$, y $\operatorname{tr}(BA)=\sum_{k=1}^n\sum_{i=1}^m b_{ki}a_{ik}$. Son la misma suma doble con los índices intercambiados. $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-traza-ciclica).** $\operatorname{tr}(AB)=\sum_{i=1}^m(AB)_{ii}=\sum_{i=1}^m\sum_{k=1}^n a_{ik}b_{ki}$, y $\operatorname{tr}(BA)=\sum_{k=1}^n\sum_{i=1}^m b_{ki}a_{ik}$. Son la misma suma doble con los índices intercambiados.
 
 ∎
 
@@ -992,7 +992,7 @@ $$
 
 La idea es que la suma $\sum_k a_{ik}b_{kj}$ se puede cortar en los índices que caen en cada bloque de columnas de $A$.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-bloques).** Sea $(i,j)$ una posición del bloque $(r,s)$ del producto. Las columnas de $A$ (y las filas de $B$) se reparten entre los dos bloques de la partición, así que $\sum_k a_{ik}b_{kj}$ se separa en la suma sobre los $k$ del primer bloque, que es la entrada correspondiente de $A_{r1}B_{1s}$, y la suma sobre los $k$ del segundo, que es la de $A_{r2}B_{2s}$. Es la fórmula de arriba. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-bloques).** Sea $(i,j)$ una posición del bloque $(r,s)$ del producto. Las columnas de $A$ (y las filas de $B$) se reparten entre los dos bloques de la partición, así que $\sum_k a_{ik}b_{kj}$ se separa en la suma sobre los $k$ del primer bloque, que es la entrada correspondiente de $A_{r1}B_{1s}$, y la suma sobre los $k$ del segundo, que es la de $A_{r2}B_{2s}$. Es la fórmula de arriba.
 
 ∎
 
@@ -1032,7 +1032,7 @@ La entrada $(j,l)$ de $X^{\mathsf T}X$ es el producto de la columna $j$ por la c
 
 **Teorema 2.15** (la matriz $X^{\mathsf T}X$). Para $X\in M_{n\times p}(\mathbb R)$ con columnas $\mathbf x_1,\dots,\mathbf x_p$, la matriz $X^{\mathsf T}X\in M_p(\mathbb R)$ tiene entradas $(X^{\mathsf T}X)_{jl}=\mathbf x_j\cdot\mathbf x_l$. En particular es simétrica, su diagonal son las sumas de cuadrados $\lVert\mathbf x_j\rVert^2$ y $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=\lVert X\mathbf v\rVert^2\ge0$ para todo $\mathbf v$.
 
-**Demostración · [Teorema 2.15](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-gram).** La entrada $(j,l)$ es la fila $j$ de $X^{\mathsf T}$, que es la columna $\mathbf x_j$, por la columna $l$ de $X$, es decir $\mathbf x_j\cdot\mathbf x_l$; es simétrica porque el producto escalar lo es. Además $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=(X\mathbf v)^{\mathsf T}(X\mathbf v)=\lVert X\mathbf v\rVert^2$ por el [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop). $\blacksquare$
+**Demostración · [Teorema 2.15](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-gram).** La entrada $(j,l)$ es la fila $j$ de $X^{\mathsf T}$, que es la columna $\mathbf x_j$, por la columna $l$ de $X$, es decir $\mathbf x_j\cdot\mathbf x_l$; es simétrica porque el producto escalar lo es. Además $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=(X\mathbf v)^{\mathsf T}(X\mathbf v)=\lVert X\mathbf v\rVert^2$ por el [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).
 
 ∎
 
@@ -1161,7 +1161,7 @@ La matriz $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ proyecta el plano sobre el eje 
 
 La idea es que $P\mathbf x$ ya está «dentro» de la imagen de $P$, y volver a aplicar $P$ no lo mueve.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-proyeccion).** $(I-P)^2=I-2P+P^2=I-P$ y $P(I-P)=P-P^2=O$. Para $\mathbf x$ cualquiera, $P(P\mathbf x)=P^2\mathbf x=P\mathbf x$, así que $P\mathbf x$ queda fijo, y $P(\mathbf x-P\mathbf x)=P\mathbf x-P\mathbf x=\mathbf 0$. Si $P\mathbf y=\mathbf y$, entonces $\mathbf y$ es de la forma $P\mathbf x$ (con $\mathbf x=\mathbf y$); y si $\mathbf y=P\mathbf x$, ya se vio que queda fijo. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-proyeccion).** $(I-P)^2=I-2P+P^2=I-P$ y $P(I-P)=P-P^2=O$. Para $\mathbf x$ cualquiera, $P(P\mathbf x)=P^2\mathbf x=P\mathbf x$, así que $P\mathbf x$ queda fijo, y $P(\mathbf x-P\mathbf x)=P\mathbf x-P\mathbf x=\mathbf 0$. Si $P\mathbf y=\mathbf y$, entonces $\mathbf y$ es de la forma $P\mathbf x$ (con $\mathbf x=\mathbf y$); y si $\mathbf y=P\mathbf x$, ya se vio que queda fijo.
 
 ∎
 
@@ -1324,7 +1324,7 @@ $$
 
 La idea: la fila $i$ de un producto $EA$ es una combinación de las filas de $A$ con los coeficientes de la fila $i$ de $E$, y $E$ casi no se diferencia de $I$.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea).** Por la definición del producto, $(EA)_{ij}=\sum_k e_{ik}a_{kj}$: la fila $i$ de $EA$ es $\sum_k e_{ik}\,(\text{fila }k\text{ de }A)$. Las filas de $E$ que no cambiaron respecto de $I$ son $\mathbf e_k^{\mathsf T}$, y dan la fila $k$ de $A$ sin tocar. La fila que sí cambió depende del tipo. En $P_{ij}$, la fila $i$ es $\mathbf e_j^{\mathsf T}$ (y la $j$ es $\mathbf e_i^{\mathsf T}$): las filas $i$ y $j$ de $A$ se cambian de lugar. En $D_i(c)$, la fila $i$ es $c\,\mathbf e_i^{\mathsf T}$: sale $c$ por la fila $i$ de $A$. En $T_{ij}(c)$, la fila $i$ es $\mathbf e_i^{\mathsf T}+c\,\mathbf e_j^{\mathsf T}$: sale la fila $i$ de $A$ más $c$ por la fila $j$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea).** Por la definición del producto, $(EA)_{ij}=\sum_k e_{ik}a_{kj}$: la fila $i$ de $EA$ es $\sum_k e_{ik}\,(\text{fila }k\text{ de }A)$. Las filas de $E$ que no cambiaron respecto de $I$ son $\mathbf e_k^{\mathsf T}$, y dan la fila $k$ de $A$ sin tocar. La fila que sí cambió depende del tipo. En $P_{ij}$, la fila $i$ es $\mathbf e_j^{\mathsf T}$ (y la $j$ es $\mathbf e_i^{\mathsf T}$): las filas $i$ y $j$ de $A$ se cambian de lugar. En $D_i(c)$, la fila $i$ es $c\,\mathbf e_i^{\mathsf T}$: sale $c$ por la fila $i$ de $A$. En $T_{ij}(c)$, la fila $i$ es $\mathbf e_i^{\mathsf T}+c\,\mathbf e_j^{\mathsf T}$: sale la fila $i$ de $A$ más $c$ por la fila $j$.
 
 ∎
 
@@ -1364,7 +1364,7 @@ Ejemplo: $\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmat
 4. $A^{\mathsf T}$ es invertible y $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$;
 5. las elementales son invertibles y su inversa es la operación contraria: $P_{ij}^{-1}=P_{ij}$, $D_i(c)^{-1}=D_i(1/c)$, $T_{ij}(c)^{-1}=T_{ij}(-c)$.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades).** (1) Si $B$ y $C$ son inversas de $A$, $B=BI=B(AC)=(BA)C=IC=C$. (2) La igualdad $AA^{-1}=A^{-1}A=I$ dice que $A$ es inversa de $A^{-1}$. (3) $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$ y, igual, $(B^{-1}A^{-1})(AB)=I$. (4) Como $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)), $A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I$, y de la misma forma en el otro orden. (5) Por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea), multiplicar por la elemental de la operación contraria deshace la operación: $T_{ij}(-c)\,T_{ij}(c)$ es la identidad con la operación hecha y deshecha, es decir, $I$; igual con las otras dos. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades).** (1) Si $B$ y $C$ son inversas de $A$, $B=BI=B(AC)=(BA)C=IC=C$. (2) La igualdad $AA^{-1}=A^{-1}A=I$ dice que $A$ es inversa de $A^{-1}$. (3) $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$ y, igual, $(B^{-1}A^{-1})(AB)=I$. (4) Como $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)), $A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I$, y de la misma forma en el otro orden. (5) Por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea), multiplicar por la elemental de la operación contraria deshace la operación: $T_{ij}(-c)\,T_{ij}(c)$ es la identidad con la operación hecha y deshecha, es decir, $I$; igual con las otras dos.
 
 ∎
 
@@ -1380,7 +1380,7 @@ Si una cadena de operaciones de fila lleva $A$ a la identidad, $E_k\cdots E_2E_1
 
 **Teorema 3.5** (el método [A | I]). Sea $A\in M_n(\mathbb K)$. Si la forma escalonada reducida de $[A\mid I]$ es $[I\mid B]$, entonces $A$ es invertible y $B=A^{-1}$. Si la reducida de $A$ no es $I$, $A$ no es invertible.
 
-**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-gauss-jordan).** Si las operaciones que llevan $[A\mid I]$ a $[I\mid B]$ son $E_1,\dots,E_k$, por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea) se tiene $E_k\cdots E_1\,[A\mid I]=[E_k\cdots E_1A\mid E_k\cdots E_1]$, de modo que $B=E_k\cdots E_1$ y $BA=I$. Como $B$ es un producto de matrices invertibles, es invertible ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)) y $A=B^{-1}$, de donde $AB=I$ y $B=A^{-1}$. La segunda afirmación es la implicación (a)$\Rightarrow$(b) del [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias), que se demuestra enseguida. $\blacksquare$
+**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-gauss-jordan).** Si las operaciones que llevan $[A\mid I]$ a $[I\mid B]$ son $E_1,\dots,E_k$, por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea) se tiene $E_k\cdots E_1\,[A\mid I]=[E_k\cdots E_1A\mid E_k\cdots E_1]$, de modo que $B=E_k\cdots E_1$ y $BA=I$. Como $B$ es un producto de matrices invertibles, es invertible ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)) y $A=B^{-1}$, de donde $AB=I$ y $B=A^{-1}$. La segunda afirmación es la implicación (a)$\Rightarrow$(b) del [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias), que se demuestra enseguida.
 
 ∎
 
@@ -1429,7 +1429,7 @@ Hasta aquí, «invertible» se ha definido con una matriz $B$ que hay que encont
 
 La idea es recorrer un ciclo de implicaciones, (a)$\Rightarrow$(e)$\Rightarrow$(d)$\Rightarrow$(c)$\Rightarrow$(b)$\Rightarrow$(f)$\Rightarrow$(a): al cerrarse, cada condición implica todas las demás.
 
-**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias).** (a)$\Rightarrow$(e): $\mathbf x=A^{-1}\mathbf b$ es solución, y si $A\mathbf x=\mathbf b$, multiplicando por $A^{-1}$ se obtiene $\mathbf x=A^{-1}\mathbf b$. (e)$\Rightarrow$(d): es el caso $\mathbf b=\mathbf 0$, que ya tiene la solución $\mathbf 0$. (d)$\Rightarrow$(c): si hubiera menos de $n$ pivotes, habría una variable libre y el sistema homogéneo tendría una solución no trivial (la solución general con variables libres, [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)). (c)$\Rightarrow$(b): $n$ pivotes en una matriz de $n\times n$ son uno por fila y uno por columna, y la reducida, con ceros sobre y bajo cada pivote y pivotes iguales a 1, es $I$. (b)$\Rightarrow$(f): si $E_k\cdots E_1A=I$, entonces $A=E_1^{-1}\cdots E_k^{-1}$, y las inversas de elementales son elementales ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)). (f)$\Rightarrow$(a): un producto de matrices invertibles es invertible. $\blacksquare$
+**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias).** (a)$\Rightarrow$(e): $\mathbf x=A^{-1}\mathbf b$ es solución, y si $A\mathbf x=\mathbf b$, multiplicando por $A^{-1}$ se obtiene $\mathbf x=A^{-1}\mathbf b$. (e)$\Rightarrow$(d): es el caso $\mathbf b=\mathbf 0$, que ya tiene la solución $\mathbf 0$. (d)$\Rightarrow$(c): si hubiera menos de $n$ pivotes, habría una variable libre y el sistema homogéneo tendría una solución no trivial (la solución general con variables libres, [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)). (c)$\Rightarrow$(b): $n$ pivotes en una matriz de $n\times n$ son uno por fila y uno por columna, y la reducida, con ceros sobre y bajo cada pivote y pivotes iguales a 1, es $I$. (b)$\Rightarrow$(f): si $E_k\cdots E_1A=I$, entonces $A=E_1^{-1}\cdots E_k^{-1}$, y las inversas de elementales son elementales ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)). (f)$\Rightarrow$(a): un producto de matrices invertibles es invertible.
 
 ∎
 
@@ -1439,7 +1439,7 @@ Una consecuencia que se había prometido: basta una inversa de un lado.
 
 **Corolario 3.7** (una inversa de un lado basta). Si $A,B\in M_n(\mathbb K)$ y $AB=I$, entonces $BA=I$ y $B=A^{-1}$.
 
-**Demostración · [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral).** Si $B\mathbf x=\mathbf 0$, entonces $\mathbf x=I\mathbf x=AB\mathbf x=\mathbf 0$: $B$ cumple (d), así que es invertible. Multiplicando $AB=I$ por $B^{-1}$ a la derecha, $A=B^{-1}$, y por tanto $BA=I$. $\blacksquare$
+**Demostración · [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral).** Si $B\mathbf x=\mathbf 0$, entonces $\mathbf x=I\mathbf x=AB\mathbf x=\mathbf 0$: $B$ cumple (d), así que es invertible. Multiplicando $AB=I$ por $B^{-1}$ a la derecha, $A=B^{-1}$, y por tanto $BA=I$.
 
 ∎
 
@@ -1497,7 +1497,7 @@ $$
 \begin{pmatrix}1&0&0\\\ell_{21}&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&0\\\ell_{31}&0&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&0\\0&\ell_{32}&1\end{pmatrix}=\begin{pmatrix}1&0&0\\\ell_{21}&1&0\\\ell_{31}&\ell_{32}&1\end{pmatrix}=L,
 $$
 
-porque multiplicar por la derecha por $T_{32}(\ell_{32})$ suma $\ell_{32}$ veces la columna 3 a la columna 2, y la columna 3 del producto anterior es $(0,0,1)$. $\blacksquare$
+porque multiplicar por la derecha por $T_{32}(\ell_{32})$ suma $\ell_{32}$ veces la columna 3 a la columna 2, y la columna 3 del producto anterior es $(0,0,1)$.
 
 ∎
 
@@ -1640,7 +1640,7 @@ Hay matrices cuya inversa no cuesta nada. Son las que conservan longitudes y án
 3. $Q$ conserva el producto escalar, y con él longitudes y ángulos: $(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x\cdot\mathbf y$;
 4. el producto de ortogonales y la inversa de una ortogonal son ortogonales.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ortogonal-prop).** (1) $Q^{\mathsf T}Q=I$ y el [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral) dan $QQ^{\mathsf T}=I$ y $Q^{-1}=Q^{\mathsf T}$. (2) La entrada $(i,j)$ de $Q^{\mathsf T}Q$ es $\mathbf q_i\cdot\mathbf q_j$, el producto escalar de las columnas $i$ y $j$: es $1$ si $i=j$ y $0$ si no, que es lo que dice la propiedad. (3) $(Q\mathbf x)\cdot(Q\mathbf y)=(Q\mathbf x)^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. (4) $(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}(Q_1^{\mathsf T}Q_1)Q_2=I$; y $(Q^{-1})^{\mathsf T}Q^{-1}=QQ^{\mathsf T}=I$. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ortogonal-prop).** (1) $Q^{\mathsf T}Q=I$ y el [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral) dan $QQ^{\mathsf T}=I$ y $Q^{-1}=Q^{\mathsf T}$. (2) La entrada $(i,j)$ de $Q^{\mathsf T}Q$ es $\mathbf q_i\cdot\mathbf q_j$, el producto escalar de las columnas $i$ y $j$: es $1$ si $i=j$ y $0$ si no, que es lo que dice la propiedad. (3) $(Q\mathbf x)\cdot(Q\mathbf y)=(Q\mathbf x)^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. (4) $(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}(Q_1^{\mathsf T}Q_1)Q_2=I$; y $(Q^{-1})^{\mathsf T}Q^{-1}=QQ^{\mathsf T}=I$.
 
 ∎
 
@@ -1868,7 +1868,7 @@ En el plano, las propiedades son las del área: duplicar un lado duplica el áre
 
 *(2) Intercambio.* Con las filas adyacentes $i,i+1$ de valores $\mathbf u,\mathbf v$, por (1) y por (5): $0=\det(\dots,\mathbf u+\mathbf v,\mathbf u+\mathbf v,\dots)=\det(\mathbf u,\mathbf u)+\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)+\det(\mathbf v,\mathbf v)=\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)$, con las demás filas sin cambio. Así, intercambiar filas adyacentes cambia el signo. Intercambiar las filas $i<j$ es hacer $2(j-i)-1$ intercambios adyacentes, un número impar: el signo cambia.
 
-*Resto.* (5) para filas iguales cualesquiera: al intercambiarlas, $D=-D$, así que $D=0$. (3) es la linealidad. (4): por (1), $\det(\dots,\mathbf r_i+c\,\mathbf r_j,\dots)=\det A+c\cdot\det(\dots,\mathbf r_j,\dots)$, y el segundo determinante tiene dos filas iguales, es $0$. Una fila cero es $0\cdot\mathbf r$: sale $0$ por (3). $\det I=1$ se prueba por inducción con la definición. $\blacksquare$
+*Resto.* (5) para filas iguales cualesquiera: al intercambiarlas, $D=-D$, así que $D=0$. (3) es la linealidad. (4): por (1), $\det(\dots,\mathbf r_i+c\,\mathbf r_j,\dots)=\det A+c\cdot\det(\dots,\mathbf r_j,\dots)$, y el segundo determinante tiene dos filas iguales, es $0$. Una fila cero es $0\cdot\mathbf r$: sale $0$ por (3). $\det I=1$ se prueba por inducción con la definición.
 
 ∎
 
@@ -1878,7 +1878,7 @@ Con eso se calculan determinantes sin desarrollar: se reduce por filas, y se ano
 
 **Corolario 4.6** (el determinante de una escalonada). Si $U$ es cuadrada y escalonada (por ejemplo, el resultado de la eliminación), $\det U$ es el producto de los elementos de su diagonal.
 
-**Demostración · [Corolario 4.6](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-triangular).** Si $U$ tiene $n$ pivotes, es triangular superior con diagonal sin ceros. Sumando a cada fila múltiplos de las inferiores se anulan los elementos sobre la diagonal sin cambiar $\det$ (propiedad 4), y queda la matriz diagonal $\operatorname{diag}(d_1,\dots,d_n)$; sacando cada $d_i$ de su fila (propiedad 3), $\det=d_1\cdots d_n\det I=d_1\cdots d_n$. Si faltan pivotes, la última fila es cero y también lo es $u_{nn}$: el determinante es $0$ por la propiedad 5 y el producto también. $\blacksquare$
+**Demostración · [Corolario 4.6](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-triangular).** Si $U$ tiene $n$ pivotes, es triangular superior con diagonal sin ceros. Sumando a cada fila múltiplos de las inferiores se anulan los elementos sobre la diagonal sin cambiar $\det$ (propiedad 4), y queda la matriz diagonal $\operatorname{diag}(d_1,\dots,d_n)$; sacando cada $d_i$ de su fila (propiedad 3), $\det=d_1\cdots d_n\det I=d_1\cdots d_n$. Si faltan pivotes, la última fila es cero y también lo es $u_{nn}$: el determinante es $0$ por la propiedad 5 y el producto también.
 
 ∎
 
@@ -1890,7 +1890,7 @@ El resultado más importante de la sección es que el determinante detecta la in
 
 **Teorema 4.7** (invertible equivale a determinante no nulo). Una matriz cuadrada $A$ es invertible si y solo si $\det A\neq0$. Por tanto, al teorema de la matriz invertible del [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html) se le agrega la condición (g): $\det A\neq0$.
 
-**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible).** Se lleva $A$ a su forma reducida $R$ con operaciones de fila. Cada una multiplica el determinante por un número distinto de cero ($-1$, $c\neq0$ o $1$), así que $\det A\neq0$ si y solo si $\det R\neq0$. Si $A$ es invertible, $R=I$ (condición (b) del [teorema de la matriz invertible](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) y $\det I=1\neq0$. Si no lo es, $R$ tiene una fila de ceros y $\det R=0$. $\blacksquare$
+**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible).** Se lleva $A$ a su forma reducida $R$ con operaciones de fila. Cada una multiplica el determinante por un número distinto de cero ($-1$, $c\neq0$ o $1$), así que $\det A\neq0$ si y solo si $\det R\neq0$. Si $A$ es invertible, $R=I$ (condición (b) del [teorema de la matriz invertible](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) y $\det I=1\neq0$. Si no lo es, $R$ tiene una fila de ceros y $\det R=0$.
 
 ∎
 
@@ -1910,13 +1910,13 @@ El determinante de un producto es el producto de los determinantes. Geométricam
 
 **Proposición 4.8** (el determinante de una matriz elemental). $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Para toda elemental $E$ y toda $A$, $\det(EA)=\det E\cdot\det A$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales).** Cada elemental es $I$ con una operación de fila, y $\det I=1$: por el [Teorema 4.5](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-filas), $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Y $EA$ es $A$ con esa operación (capítulo 3), así que su determinante es el de $A$ multiplicado por el mismo factor, que es $\det E$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales).** Cada elemental es $I$ con una operación de fila, y $\det I=1$: por el [Teorema 4.5](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-filas), $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Y $EA$ es $A$ con esa operación (capítulo 3), así que su determinante es el de $A$ multiplicado por el mismo factor, que es $\det E$.
 
 ∎
 
 **Teorema 4.9** (el determinante del producto). Para $A,B\in M_n(\mathbb K)$, $\det(AB)=\det A\cdot\det B$.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).** Si $A$ no es invertible, $AB$ tampoco (si $AB$ tuviera inversa $C$, de $A(BC)=I$ saldría que $A$ es invertible por el [corolario del capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), y las dos partes son $0$ por el [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible). Si $A$ es invertible, es un producto de elementales, $A=E_1\cdots E_k$ (capítulo 3), y aplicando la [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales) $k$ veces, $\det(AB)=\det E_1\cdots\det E_k\cdot\det B=\det A\cdot\det B$, donde la última igualdad es la misma cuenta con $B=I$. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).** Si $A$ no es invertible, $AB$ tampoco (si $AB$ tuviera inversa $C$, de $A(BC)=I$ saldría que $A$ es invertible por el [corolario del capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), y las dos partes son $0$ por el [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible). Si $A$ es invertible, es un producto de elementales, $A=E_1\cdots E_k$ (capítulo 3), y aplicando la [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales) $k$ veces, $\det(AB)=\det E_1\cdots\det E_k\cdot\det B=\det A\cdot\det B$, donde la última igualdad es la misma cuenta con $B=I$.
 
 ∎
 
@@ -1924,7 +1924,7 @@ El determinante de un producto es el producto de los determinantes. Geométricam
 
 Consecuencias inmediatas: $\det(A^{-1})=1/\det A$ (porque $\det A\cdot\det A^{-1}=\det I=1$); $\det(A^k)=(\det A)^k$; $\det(cA)=c^n\det A$ (se saca $c$ de cada una de las $n$ filas); y dos matrices **semejantes** (*similar*), $B=P^{-1}AP$, tienen el mismo determinante, $\det P^{-1}\det A\det P=\det A$, un hecho que el [capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) usará: el determinante de una transformación no depende de la base. En cambio, $\det(A+B)$ no es $\det A+\det B$.
 
-**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo).** Falta la prueba del [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo), y ahora hay con qué. *La transpuesta.* Las elementales cumplen $\det E^{\mathsf T}=\det E$ ($P_{ij}$ y $D_i(c)$ son simétricas, y $T_{ij}(c)^{\mathsf T}=T_{ji}(c)$ tiene determinante $1$). Si $A$ no es invertible, $A^{\mathsf T}$ tampoco (si $A^{\mathsf T}$ tuviera inversa, transponiendo $A$ la tendría) y las dos partes valen $0$. Si es invertible, $A=E_1\cdots E_k$ y $A^{\mathsf T}=E_k^{\mathsf T}\cdots E_1^{\mathsf T}$, así que $\det A^{\mathsf T}=\prod\det E_i^{\mathsf T}=\prod\det E_i=\det A$. *Cualquier fila.* Se lleva la fila $i$ a la primera posición con $i-1$ intercambios adyacentes: la matriz $B$ que resulta cumple $\det A=(-1)^{i-1}\det B$ y sus menores $M^B_{1j}$ son los $M^A_{ij}$, pues las demás filas conservan su orden. Desarrollando $B$ por la primera fila: $\det A=(-1)^{i-1}\sum_j(-1)^{1+j}a_{ij}M_{ij}=\sum_j(-1)^{i+j}a_{ij}M_{ij}$. *Cualquier columna.* Se aplica lo anterior a $A^{\mathsf T}$, cuyas filas son las columnas de $A$. $\blacksquare$
+**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo).** Falta la prueba del [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo), y ahora hay con qué. *La transpuesta.* Las elementales cumplen $\det E^{\mathsf T}=\det E$ ($P_{ij}$ y $D_i(c)$ son simétricas, y $T_{ij}(c)^{\mathsf T}=T_{ji}(c)$ tiene determinante $1$). Si $A$ no es invertible, $A^{\mathsf T}$ tampoco (si $A^{\mathsf T}$ tuviera inversa, transponiendo $A$ la tendría) y las dos partes valen $0$. Si es invertible, $A=E_1\cdots E_k$ y $A^{\mathsf T}=E_k^{\mathsf T}\cdots E_1^{\mathsf T}$, así que $\det A^{\mathsf T}=\prod\det E_i^{\mathsf T}=\prod\det E_i=\det A$. *Cualquier fila.* Se lleva la fila $i$ a la primera posición con $i-1$ intercambios adyacentes: la matriz $B$ que resulta cumple $\det A=(-1)^{i-1}\det B$ y sus menores $M^B_{1j}$ son los $M^A_{ij}$, pues las demás filas conservan su orden. Desarrollando $B$ por la primera fila: $\det A=(-1)^{i-1}\sum_j(-1)^{1+j}a_{ij}M_{ij}=\sum_j(-1)^{i+j}a_{ij}M_{ij}$. *Cualquier columna.* Se aplica lo anterior a $A^{\mathsf T}$, cuyas filas son las columnas de $A$.
 
 ∎
 
@@ -1940,7 +1940,7 @@ Los cofactores, ordenados bien, dan la inversa.
 
 La idea: la entrada $(i,k)$ de $A\operatorname{adj}A$ es la fila $i$ de $A$ por los cofactores de la fila $k$. Si $k=i$ es el desarrollo del determinante; si $k\ne i$ es el desarrollo de una matriz con dos filas iguales.
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa).** $(A\operatorname{adj}A)_{ik}=\sum_ja_{ij}C_{kj}$. Si $k=i$, es el desarrollo de $\det A$ por la fila $i$, y vale $\det A$. Si $k\neq i$, es el desarrollo por la fila $k$ de la matriz $A'$ que resulta de reemplazar en $A$ la fila $k$ por la fila $i$ (los cofactores $C_{kj}$ de $A$ y de $A'$ coinciden, porque no usan la fila $k$): $A'$ tiene dos filas iguales y su determinante es $0$. Luego $A\operatorname{adj}A=(\det A)I$. Con columnas, igual, desarrollando por columnas. La fórmula de $A^{-1}$ es dividir entre $\det A\neq0$. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa).** $(A\operatorname{adj}A)_{ik}=\sum_ja_{ij}C_{kj}$. Si $k=i$, es el desarrollo de $\det A$ por la fila $i$, y vale $\det A$. Si $k\neq i$, es el desarrollo por la fila $k$ de la matriz $A'$ que resulta de reemplazar en $A$ la fila $k$ por la fila $i$ (los cofactores $C_{kj}$ de $A$ y de $A'$ coinciden, porque no usan la fila $k$): $A'$ tiene dos filas iguales y su determinante es $0$. Luego $A\operatorname{adj}A=(\det A)I$. Con columnas, igual, desarrollando por columnas. La fórmula de $A^{-1}$ es dividir entre $\det A\neq0$.
 
 ∎
 
@@ -1960,7 +1960,7 @@ $$
 
 donde $A_i(\mathbf b)$ es la matriz que resulta de reemplazar en $A$ la columna $i$ por $\mathbf b$.
 
-**Demostración · [Teorema 4.12](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-cramer).** Por el [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa), $\mathbf x=A^{-1}\mathbf b=\frac1{\det A}\operatorname{adj}A\,\mathbf b$, así que $x_i=\frac1{\det A}\sum_jC_{ji}b_j$. La suma $\sum_jb_jC_{ji}$ es el desarrollo por la columna $i$ de $A_i(\mathbf b)$ (los cofactores de la columna $i$ no dependen de esa columna, y en $A_i(\mathbf b)$ esa columna es $\mathbf b$): es $\det A_i(\mathbf b)$. $\blacksquare$
+**Demostración · [Teorema 4.12](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-cramer).** Por el [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa), $\mathbf x=A^{-1}\mathbf b=\frac1{\det A}\operatorname{adj}A\,\mathbf b$, así que $x_i=\frac1{\det A}\sum_jC_{ji}b_j$. La suma $\sum_jb_jC_{ji}$ es el desarrollo por la columna $i$ de $A_i(\mathbf b)$ (los cofactores de la columna $i$ no dependen de esa columna, y en $A_i(\mathbf b)$ esa columna es $\mathbf b$): es $\det A_i(\mathbf b)$.
 
 ∎
 
@@ -2084,7 +2084,7 @@ Una matriz grande se puede cortar en bloques (capítulo 2). Cuando algunos bloqu
 
 **Teorema 4.13** (determinante de una triangular por bloques). Si $A\in M_k(\mathbb K)$ y $D\in M_m(\mathbb K)$, entonces $\det\begin{pmatrix}A&B\\O&D\end{pmatrix}=\det A\cdot\det D$, para cualquier $B$ de $k\times m$.
 
-**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).** Se factoriza por bloques: $\begin{pmatrix}A&B\\O&D\end{pmatrix}=\begin{pmatrix}I_k&B\\O&D\end{pmatrix}\begin{pmatrix}A&O\\O&I_m\end{pmatrix}$. El determinante de la segunda es $\det A$: se desarrolla por la última fila $(0,\dots,0,1)$, que da el mismo tipo de matriz con $I_{m-1}$, y así $m$ veces. El de la primera es $\det D$: se desarrolla por la primera columna $(1,0,\dots,0)$, $k$ veces. El resultado es el del [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto). $\blacksquare$
+**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).** Se factoriza por bloques: $\begin{pmatrix}A&B\\O&D\end{pmatrix}=\begin{pmatrix}I_k&B\\O&D\end{pmatrix}\begin{pmatrix}A&O\\O&I_m\end{pmatrix}$. El determinante de la segunda es $\det A$: se desarrolla por la última fila $(0,\dots,0,1)$, que da el mismo tipo de matriz con $I_{m-1}$, y así $m$ veces. El de la primera es $\det D$: se desarrolla por la primera columna $(1,0,\dots,0)$, $k$ veces. El resultado es el del [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).
 
 ∎
 
@@ -2094,7 +2094,7 @@ Para una matriz con los cuatro bloques llenos, $M=\begin{pmatrix}A&B\\C&D\end{pm
 
 **Teorema 4.15** (el determinante con el complemento de Schur). Con $A$ invertible, $\det M=\det A\cdot\det(D-CA^{-1}B)$. En particular, $M$ es invertible si y solo si el complemento de Schur lo es.
 
-**Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-schur-det).** Se comprueba multiplicando que $M=\begin{pmatrix}I&O\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&B\\O&S\end{pmatrix}$: la primera columna de bloques es $A$ y $CA^{-1}A=C$, y la segunda es $B$ y $CA^{-1}B+S=D$. La primera matriz es triangular inferior con unos en la diagonal, de determinante $1$; la segunda tiene el determinante del [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques). $\blacksquare$
+**Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-schur-det).** Se comprueba multiplicando que $M=\begin{pmatrix}I&O\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&B\\O&S\end{pmatrix}$: la primera columna de bloques es $A$ y $CA^{-1}A=C$, y la segunda es $B$ y $CA^{-1}B+S=D$. La primera matriz es triangular inferior con unos en la diagonal, de determinante $1$; la segunda tiene el determinante del [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).
 
 ∎
 
@@ -2294,7 +2294,7 @@ Con solo los axiomas se demuestran las propiedades que uno daría por obvias.
 
 **Proposición 5.4** (consecuencias de los axiomas). En todo espacio vectorial $V$: (a) el vector nulo y el opuesto de cada vector son únicos; (b) $0\mathbf v=\mathbf 0$ y $a\mathbf 0=\mathbf 0$; (c) $(-1)\mathbf v=-\mathbf v$; (d) si $a\mathbf v=\mathbf 0$, entonces $a=0$ o $\mathbf v=\mathbf 0$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas).** (b) Por el axioma 6, $0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v$; al sumar $-(0\mathbf v)$ a los dos lados queda $\mathbf 0=0\mathbf v$. Igual, por el 5, $a\mathbf 0=a(\mathbf 0+\mathbf 0)=a\mathbf 0+a\mathbf 0$, y se cancela. (a) Si $\mathbf w$ cumple $\mathbf v+\mathbf w=\mathbf 0$, entonces $\mathbf w=\mathbf w+\mathbf 0=\mathbf w+(\mathbf v+(-\mathbf v))=(\mathbf w+\mathbf v)+(-\mathbf v)=\mathbf 0+(-\mathbf v)=-\mathbf v$, donde el axioma 1 da $\mathbf w+\mathbf v=\mathbf v+\mathbf w=\mathbf 0$ y también $\mathbf 0+(-\mathbf v)=(-\mathbf v)+\mathbf 0=-\mathbf v$: el opuesto es único, y el mismo argumento con dos vectores nulos da que solo hay uno. (c) $\mathbf v+(-1)\mathbf v=1\mathbf v+(-1)\mathbf v=(1-1)\mathbf v=0\mathbf v=\mathbf 0$, y por (a) $(-1)\mathbf v=-\mathbf v$. (d) Si $a\ne0$, $\mathbf v=1\mathbf v=(a^{-1}a)\mathbf v=a^{-1}(a\mathbf v)=a^{-1}\mathbf 0=\mathbf 0$. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas).** (b) Por el axioma 6, $0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v$; al sumar $-(0\mathbf v)$ a los dos lados queda $\mathbf 0=0\mathbf v$. Igual, por el 5, $a\mathbf 0=a(\mathbf 0+\mathbf 0)=a\mathbf 0+a\mathbf 0$, y se cancela. (a) Si $\mathbf w$ cumple $\mathbf v+\mathbf w=\mathbf 0$, entonces $\mathbf w=\mathbf w+\mathbf 0=\mathbf w+(\mathbf v+(-\mathbf v))=(\mathbf w+\mathbf v)+(-\mathbf v)=\mathbf 0+(-\mathbf v)=-\mathbf v$, donde el axioma 1 da $\mathbf w+\mathbf v=\mathbf v+\mathbf w=\mathbf 0$ y también $\mathbf 0+(-\mathbf v)=(-\mathbf v)+\mathbf 0=-\mathbf v$: el opuesto es único, y el mismo argumento con dos vectores nulos da que solo hay uno. (c) $\mathbf v+(-1)\mathbf v=1\mathbf v+(-1)\mathbf v=(1-1)\mathbf v=0\mathbf v=\mathbf 0$, y por (a) $(-1)\mathbf v=-\mathbf v$. (d) Si $a\ne0$, $\mathbf v=1\mathbf v=(a^{-1}a)\mathbf v=a^{-1}(a\mathbf v)=a^{-1}\mathbf 0=\mathbf 0$.
 
 ∎
 
@@ -2341,7 +2341,7 @@ Antes de demostrarlo, el plano. Los subespacios de $\mathbb R^2$ que se ven a si
 
 *Diagrama: **Los subespacios de $\mathbb R^2$ y lo que no lo es.** Tres que sí (el origen, una recta por el origen, todo el plano) y tres que no, cada uno con la propiedad que falla: la recta que no pasa por el origen, el primer cuadrante y la unión de los ejes.* ([ver el diagrama](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#05-diagrama-4))
 
-**Demostración · [Teorema 5.7](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-criterio).** ($\Rightarrow$) Si $W$ es un espacio con las operaciones de $V$, la suma y el producto por escalares de $V$ aterrizan en $W$ (es parte de ser operaciones de $W$), lo que da (ii) y (iii); y como $W$ tiene algún elemento $\mathbf v$, (iii) da $0\mathbf v=\mathbf 0\in W$ por el [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas). ($\Leftarrow$) Por (ii) y (iii) las operaciones de $V$ son operaciones de $W$. Los axiomas 1, 2, 5, 6, 7 y 8 son igualdades entre vectores de $W$ que ya valen en $V$. El 3 vale por (i), y el 4 porque $-\mathbf v=(-1)\mathbf v\in W$ por (iii) y el [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas). La versión con $a\mathbf u+b\mathbf v$ sale de (ii) y (iii) y, a la inversa, $\mathbf u+\mathbf v$ es el caso $a=b=1$ y $a\mathbf v$ el caso $b=0$. $\blacksquare$
+**Demostración · [Teorema 5.7](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-criterio).** ($\Rightarrow$) Si $W$ es un espacio con las operaciones de $V$, la suma y el producto por escalares de $V$ aterrizan en $W$ (es parte de ser operaciones de $W$), lo que da (ii) y (iii); y como $W$ tiene algún elemento $\mathbf v$, (iii) da $0\mathbf v=\mathbf 0\in W$ por el [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas). ($\Leftarrow$) Por (ii) y (iii) las operaciones de $V$ son operaciones de $W$. Los axiomas 1, 2, 5, 6, 7 y 8 son igualdades entre vectores de $W$ que ya valen en $V$. El 3 vale por (i), y el 4 porque $-\mathbf v=(-1)\mathbf v\in W$ por (iii) y el [Proposición 5.4](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-basicas). La versión con $a\mathbf u+b\mathbf v$ sale de (ii) y (iii) y, a la inversa, $\mathbf u+\mathbf v$ es el caso $a=b=1$ y $a\mathbf v$ el caso $b=0$.
 
 ∎
 
@@ -2418,7 +2418,7 @@ Dos subespacios de un mismo espacio se pueden combinar de dos maneras naturales,
 
 **Proposición 5.10** (intersección y suma son subespacios). $U\cap W$ y $U+W$ son subespacios de $V$; $U+W$ es el menor subespacio que contiene a $U$ y a $W$. En cambio, $U\cup W$ es un subespacio solo si $U\subseteq W$ o $W\subseteq U$.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-suma-sub).** Para $U\cap W$ se usa el criterio: $\mathbf 0$ está en los dos, y si $\mathbf u,\mathbf v\in U\cap W$, la suma y los múltiplos están en $U$ y en $W$. Para $U+W$: $\mathbf 0=\mathbf 0+\mathbf 0$; $(\mathbf u+\mathbf w)+(\mathbf u'+\mathbf w')=(\mathbf u+\mathbf u')+(\mathbf w+\mathbf w')$ y $a(\mathbf u+\mathbf w)=a\mathbf u+a\mathbf w$, con $\mathbf u+\mathbf u',\,a\mathbf u\in U$ y $\mathbf w+\mathbf w',\,a\mathbf w\in W$. Contiene a $U$ (con $\mathbf w=\mathbf 0$) y a $W$. Y todo subespacio que contenga a $U$ y a $W$ contiene las sumas $\mathbf u+\mathbf w$, o sea a $U+W$. Para la unión: si $U\not\subseteq W$ y $W\not\subseteq U$, hay $\mathbf u\in U\setminus W$ y $\mathbf w\in W\setminus U$. Si $\mathbf u+\mathbf w$ estuviera en $U$, entonces $\mathbf w=(\mathbf u+\mathbf w)-\mathbf u$ estaría en $U$, y si estuviera en $W$, lo estaría $\mathbf u$. Así que $\mathbf u+\mathbf w\notin U\cup W$ y la unión no es cerrada. El recíproco es inmediato: si $U\subseteq W$, la unión es $W$. $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-suma-sub).** Para $U\cap W$ se usa el criterio: $\mathbf 0$ está en los dos, y si $\mathbf u,\mathbf v\in U\cap W$, la suma y los múltiplos están en $U$ y en $W$. Para $U+W$: $\mathbf 0=\mathbf 0+\mathbf 0$; $(\mathbf u+\mathbf w)+(\mathbf u'+\mathbf w')=(\mathbf u+\mathbf u')+(\mathbf w+\mathbf w')$ y $a(\mathbf u+\mathbf w)=a\mathbf u+a\mathbf w$, con $\mathbf u+\mathbf u',\,a\mathbf u\in U$ y $\mathbf w+\mathbf w',\,a\mathbf w\in W$. Contiene a $U$ (con $\mathbf w=\mathbf 0$) y a $W$. Y todo subespacio que contenga a $U$ y a $W$ contiene las sumas $\mathbf u+\mathbf w$, o sea a $U+W$. Para la unión: si $U\not\subseteq W$ y $W\not\subseteq U$, hay $\mathbf u\in U\setminus W$ y $\mathbf w\in W\setminus U$. Si $\mathbf u+\mathbf w$ estuviera en $U$, entonces $\mathbf w=(\mathbf u+\mathbf w)-\mathbf u$ estaría en $U$, y si estuviera en $W$, lo estaría $\mathbf u$. Así que $\mathbf u+\mathbf w\notin U\cup W$ y la unión no es cerrada. El recíproco es inmediato: si $U\subseteq W$, la unión es $W$.
 
 ∎
 
@@ -2444,7 +2444,7 @@ En $U+W$ un vector puede escribirse de varias maneras como $\mathbf u+\mathbf w$
 
 La idea: dos escrituras distintas de un mismo vector dan, al restarlas, un vector no nulo que está en los dos subespacios, y recíprocamente. En $\mathbb R^3$, el plano $z=0$ y el eje $z$ suman todo el espacio, y $(2,3,5)=(2,3,0)+(0,0,5)$ de una sola manera. Con dos planos distintos por el origen se puede escribir de muchas: la intersección es una recta, y a $\mathbf u$ se le puede sumar un vector $\mathbf z$ de esa recta si se le resta a $\mathbf w$.
 
-**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-directa-unica).** ($\Rightarrow$) Si $\mathbf u+\mathbf w=\mathbf u'+\mathbf w'$, entonces $\mathbf u-\mathbf u'=\mathbf w'-\mathbf w$ está en $U$ (resta de elementos de $U$) y en $W$, o sea en $U\cap W=\{\mathbf 0\}$: $\mathbf u=\mathbf u'$ y $\mathbf w=\mathbf w'$. ($\Leftarrow$) La existencia de la escritura da $V=U+W$. Si $\mathbf z\in U\cap W$, entonces $\mathbf z=\mathbf z+\mathbf 0=\mathbf 0+\mathbf z$ son dos escrituras de $\mathbf z$ como (elemento de $U$) + (elemento de $W$); por unicidad $\mathbf z=\mathbf 0$. $\blacksquare$
+**Demostración · [Teorema 5.12](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html#c05-directa-unica).** ($\Rightarrow$) Si $\mathbf u+\mathbf w=\mathbf u'+\mathbf w'$, entonces $\mathbf u-\mathbf u'=\mathbf w'-\mathbf w$ está en $U$ (resta de elementos de $U$) y en $W$, o sea en $U\cap W=\{\mathbf 0\}$: $\mathbf u=\mathbf u'$ y $\mathbf w=\mathbf w'$. ($\Leftarrow$) La existencia de la escritura da $V=U+W$. Si $\mathbf z\in U\cap W$, entonces $\mathbf z=\mathbf z+\mathbf 0=\mathbf 0+\mathbf z$ son dos escrituras de $\mathbf z$ como (elemento de $U$) + (elemento de $W$); por unicidad $\mathbf z=\mathbf 0$.
 
 ∎
 
@@ -2635,13 +2635,13 @@ Si $\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}=V$, se dice que los vect
 
 La idea: el criterio del [capítulo 5](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html) se cumple porque sumar combinaciones y estirarlas da combinaciones, y cualquier subespacio, por ser cerrado, debe incluirlas todas.
 
-**Demostración · [Teorema 6.3](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gen-sub).** Sea $G$ el generado. $\mathbf 0=0\mathbf v_1+\dots+0\mathbf v_k\in G$. Si $\mathbf x=\sum a_i\mathbf v_i$ y $\mathbf y=\sum b_i\mathbf v_i$, entonces $\mathbf x+\mathbf y=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf x=\sum(ca_i)\mathbf v_i$ están en $G$. Cada $\mathbf v_j\in G$ (coeficiente 1 en $j$ y 0 en los demás). Por último, si un subespacio $W$ contiene a todos los $\mathbf v_i$, es cerrado bajo múltiplos y sumas, así que contiene a todas las combinaciones: $G\subseteq W$. $\blacksquare$
+**Demostración · [Teorema 6.3](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gen-sub).** Sea $G$ el generado. $\mathbf 0=0\mathbf v_1+\dots+0\mathbf v_k\in G$. Si $\mathbf x=\sum a_i\mathbf v_i$ y $\mathbf y=\sum b_i\mathbf v_i$, entonces $\mathbf x+\mathbf y=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf x=\sum(ca_i)\mathbf v_i$ están en $G$. Cada $\mathbf v_j\in G$ (coeficiente 1 en $j$ y 0 en los demás). Por último, si un subespacio $W$ contiene a todos los $\mathbf v_i$, es cerrado bajo múltiplos y sumas, así que contiene a todas las combinaciones: $G\subseteq W$.
 
 ∎
 
 **Proposición 6.4** (lo que sobra no cambia el generado). Si $\mathbf v_k$ es combinación lineal de $\mathbf v_1,\dots,\mathbf v_{k-1}$, entonces $\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}=\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_{k-1}\}$.
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mismo-gen).** Una inclusión es evidente. Para la otra, si $\mathbf v_k=\sum_{i<k}c_i\mathbf v_i$, en cualquier combinación $\sum_{i\le k}a_i\mathbf v_i$ se sustituye $\mathbf v_k$ y queda $\sum_{i<k}(a_i+a_kc_i)\mathbf v_i$, una combinación de los primeros. $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mismo-gen).** Una inclusión es evidente. Para la otra, si $\mathbf v_k=\sum_{i<k}c_i\mathbf v_i$, en cualquier combinación $\sum_{i\le k}a_i\mathbf v_i$ se sustituye $\mathbf v_k$ y queda $\sum_{i<k}(a_i+a_kc_i)\mathbf v_i$, una combinación de los primeros.
 
 ∎
 
@@ -2675,7 +2675,7 @@ La definición habla de una *lista*: si un vector aparece dos veces, la lista es
 
 **Teorema 6.6** (dependiente es que uno sobra). Si $k\ge2$, los vectores $\mathbf v_1,\dots,\mathbf v_k$ son linealmente dependientes si y solo si alguno de ellos es combinación lineal de los demás.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-dependiente).** ($\Rightarrow$) Si $\sum a_i\mathbf v_i=\mathbf 0$ con $a_j\ne0$, se despeja $\mathbf v_j=-\sum_{i\ne j}(a_i/a_j)\mathbf v_i$. ($\Leftarrow$) Si $\mathbf v_j=\sum_{i\ne j}c_i\mathbf v_i$, entonces $\sum_{i\ne j}c_i\mathbf v_i-1\cdot\mathbf v_j=\mathbf 0$, una combinación con coeficiente $-1\ne0$. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-dependiente).** ($\Rightarrow$) Si $\sum a_i\mathbf v_i=\mathbf 0$ con $a_j\ne0$, se despeja $\mathbf v_j=-\sum_{i\ne j}(a_i/a_j)\mathbf v_i$. ($\Leftarrow$) Si $\mathbf v_j=\sum_{i\ne j}c_i\mathbf v_i$, entonces $\sum_{i\ne j}c_i\mathbf v_i-1\cdot\mathbf v_j=\mathbf 0$, una combinación con coeficiente $-1\ne0$.
 
 ∎
 
@@ -2685,13 +2685,13 @@ De la definición salen enseguida varias propiedades. Una lista con el vector $\
 
 **Lema 6.7** (agregar un vector fuera del generado). Si $\mathbf v_1,\dots,\mathbf v_k$ son independientes y $\mathbf v\notin\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_k\}$, entonces $\mathbf v_1,\dots,\mathbf v_k,\mathbf v$ son independientes.
 
-**Demostración · [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar).** Si $a_1\mathbf v_1+\dots+a_k\mathbf v_k+b\mathbf v=\mathbf 0$ y $b\ne0$, se despeja $\mathbf v=-\sum(a_i/b)\mathbf v_i$, y $\mathbf v$ estaría en el generado, contra la hipótesis. Así $b=0$, y queda $\sum a_i\mathbf v_i=\mathbf 0$, que por independencia da todos los $a_i=0$. $\blacksquare$
+**Demostración · [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar).** Si $a_1\mathbf v_1+\dots+a_k\mathbf v_k+b\mathbf v=\mathbf 0$ y $b\ne0$, se despeja $\mathbf v=-\sum(a_i/b)\mathbf v_i$, y $\mathbf v$ estaría en el generado, contra la hipótesis. Así $b=0$, y queda $\sum a_i\mathbf v_i=\mathbf 0$, que por independencia da todos los $a_i=0$.
 
 ∎
 
 **Proposición 6.8** (los coeficientes son únicos). Los vectores $\mathbf v_1,\dots,\mathbf v_k$ son independientes si y solo si cada vector de su generado se escribe como combinación de ellos **de una sola manera**.
 
-**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad).** Si $\sum a_i\mathbf v_i=\sum b_i\mathbf v_i$, restando, $\sum(a_i-b_i)\mathbf v_i=\mathbf 0$; con independencia, $a_i=b_i$. Recíprocamente, $\mathbf 0=\sum 0\,\mathbf v_i$ es una escritura de $\mathbf 0$; si es la única, la lista es independiente. $\blacksquare$
+**Demostración · [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad).** Si $\sum a_i\mathbf v_i=\sum b_i\mathbf v_i$, restando, $\sum(a_i-b_i)\mathbf v_i=\mathbf 0$; con independencia, $a_i=b_i$. Recíprocamente, $\mathbf 0=\sum 0\,\mathbf v_i$ es una escritura de $\mathbf 0$; si es la única, la lista es independiente.
 
 ∎
 
@@ -2713,7 +2713,7 @@ En $\mathbb K^n$ hay un método. Se ponen los vectores como las columnas de una 
 
 La idea: $A\mathbf x=x_1\mathbf a_1+\dots+x_k\mathbf a_k$, así que una relación de dependencia es una solución no trivial de $A\mathbf x=\mathbf 0$, y el [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html) dice cuándo la hay: cuando hay variables libres, es decir, columnas sin pivote. Además, las operaciones de fila no cambian las soluciones de $A\mathbf x=\mathbf 0$, y por tanto no cambian las relaciones entre las columnas.
 
-**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gauss).** (a)$\Leftrightarrow$(b) es la definición, porque $A\mathbf x=\sum x_j\mathbf a_j$ por el [capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html). (b)$\Leftrightarrow$(c): $A\mathbf x=\mathbf 0$ tiene una solución no trivial si y solo si, al resolverlo, hay una variable libre (un sistema homogéneo siempre tiene la solución trivial, y las soluciones se parametrizan con las libres), o sea una columna sin pivote. Para el último punto, sea $R$ la forma reducida: sus columnas pivote son $\mathbf e_1,\dots,\mathbf e_p$ y una columna $j$ sin pivote es $(r_1,\dots,r_p,0,\dots,0)=r_1\mathbf e_1+\dots+r_p\mathbf e_p$. Esa relación entre columnas de $R$ la cumplen también las de $A$, porque $A\mathbf x=\mathbf 0$ y $R\mathbf x=\mathbf 0$ tienen las mismas soluciones. $\blacksquare$
+**Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-gauss).** (a)$\Leftrightarrow$(b) es la definición, porque $A\mathbf x=\sum x_j\mathbf a_j$ por el [capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html). (b)$\Leftrightarrow$(c): $A\mathbf x=\mathbf 0$ tiene una solución no trivial si y solo si, al resolverlo, hay una variable libre (un sistema homogéneo siempre tiene la solución trivial, y las soluciones se parametrizan con las libres), o sea una columna sin pivote. Para el último punto, sea $R$ la forma reducida: sus columnas pivote son $\mathbf e_1,\dots,\mathbf e_p$ y una columna $j$ sin pivote es $(r_1,\dots,r_p,0,\dots,0)=r_1\mathbf e_1+\dots+r_p\mathbf e_p$. Esa relación entre columnas de $R$ la cumplen también las de $A$, porque $A\mathbf x=\mathbf 0$ y $R\mathbf x=\mathbf 0$ tienen las mismas soluciones.
 
 ∎
 
@@ -2800,7 +2800,7 @@ Con $n=2$ y $n=3$ el criterio se ve. En el plano, dos vectores son dependientes 
 
 **Teorema 6.10** (coplanares y producto mixto). Tres vectores $\mathbf u,\mathbf v,\mathbf w$ de $\mathbb R^3$ son linealmente dependientes si y solo si $\mathbf u\cdot(\mathbf v\times\mathbf w)=0$, es decir, si y solo si son coplanares.
 
-**Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mixto).** Si $\mathbf v$ y $\mathbf w$ son dependientes (paralelos), $\mathbf v\times\mathbf w=\mathbf 0$, el producto mixto es 0 y la lista es dependiente. Si no, $\mathbf n=\mathbf v\times\mathbf w\ne\mathbf 0$ es perpendicular a ambos, y $\operatorname{gen}\{\mathbf v,\mathbf w\}$ es el plano por el origen de normal $\mathbf n$. Entonces $\mathbf u\cdot\mathbf n=0$ equivale a que $\mathbf u$ esté en ese plano, o sea a que $\mathbf u$ sea combinación de $\mathbf v$ y $\mathbf w$. Y eso equivale a que la lista sea dependiente: si $\mathbf u=b\mathbf v+c\mathbf w$ hay una relación con coeficiente $-1$ en $\mathbf u$; y si $a\mathbf u+b\mathbf v+c\mathbf w=\mathbf 0$ no trivial, $a\ne0$ (si no, $\mathbf v,\mathbf w$ serían dependientes), y se despeja $\mathbf u$. $\blacksquare$
+**Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-mixto).** Si $\mathbf v$ y $\mathbf w$ son dependientes (paralelos), $\mathbf v\times\mathbf w=\mathbf 0$, el producto mixto es 0 y la lista es dependiente. Si no, $\mathbf n=\mathbf v\times\mathbf w\ne\mathbf 0$ es perpendicular a ambos, y $\operatorname{gen}\{\mathbf v,\mathbf w\}$ es el plano por el origen de normal $\mathbf n$. Entonces $\mathbf u\cdot\mathbf n=0$ equivale a que $\mathbf u$ esté en ese plano, o sea a que $\mathbf u$ sea combinación de $\mathbf v$ y $\mathbf w$. Y eso equivale a que la lista sea dependiente: si $\mathbf u=b\mathbf v+c\mathbf w$ hay una relación con coeficiente $-1$ en $\mathbf u$; y si $a\mathbf u+b\mathbf v+c\mathbf w=\mathbf 0$ no trivial, $a\ne0$ (si no, $\mathbf v,\mathbf w$ serían dependientes), y se despeja $\mathbf u$.
 
 ∎
 
@@ -2962,7 +2962,7 @@ Una base es, a la vez, el generador más pequeño y la lista independiente más 
 
 La idea es que «sobra algo» y «depende de los demás» son la misma frase ([dependiente $\iff$ uno es combinación de los demás](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html)).
 
-**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal).** (a)$\Rightarrow$(b): si al quitar $\mathbf v_i$ siguiera generando, $\mathbf v_i$ sería combinación de los otros y $\mathcal B$ sería dependiente. (b)$\Rightarrow$(a): $\mathcal B$ genera; si fuera dependiente, algún $\mathbf v_i$ sería combinación de los demás y quitarlo no cambiaría el generado, contra (b). (a)$\Rightarrow$(c): todo $\mathbf v\in V$ es combinación de $\mathcal B$, así que $\mathcal B\cup\{\mathbf v\}$ es dependiente. (c)$\Rightarrow$(a): sea $\mathbf v\in V$. Si $\mathbf v\in\mathcal B$, está en $\operatorname{gen}\mathcal B$ y no hay nada que probar. Si no, $\mathcal B\cup\{\mathbf v\}$ es dependiente y existe $a_1\mathbf v_1+\dots+a_n\mathbf v_n+c\,\mathbf v=\mathbf 0$ con algún coeficiente no nulo. Si $c=0$, $\mathcal B$ sería dependiente; luego $c\neq0$ y $\mathbf v=-\tfrac1c\sum a_i\mathbf v_i\in\operatorname{gen}\mathcal B$. Así $\mathcal B$ genera $V$. $\blacksquare$
+**Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal).** (a)$\Rightarrow$(b): si al quitar $\mathbf v_i$ siguiera generando, $\mathbf v_i$ sería combinación de los otros y $\mathcal B$ sería dependiente. (b)$\Rightarrow$(a): $\mathcal B$ genera; si fuera dependiente, algún $\mathbf v_i$ sería combinación de los demás y quitarlo no cambiaría el generado, contra (b). (a)$\Rightarrow$(c): todo $\mathbf v\in V$ es combinación de $\mathcal B$, así que $\mathcal B\cup\{\mathbf v\}$ es dependiente. (c)$\Rightarrow$(a): sea $\mathbf v\in V$. Si $\mathbf v\in\mathcal B$, está en $\operatorname{gen}\mathcal B$ y no hay nada que probar. Si no, $\mathcal B\cup\{\mathbf v\}$ es dependiente y existe $a_1\mathbf v_1+\dots+a_n\mathbf v_n+c\,\mathbf v=\mathbf 0$ con algún coeficiente no nulo. Si $c=0$, $\mathcal B$ sería dependiente; luego $c\neq0$ y $\mathbf v=-\tfrac1c\sum a_i\mathbf v_i\in\operatorname{gen}\mathcal B$. Así $\mathcal B$ genera $V$.
 
 ∎
 
@@ -2984,7 +2984,7 @@ Que una base alcance «sin que sobre nada» tiene una consecuencia concreta: cad
 
 La idea: generar es que exista alguna manera; ser independiente es que no haya dos.
 
-**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-unicidad).** Es la [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad) del capítulo 6 aplicada a $V=\operatorname{gen}\mathcal B$. Si $\mathcal B$ es base, genera (toda $\mathbf v$ tiene una expresión) y es independiente (la expresión es única). Recíprocamente, si toda expresión existe y es única, $\mathcal B$ genera $V$ y, por la misma proposición, es independiente. $\blacksquare$
+**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-unicidad).** Es la [Proposición 6.8](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-unicidad) del capítulo 6 aplicada a $V=\operatorname{gen}\mathcal B$. Si $\mathcal B$ es base, genera (toda $\mathbf v$ tiene una expresión) y es independiente (la expresión es única). Recíprocamente, si toda expresión existe y es única, $\mathcal B$ genera $V$ y, por la misma proposición, es independiente.
 
 ∎
 
@@ -3014,7 +3014,7 @@ Pasar a coordenadas respeta las operaciones, y eso es lo que permite tratar cual
 
 **Proposición 7.6** (las coordenadas respetan suma y producto). Si $\mathcal B$ es base de $V$, entonces $[\mathbf u+\mathbf v]_{\mathcal B}=[\mathbf u]_{\mathcal B}+[\mathbf v]_{\mathcal B}$ y $[c\mathbf v]_{\mathcal B}=c[\mathbf v]_{\mathcal B}$; además $\mathbf v\mapsto[\mathbf v]_{\mathcal B}$ es una biyección de $V$ en $\mathbb K^n$. En consecuencia, una lista $\mathbf w_1,\dots,\mathbf w_k$ de $V$ es independiente (o genera $V$) si y solo si lo son sus listas de coordenadas en $\mathbb K^n$.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-coord-lineal).** Si $\mathbf u=\sum a_i\mathbf v_i$ y $\mathbf v=\sum b_i\mathbf v_i$, entonces $\mathbf u+\mathbf v=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf v=\sum(cb_i)\mathbf v_i$, y por la unicidad esas son sus coordenadas. La aplicación es inyectiva por la unicidad y sobreyectiva porque toda columna $(a_i)$ es la de $\sum a_i\mathbf v_i$. Una combinación $\sum c_j\mathbf w_j$ es $\mathbf 0$ si y solo si la misma combinación de las coordenadas es $\mathbf 0\in\mathbb K^n$ (el único vector de coordenadas nulas es $\mathbf 0$), y $\sum c_j\mathbf w_j$ recorre $V$ exactamente cuando la misma combinación recorre $\mathbb K^n$. $\blacksquare$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-coord-lineal).** Si $\mathbf u=\sum a_i\mathbf v_i$ y $\mathbf v=\sum b_i\mathbf v_i$, entonces $\mathbf u+\mathbf v=\sum(a_i+b_i)\mathbf v_i$ y $c\mathbf v=\sum(cb_i)\mathbf v_i$, y por la unicidad esas son sus coordenadas. La aplicación es inyectiva por la unicidad y sobreyectiva porque toda columna $(a_i)$ es la de $\sum a_i\mathbf v_i$. Una combinación $\sum c_j\mathbf w_j$ es $\mathbf 0$ si y solo si la misma combinación de las coordenadas es $\mathbf 0\in\mathbb K^n$ (el único vector de coordenadas nulas es $\mathbf 0$), y $\sum c_j\mathbf w_j$ recorre $V$ exactamente cuando la misma combinación recorre $\mathbb K^n$.
 
 ∎
 
@@ -3042,7 +3042,7 @@ $$
 \mathbf w_{j+1}=\tfrac1{c_{j+1}}\Bigl(\mathbf u_{j+1}-\sum_{i\le j}a_i\mathbf u_i-\sum_{l>j+1}c_l\mathbf w_l\Bigr)\in\operatorname{gen}\{\mathbf u_1,\dots,\mathbf u_{j+1},\mathbf w_{j+2},\dots,\mathbf w_m\}.
 $$
 
-La lista nueva contiene todos los vectores de la anterior salvo $\mathbf w_{j+1}$, y este está en su generado; por lo tanto genera lo mismo que la anterior, que era $V$. Con $j=k$ se obtiene $k\le m$ y la lista del enunciado. $\blacksquare$
+La lista nueva contiene todos los vectores de la anterior salvo $\mathbf w_{j+1}$, y este está en su generado; por lo tanto genera lo mismo que la anterior, que era $V$. Con $j=k$ se obtiene $k\le m$ y la lista del enunciado.
 
 ∎
 
@@ -3070,7 +3070,7 @@ Con la cota, el tamaño de una base deja de depender de la base.
 
 La idea es aplicar la cota dos veces, una en cada dirección.
 
-**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-dimension).** Sean $\mathcal B$ de $n$ vectores y $\mathcal B'$ de $n'$ vectores, ambas bases. $\mathcal B$ genera $V$ y $\mathcal B'$ es independiente, así que por el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) $n'\le n$. Intercambiando los papeles, $n\le n'$. $\blacksquare$
+**Demostración · [Teorema 7.9](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-dimension).** Sean $\mathcal B$ de $n$ vectores y $\mathcal B'$ de $n'$ vectores, ambas bases. $\mathcal B$ genera $V$ y $\mathcal B'$ es independiente, así que por el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) $n'\le n$. Intercambiando los papeles, $n\le n'$.
 
 ∎
 
@@ -3082,7 +3082,7 @@ El teorema tiene un rendimiento enorme en la práctica: contar basta, a veces, p
 
 **Proposición 7.11** (contar vectores en un espacio de dimensión $n$). Sea $\dim V=n$. (a) Toda lista independiente de $V$ tiene a lo sumo $n$ vectores, y toda lista que genera $V$ tiene al menos $n$. (b) Si $n$ vectores son independientes, forman una base. (c) Si $n$ vectores generan $V$, forman una base. (d) Todo subespacio $U$ de $V$ tiene dimensión finita, $\dim U\le n$, y $\dim U=n$ solo si $U=V$.
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias).** (a) es el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) y, para listas generadoras, la misma cota con los papeles cambiados: si $m$ vectores generan $V$, una base (que es independiente y tiene $n$ vectores) cumple $n\le m$. (b) Si $n$ vectores independientes no generaran $V$, habría un $\mathbf v\in V$ fuera de su generado y, por el [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar), $\{\mathbf u_1,\dots,\mathbf u_n,\mathbf v\}$ sería independiente: $n+1$ vectores independientes, contra (a). (c) Si $n$ vectores generadores fueran dependientes, uno sobraría y quedaría un generador de $n-1$ vectores, contra (a). (d) Las listas independientes de $U$ lo son de $V$, así que tienen a lo sumo $n$ vectores; toma una de longitud máxima $\{\mathbf u_1,\dots,\mathbf u_k\}$. Ningún $\mathbf u\in U$ queda fuera de su generado (por el [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar), agregarlo daría una lista independiente más larga), luego es base de $U$ y $\dim U=k\le n$. Si $k=n$, por (b) es base de $V$ y $U=V$. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias).** (a) es el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) y, para listas generadoras, la misma cota con los papeles cambiados: si $m$ vectores generan $V$, una base (que es independiente y tiene $n$ vectores) cumple $n\le m$. (b) Si $n$ vectores independientes no generaran $V$, habría un $\mathbf v\in V$ fuera de su generado y, por el [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar), $\{\mathbf u_1,\dots,\mathbf u_n,\mathbf v\}$ sería independiente: $n+1$ vectores independientes, contra (a). (c) Si $n$ vectores generadores fueran dependientes, uno sobraría y quedaría un generador de $n-1$ vectores, contra (a). (d) Las listas independientes de $U$ lo son de $V$, así que tienen a lo sumo $n$ vectores; toma una de longitud máxima $\{\mathbf u_1,\dots,\mathbf u_k\}$. Ningún $\mathbf u\in U$ queda fuera de su generado (por el [Lema 6.7](https://aaramirez.github.io/mate-algebra-lineal/06-independencia-lineal.html#c06-agregar), agregarlo daría una lista independiente más larga), luego es base de $U$ y $\dim U=k\le n$. Si $k=n$, por (b) es base de $V$ y $U=V$.
 
 ∎
 
@@ -3090,7 +3090,7 @@ Un ejemplo. Los polinomios $1+x$, $x+x^2$, $x^2+x^3$ y $1+x^3$ son cuatro vector
 
 **Corolario 7.12** (los subespacios de $\mathbb R^2$ y $\mathbb R^3$). Todo subespacio de $\mathbb K^n$ de dimensión $k$ es el generado por $k$ vectores independientes. En $\mathbb R^2$ los subespacios son $\{\mathbf 0\}$, las rectas por el origen y $\mathbb R^2$; en $\mathbb R^3$, esos mismos más los planos por el origen.
 
-**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-subespacios).** Por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (d), un subespacio $U$ de $\mathbb K^n$ tiene una base finita de $k=\dim U\le n$ vectores, que lo generan y son independientes. En $\mathbb R^2$, $k\in\{0,1,2\}$: con $k=0$, $U=\{\mathbf 0\}$; con $k=1$, $U=\operatorname{gen}\{\mathbf v\}$ con $\mathbf v\ne\mathbf 0$, una recta por el origen; con $k=2=n$, $U=\mathbb R^2$ por (d). En $\mathbb R^3$ se agrega $k=2$: $U=\operatorname{gen}\{\mathbf u,\mathbf v\}$ con $\mathbf u,\mathbf v$ no paralelos, un plano por el origen, y $k=3$ da $\mathbb R^3$. No hay otros, porque $k$ no puede ser mayor que $n$. $\blacksquare$
+**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-subespacios).** Por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (d), un subespacio $U$ de $\mathbb K^n$ tiene una base finita de $k=\dim U\le n$ vectores, que lo generan y son independientes. En $\mathbb R^2$, $k\in\{0,1,2\}$: con $k=0$, $U=\{\mathbf 0\}$; con $k=1$, $U=\operatorname{gen}\{\mathbf v\}$ con $\mathbf v\ne\mathbf 0$, una recta por el origen; con $k=2=n$, $U=\mathbb R^2$ por (d). En $\mathbb R^3$ se agrega $k=2$: $U=\operatorname{gen}\{\mathbf u,\mathbf v\}$ con $\mathbf u,\mathbf v$ no paralelos, un plano por el origen, y $k=3$ da $\mathbb R^3$. No hay otros, porque $k$ no puede ser mayor que $n$.
 
 ∎
 
@@ -3104,7 +3104,7 @@ Una lista independiente que no genera puede extenderse hasta ser base, y la rece
 
 **Teorema 7.13** (completar a base). Sea $V$ de dimensión finita $n$. Toda lista independiente $\mathbf u_1,\dots,\mathbf u_k$ de $V$ se completa, agregando vectores, hasta una base de $V$. Y todo conjunto finito que genera $V$ contiene una base.
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-completar).** Sea $\{\mathbf w_1,\dots,\mathbf w_n\}$ una base de $V$. Por el [Lema 7.7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-steinitz), tras renumerar, $\{\mathbf u_1,\dots,\mathbf u_k,\mathbf w_{k+1},\dots,\mathbf w_n\}$ genera $V$. Son $n$ vectores, así que por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (c) forman una base: los $\mathbf u$ quedan completados con $n-k$ de los $\mathbf w$. Para la segunda afirmación, de un generador finito se va quitando, mientras haya alguno, un vector que sea combinación de los demás: el generado no cambia y el proceso termina, en una lista donde ninguno sobra, que por el [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal) es base. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-completar).** Sea $\{\mathbf w_1,\dots,\mathbf w_n\}$ una base de $V$. Por el [Lema 7.7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-steinitz), tras renumerar, $\{\mathbf u_1,\dots,\mathbf u_k,\mathbf w_{k+1},\dots,\mathbf w_n\}$ genera $V$. Son $n$ vectores, así que por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (c) forman una base: los $\mathbf u$ quedan completados con $n-k$ de los $\mathbf w$. Para la segunda afirmación, de un generador finito se va quitando, mientras haya alguno, un vector que sea combinación de los demás: el generado no cambia y el proceso termina, en una lista donde ninguno sobra, que por el [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal) es base.
 
 ∎
 
@@ -3140,7 +3140,7 @@ $$
 \sum\alpha_i\mathbf z_i+\sum\beta_j\mathbf u_j+\sum\gamma_l\mathbf w_l=\mathbf 0,
 $$
 
-entonces $\sum\gamma_l\mathbf w_l=-\sum\alpha_i\mathbf z_i-\sum\beta_j\mathbf u_j\in U$, y está en $W$, luego en $U\cap W$: $\sum\gamma_l\mathbf w_l=\sum\delta_i\mathbf z_i$. Como $\{\mathbf z_i,\mathbf w_l\}$ es independiente, todos los $\gamma_l$ (y los $\delta_i$) son $0$. Queda $\sum\alpha_i\mathbf z_i+\sum\beta_j\mathbf u_j=\mathbf 0$, y por la independencia de la base de $U$, $\alpha_i=\beta_j=0$. Contando, $\dim(U+W)=r+s+t=(r+s)+(r+t)-r$. $\blacksquare$
+entonces $\sum\gamma_l\mathbf w_l=-\sum\alpha_i\mathbf z_i-\sum\beta_j\mathbf u_j\in U$, y está en $W$, luego en $U\cap W$: $\sum\gamma_l\mathbf w_l=\sum\delta_i\mathbf z_i$. Como $\{\mathbf z_i,\mathbf w_l\}$ es independiente, todos los $\gamma_l$ (y los $\delta_i$) son $0$. Queda $\sum\alpha_i\mathbf z_i+\sum\beta_j\mathbf u_j=\mathbf 0$, y por la independencia de la base de $U$, $\alpha_i=\beta_j=0$. Contando, $\dim(U+W)=r+s+t=(r+s)+(r+t)-r$.
 
 ∎
 
@@ -3287,7 +3287,7 @@ No todos los espacios tienen una base finita. Si $V$ no es de dimensión finita 
 
 **Proposición 7.15** (un espacio de dimensión infinita). El espacio $\mathcal P$ de todos los polinomios no es de dimensión finita. Tampoco lo son el espacio de sucesiones $\mathbb R^{\mathbb N}$ ni el de funciones continuas $C[a,b]$.
 
-**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-infinita).** Para cada $n$, $\{1,x,\dots,x^n\}$ es una lista independiente de $\mathcal P$ con $n+1$ vectores. Si $\mathcal P$ estuviera generado por $m$ vectores, el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) daría $n+1\le m$ para todo $n$, lo cual es absurdo. En $\mathbb R^{\mathbb N}$, las sucesiones $\mathbf e^{(k)}$ con un $1$ en el lugar $k$ y ceros en los demás son independientes para todo $k$, y el mismo argumento sirve. Como $\mathcal P$ es subespacio de $C[a,b]$, si este tuviera dimensión finita también la tendría $\mathcal P$, por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (d). $\blacksquare$
+**Demostración · [Proposición 7.15](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-infinita).** Para cada $n$, $\{1,x,\dots,x^n\}$ es una lista independiente de $\mathcal P$ con $n+1$ vectores. Si $\mathcal P$ estuviera generado por $m$ vectores, el [Corolario 7.8](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-cota) daría $n+1\le m$ para todo $n$, lo cual es absurdo. En $\mathbb R^{\mathbb N}$, las sucesiones $\mathbf e^{(k)}$ con un $1$ en el lugar $k$ y ceros en los demás son independientes para todo $k$, y el mismo argumento sirve. Como $\mathcal P$ es subespacio de $C[a,b]$, si este tuviera dimensión finita también la tendría $\mathcal P$, por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (d).
 
 ∎
 
@@ -3297,7 +3297,7 @@ En estos espacios ya no basta una lista finita, y lo que se llama base es una fa
 
 La idea es tomar una lista independiente «lo más grande posible» y ver que genera, igual que en el [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal). Con infinitos vectores no se puede «seguir agregando hasta terminar»: el lema de Zorn garantiza que existe una máxima.
 
-**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-zorn).** *Esquema.* Sea $\mathcal F$ la familia de los subconjuntos independientes de $V$, ordenada por inclusión. $\mathcal F\neq\emptyset$ (contiene a $\emptyset$). Toda cadena $\mathcal C\subseteq\mathcal F$ tiene una cota superior, su unión $\bigcup\mathcal C$: es independiente porque una relación de dependencia usa finitos vectores, y esos finitos vectores ya están todos en un mismo miembro de la cadena. El **lema de Zorn** ([Lógica y conjuntos, capítulo 12](https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html)) da entonces un elemento maximal $\mathcal B$, y por el argumento de (c)$\Rightarrow$(a) del [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal) genera $V$. La igualdad de cardinales de todas las bases se prueba con aritmética de cardinales y se omite. $\blacksquare$
+**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-zorn).** *Esquema.* Sea $\mathcal F$ la familia de los subconjuntos independientes de $V$, ordenada por inclusión. $\mathcal F\neq\emptyset$ (contiene a $\emptyset$). Toda cadena $\mathcal C\subseteq\mathcal F$ tiene una cota superior, su unión $\bigcup\mathcal C$: es independiente porque una relación de dependencia usa finitos vectores, y esos finitos vectores ya están todos en un mismo miembro de la cadena. El **lema de Zorn** ([Lógica y conjuntos, capítulo 12](https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html)) da entonces un elemento maximal $\mathcal B$, y por el argumento de (c)$\Rightarrow$(a) del [Proposición 7.3](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-minimal) genera $V$. La igualdad de cardinales de todas las bases se prueba con aritmética de cardinales y se omite.
 
 ∎
 
@@ -3476,7 +3476,7 @@ Las operaciones de fila, que bastan para calcular todo esto, no tratan igual a l
 
 La idea es que $B=EA$ con $E$ invertible, y que deshacer la operación está al alcance.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas).** Cada operación de fila es el producto por una matriz elemental ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), así que $B=EA$ con $E$ invertible. (a) Las filas de $B$ son combinaciones de las de $A$, luego $\operatorname{Fil}(B)\subseteq\operatorname{Fil}(A)$; como $A=E^{-1}B$, vale lo recíproco. (b) $B\mathbf x=\mathbf 0$ si y solo si $EA\mathbf x=\mathbf 0$ si y solo si $A\mathbf x=\mathbf 0$ (multiplicando por $E^{-1}$). (c) Es (b) con $\mathbf x=(c_1,\dots,c_n)$, porque $\sum c_j\mathbf a_j=A\mathbf x$. Para el último enunciado, $\begin{pmatrix}1\\1\end{pmatrix}\to\begin{pmatrix}1\\0\end{pmatrix}$ por la operación $F_2\to F_2-F_1$ y los espacios columna son rectas distintas de $\mathbb R^2$. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas).** Cada operación de fila es el producto por una matriz elemental ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), así que $B=EA$ con $E$ invertible. (a) Las filas de $B$ son combinaciones de las de $A$, luego $\operatorname{Fil}(B)\subseteq\operatorname{Fil}(A)$; como $A=E^{-1}B$, vale lo recíproco. (b) $B\mathbf x=\mathbf 0$ si y solo si $EA\mathbf x=\mathbf 0$ si y solo si $A\mathbf x=\mathbf 0$ (multiplicando por $E^{-1}$). (c) Es (b) con $\mathbf x=(c_1,\dots,c_n)$, porque $\sum c_j\mathbf a_j=A\mathbf x$. Para el último enunciado, $\begin{pmatrix}1\\1\end{pmatrix}\to\begin{pmatrix}1\\0\end{pmatrix}$ por la operación $F_2\to F_2-F_1$ y los espacios columna son rectas distintas de $\mathbb R^2$.
 
 ∎
 
@@ -3494,7 +3494,7 @@ Parece natural preguntar por el rango por filas, $\dim\operatorname{Fil}(A)$. Qu
 
 La idea: se lleva $A$ a su forma escalonada reducida (*reduced row echelon form*) $R$. Las operaciones de fila no cambian el espacio fila ni las relaciones entre columnas, y en $R$ ambos se leen a simple vista.
 
-**Demostración · [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna).** Sea $R$ la forma escalonada reducida de $A$, con $r$ filas no nulas y pivotes en las columnas $j_1<\dots<j_r$. *Filas.* Por el [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas), $\operatorname{Fil}(A)=\operatorname{Fil}(R)$, que está generado por las $r$ filas no nulas. Son independientes: en la columna $j_k$, solo la fila $k$ tiene una entrada no nula (un $1$), así que en $\sum c_i\mathbf R_i=\mathbf 0$ la coordenada $j_k$ da $c_k=0$. Luego $\dim\operatorname{Fil}(A)=r$. *Columnas.* Las columnas pivote de $R$ son $\mathbf e_1,\dots,\mathbf e_r$, independientes, y toda columna de $R$ tiene ceros debajo de la fila $r$, de modo que es combinación de $\mathbf e_1,\dots,\mathbf e_r$: son base de $\operatorname{Col}(R)$. Por el [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas) (c), las columnas $j_1,\dots,j_r$ de $A$ son independientes y toda otra columna de $A$ es combinación de ellas (la relación que vale en $R$ vale en $A$). Son una base de $\operatorname{Col}(A)$ y $\dim\operatorname{Col}(A)=r$. $\blacksquare$
+**Demostración · [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna).** Sea $R$ la forma escalonada reducida de $A$, con $r$ filas no nulas y pivotes en las columnas $j_1<\dots<j_r$. *Filas.* Por el [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas), $\operatorname{Fil}(A)=\operatorname{Fil}(R)$, que está generado por las $r$ filas no nulas. Son independientes: en la columna $j_k$, solo la fila $k$ tiene una entrada no nula (un $1$), así que en $\sum c_i\mathbf R_i=\mathbf 0$ la coordenada $j_k$ da $c_k=0$. Luego $\dim\operatorname{Fil}(A)=r$. *Columnas.* Las columnas pivote de $R$ son $\mathbf e_1,\dots,\mathbf e_r$, independientes, y toda columna de $R$ tiene ceros debajo de la fila $r$, de modo que es combinación de $\mathbf e_1,\dots,\mathbf e_r$: son base de $\operatorname{Col}(R)$. Por el [Proposición 8.2](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-filas) (c), las columnas $j_1,\dots,j_r$ de $A$ son independientes y toda otra columna de $A$ es combinación de ellas (la relación que vale en $R$ vale en $A$). Son una base de $\operatorname{Col}(A)$ y $\dim\operatorname{Col}(A)=r$.
 
 ∎
 
@@ -3518,7 +3518,7 @@ El espacio nulo se describe con las variables libres (*free variables*, las de l
 
 **Proposición 8.5** (base del núcleo). Sea $R$ la forma escalonada reducida de $A\in M_{m\times n}(\mathbb K)$, con $r$ pivotes y, por tanto, $n-r$ variables libres. Para cada variable libre $x_k$, sea $\mathbf v_k$ la solución de $A\mathbf x=\mathbf 0$ con $x_k=1$ y las demás variables libres iguales a $0$. Entonces $\{\mathbf v_k\}$ es una base de $\operatorname{Nu}(A)$.
 
-**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-base-nulo).** Genera: la solución general es $\mathbf x=\sum t_k\mathbf v_k$ con $t_k$ el valor de cada variable libre, porque cada variable pivote queda determinada por las libres y la solución con libres $(t_k)$ es única. Es independiente: en la coordenada de la variable libre $x_k$, el vector $\sum t_l\mathbf v_l$ vale $t_k$ (los demás $\mathbf v_l$ tienen $0$ ahí), así que si la suma es $\mathbf 0$, todos los $t_k$ son $0$. $\blacksquare$
+**Demostración · [Proposición 8.5](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-base-nulo).** Genera: la solución general es $\mathbf x=\sum t_k\mathbf v_k$ con $t_k$ el valor de cada variable libre, porque cada variable pivote queda determinada por las libres y la solución con libres $(t_k)$ es única. Es independiente: en la coordenada de la variable libre $x_k$, el vector $\sum t_l\mathbf v_l$ vale $t_k$ (los demás $\mathbf v_l$ tienen $0$ ahí), así que si la suma es $\mathbf 0$, todos los $t_k$ son $0$.
 
 ∎
 
@@ -3530,7 +3530,7 @@ Contar da el teorema que une los tres espacios: cada columna es pivote o libre, 
 
 **Teorema 8.6** (rango más nulidad). Para $A\in M_{m\times n}(\mathbb K)$, $\operatorname{rg}(A)+\operatorname{nul}(A)=n$: el rango (pivotes) más la nulidad (variables libres) es el número de columnas.
 
-**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo).** Por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna), $\operatorname{rg}(A)=r$ es el número de pivotes; por el [Proposición 8.5](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-base-nulo), $\operatorname{nul}(A)=n-r$ es el número de variables libres. Cada columna de $R$ tiene o no tiene pivote, así que $r+(n-r)=n$. $\blacksquare$
+**Demostración · [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo).** Por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna), $\operatorname{rg}(A)=r$ es el número de pivotes; por el [Proposición 8.5](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-base-nulo), $\operatorname{nul}(A)=n-r$ es el número de variables libres. Cada columna de $R$ tiene o no tiene pivote, así que $r+(n-r)=n$.
 
 ∎
 
@@ -3560,7 +3560,7 @@ Resolver $A\mathbf x=\mathbf b$ es preguntar si $\mathbf b$ es una de las salida
 **Demostración · [Teorema 8.7](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-rouche)**
 
 1. $A\mathbf x=\sum x_j\mathbf a_j$, así que el sistema tiene solución si y solo si $\mathbf b$ es combinación de las columnas, o sea, $\mathbf b\in\operatorname{Col}(A)$. Además $\operatorname{Col}(A)\subseteq\operatorname{Col}[A\mid\mathbf b]$. Si $\mathbf b\in\operatorname{Col}(A)$ son iguales y los rangos coinciden. Si los rangos coinciden, el subespacio más chico tiene la misma dimensión que el más grande y son iguales ([Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (d)), así que $\mathbf b\in\operatorname{Col}(A)$.
-2. Sean $\mathbf x_1,\mathbf x_2$ soluciones. Entonces $A(\mathbf x_1-\mathbf x_2)=\mathbf 0$, es decir, $\mathbf x_1-\mathbf x_2\in\operatorname{Nu}(A)$. La solución es única si y solo si $\operatorname{Nu}(A)=\{\mathbf 0\}$, es decir, $\operatorname{nul}(A)=0$, que por el [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo) es $\operatorname{rg}(A)=n$. Si $\operatorname{nul}(A)\ge1$, un vector no nulo $\mathbf z$ del núcleo da las soluciones $\mathbf x_1+t\mathbf z$, una para cada $t$: infinitas. $\blacksquare$
+2. Sean $\mathbf x_1,\mathbf x_2$ soluciones. Entonces $A(\mathbf x_1-\mathbf x_2)=\mathbf 0$, es decir, $\mathbf x_1-\mathbf x_2\in\operatorname{Nu}(A)$. La solución es única si y solo si $\operatorname{Nu}(A)=\{\mathbf 0\}$, es decir, $\operatorname{nul}(A)=0$, que por el [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo) es $\operatorname{rg}(A)=n$. Si $\operatorname{nul}(A)\ge1$, un vector no nulo $\mathbf z$ del núcleo da las soluciones $\mathbf x_1+t\mathbf z$, una para cada $t$: infinitas.
 
 ∎
 
@@ -3580,7 +3580,7 @@ El teorema permite reunir lo que se sabía de las matrices cuadradas, ahora con 
 
 **Teorema 8.8** (más equivalencias para matrices invertibles). Sea $A\in M_n(\mathbb K)$. A las condiciones (a) a (f) del teorema de la matriz invertible del [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html) y a la (g), $\det A\ne0$, del [capítulo 4](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html), se suman estas, y todas equivalen a que $A$ sea invertible: (h) $\operatorname{rg}(A)=n$; (i) las columnas de $A$ son independientes; (j) las columnas de $A$ generan $\mathbb K^n$; (k) las filas de $A$ son independientes.
 
-**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-equivalencias).** La condición (c) del capítulo 3 es «$n$ pivotes», y (h) es lo mismo por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna). (h)$\iff$(i): $n$ columnas son independientes si y solo si su generado, $\operatorname{Col}(A)$, tiene dimensión $n$. (i)$\iff$(j) por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (b) y (c): $n$ vectores de $\mathbb K^n$ independientes generan, y $n$ que generan son independientes. (h)$\iff$(k) porque $\operatorname{rg}(A)=\operatorname{rg}(A^{\mathsf T})$. $\blacksquare$
+**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-equivalencias).** La condición (c) del capítulo 3 es «$n$ pivotes», y (h) es lo mismo por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna). (h)$\iff$(i): $n$ columnas son independientes si y solo si su generado, $\operatorname{Col}(A)$, tiene dimensión $n$. (i)$\iff$(j) por el [Proposición 7.11](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html#c07-consecuencias) (b) y (c): $n$ vectores de $\mathbb K^n$ independientes generan, y $n$ que generan son independientes. (h)$\iff$(k) porque $\operatorname{rg}(A)=\operatorname{rg}(A^{\mathsf T})$.
 
 ∎
 
@@ -3596,7 +3596,7 @@ $$
 \{\mathbf x_p+\mathbf z:\ \mathbf z\in\operatorname{Nu}(A)\}=\mathbf x_p+\operatorname{Nu}(A).
 $$
 
-**Demostración · [Teorema 8.9](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-solucion-general).** Si $\mathbf z\in\operatorname{Nu}(A)$, $A(\mathbf x_p+\mathbf z)=\mathbf b+\mathbf 0=\mathbf b$. Recíprocamente, si $A\mathbf x=\mathbf b$, entonces $A(\mathbf x-\mathbf x_p)=\mathbf b-\mathbf b=\mathbf 0$, y $\mathbf z=\mathbf x-\mathbf x_p\in\operatorname{Nu}(A)$ con $\mathbf x=\mathbf x_p+\mathbf z$. $\blacksquare$
+**Demostración · [Teorema 8.9](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-solucion-general).** Si $\mathbf z\in\operatorname{Nu}(A)$, $A(\mathbf x_p+\mathbf z)=\mathbf b+\mathbf 0=\mathbf b$. Recíprocamente, si $A\mathbf x=\mathbf b$, entonces $A(\mathbf x-\mathbf x_p)=\mathbf b-\mathbf b=\mathbf 0$, y $\mathbf z=\mathbf x-\mathbf x_p\in\operatorname{Nu}(A)$ con $\mathbf x=\mathbf x_p+\mathbf z$.
 
 ∎
 
@@ -3732,7 +3732,7 @@ El rango también dice qué pasa al combinar matrices.
 
 La idea de (a): el producto $AB$ solo puede dar salidas que ya da $A$, y solo puede reunir entradas que ya reúne $B$.
 
-**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-rango-producto).** (a) Las columnas de $AB$ son $A$ por las de $B$, combinaciones de las columnas de $A$: $\operatorname{Col}(AB)\subseteq\operatorname{Col}(A)$ y $\operatorname{rg}(AB)\le\operatorname{rg}A$. Las filas de $AB$ son combinaciones de las filas de $B$: $\operatorname{Fil}(AB)\subseteq\operatorname{Fil}(B)$, y por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna) $\operatorname{rg}(AB)\le\operatorname{rg}B$. (b) Cada columna de $A+B$ es suma de una de $A$ y una de $B$, luego $\operatorname{Col}(A+B)\subseteq\operatorname{Col}(A)+\operatorname{Col}(B)$ y, por la [fórmula de Grassmann](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html), $\operatorname{rg}(A+B)\le\dim\operatorname{Col}(A)+\dim\operatorname{Col}(B)=\operatorname{rg}A+\operatorname{rg}B$. (c) Por (a), $\operatorname{rg}(PAQ)\le\operatorname{rg}A$, y $\operatorname{rg}A=\operatorname{rg}(P^{-1}(PAQ)Q^{-1})\le\operatorname{rg}(PAQ)$. $\blacksquare$
+**Demostración · [Proposición 8.10](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-rango-producto).** (a) Las columnas de $AB$ son $A$ por las de $B$, combinaciones de las columnas de $A$: $\operatorname{Col}(AB)\subseteq\operatorname{Col}(A)$ y $\operatorname{rg}(AB)\le\operatorname{rg}A$. Las filas de $AB$ son combinaciones de las filas de $B$: $\operatorname{Fil}(AB)\subseteq\operatorname{Fil}(B)$, y por el [Teorema 8.4](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna) $\operatorname{rg}(AB)\le\operatorname{rg}B$. (b) Cada columna de $A+B$ es suma de una de $A$ y una de $B$, luego $\operatorname{Col}(A+B)\subseteq\operatorname{Col}(A)+\operatorname{Col}(B)$ y, por la [fórmula de Grassmann](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html), $\operatorname{rg}(A+B)\le\dim\operatorname{Col}(A)+\dim\operatorname{Col}(B)=\operatorname{rg}A+\operatorname{rg}B$. (c) Por (a), $\operatorname{rg}(PAQ)\le\operatorname{rg}A$, y $\operatorname{rg}A=\operatorname{rg}(P^{-1}(PAQ)Q^{-1})\le\operatorname{rg}(PAQ)$.
 
 ∎
 
@@ -3744,7 +3744,7 @@ Hay un caso particular importante, con matrices reales: multiplicar una matriz p
 
 **Proposición 8.11** (rango de $A^{\mathsf T}A$). Si $A$ es una matriz real, $\operatorname{rg}(A^{\mathsf T}A)=\operatorname{rg}(A)$.
 
-**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-gram).** Se prueba que $\operatorname{Nu}(A^{\mathsf T}A)=\operatorname{Nu}(A)$. Si $A\mathbf x=\mathbf 0$, entonces $A^{\mathsf T}A\mathbf x=\mathbf 0$. Recíprocamente, si $A^{\mathsf T}A\mathbf x=\mathbf 0$, entonces $0=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=(A\mathbf x)^{\mathsf T}(A\mathbf x)=\lVert A\mathbf x\rVert^2$, luego $A\mathbf x=\mathbf 0$. Ambas matrices tienen $n$ columnas y la misma nulidad, así que por el [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo) tienen el mismo rango. $\blacksquare$
+**Demostración · [Proposición 8.11](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-gram).** Se prueba que $\operatorname{Nu}(A^{\mathsf T}A)=\operatorname{Nu}(A)$. Si $A\mathbf x=\mathbf 0$, entonces $A^{\mathsf T}A\mathbf x=\mathbf 0$. Recíprocamente, si $A^{\mathsf T}A\mathbf x=\mathbf 0$, entonces $0=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=(A\mathbf x)^{\mathsf T}(A\mathbf x)=\lVert A\mathbf x\rVert^2$, luego $A\mathbf x=\mathbf 0$. Ambas matrices tienen $n$ columnas y la misma nulidad, así que por el [Teorema 8.6](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-conteo) tienen el mismo rango.
 
 ∎
 
@@ -3903,7 +3903,7 @@ Esta relación es de equivalencia, y por eso reparte $V$ en clases sin dejar nad
 
 La idea es traducir cada propiedad a una pertenencia a $W$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-equivalencia).** Reflexiva: $\mathbf u-\mathbf u=\mathbf 0\in W$. Simétrica: si $\mathbf u-\mathbf v\in W$, entonces $\mathbf v-\mathbf u=(-1)(\mathbf u-\mathbf v)\in W$, porque $W$ es cerrado por escalares. Transitiva: si $\mathbf u-\mathbf v\in W$ y $\mathbf v-\mathbf z\in W$, entonces $\mathbf u-\mathbf z=(\mathbf u-\mathbf v)+(\mathbf v-\mathbf z)\in W$, porque $W$ es cerrado por sumas. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-equivalencia).** Reflexiva: $\mathbf u-\mathbf u=\mathbf 0\in W$. Simétrica: si $\mathbf u-\mathbf v\in W$, entonces $\mathbf v-\mathbf u=(-1)(\mathbf u-\mathbf v)\in W$, porque $W$ es cerrado por escalares. Transitiva: si $\mathbf u-\mathbf v\in W$ y $\mathbf v-\mathbf z\in W$, entonces $\mathbf u-\mathbf z=(\mathbf u-\mathbf v)+(\mathbf v-\mathbf z)\in W$, porque $W$ es cerrado por sumas.
 
 ∎
 
@@ -3953,7 +3953,7 @@ están bien definidas, y con ellas $V/W$ es un espacio vectorial, el **espacio c
 
 Antes de demostrar, un caso concreto. Con $W=\operatorname{gen}\{(1,1)\}$: los representantes $(2,0)$ y $(5,3)$ son de la misma clase (difieren en $(-3,-3)$), y $(0,3)$ y $(1,4)$ también. Sus sumas, $(2,3)$ y $(6,7)$, difieren en $(-4,-4)\in W$: dan la misma clase. La demostración es esa cuenta en general.
 
-**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-cociente).** Buena definición. Sean $\mathbf u'=\mathbf u+\mathbf w_1$ y $\mathbf v'=\mathbf v+\mathbf w_2$ otros representantes, con $\mathbf w_1,\mathbf w_2\in W$. Entonces $(\mathbf u'+\mathbf v')-(\mathbf u+\mathbf v)=\mathbf w_1+\mathbf w_2\in W$, así que $(\mathbf u'+\mathbf v')+W=(\mathbf u+\mathbf v)+W$. Y $a\mathbf u'-a\mathbf u=a\mathbf w_1\in W$, así que $a\mathbf u'+W=a\mathbf u+W$. Axiomas. Cada uno se hereda de $V$ operando con representantes: por ejemplo, $(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W=(\mathbf v+\mathbf u)+W=(\mathbf v+W)+(\mathbf u+W)$. El neutro es $\mathbf 0+W=W$, y el opuesto de $\mathbf v+W$ es $(-\mathbf v)+W$. $\blacksquare$
+**Demostración · [Teorema 9.6](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-cociente).** Buena definición. Sean $\mathbf u'=\mathbf u+\mathbf w_1$ y $\mathbf v'=\mathbf v+\mathbf w_2$ otros representantes, con $\mathbf w_1,\mathbf w_2\in W$. Entonces $(\mathbf u'+\mathbf v')-(\mathbf u+\mathbf v)=\mathbf w_1+\mathbf w_2\in W$, así que $(\mathbf u'+\mathbf v')+W=(\mathbf u+\mathbf v)+W$. Y $a\mathbf u'-a\mathbf u=a\mathbf w_1\in W$, así que $a\mathbf u'+W=a\mathbf u+W$. Axiomas. Cada uno se hereda de $V$ operando con representantes: por ejemplo, $(\mathbf u+W)+(\mathbf v+W)=(\mathbf u+\mathbf v)+W=(\mathbf v+\mathbf u)+W=(\mathbf v+W)+(\mathbf u+W)$. El neutro es $\mathbf 0+W=W$, y el opuesto de $\mathbf v+W$ es $(-\mathbf v)+W$.
 
 ∎
 
@@ -3971,7 +3971,7 @@ La función que lleva cada vector a su clase tiene nombre propio: la **proyecci�
 
 **Proposición 9.7** (la proyección canónica). La función $\pi\colon V\to V/W$, $\pi(\mathbf v)=\mathbf v+W$, es lineal y sobreyectiva, y su núcleo es $W$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-proyeccion).** Es lineal porque $\pi(\mathbf u+\mathbf v)=(\mathbf u+\mathbf v)+W=\pi(\mathbf u)+\pi(\mathbf v)$ y $\pi(a\mathbf v)=a\pi(\mathbf v)$, por la definición de las operaciones. Es sobreyectiva porque toda clase es $\pi$ de un representante. Y $\pi(\mathbf v)=\mathbf 0+W$ si y solo si $\mathbf v-\mathbf 0\in W$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-proyeccion).** Es lineal porque $\pi(\mathbf u+\mathbf v)=(\mathbf u+\mathbf v)+W=\pi(\mathbf u)+\pi(\mathbf v)$ y $\pi(a\mathbf v)=a\pi(\mathbf v)$, por la definición de las operaciones. Es sobreyectiva porque toda clase es $\pi$ de un representante. Y $\pi(\mathbf v)=\mathbf 0+W$ si y solo si $\mathbf v-\mathbf 0\in W$.
 
 ∎
 
@@ -3983,7 +3983,7 @@ Antes de la demostración, el plano. Con $W$ una recta en $\mathbb R^2$, cada cl
 
 La idea: se toma una base de $W$, se completa a una base de $V$ y se ve que los vectores añadidos, vistos como clases, son una base del cociente. Los de $W$ desaparecen porque su clase es la nula.
 
-**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-dim).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $W$. Por el teorema de completar a base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)) se extiende a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que las $n-k$ clases $[\mathbf v_{k+1}],\dots,[\mathbf v_n]$ son una base de $V/W$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $[\mathbf w_i]=\mathbf 0$, la linealidad de $\pi$ da $[\mathbf v]=\sum b_j[\mathbf v_j]$. *Son independientes.* Si $\sum b_j[\mathbf v_j]=\mathbf 0$, entonces $\sum b_j\mathbf v_j\in W$, así que es $\sum a_i\mathbf w_i$ para ciertos $a_i$. La igualdad $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ es una combinación de la base de $V$, y todos los coeficientes son $0$. $\blacksquare$
+**Demostración · [Teorema 9.8](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-dim).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $W$. Por el teorema de completar a base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)) se extiende a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que las $n-k$ clases $[\mathbf v_{k+1}],\dots,[\mathbf v_n]$ son una base de $V/W$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $[\mathbf w_i]=\mathbf 0$, la linealidad de $\pi$ da $[\mathbf v]=\sum b_j[\mathbf v_j]$. *Son independientes.* Si $\sum b_j[\mathbf v_j]=\mathbf 0$, entonces $\sum b_j\mathbf v_j\in W$, así que es $\sum a_i\mathbf w_i$ para ciertos $a_i$. La igualdad $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ es una combinación de la base de $V$, y todos los coeficientes son $0$.
 
 ∎
 
@@ -4101,7 +4101,7 @@ Lo que el [capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases
 
 **Proposición 9.11** (cada clase corta al complemento en un punto). Si $U$ es un complemento de $W$, entonces cada clase $\mathbf v+W$ corta a $U$ en exactamente un vector, y la restricción de $\pi$ a $U$ es una biyección lineal $U\to V/W$. En particular $\dim U=\dim(V/W)$.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-prop-complemento).** Dado $\mathbf v\in V$, se escribe $\mathbf v=\mathbf w+\mathbf u$ de una sola manera, y $\mathbf u=\mathbf v-\mathbf w\in(\mathbf v+W)\cap U$: la clase corta a $U$. Si $\mathbf u'\in(\mathbf v+W)\cap U$ también, entonces $\mathbf u-\mathbf u'\in W\cap U=\{\mathbf 0\}$ (la suma es directa), así que $\mathbf u'=\mathbf u$. Por tanto $\pi|_U$ es biyectiva, y lineal porque $\pi$ lo es. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html#c09-prop-complemento).** Dado $\mathbf v\in V$, se escribe $\mathbf v=\mathbf w+\mathbf u$ de una sola manera, y $\mathbf u=\mathbf v-\mathbf w\in(\mathbf v+W)\cap U$: la clase corta a $U$. Si $\mathbf u'\in(\mathbf v+W)\cap U$ también, entonces $\mathbf u-\mathbf u'\in W\cap U=\{\mathbf 0\}$ (la suma es directa), así que $\mathbf u'=\mathbf u$. Por tanto $\pi|_U$ es biyectiva, y lineal porque $\pi$ lo es.
 
 ∎
 
@@ -4298,7 +4298,7 @@ Una transformación entre espacios de dimensión finita no necesita describirse 
 
 Antes de demostrarlo, el plano. Si $T(\mathbf e_1)=(2,1)$ y $T(\mathbf e_2)=(-1,1)$, el vector $(3,4)=3\mathbf e_1+4\mathbf e_2$ va a $3(2,1)+4(-1,1)=(2,7)$, sin saber nada más de $T$. La demostración es esa cuenta, y esa cuenta además define $T$ en general.
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-extension).** Unicidad. Si $T$ es lineal y $T(\mathbf v_i)=\mathbf w_i$, todo $\mathbf v=\sum a_i\mathbf v_i$ cumple $T(\mathbf v)=\sum a_i\mathbf w_i$: el valor está forzado. Existencia. Como cada $\mathbf v$ tiene coordenadas únicas $a_i$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)), la fórmula $T(\mathbf v)=\sum a_i\mathbf w_i$ define una función. Es lineal: las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $c\mathbf v$ son $c$ veces las de $\mathbf v$. Y $T(\mathbf v_i)=\mathbf w_i$ porque las coordenadas de $\mathbf v_i$ son $(0,\dots,1,\dots,0)$. $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-extension).** Unicidad. Si $T$ es lineal y $T(\mathbf v_i)=\mathbf w_i$, todo $\mathbf v=\sum a_i\mathbf v_i$ cumple $T(\mathbf v)=\sum a_i\mathbf w_i$: el valor está forzado. Existencia. Como cada $\mathbf v$ tiene coordenadas únicas $a_i$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)), la fórmula $T(\mathbf v)=\sum a_i\mathbf w_i$ define una función. Es lineal: las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $c\mathbf v$ son $c$ veces las de $\mathbf v$. Y $T(\mathbf v_i)=\mathbf w_i$ porque las coordenadas de $\mathbf v_i$ son $(0,\dots,1,\dots,0)$.
 
 ∎
 
@@ -4326,7 +4326,7 @@ El núcleo es lo que $T$ aplasta en cero; la imagen es lo que $T$ alcanza.
 
 **Proposición 10.7** (son subespacios). $\ker T$ es un subespacio de $V$ y $\operatorname{Im}T$ es un subespacio de $W$.
 
-**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-subespacios).** Se usa el [criterio del subespacio](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html). $\mathbf 0\in\ker T$ y, si $T(\mathbf u)=T(\mathbf v)=\mathbf 0$, entonces $T(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0$. Para la imagen, $\mathbf 0=T(\mathbf 0)$ y $aT(\mathbf u)+bT(\mathbf v)=T(a\mathbf u+b\mathbf v)$. $\blacksquare$
+**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-subespacios).** Se usa el [criterio del subespacio](https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html). $\mathbf 0\in\ker T$ y, si $T(\mathbf u)=T(\mathbf v)=\mathbf 0$, entonces $T(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0$. Para la imagen, $\mathbf 0=T(\mathbf 0)$ y $aT(\mathbf u)+bT(\mathbf v)=T(a\mathbf u+b\mathbf v)$.
 
 ∎
 
@@ -4352,7 +4352,7 @@ Una tabla de ejemplos sugiere la cuenta. La proyección de $\mathbb R^3$: $\oper
 
 La idea es la del cociente: se toma una base del núcleo y se completa a una de $V$. Los vectores añadidos se transforman en una base de la imagen, y los del núcleo se pierden. Es la misma demostración que la de $\dim(V/W)$ del [capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html).
 
-**Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-dimension).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $\ker T$, completada a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que $\{T(\mathbf v_{k+1}),\dots,T(\mathbf v_n)\}$ es una base de $\operatorname{Im}T$, porque entonces $\operatorname{rg}T=n-k$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $T(\mathbf w_i)=\mathbf 0$, $T(\mathbf v)=\sum b_jT(\mathbf v_j)$. *Son independientes.* Si $\sum b_jT(\mathbf v_j)=\mathbf 0$, entonces $T(\sum b_j\mathbf v_j)=\mathbf 0$: $\sum b_j\mathbf v_j\in\ker T$ y es $\sum a_i\mathbf w_i$. De $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ y la independencia de la base de $V$ salen $a_i=b_j=0$. $\blacksquare$
+**Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-dimension).** Sea $\{\mathbf w_1,\dots,\mathbf w_k\}$ una base de $\ker T$, completada a una base $\{\mathbf w_1,\dots,\mathbf w_k,\mathbf v_{k+1},\dots,\mathbf v_n\}$ de $V$. Basta ver que $\{T(\mathbf v_{k+1}),\dots,T(\mathbf v_n)\}$ es una base de $\operatorname{Im}T$, porque entonces $\operatorname{rg}T=n-k$. *Generan.* Todo $\mathbf v\in V$ es $\sum a_i\mathbf w_i+\sum b_j\mathbf v_j$. Como $T(\mathbf w_i)=\mathbf 0$, $T(\mathbf v)=\sum b_jT(\mathbf v_j)$. *Son independientes.* Si $\sum b_jT(\mathbf v_j)=\mathbf 0$, entonces $T(\sum b_j\mathbf v_j)=\mathbf 0$: $\sum b_j\mathbf v_j\in\ker T$ y es $\sum a_i\mathbf w_i$. De $\sum a_i\mathbf w_i-\sum b_j\mathbf v_j=\mathbf 0$ y la independencia de la base de $V$ salen $a_i=b_j=0$.
 
 ∎
 
@@ -4453,7 +4453,7 @@ Una transformación puede perder información (aplastar vectores distintos en un
 
 **Proposición 10.10** (inyectiva y núcleo trivial). $T\colon V\to W$ lineal es inyectiva si y solo si $\ker T=\{\mathbf 0\}$. Y es sobreyectiva si y solo si $\operatorname{Im}T=W$; si $\dim W$ es finita, equivale a $\operatorname{rg}T=\dim W$.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-inyectiva).** Si $T$ es inyectiva y $T(\mathbf v)=\mathbf 0=T(\mathbf 0)$, entonces $\mathbf v=\mathbf 0$. Recíprocamente, si $\ker T=\{\mathbf 0\}$ y $T(\mathbf u)=T(\mathbf v)$, entonces $T(\mathbf u-\mathbf v)=\mathbf 0$, luego $\mathbf u=\mathbf v$. La sobreyectividad es la definición de imagen; con dimensión finita, un subespacio de $W$ con su misma dimensión es $W$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)). $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-inyectiva).** Si $T$ es inyectiva y $T(\mathbf v)=\mathbf 0=T(\mathbf 0)$, entonces $\mathbf v=\mathbf 0$. Recíprocamente, si $\ker T=\{\mathbf 0\}$ y $T(\mathbf u)=T(\mathbf v)$, entonces $T(\mathbf u-\mathbf v)=\mathbf 0$, luego $\mathbf u=\mathbf v$. La sobreyectividad es la definición de imagen; con dimensión finita, un subespacio de $W$ con su misma dimensión es $W$ ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)).
 
 ∎
 
@@ -4467,7 +4467,7 @@ Para $T=T_A$ esto es el resultado conocido: $A\mathbf x=\mathbf b$ tiene a lo su
 
 **Teorema 10.13** (entre espacios de la misma dimensión). Si $\dim V=\dim W$ es finita y $T\colon V\to W$ es lineal, son equivalentes: $T$ es inyectiva, $T$ es sobreyectiva, $T$ es un isomorfismo.
 
-**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-mismo-tamano).** Por el teorema de la dimensión, $\operatorname{nul}T+\operatorname{rg}T=\dim V=\dim W$. $T$ es inyectiva $\iff\operatorname{nul}T=0\iff\operatorname{rg}T=\dim W\iff T$ es sobreyectiva. Cualquiera de las dos da la otra, y juntas, biyectiva. Que la inversa de una biyección lineal es lineal se ve en la sección siguiente. $\blacksquare$
+**Demostración · [Teorema 10.13](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-mismo-tamano).** Por el teorema de la dimensión, $\operatorname{nul}T+\operatorname{rg}T=\dim V=\dim W$. $T$ es inyectiva $\iff\operatorname{nul}T=0\iff\operatorname{rg}T=\dim W\iff T$ es sobreyectiva. Cualquiera de las dos da la otra, y juntas, biyectiva. Que la inversa de una biyección lineal es lineal se ve en la sección siguiente.
 
 ∎
 
@@ -4479,7 +4479,7 @@ Para $T_A$ con $A$ cuadrada, esto dice que $T_A$ es un isomorfismo si y solo si 
 
 **Proposición 10.14** (composición e inversa). Si $T\colon V\to W$ y $S\colon W\to U$ son lineales, $S\circ T\colon V\to U$ es lineal. Si $T$ es un isomorfismo, $T^{-1}\colon W\to V$ es lineal, y por tanto un isomorfismo.
 
-**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-composicion).** $(S\circ T)(a\mathbf u+b\mathbf v)=S(aT(\mathbf u)+bT(\mathbf v))=aS(T(\mathbf u))+bS(T(\mathbf v))$. Para la inversa, sean $\mathbf y_1,\mathbf y_2\in W$ y $\mathbf x_i=T^{-1}(\mathbf y_i)$. Entonces $T(a\mathbf x_1+b\mathbf x_2)=a\mathbf y_1+b\mathbf y_2$, y aplicando $T^{-1}$: $T^{-1}(a\mathbf y_1+b\mathbf y_2)=a\mathbf x_1+b\mathbf x_2$. $\blacksquare$
+**Demostración · [Proposición 10.14](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-composicion).** $(S\circ T)(a\mathbf u+b\mathbf v)=S(aT(\mathbf u)+bT(\mathbf v))=aS(T(\mathbf u))+bS(T(\mathbf v))$. Para la inversa, sean $\mathbf y_1,\mathbf y_2\in W$ y $\mathbf x_i=T^{-1}(\mathbf y_i)$. Entonces $T(a\mathbf x_1+b\mathbf x_2)=a\mathbf y_1+b\mathbf y_2$, y aplicando $T^{-1}$: $T^{-1}(a\mathbf y_1+b\mathbf y_2)=a\mathbf x_1+b\mathbf x_2$.
 
 ∎
 
@@ -4493,7 +4493,7 @@ Ejemplos. Rotar $30^\circ$ y luego $60^\circ$ es rotar $90^\circ$: $R_{60^\circ}
 
 La idea: las coordenadas ya son una función $V\to\mathbb K^n$; basta ver que es lineal y biyectiva.
 
-**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-coordenadas).** Sea $\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}$. Las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $a\mathbf v$ son $a$ por las de $\mathbf v$: la función es lineal. Es inyectiva porque las coordenadas de un vector son únicas, y sobreyectiva porque $(a_1,\dots,a_n)$ es la imagen de $\sum a_i\mathbf v_i$. $\blacksquare$
+**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html#c10-coordenadas).** Sea $\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}$. Las coordenadas de $\mathbf u+\mathbf v$ son las sumas de las de $\mathbf u$ y $\mathbf v$, y las de $a\mathbf v$ son $a$ por las de $\mathbf v$: la función es lineal. Es inyectiva porque las coordenadas de un vector son únicas, y sobreyectiva porque $(a_1,\dots,a_n)$ es la imagen de $\sum a_i\mathbf v_i$.
 
 ∎
 
@@ -4638,7 +4638,7 @@ Las coordenadas existen y son únicas por la definición de base ([capítulo 7](
 
 La idea: escribir $\mathbf v$ en la base, repartir $T$ con la linealidad y leer el resultado como combinación de columnas.
 
-**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas).** Sea $[\mathbf v]_{\mathcal B}=(x_1,\dots,x_n)$, es decir, $\mathbf v=\sum_j x_j\mathbf v_j$. Por linealidad, $T(\mathbf v)=\sum_j x_jT(\mathbf v_j)$. Tomar coordenadas respecto de $\mathcal C$ es una transformación lineal ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)), así que $[T(\mathbf v)]_{\mathcal C}=\sum_j x_j\,[T(\mathbf v_j)]_{\mathcal C}$, que es la combinación de las columnas de $[T]_{\mathcal B}^{\mathcal C}$ con coeficientes $x_j$, es decir, el producto $[T]_{\mathcal B}^{\mathcal C}[\mathbf v]_{\mathcal B}$. $\blacksquare$
+**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas).** Sea $[\mathbf v]_{\mathcal B}=(x_1,\dots,x_n)$, es decir, $\mathbf v=\sum_j x_j\mathbf v_j$. Por linealidad, $T(\mathbf v)=\sum_j x_jT(\mathbf v_j)$. Tomar coordenadas respecto de $\mathcal C$ es una transformación lineal ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)), así que $[T(\mathbf v)]_{\mathcal C}=\sum_j x_j\,[T(\mathbf v_j)]_{\mathcal C}$, que es la combinación de las columnas de $[T]_{\mathcal B}^{\mathcal C}$ con coeficientes $x_j$, es decir, el producto $[T]_{\mathcal B}^{\mathcal C}[\mathbf v]_{\mathcal B}$.
 
 ∎
 
@@ -4670,7 +4670,7 @@ Y al revés: toda matriz $A\in M_{m\times n}(\mathbb K)$ es la matriz de una ún
 
 **Proposición 11.5** (el rango no depende de la base). $\operatorname{rg}T=\operatorname{rg}[T]_{\mathcal B}^{\mathcal C}$, y $\operatorname{nul}T=\operatorname{nul}[T]_{\mathcal B}^{\mathcal C}$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-rango-matriz).** Con $A=[T]_{\mathcal B}^{\mathcal C}$, las aplicaciones «coordenadas» $V\to\mathbb K^n$ y $W\to\mathbb K^m$ son isomorfismos, y por el teorema de arriba convierten $T$ en $\mathbf x\mapsto A\mathbf x$. Un isomorfismo lleva el núcleo al núcleo y la imagen a la imagen, y conserva dimensiones: $\dim\ker T=\dim\operatorname{Nu}(A)$ y $\dim\operatorname{Im}T=\dim\operatorname{Col}(A)=\operatorname{rg}A$. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-rango-matriz).** Con $A=[T]_{\mathcal B}^{\mathcal C}$, las aplicaciones «coordenadas» $V\to\mathbb K^n$ y $W\to\mathbb K^m$ son isomorfismos, y por el teorema de arriba convierten $T$ en $\mathbf x\mapsto A\mathbf x$. Un isomorfismo lleva el núcleo al núcleo y la imagen a la imagen, y conserva dimensiones: $\dim\ker T=\dim\operatorname{Nu}(A)$ y $\dim\operatorname{Im}T=\dim\operatorname{Col}(A)=\operatorname{rg}A$.
 
 ∎
 
@@ -4686,7 +4686,7 @@ $$
 
 La idea: las dos matrices calculan las mismas imágenes, así que coinciden en cada columna.
 
-**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion).** La columna $j$ de $[S\circ T]_{\mathcal B}^{\mathcal D}$ es $[S(T(\mathbf v_j))]_{\mathcal D}$. Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas) aplicado a $S$, es $[S]_{\mathcal C}^{\mathcal D}[T(\mathbf v_j)]_{\mathcal C}$, y por el mismo teorema aplicado a $T$ queda $[S]_{\mathcal C}^{\mathcal D}\bigl([T]_{\mathcal B}^{\mathcal C}[\mathbf v_j]_{\mathcal B}\bigr)$, con $[\mathbf v_j]_{\mathcal B}=\mathbf e_j$. Eso es la columna $j$ del producto $[S]_{\mathcal C}^{\mathcal D}[T]_{\mathcal B}^{\mathcal C}$. $\blacksquare$
+**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion).** La columna $j$ de $[S\circ T]_{\mathcal B}^{\mathcal D}$ es $[S(T(\mathbf v_j))]_{\mathcal D}$. Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas) aplicado a $S$, es $[S]_{\mathcal C}^{\mathcal D}[T(\mathbf v_j)]_{\mathcal C}$, y por el mismo teorema aplicado a $T$ queda $[S]_{\mathcal C}^{\mathcal D}\bigl([T]_{\mathcal B}^{\mathcal C}[\mathbf v_j]_{\mathcal B}\bigr)$, con $[\mathbf v_j]_{\mathcal B}=\mathbf e_j$. Eso es la columna $j$ del producto $[S]_{\mathcal C}^{\mathcal D}[T]_{\mathcal B}^{\mathcal C}$.
 
 ∎
 
@@ -4696,7 +4696,7 @@ La fila de las bases se lee como un encaje: la base de llegada de $T$ debe ser l
 
 **Corolario 11.7** (inversa y matriz inversa). Sea $T\colon V\to W$ lineal con $\dim V=\dim W=n$. Entonces $T$ es un isomorfismo si y solo si $[T]_{\mathcal B}^{\mathcal C}$ es invertible, y en ese caso $[T^{-1}]_{\mathcal C}^{\mathcal B}=\bigl([T]_{\mathcal B}^{\mathcal C}\bigr)^{-1}$.
 
-**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz).** Si $T$ es un isomorfismo, $T^{-1}\circ T=\mathrm{id}_V$ y $T\circ T^{-1}=\mathrm{id}_W$; por el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion) los productos de las dos matrices son $I_n$, así que son inversas. Recíprocamente, si $A=[T]_{\mathcal B}^{\mathcal C}$ es invertible, sea $S\colon W\to V$ la transformación de matriz $A^{-1}$ en las bases $\mathcal C$ y $\mathcal B$. Entonces $[S\circ T]_{\mathcal B}=A^{-1}A=I_n$, que es la matriz de la identidad, y como una transformación queda determinada por su matriz, $S\circ T=\mathrm{id}_V$; igual en el otro orden. $\blacksquare$
+**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz).** Si $T$ es un isomorfismo, $T^{-1}\circ T=\mathrm{id}_V$ y $T\circ T^{-1}=\mathrm{id}_W$; por el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion) los productos de las dos matrices son $I_n$, así que son inversas. Recíprocamente, si $A=[T]_{\mathcal B}^{\mathcal C}$ es invertible, sea $S\colon W\to V$ la transformación de matriz $A^{-1}$ en las bases $\mathcal C$ y $\mathcal B$. Entonces $[S\circ T]_{\mathcal B}=A^{-1}A=I_n$, que es la matriz de la identidad, y como una transformación queda determinada por su matriz, $S\circ T=\mathrm{id}_V$; igual en el otro orden.
 
 ∎
 
@@ -4712,7 +4712,7 @@ Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-
 
 **Proposición 11.9** (propiedades de la matriz de cambio). (a) $P_{\mathcal C\leftarrow\mathcal B}$ es invertible y su inversa es $P_{\mathcal B\leftarrow\mathcal C}$. (b) $P_{\mathcal D\leftarrow\mathcal B}=P_{\mathcal D\leftarrow\mathcal C}\,P_{\mathcal C\leftarrow\mathcal B}$. (c) Si $\mathcal C=\mathcal E$ es la base canónica de $\mathbb K^n$, las columnas de $P=P_{\mathcal E\leftarrow\mathcal B}$ son los propios vectores de $\mathcal B$, y entonces $[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v$.
 
-**Demostración · [Proposición 11.9](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-prop).** (a) La identidad es un isomorfismo y su inversa es ella misma, así que el [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz) da la inversa. (b) $\mathrm{id}=\mathrm{id}\circ\mathrm{id}$ y el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion). (c) Un vector $\mathbf v_j\in\mathbb K^n$ ya está escrito en la base canónica: $[\mathbf v_j]_{\mathcal E}=\mathbf v_j$. $\blacksquare$
+**Demostración · [Proposición 11.9](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-prop).** (a) La identidad es un isomorfismo y su inversa es ella misma, así que el [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz) da la inversa. (b) $\mathrm{id}=\mathrm{id}\circ\mathrm{id}$ y el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion). (c) Un vector $\mathbf v_j\in\mathbb K^n$ ya está escrito en la base canónica: $[\mathbf v_j]_{\mathcal E}=\mathbf v_j$.
 
 ∎
 
@@ -4728,7 +4728,7 @@ Ahora la pregunta central: si se cambia de base, ¿cómo cambia la matriz de una
 
 La idea: para calcular en la base nueva se pasa a la vieja (con $P$), se aplica $A$ allí y se vuelve (con $P^{-1}$).
 
-**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-operador).** Para todo $\mathbf v$: $[T(\mathbf v)]_{\mathcal B'}=P^{-1}[T(\mathbf v)]_{\mathcal B}=P^{-1}A[\mathbf v]_{\mathcal B}=P^{-1}AP\,[\mathbf v]_{\mathcal B'}$, usando dos veces el cambio de coordenadas. Pero también $[T(\mathbf v)]_{\mathcal B'}=A'[\mathbf v]_{\mathcal B'}$. Dos matrices que dan lo mismo en cada vector $\mathbf x=[\mathbf v]_{\mathcal B'}$, en particular en los $\mathbf e_j$, son iguales: $A'=P^{-1}AP$. $\blacksquare$
+**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-operador).** Para todo $\mathbf v$: $[T(\mathbf v)]_{\mathcal B'}=P^{-1}[T(\mathbf v)]_{\mathcal B}=P^{-1}A[\mathbf v]_{\mathcal B}=P^{-1}AP\,[\mathbf v]_{\mathcal B'}$, usando dos veces el cambio de coordenadas. Pero también $[T(\mathbf v)]_{\mathcal B'}=A'[\mathbf v]_{\mathcal B'}$. Dos matrices que dan lo mismo en cada vector $\mathbf x=[\mathbf v]_{\mathcal B'}$, en particular en los $\mathbf e_j$, son iguales: $A'=P^{-1}AP$.
 
 ∎
 
@@ -4863,7 +4863,7 @@ Por el [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz
 
 La idea: lo que no cambia con una multiplicación por invertibles, un **invariante** (*invariant*), es lo que describe a la transformación misma.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes).** (a) Reflexiva: $A=I^{-1}AI$. Simétrica: de $B=P^{-1}AP$ sale $A=(P^{-1})^{-1}B\,P^{-1}$. Transitiva: si $B=P^{-1}AP$ y $C=R^{-1}BR$, entonces $C=(PR)^{-1}A(PR)$. Para la equivalencia es igual, con $Q$ y $P$. Las propiedades vienen de que las invertibles son cerradas por producto e inversa ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)). (b) Multiplicar por invertibles no cambia el rango, por el [rango del producto](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html). (c) $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, por el [determinante del producto](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html). Para la traza, $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)) da $\operatorname{tr}(P^{-1}(AP))=\operatorname{tr}((AP)P^{-1})=\operatorname{tr}A$. Y $P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P$, que tiene el mismo determinante que $A-\lambda I$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes).** (a) Reflexiva: $A=I^{-1}AI$. Simétrica: de $B=P^{-1}AP$ sale $A=(P^{-1})^{-1}B\,P^{-1}$. Transitiva: si $B=P^{-1}AP$ y $C=R^{-1}BR$, entonces $C=(PR)^{-1}A(PR)$. Para la equivalencia es igual, con $Q$ y $P$. Las propiedades vienen de que las invertibles son cerradas por producto e inversa ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)). (b) Multiplicar por invertibles no cambia el rango, por el [rango del producto](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html). (c) $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, por el [determinante del producto](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html). Para la traza, $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)) da $\operatorname{tr}(P^{-1}(AP))=\operatorname{tr}((AP)P^{-1})=\operatorname{tr}A$. Y $P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P$, que tiene el mismo determinante que $A-\lambda I$.
 
 ∎
 
@@ -4893,7 +4893,7 @@ $$
 
 La idea: las operaciones de fila (que ya se sabe hacer) llevan $A$ a su forma escalonada reducida; luego las de columna limpian lo que sobra a la derecha de los pivotes.
 
-**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal).** Gauss-Jordan ([capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)) da una $Q$ invertible, producto de elementales, con $QA=R$ escalonada reducida, con $r$ filas no nulas y los pivotes en las columnas $j_1<\dots<j_r$. Una matriz de permutación $P_1$ (invertible) lleva esas columnas al principio: $RP_1=\begin{pmatrix}I_r&F\\O&O\end{pmatrix}$ para cierto bloque $F$ de $r\times(n-r)$. Ahora, restando a cada una de las últimas $n-r$ columnas combinaciones de las primeras $r$ (operaciones de columna, o sea multiplicar por la derecha por $P_2=\begin{pmatrix}I_r&-F\\O&I_{n-r}\end{pmatrix}$, que es invertible), el bloque $F$ se anula: $\begin{pmatrix}I_r&F\\O&O\end{pmatrix}P_2=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$. Con $P=P_1P_2$ se tiene $QAP$ como se pedía, y el número de unos es $r=\operatorname{rg}A$ porque multiplicar por invertibles conserva el rango. $\blacksquare$
+**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal).** Gauss-Jordan ([capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)) da una $Q$ invertible, producto de elementales, con $QA=R$ escalonada reducida, con $r$ filas no nulas y los pivotes en las columnas $j_1<\dots<j_r$. Una matriz de permutación $P_1$ (invertible) lleva esas columnas al principio: $RP_1=\begin{pmatrix}I_r&F\\O&O\end{pmatrix}$ para cierto bloque $F$ de $r\times(n-r)$. Ahora, restando a cada una de las últimas $n-r$ columnas combinaciones de las primeras $r$ (operaciones de columna, o sea multiplicar por la derecha por $P_2=\begin{pmatrix}I_r&-F\\O&I_{n-r}\end{pmatrix}$, que es invertible), el bloque $F$ se anula: $\begin{pmatrix}I_r&F\\O&O\end{pmatrix}P_2=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$. Con $P=P_1P_2$ se tiene $QAP$ como se pedía, y el número de unos es $r=\operatorname{rg}A$ porque multiplicar por invertibles conserva el rango.
 
 ∎
 
@@ -4903,7 +4903,7 @@ La idea: las operaciones de fila (que ya se sabe hacer) llevan $A$ a su forma es
 
 **Corolario 11.17** (el rango clasifica las equivalentes). Dos matrices de $M_{m\times n}(\mathbb K)$ son equivalentes si y solo si tienen el mismo rango.
 
-**Demostración · [Corolario 11.17](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-equivalentes-rango).** Si son equivalentes, el [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes) da el mismo rango. Si ambas tienen rango $r$, el [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal) las lleva a la misma matriz normal, y la equivalencia es simétrica y transitiva. $\blacksquare$
+**Demostración · [Corolario 11.17](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-equivalentes-rango).** Si son equivalentes, el [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes) da el mismo rango. Si ambas tienen rango $r$, el [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal) las lleva a la misma matriz normal, y la equivalencia es simétrica y transitiva.
 
 ∎
 
@@ -4931,7 +4931,7 @@ $$
 \mathbf u+\ker T=\mathbf v+\ker T\iff\mathbf u-\mathbf v\in\ker T\iff T(\mathbf u)=T(\mathbf v).
 $$
 
-La primera equivalencia es la definición de la relación $\sim_{\ker T}$ ([capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html)); la segunda, la linealidad. La implicación $\Rightarrow$ dice que $\bar T$ está bien definida (no depende del representante); la implicación $\Leftarrow$, que es inyectiva. Es lineal porque las operaciones del cociente se hacen con representantes: $\bar T\bigl((\mathbf u+\ker T)+(\mathbf v+\ker T)\bigr)=T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$, e igual con escalares. Y es sobreyectiva por la definición de $\operatorname{Im}T$: cada $T(\mathbf v)$ es $\bar T$ de la clase de $\mathbf v$. Una lineal biyectiva es un isomorfismo ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)). $\blacksquare$
+La primera equivalencia es la definición de la relación $\sim_{\ker T}$ ([capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html)); la segunda, la linealidad. La implicación $\Rightarrow$ dice que $\bar T$ está bien definida (no depende del representante); la implicación $\Leftarrow$, que es inyectiva. Es lineal porque las operaciones del cociente se hacen con representantes: $\bar T\bigl((\mathbf u+\ker T)+(\mathbf v+\ker T)\bigr)=T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$, e igual con escalares. Y es sobreyectiva por la definición de $\operatorname{Im}T$: cada $T(\mathbf v)$ es $\bar T$ de la clase de $\mathbf v$. Una lineal biyectiva es un isomorfismo ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)).
 
 ∎
 
@@ -5105,7 +5105,7 @@ Una propiedad que se usará a cada paso: los autovectores de autovalores distint
 
 La idea: si hubiera una relación de dependencia, se aplica $A$ para acortarla hasta llegar a una contradicción.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-independientes).** Si fueran dependientes, hay una relación $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$ con el menor número posible de coeficientes no nulos; se pueden numerar de modo que sean los de $\mathbf v_1,\dots,\mathbf v_s$, con $s\ge2$ (un solo término $c\mathbf v=\mathbf 0$ obligaría a $c=0$). Aplicando $A$ queda $\sum c_i\lambda_i\mathbf v_i=\mathbf 0$, y restando $\lambda_s$ veces la relación original, $\sum_{i<s}c_i(\lambda_i-\lambda_s)\mathbf v_i=\mathbf 0$: una relación con menos términos y coeficientes $c_i(\lambda_i-\lambda_s)\neq0$, contra la minimalidad. Para la última afirmación, $n$ vectores independientes en $\mathbb K^n$ son una base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)). $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-independientes).** Si fueran dependientes, hay una relación $c_1\mathbf v_1+\cdots+c_k\mathbf v_k=\mathbf 0$ con el menor número posible de coeficientes no nulos; se pueden numerar de modo que sean los de $\mathbf v_1,\dots,\mathbf v_s$, con $s\ge2$ (un solo término $c\mathbf v=\mathbf 0$ obligaría a $c=0$). Aplicando $A$ queda $\sum c_i\lambda_i\mathbf v_i=\mathbf 0$, y restando $\lambda_s$ veces la relación original, $\sum_{i<s}c_i(\lambda_i-\lambda_s)\mathbf v_i=\mathbf 0$: una relación con menos términos y coeficientes $c_i(\lambda_i-\lambda_s)\neq0$, contra la minimalidad. Para la última afirmación, $n$ vectores independientes en $\mathbb K^n$ son una base ([capítulo 7](https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html)).
 
 ∎
 
@@ -5115,7 +5115,7 @@ Probar vectores uno por uno no es un método. Hay una manera de encontrar los au
 
 **Teorema 12.4** (los autovalores son las raíces del determinante). Un escalar $\lambda$ es autovalor de $A\in M_n(\mathbb K)$ si y solo si $\det(A-\lambda I)=0$.
 
-**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-det-cero).** $\lambda$ es autovalor $\iff$ el sistema $(A-\lambda I)\mathbf v=\mathbf 0$ tiene una solución no trivial $\iff$ $A-\lambda I$ no es invertible (teorema de la matriz invertible, [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) $\iff$ $\det(A-\lambda I)=0$ ([capítulo 4](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html)). $\blacksquare$
+**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-det-cero).** $\lambda$ es autovalor $\iff$ el sistema $(A-\lambda I)\mathbf v=\mathbf 0$ tiene una solución no trivial $\iff$ $A-\lambda I$ no es invertible (teorema de la matriz invertible, [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) $\iff$ $\det(A-\lambda I)=0$ ([capítulo 4](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html)).
 
 ∎
 
@@ -5151,7 +5151,7 @@ Aquí el capítulo anterior da su fruto. Si se elige una base formada por autove
 
 La idea: la columna $j$ de la matriz son las coordenadas de $T(\mathbf v_j)$; si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, esas coordenadas son $\lambda_j\mathbf e_j$.
 
-**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-base-propia).** La columna $j$ de $[T]_{\mathcal B}$ es $[T(\mathbf v_j)]_{\mathcal B}$ ([capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). Si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, es $\lambda_j[\mathbf v_j]_{\mathcal B}=\lambda_j\mathbf e_j$, y las columnas forman la matriz diagonal. Recíprocamente, si $[T]_{\mathcal B}$ es diagonal, su columna $j$ es $\lambda_j\mathbf e_j$, o sea $T(\mathbf v_j)=\lambda_j\mathbf v_j$. La versión matricial es el [teorema de cambio de base](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) con $\mathcal B'$ de vectores las columnas de $P$. $\blacksquare$
+**Demostración · [Teorema 12.8](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-base-propia).** La columna $j$ de $[T]_{\mathcal B}$ es $[T(\mathbf v_j)]_{\mathcal B}$ ([capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). Si $T(\mathbf v_j)=\lambda_j\mathbf v_j$, es $\lambda_j[\mathbf v_j]_{\mathcal B}=\lambda_j\mathbf e_j$, y las columnas forman la matriz diagonal. Recíprocamente, si $[T]_{\mathcal B}$ es diagonal, su columna $j$ es $\lambda_j\mathbf e_j$, o sea $T(\mathbf v_j)=\lambda_j\mathbf v_j$. La versión matricial es el [teorema de cambio de base](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) con $\mathcal B'$ de vectores las columnas de $P$.
 
 ∎
 
@@ -5193,7 +5193,7 @@ $$
 A^k=PD^kP^{-1},\qquad D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k).
 $$
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-potencias).** Por inducción: $A^{k+1}=A^kA=PD^kP^{-1}\,PDP^{-1}=PD^{k+1}P^{-1}$, porque $P^{-1}P=I$ en el medio (es el [ejercicio 7 del capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). La potencia de una diagonal eleva cada entrada, pues el producto de diagonales multiplica entrada por entrada. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html#c12-potencias).** Por inducción: $A^{k+1}=A^kA=PD^kP^{-1}\,PDP^{-1}=PD^{k+1}P^{-1}$, porque $P^{-1}P=I$ en el medio (es el [ejercicio 7 del capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html)). La potencia de una diagonal eleva cada entrada, pues el producto de diagonales multiplica entrada por entrada.
 
 ∎
 

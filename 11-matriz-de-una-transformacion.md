@@ -27,7 +27,7 @@ Las coordenadas existen y son únicas por la definición de base ([capítulo 7](
 
 La idea: escribir $\mathbf v$ en la base, repartir $T$ con la linealidad y leer el resultado como combinación de columnas.
 
-**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas).** Sea $[\mathbf v]_{\mathcal B}=(x_1,\dots,x_n)$, es decir, $\mathbf v=\sum_j x_j\mathbf v_j$. Por linealidad, $T(\mathbf v)=\sum_j x_jT(\mathbf v_j)$. Tomar coordenadas respecto de $\mathcal C$ es una transformación lineal ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)), así que $[T(\mathbf v)]_{\mathcal C}=\sum_j x_j\,[T(\mathbf v_j)]_{\mathcal C}$, que es la combinación de las columnas de $[T]_{\mathcal B}^{\mathcal C}$ con coeficientes $x_j$, es decir, el producto $[T]_{\mathcal B}^{\mathcal C}[\mathbf v]_{\mathcal B}$. $\blacksquare$
+**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas).** Sea $[\mathbf v]_{\mathcal B}=(x_1,\dots,x_n)$, es decir, $\mathbf v=\sum_j x_j\mathbf v_j$. Por linealidad, $T(\mathbf v)=\sum_j x_jT(\mathbf v_j)$. Tomar coordenadas respecto de $\mathcal C$ es una transformación lineal ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)), así que $[T(\mathbf v)]_{\mathcal C}=\sum_j x_j\,[T(\mathbf v_j)]_{\mathcal C}$, que es la combinación de las columnas de $[T]_{\mathcal B}^{\mathcal C}$ con coeficientes $x_j$, es decir, el producto $[T]_{\mathcal B}^{\mathcal C}[\mathbf v]_{\mathcal B}$.
 
 ∎
 
@@ -59,7 +59,7 @@ Y al revés: toda matriz $A\in M_{m\times n}(\mathbb K)$ es la matriz de una ún
 
 **Proposición 11.5** (el rango no depende de la base). $\operatorname{rg}T=\operatorname{rg}[T]_{\mathcal B}^{\mathcal C}$, y $\operatorname{nul}T=\operatorname{nul}[T]_{\mathcal B}^{\mathcal C}$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-rango-matriz).** Con $A=[T]_{\mathcal B}^{\mathcal C}$, las aplicaciones «coordenadas» $V\to\mathbb K^n$ y $W\to\mathbb K^m$ son isomorfismos, y por el teorema de arriba convierten $T$ en $\mathbf x\mapsto A\mathbf x$. Un isomorfismo lleva el núcleo al núcleo y la imagen a la imagen, y conserva dimensiones: $\dim\ker T=\dim\operatorname{Nu}(A)$ y $\dim\operatorname{Im}T=\dim\operatorname{Col}(A)=\operatorname{rg}A$. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-rango-matriz).** Con $A=[T]_{\mathcal B}^{\mathcal C}$, las aplicaciones «coordenadas» $V\to\mathbb K^n$ y $W\to\mathbb K^m$ son isomorfismos, y por el teorema de arriba convierten $T$ en $\mathbf x\mapsto A\mathbf x$. Un isomorfismo lleva el núcleo al núcleo y la imagen a la imagen, y conserva dimensiones: $\dim\ker T=\dim\operatorname{Nu}(A)$ y $\dim\operatorname{Im}T=\dim\operatorname{Col}(A)=\operatorname{rg}A$.
 
 ∎
 
@@ -75,7 +75,7 @@ $$
 
 La idea: las dos matrices calculan las mismas imágenes, así que coinciden en cada columna.
 
-**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion).** La columna $j$ de $[S\circ T]_{\mathcal B}^{\mathcal D}$ es $[S(T(\mathbf v_j))]_{\mathcal D}$. Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas) aplicado a $S$, es $[S]_{\mathcal C}^{\mathcal D}[T(\mathbf v_j)]_{\mathcal C}$, y por el mismo teorema aplicado a $T$ queda $[S]_{\mathcal C}^{\mathcal D}\bigl([T]_{\mathcal B}^{\mathcal C}[\mathbf v_j]_{\mathcal B}\bigr)$, con $[\mathbf v_j]_{\mathcal B}=\mathbf e_j$. Eso es la columna $j$ del producto $[S]_{\mathcal C}^{\mathcal D}[T]_{\mathcal B}^{\mathcal C}$. $\blacksquare$
+**Demostración · [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion).** La columna $j$ de $[S\circ T]_{\mathcal B}^{\mathcal D}$ es $[S(T(\mathbf v_j))]_{\mathcal D}$. Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-coordenadas) aplicado a $S$, es $[S]_{\mathcal C}^{\mathcal D}[T(\mathbf v_j)]_{\mathcal C}$, y por el mismo teorema aplicado a $T$ queda $[S]_{\mathcal C}^{\mathcal D}\bigl([T]_{\mathcal B}^{\mathcal C}[\mathbf v_j]_{\mathcal B}\bigr)$, con $[\mathbf v_j]_{\mathcal B}=\mathbf e_j$. Eso es la columna $j$ del producto $[S]_{\mathcal C}^{\mathcal D}[T]_{\mathcal B}^{\mathcal C}$.
 
 ∎
 
@@ -85,7 +85,7 @@ La fila de las bases se lee como un encaje: la base de llegada de $T$ debe ser l
 
 **Corolario 11.7** (inversa y matriz inversa). Sea $T\colon V\to W$ lineal con $\dim V=\dim W=n$. Entonces $T$ es un isomorfismo si y solo si $[T]_{\mathcal B}^{\mathcal C}$ es invertible, y en ese caso $[T^{-1}]_{\mathcal C}^{\mathcal B}=\bigl([T]_{\mathcal B}^{\mathcal C}\bigr)^{-1}$.
 
-**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz).** Si $T$ es un isomorfismo, $T^{-1}\circ T=\mathrm{id}_V$ y $T\circ T^{-1}=\mathrm{id}_W$; por el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion) los productos de las dos matrices son $I_n$, así que son inversas. Recíprocamente, si $A=[T]_{\mathcal B}^{\mathcal C}$ es invertible, sea $S\colon W\to V$ la transformación de matriz $A^{-1}$ en las bases $\mathcal C$ y $\mathcal B$. Entonces $[S\circ T]_{\mathcal B}=A^{-1}A=I_n$, que es la matriz de la identidad, y como una transformación queda determinada por su matriz, $S\circ T=\mathrm{id}_V$; igual en el otro orden. $\blacksquare$
+**Demostración · [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz).** Si $T$ es un isomorfismo, $T^{-1}\circ T=\mathrm{id}_V$ y $T\circ T^{-1}=\mathrm{id}_W$; por el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion) los productos de las dos matrices son $I_n$, así que son inversas. Recíprocamente, si $A=[T]_{\mathcal B}^{\mathcal C}$ es invertible, sea $S\colon W\to V$ la transformación de matriz $A^{-1}$ en las bases $\mathcal C$ y $\mathcal B$. Entonces $[S\circ T]_{\mathcal B}=A^{-1}A=I_n$, que es la matriz de la identidad, y como una transformación queda determinada por su matriz, $S\circ T=\mathrm{id}_V$; igual en el otro orden.
 
 ∎
 
@@ -101,7 +101,7 @@ Por el [Teorema 11.2](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-
 
 **Proposición 11.9** (propiedades de la matriz de cambio). (a) $P_{\mathcal C\leftarrow\mathcal B}$ es invertible y su inversa es $P_{\mathcal B\leftarrow\mathcal C}$. (b) $P_{\mathcal D\leftarrow\mathcal B}=P_{\mathcal D\leftarrow\mathcal C}\,P_{\mathcal C\leftarrow\mathcal B}$. (c) Si $\mathcal C=\mathcal E$ es la base canónica de $\mathbb K^n$, las columnas de $P=P_{\mathcal E\leftarrow\mathcal B}$ son los propios vectores de $\mathcal B$, y entonces $[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v$.
 
-**Demostración · [Proposición 11.9](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-prop).** (a) La identidad es un isomorfismo y su inversa es ella misma, así que el [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz) da la inversa. (b) $\mathrm{id}=\mathrm{id}\circ\mathrm{id}$ y el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion). (c) Un vector $\mathbf v_j\in\mathbb K^n$ ya está escrito en la base canónica: $[\mathbf v_j]_{\mathcal E}=\mathbf v_j$. $\blacksquare$
+**Demostración · [Proposición 11.9](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-prop).** (a) La identidad es un isomorfismo y su inversa es ella misma, así que el [Corolario 11.7](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-inversa-matriz) da la inversa. (b) $\mathrm{id}=\mathrm{id}\circ\mathrm{id}$ y el [Teorema 11.6](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-composicion). (c) Un vector $\mathbf v_j\in\mathbb K^n$ ya está escrito en la base canónica: $[\mathbf v_j]_{\mathcal E}=\mathbf v_j$.
 
 ∎
 
@@ -117,7 +117,7 @@ Ahora la pregunta central: si se cambia de base, ¿cómo cambia la matriz de una
 
 La idea: para calcular en la base nueva se pasa a la vieja (con $P$), se aplica $A$ allí y se vuelve (con $P^{-1}$).
 
-**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-operador).** Para todo $\mathbf v$: $[T(\mathbf v)]_{\mathcal B'}=P^{-1}[T(\mathbf v)]_{\mathcal B}=P^{-1}A[\mathbf v]_{\mathcal B}=P^{-1}AP\,[\mathbf v]_{\mathcal B'}$, usando dos veces el cambio de coordenadas. Pero también $[T(\mathbf v)]_{\mathcal B'}=A'[\mathbf v]_{\mathcal B'}$. Dos matrices que dan lo mismo en cada vector $\mathbf x=[\mathbf v]_{\mathcal B'}$, en particular en los $\mathbf e_j$, son iguales: $A'=P^{-1}AP$. $\blacksquare$
+**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-cambio-operador).** Para todo $\mathbf v$: $[T(\mathbf v)]_{\mathcal B'}=P^{-1}[T(\mathbf v)]_{\mathcal B}=P^{-1}A[\mathbf v]_{\mathcal B}=P^{-1}AP\,[\mathbf v]_{\mathcal B'}$, usando dos veces el cambio de coordenadas. Pero también $[T(\mathbf v)]_{\mathcal B'}=A'[\mathbf v]_{\mathcal B'}$. Dos matrices que dan lo mismo en cada vector $\mathbf x=[\mathbf v]_{\mathcal B'}$, en particular en los $\mathbf e_j$, son iguales: $A'=P^{-1}AP$.
 
 ∎
 
@@ -252,7 +252,7 @@ Por el [Teorema 11.11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz
 
 La idea: lo que no cambia con una multiplicación por invertibles, un **invariante** (*invariant*), es lo que describe a la transformación misma.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes).** (a) Reflexiva: $A=I^{-1}AI$. Simétrica: de $B=P^{-1}AP$ sale $A=(P^{-1})^{-1}B\,P^{-1}$. Transitiva: si $B=P^{-1}AP$ y $C=R^{-1}BR$, entonces $C=(PR)^{-1}A(PR)$. Para la equivalencia es igual, con $Q$ y $P$. Las propiedades vienen de que las invertibles son cerradas por producto e inversa ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)). (b) Multiplicar por invertibles no cambia el rango, por el [rango del producto](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html). (c) $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, por el [determinante del producto](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html). Para la traza, $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)) da $\operatorname{tr}(P^{-1}(AP))=\operatorname{tr}((AP)P^{-1})=\operatorname{tr}A$. Y $P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P$, que tiene el mismo determinante que $A-\lambda I$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes).** (a) Reflexiva: $A=I^{-1}AI$. Simétrica: de $B=P^{-1}AP$ sale $A=(P^{-1})^{-1}B\,P^{-1}$. Transitiva: si $B=P^{-1}AP$ y $C=R^{-1}BR$, entonces $C=(PR)^{-1}A(PR)$. Para la equivalencia es igual, con $Q$ y $P$. Las propiedades vienen de que las invertibles son cerradas por producto e inversa ([capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)). (b) Multiplicar por invertibles no cambia el rango, por el [rango del producto](https://aaramirez.github.io/mate-algebra-lineal/08-rango.html). (c) $\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, por el [determinante del producto](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html). Para la traza, $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)) da $\operatorname{tr}(P^{-1}(AP))=\operatorname{tr}((AP)P^{-1})=\operatorname{tr}A$. Y $P^{-1}AP-\lambda I=P^{-1}(A-\lambda I)P$, que tiene el mismo determinante que $A-\lambda I$.
 
 ∎
 
@@ -282,7 +282,7 @@ $$
 
 La idea: las operaciones de fila (que ya se sabe hacer) llevan $A$ a su forma escalonada reducida; luego las de columna limpian lo que sobra a la derecha de los pivotes.
 
-**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal).** Gauss-Jordan ([capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)) da una $Q$ invertible, producto de elementales, con $QA=R$ escalonada reducida, con $r$ filas no nulas y los pivotes en las columnas $j_1<\dots<j_r$. Una matriz de permutación $P_1$ (invertible) lleva esas columnas al principio: $RP_1=\begin{pmatrix}I_r&F\\O&O\end{pmatrix}$ para cierto bloque $F$ de $r\times(n-r)$. Ahora, restando a cada una de las últimas $n-r$ columnas combinaciones de las primeras $r$ (operaciones de columna, o sea multiplicar por la derecha por $P_2=\begin{pmatrix}I_r&-F\\O&I_{n-r}\end{pmatrix}$, que es invertible), el bloque $F$ se anula: $\begin{pmatrix}I_r&F\\O&O\end{pmatrix}P_2=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$. Con $P=P_1P_2$ se tiene $QAP$ como se pedía, y el número de unos es $r=\operatorname{rg}A$ porque multiplicar por invertibles conserva el rango. $\blacksquare$
+**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal).** Gauss-Jordan ([capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)) da una $Q$ invertible, producto de elementales, con $QA=R$ escalonada reducida, con $r$ filas no nulas y los pivotes en las columnas $j_1<\dots<j_r$. Una matriz de permutación $P_1$ (invertible) lleva esas columnas al principio: $RP_1=\begin{pmatrix}I_r&F\\O&O\end{pmatrix}$ para cierto bloque $F$ de $r\times(n-r)$. Ahora, restando a cada una de las últimas $n-r$ columnas combinaciones de las primeras $r$ (operaciones de columna, o sea multiplicar por la derecha por $P_2=\begin{pmatrix}I_r&-F\\O&I_{n-r}\end{pmatrix}$, que es invertible), el bloque $F$ se anula: $\begin{pmatrix}I_r&F\\O&O\end{pmatrix}P_2=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$. Con $P=P_1P_2$ se tiene $QAP$ como se pedía, y el número de unos es $r=\operatorname{rg}A$ porque multiplicar por invertibles conserva el rango.
 
 ∎
 
@@ -292,7 +292,7 @@ La idea: las operaciones de fila (que ya se sabe hacer) llevan $A$ a su forma es
 
 **Corolario 11.17** (el rango clasifica las equivalentes). Dos matrices de $M_{m\times n}(\mathbb K)$ son equivalentes si y solo si tienen el mismo rango.
 
-**Demostración · [Corolario 11.17](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-equivalentes-rango).** Si son equivalentes, el [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes) da el mismo rango. Si ambas tienen rango $r$, el [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal) las lleva a la misma matriz normal, y la equivalencia es simétrica y transitiva. $\blacksquare$
+**Demostración · [Corolario 11.17](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-equivalentes-rango).** Si son equivalentes, el [Proposición 11.13](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-invariantes) da el mismo rango. Si ambas tienen rango $r$, el [Teorema 11.15](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html#c11-forma-normal) las lleva a la misma matriz normal, y la equivalencia es simétrica y transitiva.
 
 ∎
 
@@ -320,7 +320,7 @@ $$
 \mathbf u+\ker T=\mathbf v+\ker T\iff\mathbf u-\mathbf v\in\ker T\iff T(\mathbf u)=T(\mathbf v).
 $$
 
-La primera equivalencia es la definición de la relación $\sim_{\ker T}$ ([capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html)); la segunda, la linealidad. La implicación $\Rightarrow$ dice que $\bar T$ está bien definida (no depende del representante); la implicación $\Leftarrow$, que es inyectiva. Es lineal porque las operaciones del cociente se hacen con representantes: $\bar T\bigl((\mathbf u+\ker T)+(\mathbf v+\ker T)\bigr)=T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$, e igual con escalares. Y es sobreyectiva por la definición de $\operatorname{Im}T$: cada $T(\mathbf v)$ es $\bar T$ de la clase de $\mathbf v$. Una lineal biyectiva es un isomorfismo ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)). $\blacksquare$
+La primera equivalencia es la definición de la relación $\sim_{\ker T}$ ([capítulo 9](https://aaramirez.github.io/mate-algebra-lineal/09-espacio-cociente.html)); la segunda, la linealidad. La implicación $\Rightarrow$ dice que $\bar T$ está bien definida (no depende del representante); la implicación $\Leftarrow$, que es inyectiva. Es lineal porque las operaciones del cociente se hacen con representantes: $\bar T\bigl((\mathbf u+\ker T)+(\mathbf v+\ker T)\bigr)=T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$, e igual con escalares. Y es sobreyectiva por la definición de $\operatorname{Im}T$: cada $T(\mathbf v)$ es $\bar T$ de la clase de $\mathbf v$. Una lineal biyectiva es un isomorfismo ([capítulo 10](https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html)).
 
 ∎
 

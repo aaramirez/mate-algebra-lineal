@@ -62,7 +62,7 @@ Por ejemplo, $\begin{pmatrix}1&2\\3&4\end{pmatrix}+\begin{pmatrix}0&-1\\5&2\end{
 
 **Teorema 2.4** (propiedades de la suma y del escalar). Para $A,B,C\in M_{m\times n}(\mathbb K)$ y $a,b\in\mathbb K$: $A+B=B+A$; $(A+B)+C=A+(B+C)$; $A+O=A$; $A+(-A)=O$ con $-A=(-1)A$; $a(A+B)=aA+aB$; $(a+b)A=aA+bA$; $(ab)A=a(bA)$; $1A=A$.
 
-**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-espacio).** Cada igualdad se cumple entrada por entrada, porque en la posición $(i,j)$ dice lo mismo que la propiedad correspondiente de los números $a_{ij},b_{ij},c_{ij}$ y los escalares. Por ejemplo, la entrada $(i,j)$ de $a(A+B)$ es $a(a_{ij}+b_{ij})=a\,a_{ij}+a\,b_{ij}$, la de $aA+aB$. $\blacksquare$
+**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-espacio).** Cada igualdad se cumple entrada por entrada, porque en la posición $(i,j)$ dice lo mismo que la propiedad correspondiente de los números $a_{ij},b_{ij},c_{ij}$ y los escalares. Por ejemplo, la entrada $(i,j)$ de $a(A+B)$ es $a(a_{ij}+b_{ij})=a\,a_{ij}+a\,b_{ij}$, la de $aA+aB$.
 
 ∎
 
@@ -108,7 +108,7 @@ Más generalmente, si $B\in M_{n\times p}$ tiene columnas $\mathbf b_1,\dots,\ma
 
 La idea es sumar en el otro orden: en lugar de recorrer una fila de $A$, se recorren sus columnas.
 
-**Demostración · [Teorema 2.6](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-columnas).** La entrada $i$ de $A\mathbf x$ es $\sum_k a_{ik}x_k$, que es la entrada $i$ de $\sum_k x_k\mathbf a_k$, porque la entrada $i$ de $\mathbf a_k$ es $a_{ik}$. Para el producto, la columna $j$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es el caso anterior con $\mathbf x=\mathbf b_j$. La afirmación sobre las filas es simétrica: la fila $i$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es $\sum_k a_{ik}(\text{fila }k\text{ de }B)$. $\blacksquare$
+**Demostración · [Teorema 2.6](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-columnas).** La entrada $i$ de $A\mathbf x$ es $\sum_k a_{ik}x_k$, que es la entrada $i$ de $\sum_k x_k\mathbf a_k$, porque la entrada $i$ de $\mathbf a_k$ es $a_{ik}$. Para el producto, la columna $j$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es el caso anterior con $\mathbf x=\mathbf b_j$. La afirmación sobre las filas es simétrica: la fila $i$ de $AB$ tiene entradas $\sum_k a_{ik}b_{kj}$, que es $\sum_k a_{ik}(\text{fila }k\text{ de }B)$.
 
 ∎
 
@@ -128,7 +128,7 @@ El producto tiene las propiedades que se esperan de él, salvo una que se ve en 
 
 **Teorema 2.7** (asociatividad y distributividad). Si los tamaños permiten los productos, $(AB)C=A(BC)$, $A(B+C)=AB+AC$, $(A+B)C=AC+BC$, $c(AB)=(cA)B=A(cB)$ y $IA=A=AI$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-asociativa).** La entrada $(i,l)$ de $(AB)C$ es $\sum_j\bigl(\sum_k a_{ik}b_{kj}\bigr)c_{jl}$ y la de $A(BC)$ es $\sum_k a_{ik}\bigl(\sum_j b_{kj}c_{jl}\bigr)$. Ambas son la suma finita de $a_{ik}b_{kj}c_{jl}$ sobre todos los pares $(k,j)$, solo que sumada en otro orden, así que coinciden. Las demás son igual de directas: por ejemplo, $(A(B+C))_{ij}=\sum_k a_{ik}(b_{kj}+c_{kj})=(AB)_{ij}+(AC)_{ij}$. Para la identidad, $(IA)_{ij}=\sum_k\delta_{ik}a_{kj}=a_{ij}$, con $\delta_{ik}=1$ si $i=k$ y $0$ si no. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-asociativa).** La entrada $(i,l)$ de $(AB)C$ es $\sum_j\bigl(\sum_k a_{ik}b_{kj}\bigr)c_{jl}$ y la de $A(BC)$ es $\sum_k a_{ik}\bigl(\sum_j b_{kj}c_{jl}\bigr)$. Ambas son la suma finita de $a_{ik}b_{kj}c_{jl}$ sobre todos los pares $(k,j)$, solo que sumada en otro orden, así que coinciden. Las demás son igual de directas: por ejemplo, $(A(B+C))_{ij}=\sum_k a_{ik}(b_{kj}+c_{kj})=(AB)_{ij}+(AC)_{ij}$. Para la identidad, $(IA)_{ij}=\sum_k\delta_{ik}a_{kj}=a_{ij}$, con $\delta_{ik}=1$ si $i=k$ y $0$ si no.
 
 ∎
 
@@ -179,7 +179,7 @@ La transpuesta de la tabla de datos $X$ es de $3\times5$: una fila por variable 
 
 La idea es mirar una entrada de cada lado. El orden se invierte como al quitarse zapatos y calcetines: se sale en el orden contrario al que se entró.
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).** Las tres primeras son directas desde $(A^{\mathsf T})_{ij}=a_{ji}$. Para la última, $\bigl((AB)^{\mathsf T}\bigr)_{ij}=(AB)_{ji}=\sum_k a_{jk}b_{ki}$, y $(B^{\mathsf T}A^{\mathsf T})_{ij}=\sum_k(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=\sum_k b_{ki}a_{jk}$. Son la misma suma. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).** Las tres primeras son directas desde $(A^{\mathsf T})_{ij}=a_{ji}$. Para la última, $\bigl((AB)^{\mathsf T}\bigr)_{ij}=(AB)_{ji}=\sum_k a_{jk}b_{ki}$, y $(B^{\mathsf T}A^{\mathsf T})_{ij}=\sum_k(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=\sum_k b_{ki}a_{jk}$. Son la misma suma.
 
 ∎
 
@@ -193,7 +193,7 @@ La traza es lineal, $\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}
 
 **Teorema 2.12** ($\operatorname{tr}(AB)=\operatorname{tr}(BA)$). Si $A\in M_{m\times n}$ y $B\in M_{n\times m}$, entonces $\operatorname{tr}(AB)=\operatorname{tr}(BA)$, aunque $AB$ y $BA$ tengan tamaños distintos.
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-traza-ciclica).** $\operatorname{tr}(AB)=\sum_{i=1}^m(AB)_{ii}=\sum_{i=1}^m\sum_{k=1}^n a_{ik}b_{ki}$, y $\operatorname{tr}(BA)=\sum_{k=1}^n\sum_{i=1}^m b_{ki}a_{ik}$. Son la misma suma doble con los índices intercambiados. $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-traza-ciclica).** $\operatorname{tr}(AB)=\sum_{i=1}^m(AB)_{ii}=\sum_{i=1}^m\sum_{k=1}^n a_{ik}b_{ki}$, y $\operatorname{tr}(BA)=\sum_{k=1}^n\sum_{i=1}^m b_{ki}a_{ik}$. Son la misma suma doble con los índices intercambiados.
 
 ∎
 
@@ -217,7 +217,7 @@ $$
 
 La idea es que la suma $\sum_k a_{ik}b_{kj}$ se puede cortar en los índices que caen en cada bloque de columnas de $A$.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-bloques).** Sea $(i,j)$ una posición del bloque $(r,s)$ del producto. Las columnas de $A$ (y las filas de $B$) se reparten entre los dos bloques de la partición, así que $\sum_k a_{ik}b_{kj}$ se separa en la suma sobre los $k$ del primer bloque, que es la entrada correspondiente de $A_{r1}B_{1s}$, y la suma sobre los $k$ del segundo, que es la de $A_{r2}B_{2s}$. Es la fórmula de arriba. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-bloques).** Sea $(i,j)$ una posición del bloque $(r,s)$ del producto. Las columnas de $A$ (y las filas de $B$) se reparten entre los dos bloques de la partición, así que $\sum_k a_{ik}b_{kj}$ se separa en la suma sobre los $k$ del primer bloque, que es la entrada correspondiente de $A_{r1}B_{1s}$, y la suma sobre los $k$ del segundo, que es la de $A_{r2}B_{2s}$. Es la fórmula de arriba.
 
 ∎
 
@@ -257,7 +257,7 @@ La entrada $(j,l)$ de $X^{\mathsf T}X$ es el producto de la columna $j$ por la c
 
 **Teorema 2.15** (la matriz $X^{\mathsf T}X$). Para $X\in M_{n\times p}(\mathbb R)$ con columnas $\mathbf x_1,\dots,\mathbf x_p$, la matriz $X^{\mathsf T}X\in M_p(\mathbb R)$ tiene entradas $(X^{\mathsf T}X)_{jl}=\mathbf x_j\cdot\mathbf x_l$. En particular es simétrica, su diagonal son las sumas de cuadrados $\lVert\mathbf x_j\rVert^2$ y $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=\lVert X\mathbf v\rVert^2\ge0$ para todo $\mathbf v$.
 
-**Demostración · [Teorema 2.15](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-gram).** La entrada $(j,l)$ es la fila $j$ de $X^{\mathsf T}$, que es la columna $\mathbf x_j$, por la columna $l$ de $X$, es decir $\mathbf x_j\cdot\mathbf x_l$; es simétrica porque el producto escalar lo es. Además $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=(X\mathbf v)^{\mathsf T}(X\mathbf v)=\lVert X\mathbf v\rVert^2$ por el [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop). $\blacksquare$
+**Demostración · [Teorema 2.15](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-gram).** La entrada $(j,l)$ es la fila $j$ de $X^{\mathsf T}$, que es la columna $\mathbf x_j$, por la columna $l$ de $X$, es decir $\mathbf x_j\cdot\mathbf x_l$; es simétrica porque el producto escalar lo es. Además $\mathbf v^{\mathsf T}X^{\mathsf T}X\mathbf v=(X\mathbf v)^{\mathsf T}(X\mathbf v)=\lVert X\mathbf v\rVert^2$ por el [Teorema 2.10](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-transpuesta-prop).
 
 ∎
 
@@ -386,7 +386,7 @@ La matriz $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ proyecta el plano sobre el eje 
 
 La idea es que $P\mathbf x$ ya está «dentro» de la imagen de $P$, y volver a aplicar $P$ no lo mueve.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-proyeccion).** $(I-P)^2=I-2P+P^2=I-P$ y $P(I-P)=P-P^2=O$. Para $\mathbf x$ cualquiera, $P(P\mathbf x)=P^2\mathbf x=P\mathbf x$, así que $P\mathbf x$ queda fijo, y $P(\mathbf x-P\mathbf x)=P\mathbf x-P\mathbf x=\mathbf 0$. Si $P\mathbf y=\mathbf y$, entonces $\mathbf y$ es de la forma $P\mathbf x$ (con $\mathbf x=\mathbf y$); y si $\mathbf y=P\mathbf x$, ya se vio que queda fijo. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html#c02-proyeccion).** $(I-P)^2=I-2P+P^2=I-P$ y $P(I-P)=P-P^2=O$. Para $\mathbf x$ cualquiera, $P(P\mathbf x)=P^2\mathbf x=P\mathbf x$, así que $P\mathbf x$ queda fijo, y $P(\mathbf x-P\mathbf x)=P\mathbf x-P\mathbf x=\mathbf 0$. Si $P\mathbf y=\mathbf y$, entonces $\mathbf y$ es de la forma $P\mathbf x$ (con $\mathbf x=\mathbf y$); y si $\mathbf y=P\mathbf x$, ya se vio que queda fijo.
 
 ∎
 

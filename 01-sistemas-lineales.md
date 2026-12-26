@@ -47,7 +47,7 @@ Nunca hay un caso intermedio, como «exactamente dos soluciones», y eso se pued
 
 La idea: si hay dos soluciones distintas, toda la recta que pasa por ellas es solución.
 
-**Demostración · [Teorema 1.2](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-tres-casos).** Supón que $\mathbf s\neq\mathbf t$ son soluciones y sea $\lambda$ un número cualquiera. Para el punto $\mathbf p=\mathbf s+\lambda(\mathbf t-\mathbf s)=(1-\lambda)\mathbf s+\lambda\mathbf t$ y cada ecuación $a_{i1}x_1+\cdots+a_{in}x_n=b_i$, el lado izquierdo en $\mathbf p$ vale $(1-\lambda)\,b_i+\lambda\,b_i=b_i$, porque es combinación del valor en $\mathbf s$ y del valor en $\mathbf t$. Entonces $\mathbf p$ es solución para todo $\lambda$, y valores distintos de $\lambda$ dan puntos distintos porque $\mathbf t-\mathbf s\neq\mathbf 0$. Hay infinitas. $\blacksquare$
+**Demostración · [Teorema 1.2](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-tres-casos).** Supón que $\mathbf s\neq\mathbf t$ son soluciones y sea $\lambda$ un número cualquiera. Para el punto $\mathbf p=\mathbf s+\lambda(\mathbf t-\mathbf s)=(1-\lambda)\mathbf s+\lambda\mathbf t$ y cada ecuación $a_{i1}x_1+\cdots+a_{in}x_n=b_i$, el lado izquierdo en $\mathbf p$ vale $(1-\lambda)\,b_i+\lambda\,b_i=b_i$, porque es combinación del valor en $\mathbf s$ y del valor en $\mathbf t$. Entonces $\mathbf p$ es solución para todo $\lambda$, y valores distintos de $\lambda$ dan puntos distintos porque $\mathbf t-\mathbf s\neq\mathbf 0$. Hay infinitas.
 
 ∎
 
@@ -93,7 +93,7 @@ La idea: cada operación se puede deshacer con otra del mismo tipo, y lo que cum
 
 **Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op).** Basta con una operación. Sea $\mathbf s$ una solución del sistema original. El intercambio solo reordena las ecuaciones. En el escalamiento, la ecuación $i$ nueva es $c$ por la vieja, y $c\cdot(\text{lado izquierdo})=c\cdot b_i$ se cumple en $\mathbf s$. En la suma, la ecuación $i$ nueva es la vieja más $c$ veces la $j$; en $\mathbf s$ ambas se cumplen, así que se cumple su combinación. Entonces toda solución del original lo es del nuevo.
 
-Falta la vuelta, y aquí aparece la condición $c\neq0$: el intercambio se deshace con el mismo intercambio, el escalamiento por $c$ con el escalamiento por $\tfrac1c$ y la suma de $cF_j$ con la suma de $-cF_j$. Como el original se obtiene del nuevo con operaciones del mismo tipo, por lo ya demostrado toda solución del nuevo lo es del original. $\blacksquare$
+Falta la vuelta, y aquí aparece la condición $c\neq0$: el intercambio se deshace con el mismo intercambio, el escalamiento por $c$ con el escalamiento por $\tfrac1c$ y la suma de $cF_j$ con la suma de $-cF_j$. Como el original se obtiene del nuevo con operaciones del mismo tipo, por lo ya demostrado toda solución del nuevo lo es del original.
 
 ∎
 
@@ -131,7 +131,7 @@ Ahora se lee de abajo hacia arriba, por sustitución hacia atrás (*back substit
 
 **Teorema 1.6** (Gauss). Toda matriz se puede llevar a una forma escalonada con operaciones elementales de fila.
 
-**Demostración · [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss).** Por inducción sobre el número de columnas. Si la matriz es nula o no tiene columnas ya está escalonada. Si no, sea $c$ la primera columna con una entrada no nula; con un intercambio se lleva esa entrada a la primera fila, y con sumas $F_i\to F_i-\tfrac{a_{ic}}{a_{1c}}F_1$ se anulan las de abajo en esa columna. Las columnas anteriores a $c$ son nulas y siguen así. Queda un pivote en la primera fila y ceros debajo; se repite el argumento con la matriz que resulta de borrar la primera fila y las primeras $c$ columnas, que tiene menos columnas. Ningún pivote de la parte de abajo queda a la izquierda del de arriba. $\blacksquare$
+**Demostración · [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss).** Por inducción sobre el número de columnas. Si la matriz es nula o no tiene columnas ya está escalonada. Si no, sea $c$ la primera columna con una entrada no nula; con un intercambio se lleva esa entrada a la primera fila, y con sumas $F_i\to F_i-\tfrac{a_{ic}}{a_{1c}}F_1$ se anulan las de abajo en esa columna. Las columnas anteriores a $c$ son nulas y siguen así. Queda un pivote en la primera fila y ceros debajo; se repite el argumento con la matriz que resulta de borrar la primera fila y las primeras $c$ columnas, que tiene menos columnas. Ningún pivote de la parte de abajo queda a la izquierda del de arriba.
 
 ∎
 
@@ -167,7 +167,7 @@ Esa variante se llama eliminación de Gauss-Jordan. La solución $(1,2,3)$ apare
 
 **Teorema 1.8** (existencia de la forma reducida). Toda matriz se puede llevar a una forma escalonada reducida con operaciones elementales de fila.
 
-**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gj).** Por el [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss) se llega a una forma escalonada. Se recorren sus pivotes: en cada uno se escala la fila por el inverso del pivote, que es posible porque no es cero, y se restan múltiplos de esa fila a las de arriba para anular el resto de su columna. Esas sumas solo cambian las columnas a la derecha de un pivote ya normalizado, así que no deshacen lo anterior. $\blacksquare$
+**Demostración · [Teorema 1.8](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gj).** Por el [Teorema 1.6](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-gauss) se llega a una forma escalonada. Se recorren sus pivotes: en cada uno se escala la fila por el inverso del pivote, que es posible porque no es cero, y se restan múltiplos de esa fila a las de arriba para anular el resto de su columna. Esas sumas solo cambian las columnas a la derecha de un pivote ya normalizado, así que no deshacen lo anterior.
 
 ∎
 
@@ -212,7 +212,7 @@ El caso general se resume leyendo los pivotes.
 2. Si no, y cada una de las $n$ columnas de $A$ es pivote, hay exactamente una solución.
 3. Si no, y alguna columna de $A$ no es pivote, hay infinitas soluciones, con tantos parámetros como columnas sin pivote.
 
-**Demostración · [Teorema 1.11](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-clasificacion).** Por el [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op), $R$ tiene las mismas soluciones que el sistema original. Un pivote en la última columna es una fila $\left(0\cdots0\mid1\right)$, la ecuación $0=1$: no hay solución. Si no lo hay, cada fila no nula dice $x_k=\text{(término independiente)}-\text{(combinación de libres)}$, con $x_k$ la básica de esa fila. Sin libres cada incógnita queda fijada: una sola solución. Con $r$ libres, cada una puede valer cualquier número y las básicas se despejan: infinitas, con $r$ parámetros. $\blacksquare$
+**Demostración · [Teorema 1.11](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-clasificacion).** Por el [Teorema 1.4](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-equivalentes-op), $R$ tiene las mismas soluciones que el sistema original. Un pivote en la última columna es una fila $\left(0\cdots0\mid1\right)$, la ecuación $0=1$: no hay solución. Si no lo hay, cada fila no nula dice $x_k=\text{(término independiente)}-\text{(combinación de libres)}$, con $x_k$ la básica de esa fila. Sin libres cada incógnita queda fijada: una sola solución. Con $r$ libres, cada una puede valer cualquier número y las básicas se despejan: infinitas, con $r$ parámetros.
 
 ∎
 
@@ -334,7 +334,7 @@ Hay un caso en que la respuesta está garantizada.
 
 **Teorema 1.13** (más incógnitas que ecuaciones). Un sistema homogéneo con más incógnitas que ecuaciones ($n>m$) tiene una solución distinta de la trivial, y por tanto infinitas.
 
-**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-mas-incognitas).** La forma reducida tiene a lo sumo un pivote por fila, es decir, a lo sumo $m<n$ pivotes, así que alguna de las $n$ columnas no es pivote y hay una variable libre. Dándole el valor $1$ y despejando las básicas sale una solución con esa coordenada distinta de cero. $\blacksquare$
+**Demostración · [Teorema 1.13](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html#c01-mas-incognitas).** La forma reducida tiene a lo sumo un pivote por fila, es decir, a lo sumo $m<n$ pivotes, así que alguna de las $n$ columnas no es pivote y hay una variable libre. Dándole el valor $1$ y despejando las básicas sale una solución con esa coordenada distinta de cero.
 
 ∎
 

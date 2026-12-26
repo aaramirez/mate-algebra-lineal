@@ -37,7 +37,7 @@ $$
 
 La idea: la fila $i$ de un producto $EA$ es una combinación de las filas de $A$ con los coeficientes de la fila $i$ de $E$, y $E$ casi no se diferencia de $I$.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea).** Por la definición del producto, $(EA)_{ij}=\sum_k e_{ik}a_{kj}$: la fila $i$ de $EA$ es $\sum_k e_{ik}\,(\text{fila }k\text{ de }A)$. Las filas de $E$ que no cambiaron respecto de $I$ son $\mathbf e_k^{\mathsf T}$, y dan la fila $k$ de $A$ sin tocar. La fila que sí cambió depende del tipo. En $P_{ij}$, la fila $i$ es $\mathbf e_j^{\mathsf T}$ (y la $j$ es $\mathbf e_i^{\mathsf T}$): las filas $i$ y $j$ de $A$ se cambian de lugar. En $D_i(c)$, la fila $i$ es $c\,\mathbf e_i^{\mathsf T}$: sale $c$ por la fila $i$ de $A$. En $T_{ij}(c)$, la fila $i$ es $\mathbf e_i^{\mathsf T}+c\,\mathbf e_j^{\mathsf T}$: sale la fila $i$ de $A$ más $c$ por la fila $j$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea).** Por la definición del producto, $(EA)_{ij}=\sum_k e_{ik}a_{kj}$: la fila $i$ de $EA$ es $\sum_k e_{ik}\,(\text{fila }k\text{ de }A)$. Las filas de $E$ que no cambiaron respecto de $I$ son $\mathbf e_k^{\mathsf T}$, y dan la fila $k$ de $A$ sin tocar. La fila que sí cambió depende del tipo. En $P_{ij}$, la fila $i$ es $\mathbf e_j^{\mathsf T}$ (y la $j$ es $\mathbf e_i^{\mathsf T}$): las filas $i$ y $j$ de $A$ se cambian de lugar. En $D_i(c)$, la fila $i$ es $c\,\mathbf e_i^{\mathsf T}$: sale $c$ por la fila $i$ de $A$. En $T_{ij}(c)$, la fila $i$ es $\mathbf e_i^{\mathsf T}+c\,\mathbf e_j^{\mathsf T}$: sale la fila $i$ de $A$ más $c$ por la fila $j$.
 
 ∎
 
@@ -77,7 +77,7 @@ Ejemplo: $\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmat
 4. $A^{\mathsf T}$ es invertible y $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$;
 5. las elementales son invertibles y su inversa es la operación contraria: $P_{ij}^{-1}=P_{ij}$, $D_i(c)^{-1}=D_i(1/c)$, $T_{ij}(c)^{-1}=T_{ij}(-c)$.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades).** (1) Si $B$ y $C$ son inversas de $A$, $B=BI=B(AC)=(BA)C=IC=C$. (2) La igualdad $AA^{-1}=A^{-1}A=I$ dice que $A$ es inversa de $A^{-1}$. (3) $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$ y, igual, $(B^{-1}A^{-1})(AB)=I$. (4) Como $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)), $A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I$, y de la misma forma en el otro orden. (5) Por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea), multiplicar por la elemental de la operación contraria deshace la operación: $T_{ij}(-c)\,T_{ij}(c)$ es la identidad con la operación hecha y deshecha, es decir, $I$; igual con las otras dos. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades).** (1) Si $B$ y $C$ son inversas de $A$, $B=BI=B(AC)=(BA)C=IC=C$. (2) La igualdad $AA^{-1}=A^{-1}A=I$ dice que $A$ es inversa de $A^{-1}$. (3) $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$ y, igual, $(B^{-1}A^{-1})(AB)=I$. (4) Como $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$ ([capítulo 2](https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html)), $A^{\mathsf T}(A^{-1})^{\mathsf T}=(A^{-1}A)^{\mathsf T}=I^{\mathsf T}=I$, y de la misma forma en el otro orden. (5) Por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea), multiplicar por la elemental de la operación contraria deshace la operación: $T_{ij}(-c)\,T_{ij}(c)$ es la identidad con la operación hecha y deshecha, es decir, $I$; igual con las otras dos.
 
 ∎
 
@@ -93,7 +93,7 @@ Si una cadena de operaciones de fila lleva $A$ a la identidad, $E_k\cdots E_2E_1
 
 **Teorema 3.5** (el método [A | I]). Sea $A\in M_n(\mathbb K)$. Si la forma escalonada reducida de $[A\mid I]$ es $[I\mid B]$, entonces $A$ es invertible y $B=A^{-1}$. Si la reducida de $A$ no es $I$, $A$ no es invertible.
 
-**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-gauss-jordan).** Si las operaciones que llevan $[A\mid I]$ a $[I\mid B]$ son $E_1,\dots,E_k$, por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea) se tiene $E_k\cdots E_1\,[A\mid I]=[E_k\cdots E_1A\mid E_k\cdots E_1]$, de modo que $B=E_k\cdots E_1$ y $BA=I$. Como $B$ es un producto de matrices invertibles, es invertible ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)) y $A=B^{-1}$, de donde $AB=I$ y $B=A^{-1}$. La segunda afirmación es la implicación (a)$\Rightarrow$(b) del [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias), que se demuestra enseguida. $\blacksquare$
+**Demostración · [Teorema 3.5](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-gauss-jordan).** Si las operaciones que llevan $[A\mid I]$ a $[I\mid B]$ son $E_1,\dots,E_k$, por el [Teorema 3.2](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ea) se tiene $E_k\cdots E_1\,[A\mid I]=[E_k\cdots E_1A\mid E_k\cdots E_1]$, de modo que $B=E_k\cdots E_1$ y $BA=I$. Como $B$ es un producto de matrices invertibles, es invertible ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)) y $A=B^{-1}$, de donde $AB=I$ y $B=A^{-1}$. La segunda afirmación es la implicación (a)$\Rightarrow$(b) del [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias), que se demuestra enseguida.
 
 ∎
 
@@ -142,7 +142,7 @@ Hasta aquí, «invertible» se ha definido con una matriz $B$ que hay que encont
 
 La idea es recorrer un ciclo de implicaciones, (a)$\Rightarrow$(e)$\Rightarrow$(d)$\Rightarrow$(c)$\Rightarrow$(b)$\Rightarrow$(f)$\Rightarrow$(a): al cerrarse, cada condición implica todas las demás.
 
-**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias).** (a)$\Rightarrow$(e): $\mathbf x=A^{-1}\mathbf b$ es solución, y si $A\mathbf x=\mathbf b$, multiplicando por $A^{-1}$ se obtiene $\mathbf x=A^{-1}\mathbf b$. (e)$\Rightarrow$(d): es el caso $\mathbf b=\mathbf 0$, que ya tiene la solución $\mathbf 0$. (d)$\Rightarrow$(c): si hubiera menos de $n$ pivotes, habría una variable libre y el sistema homogéneo tendría una solución no trivial (la solución general con variables libres, [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)). (c)$\Rightarrow$(b): $n$ pivotes en una matriz de $n\times n$ son uno por fila y uno por columna, y la reducida, con ceros sobre y bajo cada pivote y pivotes iguales a 1, es $I$. (b)$\Rightarrow$(f): si $E_k\cdots E_1A=I$, entonces $A=E_1^{-1}\cdots E_k^{-1}$, y las inversas de elementales son elementales ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)). (f)$\Rightarrow$(a): un producto de matrices invertibles es invertible. $\blacksquare$
+**Demostración · [Teorema 3.6](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-equivalencias).** (a)$\Rightarrow$(e): $\mathbf x=A^{-1}\mathbf b$ es solución, y si $A\mathbf x=\mathbf b$, multiplicando por $A^{-1}$ se obtiene $\mathbf x=A^{-1}\mathbf b$. (e)$\Rightarrow$(d): es el caso $\mathbf b=\mathbf 0$, que ya tiene la solución $\mathbf 0$. (d)$\Rightarrow$(c): si hubiera menos de $n$ pivotes, habría una variable libre y el sistema homogéneo tendría una solución no trivial (la solución general con variables libres, [capítulo 1](https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html)). (c)$\Rightarrow$(b): $n$ pivotes en una matriz de $n\times n$ son uno por fila y uno por columna, y la reducida, con ceros sobre y bajo cada pivote y pivotes iguales a 1, es $I$. (b)$\Rightarrow$(f): si $E_k\cdots E_1A=I$, entonces $A=E_1^{-1}\cdots E_k^{-1}$, y las inversas de elementales son elementales ([Proposición 3.4](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-propiedades)). (f)$\Rightarrow$(a): un producto de matrices invertibles es invertible.
 
 ∎
 
@@ -152,7 +152,7 @@ Una consecuencia que se había prometido: basta una inversa de un lado.
 
 **Corolario 3.7** (una inversa de un lado basta). Si $A,B\in M_n(\mathbb K)$ y $AB=I$, entonces $BA=I$ y $B=A^{-1}$.
 
-**Demostración · [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral).** Si $B\mathbf x=\mathbf 0$, entonces $\mathbf x=I\mathbf x=AB\mathbf x=\mathbf 0$: $B$ cumple (d), así que es invertible. Multiplicando $AB=I$ por $B^{-1}$ a la derecha, $A=B^{-1}$, y por tanto $BA=I$. $\blacksquare$
+**Demostración · [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral).** Si $B\mathbf x=\mathbf 0$, entonces $\mathbf x=I\mathbf x=AB\mathbf x=\mathbf 0$: $B$ cumple (d), así que es invertible. Multiplicando $AB=I$ por $B^{-1}$ a la derecha, $A=B^{-1}$, y por tanto $BA=I$.
 
 ∎
 
@@ -210,7 +210,7 @@ $$
 \begin{pmatrix}1&0&0\\\ell_{21}&1&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&0\\\ell_{31}&0&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&0\\0&\ell_{32}&1\end{pmatrix}=\begin{pmatrix}1&0&0\\\ell_{21}&1&0\\\ell_{31}&\ell_{32}&1\end{pmatrix}=L,
 $$
 
-porque multiplicar por la derecha por $T_{32}(\ell_{32})$ suma $\ell_{32}$ veces la columna 3 a la columna 2, y la columna 3 del producto anterior es $(0,0,1)$. $\blacksquare$
+porque multiplicar por la derecha por $T_{32}(\ell_{32})$ suma $\ell_{32}$ veces la columna 3 a la columna 2, y la columna 3 del producto anterior es $(0,0,1)$.
 
 ∎
 
@@ -353,7 +353,7 @@ Hay matrices cuya inversa no cuesta nada. Son las que conservan longitudes y án
 3. $Q$ conserva el producto escalar, y con él longitudes y ángulos: $(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x\cdot\mathbf y$;
 4. el producto de ortogonales y la inversa de una ortogonal son ortogonales.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ortogonal-prop).** (1) $Q^{\mathsf T}Q=I$ y el [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral) dan $QQ^{\mathsf T}=I$ y $Q^{-1}=Q^{\mathsf T}$. (2) La entrada $(i,j)$ de $Q^{\mathsf T}Q$ es $\mathbf q_i\cdot\mathbf q_j$, el producto escalar de las columnas $i$ y $j$: es $1$ si $i=j$ y $0$ si no, que es lo que dice la propiedad. (3) $(Q\mathbf x)\cdot(Q\mathbf y)=(Q\mathbf x)^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. (4) $(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}(Q_1^{\mathsf T}Q_1)Q_2=I$; y $(Q^{-1})^{\mathsf T}Q^{-1}=QQ^{\mathsf T}=I$. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-ortogonal-prop).** (1) $Q^{\mathsf T}Q=I$ y el [Corolario 3.7](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html#c03-unilateral) dan $QQ^{\mathsf T}=I$ y $Q^{-1}=Q^{\mathsf T}$. (2) La entrada $(i,j)$ de $Q^{\mathsf T}Q$ es $\mathbf q_i\cdot\mathbf q_j$, el producto escalar de las columnas $i$ y $j$: es $1$ si $i=j$ y $0$ si no, que es lo que dice la propiedad. (3) $(Q\mathbf x)\cdot(Q\mathbf y)=(Q\mathbf x)^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. (4) $(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}(Q_1^{\mathsf T}Q_1)Q_2=I$; y $(Q^{-1})^{\mathsf T}Q^{-1}=QQ^{\mathsf T}=I$.
 
 ∎
 

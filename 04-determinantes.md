@@ -107,7 +107,7 @@ En el plano, las propiedades son las del área: duplicar un lado duplica el áre
 
 *(2) Intercambio.* Con las filas adyacentes $i,i+1$ de valores $\mathbf u,\mathbf v$, por (1) y por (5): $0=\det(\dots,\mathbf u+\mathbf v,\mathbf u+\mathbf v,\dots)=\det(\mathbf u,\mathbf u)+\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)+\det(\mathbf v,\mathbf v)=\det(\mathbf u,\mathbf v)+\det(\mathbf v,\mathbf u)$, con las demás filas sin cambio. Así, intercambiar filas adyacentes cambia el signo. Intercambiar las filas $i<j$ es hacer $2(j-i)-1$ intercambios adyacentes, un número impar: el signo cambia.
 
-*Resto.* (5) para filas iguales cualesquiera: al intercambiarlas, $D=-D$, así que $D=0$. (3) es la linealidad. (4): por (1), $\det(\dots,\mathbf r_i+c\,\mathbf r_j,\dots)=\det A+c\cdot\det(\dots,\mathbf r_j,\dots)$, y el segundo determinante tiene dos filas iguales, es $0$. Una fila cero es $0\cdot\mathbf r$: sale $0$ por (3). $\det I=1$ se prueba por inducción con la definición. $\blacksquare$
+*Resto.* (5) para filas iguales cualesquiera: al intercambiarlas, $D=-D$, así que $D=0$. (3) es la linealidad. (4): por (1), $\det(\dots,\mathbf r_i+c\,\mathbf r_j,\dots)=\det A+c\cdot\det(\dots,\mathbf r_j,\dots)$, y el segundo determinante tiene dos filas iguales, es $0$. Una fila cero es $0\cdot\mathbf r$: sale $0$ por (3). $\det I=1$ se prueba por inducción con la definición.
 
 ∎
 
@@ -117,7 +117,7 @@ Con eso se calculan determinantes sin desarrollar: se reduce por filas, y se ano
 
 **Corolario 4.6** (el determinante de una escalonada). Si $U$ es cuadrada y escalonada (por ejemplo, el resultado de la eliminación), $\det U$ es el producto de los elementos de su diagonal.
 
-**Demostración · [Corolario 4.6](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-triangular).** Si $U$ tiene $n$ pivotes, es triangular superior con diagonal sin ceros. Sumando a cada fila múltiplos de las inferiores se anulan los elementos sobre la diagonal sin cambiar $\det$ (propiedad 4), y queda la matriz diagonal $\operatorname{diag}(d_1,\dots,d_n)$; sacando cada $d_i$ de su fila (propiedad 3), $\det=d_1\cdots d_n\det I=d_1\cdots d_n$. Si faltan pivotes, la última fila es cero y también lo es $u_{nn}$: el determinante es $0$ por la propiedad 5 y el producto también. $\blacksquare$
+**Demostración · [Corolario 4.6](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-triangular).** Si $U$ tiene $n$ pivotes, es triangular superior con diagonal sin ceros. Sumando a cada fila múltiplos de las inferiores se anulan los elementos sobre la diagonal sin cambiar $\det$ (propiedad 4), y queda la matriz diagonal $\operatorname{diag}(d_1,\dots,d_n)$; sacando cada $d_i$ de su fila (propiedad 3), $\det=d_1\cdots d_n\det I=d_1\cdots d_n$. Si faltan pivotes, la última fila es cero y también lo es $u_{nn}$: el determinante es $0$ por la propiedad 5 y el producto también.
 
 ∎
 
@@ -129,7 +129,7 @@ El resultado más importante de la sección es que el determinante detecta la in
 
 **Teorema 4.7** (invertible equivale a determinante no nulo). Una matriz cuadrada $A$ es invertible si y solo si $\det A\neq0$. Por tanto, al teorema de la matriz invertible del [capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html) se le agrega la condición (g): $\det A\neq0$.
 
-**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible).** Se lleva $A$ a su forma reducida $R$ con operaciones de fila. Cada una multiplica el determinante por un número distinto de cero ($-1$, $c\neq0$ o $1$), así que $\det A\neq0$ si y solo si $\det R\neq0$. Si $A$ es invertible, $R=I$ (condición (b) del [teorema de la matriz invertible](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) y $\det I=1\neq0$. Si no lo es, $R$ tiene una fila de ceros y $\det R=0$. $\blacksquare$
+**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible).** Se lleva $A$ a su forma reducida $R$ con operaciones de fila. Cada una multiplica el determinante por un número distinto de cero ($-1$, $c\neq0$ o $1$), así que $\det A\neq0$ si y solo si $\det R\neq0$. Si $A$ es invertible, $R=I$ (condición (b) del [teorema de la matriz invertible](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)) y $\det I=1\neq0$. Si no lo es, $R$ tiene una fila de ceros y $\det R=0$.
 
 ∎
 
@@ -149,13 +149,13 @@ El determinante de un producto es el producto de los determinantes. Geométricam
 
 **Proposición 4.8** (el determinante de una matriz elemental). $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Para toda elemental $E$ y toda $A$, $\det(EA)=\det E\cdot\det A$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales).** Cada elemental es $I$ con una operación de fila, y $\det I=1$: por el [Teorema 4.5](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-filas), $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Y $EA$ es $A$ con esa operación (capítulo 3), así que su determinante es el de $A$ multiplicado por el mismo factor, que es $\det E$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales).** Cada elemental es $I$ con una operación de fila, y $\det I=1$: por el [Teorema 4.5](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-filas), $\det P_{ij}=-1$, $\det D_i(c)=c$ y $\det T_{ij}(c)=1$. Y $EA$ es $A$ con esa operación (capítulo 3), así que su determinante es el de $A$ multiplicado por el mismo factor, que es $\det E$.
 
 ∎
 
 **Teorema 4.9** (el determinante del producto). Para $A,B\in M_n(\mathbb K)$, $\det(AB)=\det A\cdot\det B$.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).** Si $A$ no es invertible, $AB$ tampoco (si $AB$ tuviera inversa $C$, de $A(BC)=I$ saldría que $A$ es invertible por el [corolario del capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), y las dos partes son $0$ por el [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible). Si $A$ es invertible, es un producto de elementales, $A=E_1\cdots E_k$ (capítulo 3), y aplicando la [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales) $k$ veces, $\det(AB)=\det E_1\cdots\det E_k\cdot\det B=\det A\cdot\det B$, donde la última igualdad es la misma cuenta con $B=I$. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).** Si $A$ no es invertible, $AB$ tampoco (si $AB$ tuviera inversa $C$, de $A(BC)=I$ saldría que $A$ es invertible por el [corolario del capítulo 3](https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html)), y las dos partes son $0$ por el [Teorema 4.7](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-invertible). Si $A$ es invertible, es un producto de elementales, $A=E_1\cdots E_k$ (capítulo 3), y aplicando la [Proposición 4.8](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-elementales) $k$ veces, $\det(AB)=\det E_1\cdots\det E_k\cdot\det B=\det A\cdot\det B$, donde la última igualdad es la misma cuenta con $B=I$.
 
 ∎
 
@@ -163,7 +163,7 @@ El determinante de un producto es el producto de los determinantes. Geométricam
 
 Consecuencias inmediatas: $\det(A^{-1})=1/\det A$ (porque $\det A\cdot\det A^{-1}=\det I=1$); $\det(A^k)=(\det A)^k$; $\det(cA)=c^n\det A$ (se saca $c$ de cada una de las $n$ filas); y dos matrices **semejantes** (*similar*), $B=P^{-1}AP$, tienen el mismo determinante, $\det P^{-1}\det A\det P=\det A$, un hecho que el [capítulo 11](https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html) usará: el determinante de una transformación no depende de la base. En cambio, $\det(A+B)$ no es $\det A+\det B$.
 
-**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo).** Falta la prueba del [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo), y ahora hay con qué. *La transpuesta.* Las elementales cumplen $\det E^{\mathsf T}=\det E$ ($P_{ij}$ y $D_i(c)$ son simétricas, y $T_{ij}(c)^{\mathsf T}=T_{ji}(c)$ tiene determinante $1$). Si $A$ no es invertible, $A^{\mathsf T}$ tampoco (si $A^{\mathsf T}$ tuviera inversa, transponiendo $A$ la tendría) y las dos partes valen $0$. Si es invertible, $A=E_1\cdots E_k$ y $A^{\mathsf T}=E_k^{\mathsf T}\cdots E_1^{\mathsf T}$, así que $\det A^{\mathsf T}=\prod\det E_i^{\mathsf T}=\prod\det E_i=\det A$. *Cualquier fila.* Se lleva la fila $i$ a la primera posición con $i-1$ intercambios adyacentes: la matriz $B$ que resulta cumple $\det A=(-1)^{i-1}\det B$ y sus menores $M^B_{1j}$ son los $M^A_{ij}$, pues las demás filas conservan su orden. Desarrollando $B$ por la primera fila: $\det A=(-1)^{i-1}\sum_j(-1)^{1+j}a_{ij}M_{ij}=\sum_j(-1)^{i+j}a_{ij}M_{ij}$. *Cualquier columna.* Se aplica lo anterior a $A^{\mathsf T}$, cuyas filas son las columnas de $A$. $\blacksquare$
+**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo).** Falta la prueba del [Teorema 4.3](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-desarrollo), y ahora hay con qué. *La transpuesta.* Las elementales cumplen $\det E^{\mathsf T}=\det E$ ($P_{ij}$ y $D_i(c)$ son simétricas, y $T_{ij}(c)^{\mathsf T}=T_{ji}(c)$ tiene determinante $1$). Si $A$ no es invertible, $A^{\mathsf T}$ tampoco (si $A^{\mathsf T}$ tuviera inversa, transponiendo $A$ la tendría) y las dos partes valen $0$. Si es invertible, $A=E_1\cdots E_k$ y $A^{\mathsf T}=E_k^{\mathsf T}\cdots E_1^{\mathsf T}$, así que $\det A^{\mathsf T}=\prod\det E_i^{\mathsf T}=\prod\det E_i=\det A$. *Cualquier fila.* Se lleva la fila $i$ a la primera posición con $i-1$ intercambios adyacentes: la matriz $B$ que resulta cumple $\det A=(-1)^{i-1}\det B$ y sus menores $M^B_{1j}$ son los $M^A_{ij}$, pues las demás filas conservan su orden. Desarrollando $B$ por la primera fila: $\det A=(-1)^{i-1}\sum_j(-1)^{1+j}a_{ij}M_{ij}=\sum_j(-1)^{i+j}a_{ij}M_{ij}$. *Cualquier columna.* Se aplica lo anterior a $A^{\mathsf T}$, cuyas filas son las columnas de $A$.
 
 ∎
 
@@ -179,7 +179,7 @@ Los cofactores, ordenados bien, dan la inversa.
 
 La idea: la entrada $(i,k)$ de $A\operatorname{adj}A$ es la fila $i$ de $A$ por los cofactores de la fila $k$. Si $k=i$ es el desarrollo del determinante; si $k\ne i$ es el desarrollo de una matriz con dos filas iguales.
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa).** $(A\operatorname{adj}A)_{ik}=\sum_ja_{ij}C_{kj}$. Si $k=i$, es el desarrollo de $\det A$ por la fila $i$, y vale $\det A$. Si $k\neq i$, es el desarrollo por la fila $k$ de la matriz $A'$ que resulta de reemplazar en $A$ la fila $k$ por la fila $i$ (los cofactores $C_{kj}$ de $A$ y de $A'$ coinciden, porque no usan la fila $k$): $A'$ tiene dos filas iguales y su determinante es $0$. Luego $A\operatorname{adj}A=(\det A)I$. Con columnas, igual, desarrollando por columnas. La fórmula de $A^{-1}$ es dividir entre $\det A\neq0$. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa).** $(A\operatorname{adj}A)_{ik}=\sum_ja_{ij}C_{kj}$. Si $k=i$, es el desarrollo de $\det A$ por la fila $i$, y vale $\det A$. Si $k\neq i$, es el desarrollo por la fila $k$ de la matriz $A'$ que resulta de reemplazar en $A$ la fila $k$ por la fila $i$ (los cofactores $C_{kj}$ de $A$ y de $A'$ coinciden, porque no usan la fila $k$): $A'$ tiene dos filas iguales y su determinante es $0$. Luego $A\operatorname{adj}A=(\det A)I$. Con columnas, igual, desarrollando por columnas. La fórmula de $A^{-1}$ es dividir entre $\det A\neq0$.
 
 ∎
 
@@ -199,7 +199,7 @@ $$
 
 donde $A_i(\mathbf b)$ es la matriz que resulta de reemplazar en $A$ la columna $i$ por $\mathbf b$.
 
-**Demostración · [Teorema 4.12](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-cramer).** Por el [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa), $\mathbf x=A^{-1}\mathbf b=\frac1{\det A}\operatorname{adj}A\,\mathbf b$, así que $x_i=\frac1{\det A}\sum_jC_{ji}b_j$. La suma $\sum_jb_jC_{ji}$ es el desarrollo por la columna $i$ de $A_i(\mathbf b)$ (los cofactores de la columna $i$ no dependen de esa columna, y en $A_i(\mathbf b)$ esa columna es $\mathbf b$): es $\det A_i(\mathbf b)$. $\blacksquare$
+**Demostración · [Teorema 4.12](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-cramer).** Por el [Teorema 4.11](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-inversa), $\mathbf x=A^{-1}\mathbf b=\frac1{\det A}\operatorname{adj}A\,\mathbf b$, así que $x_i=\frac1{\det A}\sum_jC_{ji}b_j$. La suma $\sum_jb_jC_{ji}$ es el desarrollo por la columna $i$ de $A_i(\mathbf b)$ (los cofactores de la columna $i$ no dependen de esa columna, y en $A_i(\mathbf b)$ esa columna es $\mathbf b$): es $\det A_i(\mathbf b)$.
 
 ∎
 
@@ -323,7 +323,7 @@ Una matriz grande se puede cortar en bloques (capítulo 2). Cuando algunos bloqu
 
 **Teorema 4.13** (determinante de una triangular por bloques). Si $A\in M_k(\mathbb K)$ y $D\in M_m(\mathbb K)$, entonces $\det\begin{pmatrix}A&B\\O&D\end{pmatrix}=\det A\cdot\det D$, para cualquier $B$ de $k\times m$.
 
-**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).** Se factoriza por bloques: $\begin{pmatrix}A&B\\O&D\end{pmatrix}=\begin{pmatrix}I_k&B\\O&D\end{pmatrix}\begin{pmatrix}A&O\\O&I_m\end{pmatrix}$. El determinante de la segunda es $\det A$: se desarrolla por la última fila $(0,\dots,0,1)$, que da el mismo tipo de matriz con $I_{m-1}$, y así $m$ veces. El de la primera es $\det D$: se desarrolla por la primera columna $(1,0,\dots,0)$, $k$ veces. El resultado es el del [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto). $\blacksquare$
+**Demostración · [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).** Se factoriza por bloques: $\begin{pmatrix}A&B\\O&D\end{pmatrix}=\begin{pmatrix}I_k&B\\O&D\end{pmatrix}\begin{pmatrix}A&O\\O&I_m\end{pmatrix}$. El determinante de la segunda es $\det A$: se desarrolla por la última fila $(0,\dots,0,1)$, que da el mismo tipo de matriz con $I_{m-1}$, y así $m$ veces. El de la primera es $\det D$: se desarrolla por la primera columna $(1,0,\dots,0)$, $k$ veces. El resultado es el del [Teorema 4.9](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-producto).
 
 ∎
 
@@ -333,7 +333,7 @@ Para una matriz con los cuatro bloques llenos, $M=\begin{pmatrix}A&B\\C&D\end{pm
 
 **Teorema 4.15** (el determinante con el complemento de Schur). Con $A$ invertible, $\det M=\det A\cdot\det(D-CA^{-1}B)$. En particular, $M$ es invertible si y solo si el complemento de Schur lo es.
 
-**Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-schur-det).** Se comprueba multiplicando que $M=\begin{pmatrix}I&O\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&B\\O&S\end{pmatrix}$: la primera columna de bloques es $A$ y $CA^{-1}A=C$, y la segunda es $B$ y $CA^{-1}B+S=D$. La primera matriz es triangular inferior con unos en la diagonal, de determinante $1$; la segunda tiene el determinante del [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques). $\blacksquare$
+**Demostración · [Teorema 4.15](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-schur-det).** Se comprueba multiplicando que $M=\begin{pmatrix}I&O\\CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&B\\O&S\end{pmatrix}$: la primera columna de bloques es $A$ y $CA^{-1}A=C$, y la segunda es $B$ y $CA^{-1}B+S=D$. La primera matriz es triangular inferior con unos en la diagonal, de determinante $1$; la segunda tiene el determinante del [Teorema 4.13](https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html#c04-bloques).
 
 ∎
 
